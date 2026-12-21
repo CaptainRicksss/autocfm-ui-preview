@@ -1,0 +1,371 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2000" height="1020" viewBox="0 0 2000 1020" role="img" aria-labelledby="title desc">
+<title id="title">Policy: static allocation and sequential decision-making</title>
+<desc id="desc">Network and node features feed two independent pretrained policy routes. Static policy uses four-arm estimates to construct budget-feasible cluster candidates, selects a candidate with the static PFN, and verifies its predicted score. Sequential policy uses current state and actual feedback history, constructs feasible cluster candidates, chooses an action using the sequential PFN, and updates context after execution and feedback.</desc>
+<defs>
+<marker id="ink-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 Z" fill="#203d48"/></marker>
+<marker id="teal-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 Z" fill="#159b8e"/></marker>
+<marker id="blue-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 Z" fill="#419fc2"/></marker>
+<marker id="purple-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 Z" fill="#8573ad"/></marker>
+<marker id="rose-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 Z" fill="#c57e88"/></marker>
+<marker id="tan-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1 L9 5 L0 9 Z" fill="#c09b81"/></marker>
+</defs>
+<rect x="0" y="0" width="2000" height="1020" rx="0" fill="white" stroke="white" stroke-width="1.8"/>
+<text x="34" y="46" fill="#203d48" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="600" text-anchor="start">Network &amp; features</text>
+<path d="M34,65 H313" fill="none" stroke="#159b8e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<text x="34" y="91" fill="#74858a" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" text-anchor="start">Shared inputs</text>
+<text x="354" y="46" fill="#203d48" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="600" text-anchor="start">Decision context</text>
+<path d="M354,65 H711" fill="none" stroke="#419fc2" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<text x="354" y="91" fill="#74858a" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" text-anchor="start">Route-specific inputs</text>
+<text x="756" y="46" fill="#203d48" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="600" text-anchor="start">Candidate construction &amp; PFN selection</text>
+<path d="M756,65 H1505" fill="none" stroke="#8573ad" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<text x="756" y="91" fill="#74858a" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" text-anchor="start">Two separately pretrained policies</text>
+<text x="1553" y="46" fill="#203d48" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="600" text-anchor="start">Allocation &amp; evaluation</text>
+<path d="M1553,65 H1965" fill="none" stroke="#159b8e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<text x="1553" y="91" fill="#74858a" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" text-anchor="start">Decision and its assessment</text>
+<text x="173" y="160" fill="#159b8e" font-family="Georgia, Times New Roman, serif" font-size="25" font-weight="600" text-anchor="middle">Network A</text>
+<path d="M82.25,227.55 L136.3,198.8" fill="none" stroke="#b9c8cb" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<path d="M82.25,227.55 L88.0,291.95" fill="none" stroke="#b9c8cb" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<path d="M82.25,227.55 L148.95,271.25" fill="none" stroke="#b9c8cb" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<path d="M136.3,198.8 L192.64999999999998,227.55" fill="none" stroke="#b9c8cb" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<path d="M136.3,198.8 L148.95,271.25" fill="none" stroke="#b9c8cb" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<path d="M192.64999999999998,227.55 L148.95,271.25" fill="none" stroke="#b9c8cb" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<path d="M192.64999999999998,227.55 L246.7,259.75" fill="none" stroke="#b9c8cb" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<path d="M88.0,291.95 L148.95,271.25" fill="none" stroke="#b9c8cb" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<path d="M88.0,291.95 L143.2,342.54999999999995" fill="none" stroke="#b9c8cb" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<path d="M148.95,271.25 L208.75,303.45" fill="none" stroke="#b9c8cb" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<path d="M148.95,271.25 L143.2,342.54999999999995" fill="none" stroke="#b9c8cb" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<path d="M208.75,303.45 L143.2,342.54999999999995" fill="none" stroke="#b9c8cb" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<path d="M208.75,303.45 L246.7,259.75" fill="none" stroke="#b9c8cb" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<path d="M208.75,303.45 L259.35,331.04999999999995" fill="none" stroke="#b9c8cb" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<path d="M246.7,259.75 L259.35,331.04999999999995" fill="none" stroke="#b9c8cb" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<circle cx="82.25" cy="227.55" r="7.475" fill="white" stroke="#159b8e" stroke-width="1.8"/>
+<circle cx="136.3" cy="198.8" r="7.475" fill="white" stroke="#159b8e" stroke-width="1.8"/>
+<circle cx="192.64999999999998" cy="227.55" r="7.475" fill="white" stroke="#159b8e" stroke-width="1.8"/>
+<circle cx="88.0" cy="291.95" r="7.475" fill="white" stroke="#159b8e" stroke-width="1.8"/>
+<circle cx="148.95" cy="271.25" r="7.475" fill="white" stroke="#159b8e" stroke-width="1.8"/>
+<circle cx="208.75" cy="303.45" r="7.475" fill="white" stroke="#159b8e" stroke-width="1.8"/>
+<circle cx="143.2" cy="342.54999999999995" r="7.475" fill="white" stroke="#8573ad" stroke-width="1.8"/>
+<circle cx="246.7" cy="259.75" r="7.475" fill="white" stroke="#8573ad" stroke-width="1.8"/>
+<circle cx="259.35" cy="331.04999999999995" r="7.475" fill="white" stroke="#8573ad" stroke-width="1.8"/>
+<text x="173" y="391" fill="#203d48" font-family="Georgia, Times New Roman, serif" font-size="24" font-weight="400" text-anchor="middle">Node features X</text>
+<rect x="64" y="416" width="30" height="23" rx="0" fill="#e9f5fa" stroke="#419fc2" stroke-width="0.8"/>
+<rect x="95" y="416" width="30" height="23" rx="0" fill="#9fcfdf" stroke="#419fc2" stroke-width="0.8"/>
+<rect x="126" y="416" width="30" height="23" rx="0" fill="#e9f5fa" stroke="#419fc2" stroke-width="0.8"/>
+<rect x="157" y="416" width="30" height="23" rx="0" fill="#9fcfdf" stroke="#419fc2" stroke-width="0.8"/>
+<rect x="188" y="416" width="30" height="23" rx="0" fill="#e9f5fa" stroke="#419fc2" stroke-width="0.8"/>
+<rect x="219" y="416" width="30" height="23" rx="0" fill="#9fcfdf" stroke="#419fc2" stroke-width="0.8"/>
+<rect x="250" y="416" width="30" height="23" rx="0" fill="#e9f5fa" stroke="#419fc2" stroke-width="0.8"/>
+<rect x="64" y="440" width="30" height="23" rx="0" fill="#d9edf4" stroke="#419fc2" stroke-width="0.8"/>
+<rect x="95" y="440" width="30" height="23" rx="0" fill="#9fcfdf" stroke="#419fc2" stroke-width="0.8"/>
+<rect x="126" y="440" width="30" height="23" rx="0" fill="#c6e3ee" stroke="#419fc2" stroke-width="0.8"/>
+<rect x="157" y="440" width="30" height="23" rx="0" fill="#e9f5fa" stroke="#419fc2" stroke-width="0.8"/>
+<rect x="188" y="440" width="30" height="23" rx="0" fill="#d9edf4" stroke="#419fc2" stroke-width="0.8"/>
+<rect x="219" y="440" width="30" height="23" rx="0" fill="#9fcfdf" stroke="#419fc2" stroke-width="0.8"/>
+<rect x="250" y="440" width="30" height="23" rx="0" fill="#c6e3ee" stroke="#419fc2" stroke-width="0.8"/>
+<rect x="64" y="464" width="30" height="23" rx="0" fill="#9fcfdf" stroke="#419fc2" stroke-width="0.8"/>
+<rect x="95" y="464" width="30" height="23" rx="0" fill="#9fcfdf" stroke="#419fc2" stroke-width="0.8"/>
+<rect x="126" y="464" width="30" height="23" rx="0" fill="#9fcfdf" stroke="#419fc2" stroke-width="0.8"/>
+<rect x="157" y="464" width="30" height="23" rx="0" fill="#9fcfdf" stroke="#419fc2" stroke-width="0.8"/>
+<rect x="188" y="464" width="30" height="23" rx="0" fill="#9fcfdf" stroke="#419fc2" stroke-width="0.8"/>
+<rect x="219" y="464" width="30" height="23" rx="0" fill="#9fcfdf" stroke="#419fc2" stroke-width="0.8"/>
+<rect x="250" y="464" width="30" height="23" rx="0" fill="#9fcfdf" stroke="#419fc2" stroke-width="0.8"/>
+<rect x="64" y="488" width="30" height="23" rx="0" fill="#c6e3ee" stroke="#419fc2" stroke-width="0.8"/>
+<rect x="95" y="488" width="30" height="23" rx="0" fill="#9fcfdf" stroke="#419fc2" stroke-width="0.8"/>
+<rect x="126" y="488" width="30" height="23" rx="0" fill="#d9edf4" stroke="#419fc2" stroke-width="0.8"/>
+<rect x="157" y="488" width="30" height="23" rx="0" fill="#e9f5fa" stroke="#419fc2" stroke-width="0.8"/>
+<rect x="188" y="488" width="30" height="23" rx="0" fill="#c6e3ee" stroke="#419fc2" stroke-width="0.8"/>
+<rect x="219" y="488" width="30" height="23" rx="0" fill="#9fcfdf" stroke="#419fc2" stroke-width="0.8"/>
+<rect x="250" y="488" width="30" height="23" rx="0" fill="#d9edf4" stroke="#419fc2" stroke-width="0.8"/>
+<text x="173" y="539" fill="#74858a" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" text-anchor="middle">20 covariates per node</text>
+<rect x="55" y="608" width="239" height="109" rx="8" fill="#f7f0d9" stroke="#c9a44c" stroke-width="1.8"/>
+<text x="174" y="646" fill="#203d48" font-family="Georgia, Times New Roman, serif" font-size="26" font-weight="600" text-anchor="middle">Budget B</text>
+<text x="174" y="682" fill="#203d48" font-family="Georgia, Times New Roman, serif" font-size="26" font-weight="400" text-anchor="middle">Σᵢ zᵢ ≤ B</text>
+<text x="174" y="754" fill="#74858a" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" text-anchor="middle">Aligned node IDs</text>
+<text x="174" y="783" fill="#74858a" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" text-anchor="middle">and feature order</text>
+<path d="M290 308 H325 V720 H345" fill="none" stroke="#203d48" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" opacity="1" marker-end="url(#ink-arrow)"/>
+<path d="M325 308 H345" fill="none" stroke="#203d48" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" opacity="1" marker-end="url(#ink-arrow)"/>
+<path d="M285 464 H325" fill="none" stroke="#203d48" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<path d="M294 663 H325" fill="none" stroke="#203d48" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<rect x="354" y="132" width="357" height="344" rx="10" fill="#eaf6f2" stroke="#159b8e" stroke-width="1.8"/>
+<text x="378" y="169" fill="#159b8e" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="600" text-anchor="start">Static · one decision</text>
+<path d="M378 187 H688" fill="none" stroke="#159b8e" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.3"/>
+<text x="378" y="224" fill="#203d48" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="600" text-anchor="start">Four-arm response estimates</text>
+<text x="378" y="253" fill="#74858a" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" text-anchor="start">from Estimation</text>
+<text x="420" y="289" fill="#8573ad" font-family="Georgia, Times New Roman, serif" font-size="20" font-weight="400" text-anchor="middle">00</text>
+<text x="492" y="289" fill="#8573ad" font-family="Georgia, Times New Roman, serif" font-size="20" font-weight="400" text-anchor="middle">01</text>
+<text x="564" y="289" fill="#8573ad" font-family="Georgia, Times New Roman, serif" font-size="20" font-weight="400" text-anchor="middle">10</text>
+<text x="636" y="289" fill="#8573ad" font-family="Georgia, Times New Roman, serif" font-size="20" font-weight="400" text-anchor="middle">11</text>
+<rect x="386" y="305" width="71" height="23" rx="0" fill="#edf7f4" stroke="#159b8e" stroke-width="0.8"/>
+<rect x="458" y="305" width="71" height="23" rx="0" fill="#b8dcd1" stroke="#159b8e" stroke-width="0.8"/>
+<rect x="530" y="305" width="71" height="23" rx="0" fill="#edf7f4" stroke="#159b8e" stroke-width="0.8"/>
+<rect x="602" y="305" width="71" height="23" rx="0" fill="#b8dcd1" stroke="#159b8e" stroke-width="0.8"/>
+<rect x="386" y="329" width="71" height="23" rx="0" fill="#e3f1ec" stroke="#159b8e" stroke-width="0.8"/>
+<rect x="458" y="329" width="71" height="23" rx="0" fill="#b8dcd1" stroke="#159b8e" stroke-width="0.8"/>
+<rect x="530" y="329" width="71" height="23" rx="0" fill="#d1e9df" stroke="#159b8e" stroke-width="0.8"/>
+<rect x="602" y="329" width="71" height="23" rx="0" fill="#edf7f4" stroke="#159b8e" stroke-width="0.8"/>
+<rect x="386" y="353" width="71" height="23" rx="0" fill="#b8dcd1" stroke="#159b8e" stroke-width="0.8"/>
+<rect x="458" y="353" width="71" height="23" rx="0" fill="#b8dcd1" stroke="#159b8e" stroke-width="0.8"/>
+<rect x="530" y="353" width="71" height="23" rx="0" fill="#b8dcd1" stroke="#159b8e" stroke-width="0.8"/>
+<rect x="602" y="353" width="71" height="23" rx="0" fill="#b8dcd1" stroke="#159b8e" stroke-width="0.8"/>
+<rect x="386" y="377" width="71" height="23" rx="0" fill="#d1e9df" stroke="#159b8e" stroke-width="0.8"/>
+<rect x="458" y="377" width="71" height="23" rx="0" fill="#b8dcd1" stroke="#159b8e" stroke-width="0.8"/>
+<rect x="530" y="377" width="71" height="23" rx="0" fill="#e3f1ec" stroke="#159b8e" stroke-width="0.8"/>
+<rect x="602" y="377" width="71" height="23" rx="0" fill="#edf7f4" stroke="#159b8e" stroke-width="0.8"/>
+<text x="532" y="430" fill="#203d48" font-family="Georgia, Times New Roman, serif" font-size="23" font-weight="400" text-anchor="middle">μ̂ᵢ(t, s) · all nodes</text>
+<text x="532" y="459" fill="#74858a" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" text-anchor="middle">Own treatment t · peer exposure s</text>
+<path d="M711 308 H756" fill="none" stroke="#203d48" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" opacity="1" marker-end="url(#ink-arrow)"/>
+<rect x="767" y="132" width="738" height="344" rx="10" fill="white" stroke="#203d48" stroke-width="2" stroke-dasharray="7 7"/>
+<rect x="788" y="153" width="317" height="300" rx="8" fill="#eef7fb" stroke="#419fc2" stroke-width="1.8"/>
+<text x="946" y="190" fill="#419fc2" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="600" text-anchor="middle">Response-guided candidates</text>
+<text x="946" y="221" fill="#203d48" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" text-anchor="middle">Cluster exposure templates</text>
+<path d="M814.75,254.05 L845.3,237.8" fill="none" stroke="#b9c8cb" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<path d="M814.75,254.05 L818.0,290.45" fill="none" stroke="#b9c8cb" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<path d="M814.75,254.05 L852.45,278.75" fill="none" stroke="#b9c8cb" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<path d="M845.3,237.8 L877.15,254.05" fill="none" stroke="#b9c8cb" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<path d="M845.3,237.8 L852.45,278.75" fill="none" stroke="#b9c8cb" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<path d="M877.15,254.05 L852.45,278.75" fill="none" stroke="#b9c8cb" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<path d="M877.15,254.05 L907.7,272.25" fill="none" stroke="#b9c8cb" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<path d="M818.0,290.45 L852.45,278.75" fill="none" stroke="#b9c8cb" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<path d="M818.0,290.45 L849.2,319.05" fill="none" stroke="#b9c8cb" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<path d="M852.45,278.75 L886.25,296.95" fill="none" stroke="#b9c8cb" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<path d="M852.45,278.75 L849.2,319.05" fill="none" stroke="#b9c8cb" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<path d="M886.25,296.95 L849.2,319.05" fill="none" stroke="#b9c8cb" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<path d="M886.25,296.95 L907.7,272.25" fill="none" stroke="#b9c8cb" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<path d="M886.25,296.95 L914.85,312.55" fill="none" stroke="#b9c8cb" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<path d="M907.7,272.25 L914.85,312.55" fill="none" stroke="#b9c8cb" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<circle cx="814.75" cy="254.05" r="4.2250000000000005" fill="white" stroke="#159b8e" stroke-width="1.8"/>
+<circle cx="845.3" cy="237.8" r="4.2250000000000005" fill="white" stroke="#159b8e" stroke-width="1.8"/>
+<circle cx="877.15" cy="254.05" r="4.2250000000000005" fill="white" stroke="#159b8e" stroke-width="1.8"/>
+<circle cx="818.0" cy="290.45" r="4.2250000000000005" fill="white" stroke="#159b8e" stroke-width="1.8"/>
+<circle cx="852.45" cy="278.75" r="4.2250000000000005" fill="white" stroke="#159b8e" stroke-width="1.8"/>
+<circle cx="886.25" cy="296.95" r="4.2250000000000005" fill="white" stroke="#159b8e" stroke-width="1.8"/>
+<circle cx="849.2" cy="319.05" r="4.2250000000000005" fill="white" stroke="#8573ad" stroke-width="1.8"/>
+<circle cx="907.7" cy="272.25" r="4.2250000000000005" fill="white" stroke="#8573ad" stroke-width="1.8"/>
+<circle cx="914.85" cy="312.55" r="4.2250000000000005" fill="white" stroke="#8573ad" stroke-width="1.8"/>
+<path d="M929 293 H951" fill="none" stroke="#419fc2" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" opacity="1" marker-end="url(#blue-arrow)"/>
+<rect x="969" y="253" width="20" height="18" rx="0" fill="#eaf6f2" stroke="#159b8e" stroke-width="0.9"/>
+<rect x="990" y="253" width="20" height="18" rx="0" fill="#159b8e" stroke="#159b8e" stroke-width="0.9"/>
+<rect x="1011" y="253" width="20" height="18" rx="0" fill="#eaf6f2" stroke="#159b8e" stroke-width="0.9"/>
+<rect x="1032" y="253" width="20" height="18" rx="0" fill="#eaf6f2" stroke="#159b8e" stroke-width="0.9"/>
+<rect x="1053" y="253" width="20" height="18" rx="0" fill="#159b8e" stroke="#159b8e" stroke-width="0.9"/>
+<rect x="969" y="282" width="20" height="18" rx="0" fill="#eaf6f2" stroke="#159b8e" stroke-width="0.9"/>
+<rect x="990" y="282" width="20" height="18" rx="0" fill="#159b8e" stroke="#159b8e" stroke-width="0.9"/>
+<rect x="1011" y="282" width="20" height="18" rx="0" fill="#eaf6f2" stroke="#159b8e" stroke-width="0.9"/>
+<rect x="1032" y="282" width="20" height="18" rx="0" fill="#eaf6f2" stroke="#159b8e" stroke-width="0.9"/>
+<rect x="1053" y="282" width="20" height="18" rx="0" fill="#159b8e" stroke="#159b8e" stroke-width="0.9"/>
+<rect x="969" y="311" width="20" height="18" rx="0" fill="#eaf6f2" stroke="#159b8e" stroke-width="0.9"/>
+<rect x="990" y="311" width="20" height="18" rx="0" fill="#159b8e" stroke="#159b8e" stroke-width="0.9"/>
+<rect x="1011" y="311" width="20" height="18" rx="0" fill="#eaf6f2" stroke="#159b8e" stroke-width="0.9"/>
+<rect x="1032" y="311" width="20" height="18" rx="0" fill="#eaf6f2" stroke="#159b8e" stroke-width="0.9"/>
+<rect x="1053" y="311" width="20" height="18" rx="0" fill="#159b8e" stroke="#159b8e" stroke-width="0.9"/>
+<text x="946" y="363" fill="#203d48" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" text-anchor="middle">Budget-feasible reverse search</text>
+<text x="946" y="394" fill="#203d48" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" text-anchor="middle">Refine using four-arm estimates</text>
+<text x="946" y="430" fill="#203d48" font-family="Georgia, Times New Roman, serif" font-size="22" font-weight="400" text-anchor="middle">Candidate allocations  Zᴮ</text>
+<path d="M1105 308 H1151" fill="none" stroke="#203d48" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" opacity="1" marker-end="url(#ink-arrow)"/>
+<rect x="1161" y="153" width="323" height="300" rx="8" fill="#f1edf7" stroke="#8573ad" stroke-width="1.8"/>
+<text x="1322" y="190" fill="#8573ad" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="600" text-anchor="middle">Pretrained static PFN</text>
+<path d="M1255.0,238 L1316.0,227" fill="none" stroke="#8573ad" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" opacity="0.28"/>
+<path d="M1255.0,238 L1316.0,254" fill="none" stroke="#8573ad" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" opacity="0.28"/>
+<path d="M1255.0,238 L1316.0,281" fill="none" stroke="#8573ad" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" opacity="0.28"/>
+<path d="M1255.0,238 L1316.0,308" fill="none" stroke="#8573ad" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" opacity="0.28"/>
+<path d="M1255.0,270 L1316.0,227" fill="none" stroke="#8573ad" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" opacity="0.28"/>
+<path d="M1255.0,270 L1316.0,254" fill="none" stroke="#8573ad" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" opacity="0.28"/>
+<path d="M1255.0,270 L1316.0,281" fill="none" stroke="#8573ad" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" opacity="0.28"/>
+<path d="M1255.0,270 L1316.0,308" fill="none" stroke="#8573ad" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" opacity="0.28"/>
+<path d="M1255.0,302 L1316.0,227" fill="none" stroke="#8573ad" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" opacity="0.28"/>
+<path d="M1255.0,302 L1316.0,254" fill="none" stroke="#8573ad" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" opacity="0.28"/>
+<path d="M1255.0,302 L1316.0,281" fill="none" stroke="#8573ad" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" opacity="0.28"/>
+<path d="M1255.0,302 L1316.0,308" fill="none" stroke="#8573ad" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" opacity="0.28"/>
+<path d="M1316.0,227 L1377.0,238" fill="none" stroke="#8573ad" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" opacity="0.28"/>
+<path d="M1316.0,227 L1377.0,270" fill="none" stroke="#8573ad" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" opacity="0.28"/>
+<path d="M1316.0,227 L1377.0,302" fill="none" stroke="#8573ad" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" opacity="0.28"/>
+<path d="M1316.0,254 L1377.0,238" fill="none" stroke="#8573ad" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" opacity="0.28"/>
+<path d="M1316.0,254 L1377.0,270" fill="none" stroke="#8573ad" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" opacity="0.28"/>
+<path d="M1316.0,254 L1377.0,302" fill="none" stroke="#8573ad" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" opacity="0.28"/>
+<path d="M1316.0,281 L1377.0,238" fill="none" stroke="#8573ad" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" opacity="0.28"/>
+<path d="M1316.0,281 L1377.0,270" fill="none" stroke="#8573ad" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" opacity="0.28"/>
+<path d="M1316.0,281 L1377.0,302" fill="none" stroke="#8573ad" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" opacity="0.28"/>
+<path d="M1316.0,308 L1377.0,238" fill="none" stroke="#8573ad" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" opacity="0.28"/>
+<path d="M1316.0,308 L1377.0,270" fill="none" stroke="#8573ad" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" opacity="0.28"/>
+<path d="M1316.0,308 L1377.0,302" fill="none" stroke="#8573ad" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" opacity="0.28"/>
+<circle cx="1255.0" cy="238" r="5.5" fill="#f1edf7" stroke="#8573ad" stroke-width="1.4"/>
+<circle cx="1255.0" cy="270" r="5.5" fill="#f1edf7" stroke="#8573ad" stroke-width="1.4"/>
+<circle cx="1255.0" cy="302" r="5.5" fill="#f1edf7" stroke="#8573ad" stroke-width="1.4"/>
+<circle cx="1316.0" cy="227" r="5.5" fill="#f1edf7" stroke="#8573ad" stroke-width="1.4"/>
+<circle cx="1316.0" cy="254" r="5.5" fill="#f1edf7" stroke="#8573ad" stroke-width="1.4"/>
+<circle cx="1316.0" cy="281" r="5.5" fill="#f1edf7" stroke="#8573ad" stroke-width="1.4"/>
+<circle cx="1316.0" cy="308" r="5.5" fill="#f1edf7" stroke="#8573ad" stroke-width="1.4"/>
+<circle cx="1377.0" cy="238" r="5.5" fill="#f1edf7" stroke="#8573ad" stroke-width="1.4"/>
+<circle cx="1377.0" cy="270" r="5.5" fill="#f1edf7" stroke="#8573ad" stroke-width="1.4"/>
+<circle cx="1377.0" cy="302" r="5.5" fill="#f1edf7" stroke="#8573ad" stroke-width="1.4"/>
+<text x="1322" y="353" fill="#203d48" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" text-anchor="middle">Graph + response + candidates</text>
+<text x="1322" y="387" fill="#203d48" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="600" text-anchor="middle">Choose one candidate</text>
+<text x="1322" y="425" fill="#74858a" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" text-anchor="middle">Frozen weights · one forward pass</text>
+<path d="M1505 308 H1544" fill="none" stroke="#203d48" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" opacity="1" marker-end="url(#ink-arrow)"/>
+<rect x="1553" y="132" width="412" height="344" rx="8" fill="white" stroke="#b9c8cb" stroke-width="1.8"/>
+<text x="1759" y="170" fill="#159b8e" font-family="Georgia, Times New Roman, serif" font-size="25" font-weight="600" text-anchor="middle">Selected allocation z</text>
+<path d="M1602.25,211.75 L1637.5,193.0" fill="none" stroke="#b9c8cb" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<path d="M1602.25,211.75 L1606.0,253.75" fill="none" stroke="#b9c8cb" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<path d="M1602.25,211.75 L1645.75,240.25" fill="none" stroke="#b9c8cb" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<path d="M1637.5,193.0 L1674.25,211.75" fill="none" stroke="#b9c8cb" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<path d="M1637.5,193.0 L1645.75,240.25" fill="none" stroke="#b9c8cb" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<path d="M1674.25,211.75 L1645.75,240.25" fill="none" stroke="#b9c8cb" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<path d="M1674.25,211.75 L1709.5,232.75" fill="none" stroke="#b9c8cb" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<path d="M1606.0,253.75 L1645.75,240.25" fill="none" stroke="#b9c8cb" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<path d="M1606.0,253.75 L1642.0,286.75" fill="none" stroke="#b9c8cb" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<path d="M1645.75,240.25 L1684.75,261.25" fill="none" stroke="#b9c8cb" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<path d="M1645.75,240.25 L1642.0,286.75" fill="none" stroke="#b9c8cb" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<path d="M1684.75,261.25 L1642.0,286.75" fill="none" stroke="#b9c8cb" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<path d="M1684.75,261.25 L1709.5,232.75" fill="none" stroke="#b9c8cb" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<path d="M1684.75,261.25 L1717.75,279.25" fill="none" stroke="#b9c8cb" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<path d="M1709.5,232.75 L1717.75,279.25" fill="none" stroke="#b9c8cb" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<circle cx="1602.25" cy="211.75" r="4.875" fill="white" stroke="#159b8e" stroke-width="1.8"/>
+<circle cx="1637.5" cy="193.0" r="4.875" fill="#159b8e" stroke="#159b8e" stroke-width="1.8"/>
+<circle cx="1674.25" cy="211.75" r="4.875" fill="white" stroke="#159b8e" stroke-width="1.8"/>
+<circle cx="1606.0" cy="253.75" r="4.875" fill="white" stroke="#159b8e" stroke-width="1.8"/>
+<circle cx="1645.75" cy="240.25" r="4.875" fill="#159b8e" stroke="#159b8e" stroke-width="1.8"/>
+<circle cx="1684.75" cy="261.25" r="4.875" fill="#159b8e" stroke="#159b8e" stroke-width="1.8"/>
+<circle cx="1642.0" cy="286.75" r="4.875" fill="white" stroke="#159b8e" stroke-width="1.8"/>
+<circle cx="1709.5" cy="232.75" r="4.875" fill="white" stroke="#159b8e" stroke-width="1.8"/>
+<circle cx="1717.75" cy="279.25" r="4.875" fill="white" stroke="#159b8e" stroke-width="1.8"/>
+<text x="1822" y="237" fill="#159b8e" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" text-anchor="middle">● Selected</text>
+<text x="1822" y="273" fill="#74858a" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" text-anchor="middle">○ Unselected</text>
+<path d="M1575 320 H1941" fill="none" stroke="#b9c8cb" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<text x="1759" y="354" fill="#203d48" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="400" text-anchor="middle">Recompute peer exposure</text>
+<text x="1759" y="391" fill="#203d48" font-family="Georgia, Times New Roman, serif" font-size="25" font-weight="400" text-anchor="middle">V̂(z) = 1/N Σᵢ μ̂ᵢ(zᵢ, sᵢ(z))</text>
+<text x="1759" y="431" fill="#74858a" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" text-anchor="middle">Verify budget &amp; predicted score</text>
+<text x="1759" y="459" fill="#74858a" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" text-anchor="middle">Report gain vs. no treatment</text>
+<rect x="354" y="536" width="357" height="334" rx="10" fill="#f1edf7" stroke="#8573ad" stroke-width="1.8"/>
+<text x="378" y="574" fill="#8573ad" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="600" text-anchor="start">Sequential · repeated decisions</text>
+<path d="M378 592 H688" fill="none" stroke="#8573ad" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.3"/>
+<text x="378" y="630" fill="#203d48" font-family="Georgia, Times New Roman, serif" font-size="23" font-weight="600" text-anchor="start">Current state mₜ</text>
+<rect x="380" y="651" width="30" height="23" rx="0" fill="#f1edf7" stroke="#8573ad" stroke-width="0.9"/>
+<rect x="411" y="651" width="30" height="23" rx="0" fill="#8573ad" stroke="#8573ad" stroke-width="0.9"/>
+<rect x="442" y="651" width="30" height="23" rx="0" fill="#f1edf7" stroke="#8573ad" stroke-width="0.9"/>
+<rect x="473" y="651" width="30" height="23" rx="0" fill="#f1edf7" stroke="#8573ad" stroke-width="0.9"/>
+<rect x="504" y="651" width="30" height="23" rx="0" fill="#8573ad" stroke="#8573ad" stroke-width="0.9"/>
+<rect x="535" y="651" width="30" height="23" rx="0" fill="#f1edf7" stroke="#8573ad" stroke-width="0.9"/>
+<rect x="566" y="651" width="30" height="23" rx="0" fill="#f1edf7" stroke="#8573ad" stroke-width="0.9"/>
+<rect x="597" y="651" width="30" height="23" rx="0" fill="#f1edf7" stroke="#8573ad" stroke-width="0.9"/>
+<rect x="628" y="651" width="30" height="23" rx="0" fill="#f1edf7" stroke="#8573ad" stroke-width="0.9"/>
+<text x="378" y="718" fill="#203d48" font-family="Georgia, Times New Roman, serif" font-size="23" font-weight="600" text-anchor="start">Observed history Hₜ</text>
+<text x="391" y="750" fill="#74858a" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" text-anchor="start">Action</text>
+<text x="516" y="750" fill="#74858a" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" text-anchor="start">Outcome</text>
+<rect x="382" y="763" width="21" height="19" rx="0" fill="#f1edf7" stroke="#8573ad" stroke-width="0.9"/>
+<rect x="404" y="763" width="21" height="19" rx="0" fill="#8573ad" stroke="#8573ad" stroke-width="0.9"/>
+<rect x="426" y="763" width="21" height="19" rx="0" fill="#f1edf7" stroke="#8573ad" stroke-width="0.9"/>
+<rect x="448" y="763" width="21" height="19" rx="0" fill="#f1edf7" stroke="#8573ad" stroke-width="0.9"/>
+<rect x="470" y="763" width="21" height="19" rx="0" fill="#8573ad" stroke="#8573ad" stroke-width="0.9"/>
+<rect x="520" y="763" width="68" height="19" rx="0" fill="#f7f0d9" stroke="#c9a44c" stroke-width="1"/>
+<rect x="382" y="796" width="21" height="19" rx="0" fill="#f1edf7" stroke="#8573ad" stroke-width="0.9"/>
+<rect x="404" y="796" width="21" height="19" rx="0" fill="#8573ad" stroke="#8573ad" stroke-width="0.9"/>
+<rect x="426" y="796" width="21" height="19" rx="0" fill="#f1edf7" stroke="#8573ad" stroke-width="0.9"/>
+<rect x="448" y="796" width="21" height="19" rx="0" fill="#f1edf7" stroke="#8573ad" stroke-width="0.9"/>
+<rect x="470" y="796" width="21" height="19" rx="0" fill="#8573ad" stroke="#8573ad" stroke-width="0.9"/>
+<rect x="520" y="796" width="68" height="19" rx="0" fill="#f7f0d9" stroke="#c9a44c" stroke-width="1"/>
+<text x="532" y="849" fill="#74858a" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" text-anchor="middle">Previous actions &amp; actual feedback</text>
+<path d="M711 720 H756" fill="none" stroke="#203d48" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" opacity="1" marker-end="url(#ink-arrow)"/>
+<rect x="767" y="536" width="738" height="334" rx="10" fill="white" stroke="#203d48" stroke-width="2" stroke-dasharray="7 7"/>
+<rect x="788" y="557" width="317" height="291" rx="8" fill="#eef7fb" stroke="#419fc2" stroke-width="1.8"/>
+<text x="946" y="594" fill="#419fc2" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="600" text-anchor="middle">State-aware candidates</text>
+<text x="946" y="626" fill="#203d48" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" text-anchor="middle">Cluster exposure templates</text>
+<rect x="876" y="654" width="22" height="20" rx="0" fill="#eaf6f2" stroke="#159b8e" stroke-width="0.9"/>
+<rect x="899" y="654" width="22" height="20" rx="0" fill="#159b8e" stroke="#159b8e" stroke-width="0.9"/>
+<rect x="922" y="654" width="22" height="20" rx="0" fill="#eaf6f2" stroke="#159b8e" stroke-width="0.9"/>
+<rect x="945" y="654" width="22" height="20" rx="0" fill="#eaf6f2" stroke="#159b8e" stroke-width="0.9"/>
+<rect x="968" y="654" width="22" height="20" rx="0" fill="#159b8e" stroke="#159b8e" stroke-width="0.9"/>
+<rect x="991" y="654" width="22" height="20" rx="0" fill="#eaf6f2" stroke="#159b8e" stroke-width="0.9"/>
+<rect x="876" y="685" width="22" height="20" rx="0" fill="#eaf6f2" stroke="#159b8e" stroke-width="0.9"/>
+<rect x="899" y="685" width="22" height="20" rx="0" fill="#159b8e" stroke="#159b8e" stroke-width="0.9"/>
+<rect x="922" y="685" width="22" height="20" rx="0" fill="#eaf6f2" stroke="#159b8e" stroke-width="0.9"/>
+<rect x="945" y="685" width="22" height="20" rx="0" fill="#eaf6f2" stroke="#159b8e" stroke-width="0.9"/>
+<rect x="968" y="685" width="22" height="20" rx="0" fill="#159b8e" stroke="#159b8e" stroke-width="0.9"/>
+<rect x="991" y="685" width="22" height="20" rx="0" fill="#eaf6f2" stroke="#159b8e" stroke-width="0.9"/>
+<rect x="876" y="716" width="22" height="20" rx="0" fill="#eaf6f2" stroke="#159b8e" stroke-width="0.9"/>
+<rect x="899" y="716" width="22" height="20" rx="0" fill="#159b8e" stroke="#159b8e" stroke-width="0.9"/>
+<rect x="922" y="716" width="22" height="20" rx="0" fill="#eaf6f2" stroke="#159b8e" stroke-width="0.9"/>
+<rect x="945" y="716" width="22" height="20" rx="0" fill="#eaf6f2" stroke="#159b8e" stroke-width="0.9"/>
+<rect x="968" y="716" width="22" height="20" rx="0" fill="#159b8e" stroke="#159b8e" stroke-width="0.9"/>
+<rect x="991" y="716" width="22" height="20" rx="0" fill="#eaf6f2" stroke="#159b8e" stroke-width="0.9"/>
+<text x="946" y="776" fill="#203d48" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" text-anchor="middle">Apply budget &amp; session rules</text>
+<text x="946" y="819" fill="#74858a" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" text-anchor="middle">Feasible allocations at round t</text>
+<path d="M1105 720 H1151" fill="none" stroke="#203d48" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" opacity="1" marker-end="url(#ink-arrow)"/>
+<rect x="1161" y="557" width="323" height="291" rx="8" fill="#f1edf7" stroke="#8573ad" stroke-width="1.8"/>
+<text x="1322" y="594" fill="#8573ad" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="600" text-anchor="middle">Pretrained sequential PFN</text>
+<path d="M1255.0,637 L1316.0,626" fill="none" stroke="#8573ad" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" opacity="0.28"/>
+<path d="M1255.0,637 L1316.0,653" fill="none" stroke="#8573ad" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" opacity="0.28"/>
+<path d="M1255.0,637 L1316.0,680" fill="none" stroke="#8573ad" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" opacity="0.28"/>
+<path d="M1255.0,637 L1316.0,707" fill="none" stroke="#8573ad" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" opacity="0.28"/>
+<path d="M1255.0,669 L1316.0,626" fill="none" stroke="#8573ad" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" opacity="0.28"/>
+<path d="M1255.0,669 L1316.0,653" fill="none" stroke="#8573ad" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" opacity="0.28"/>
+<path d="M1255.0,669 L1316.0,680" fill="none" stroke="#8573ad" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" opacity="0.28"/>
+<path d="M1255.0,669 L1316.0,707" fill="none" stroke="#8573ad" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" opacity="0.28"/>
+<path d="M1255.0,701 L1316.0,626" fill="none" stroke="#8573ad" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" opacity="0.28"/>
+<path d="M1255.0,701 L1316.0,653" fill="none" stroke="#8573ad" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" opacity="0.28"/>
+<path d="M1255.0,701 L1316.0,680" fill="none" stroke="#8573ad" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" opacity="0.28"/>
+<path d="M1255.0,701 L1316.0,707" fill="none" stroke="#8573ad" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" opacity="0.28"/>
+<path d="M1316.0,626 L1377.0,637" fill="none" stroke="#8573ad" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" opacity="0.28"/>
+<path d="M1316.0,626 L1377.0,669" fill="none" stroke="#8573ad" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" opacity="0.28"/>
+<path d="M1316.0,626 L1377.0,701" fill="none" stroke="#8573ad" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" opacity="0.28"/>
+<path d="M1316.0,653 L1377.0,637" fill="none" stroke="#8573ad" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" opacity="0.28"/>
+<path d="M1316.0,653 L1377.0,669" fill="none" stroke="#8573ad" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" opacity="0.28"/>
+<path d="M1316.0,653 L1377.0,701" fill="none" stroke="#8573ad" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" opacity="0.28"/>
+<path d="M1316.0,680 L1377.0,637" fill="none" stroke="#8573ad" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" opacity="0.28"/>
+<path d="M1316.0,680 L1377.0,669" fill="none" stroke="#8573ad" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" opacity="0.28"/>
+<path d="M1316.0,680 L1377.0,701" fill="none" stroke="#8573ad" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" opacity="0.28"/>
+<path d="M1316.0,707 L1377.0,637" fill="none" stroke="#8573ad" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" opacity="0.28"/>
+<path d="M1316.0,707 L1377.0,669" fill="none" stroke="#8573ad" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" opacity="0.28"/>
+<path d="M1316.0,707 L1377.0,701" fill="none" stroke="#8573ad" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" opacity="0.28"/>
+<circle cx="1255.0" cy="637" r="5.5" fill="#f1edf7" stroke="#8573ad" stroke-width="1.4"/>
+<circle cx="1255.0" cy="669" r="5.5" fill="#f1edf7" stroke="#8573ad" stroke-width="1.4"/>
+<circle cx="1255.0" cy="701" r="5.5" fill="#f1edf7" stroke="#8573ad" stroke-width="1.4"/>
+<circle cx="1316.0" cy="626" r="5.5" fill="#f1edf7" stroke="#8573ad" stroke-width="1.4"/>
+<circle cx="1316.0" cy="653" r="5.5" fill="#f1edf7" stroke="#8573ad" stroke-width="1.4"/>
+<circle cx="1316.0" cy="680" r="5.5" fill="#f1edf7" stroke="#8573ad" stroke-width="1.4"/>
+<circle cx="1316.0" cy="707" r="5.5" fill="#f1edf7" stroke="#8573ad" stroke-width="1.4"/>
+<circle cx="1377.0" cy="637" r="5.5" fill="#f1edf7" stroke="#8573ad" stroke-width="1.4"/>
+<circle cx="1377.0" cy="669" r="5.5" fill="#f1edf7" stroke="#8573ad" stroke-width="1.4"/>
+<circle cx="1377.0" cy="701" r="5.5" fill="#f1edf7" stroke="#8573ad" stroke-width="1.4"/>
+<text x="1322" y="754" fill="#203d48" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="600" text-anchor="middle">Condition on state &amp; history</text>
+<text x="1322" y="791" fill="#203d48" font-family="Georgia, Times New Roman, serif" font-size="22" font-weight="400" text-anchor="middle">Choose next action zₜ</text>
+<text x="1322" y="824" fill="#74858a" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" text-anchor="middle">Adapt through context · fixed weights</text>
+<path d="M1505 720 H1544" fill="none" stroke="#203d48" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" opacity="1" marker-end="url(#ink-arrow)"/>
+<rect x="1553" y="536" width="412" height="334" rx="8" fill="white" stroke="#b9c8cb" stroke-width="1.8"/>
+<text x="1759" y="574" fill="#159b8e" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="600" text-anchor="middle">Execute &amp; observe</text>
+<path d="M1602.25,619.75 L1637.5,601.0" fill="none" stroke="#b9c8cb" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<path d="M1602.25,619.75 L1606.0,661.75" fill="none" stroke="#b9c8cb" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<path d="M1602.25,619.75 L1645.75,648.25" fill="none" stroke="#b9c8cb" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<path d="M1637.5,601.0 L1674.25,619.75" fill="none" stroke="#b9c8cb" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<path d="M1637.5,601.0 L1645.75,648.25" fill="none" stroke="#b9c8cb" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<path d="M1674.25,619.75 L1645.75,648.25" fill="none" stroke="#b9c8cb" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<path d="M1674.25,619.75 L1709.5,640.75" fill="none" stroke="#b9c8cb" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<path d="M1606.0,661.75 L1645.75,648.25" fill="none" stroke="#b9c8cb" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<path d="M1606.0,661.75 L1642.0,694.75" fill="none" stroke="#b9c8cb" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<path d="M1645.75,648.25 L1684.75,669.25" fill="none" stroke="#b9c8cb" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<path d="M1645.75,648.25 L1642.0,694.75" fill="none" stroke="#b9c8cb" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<path d="M1684.75,669.25 L1642.0,694.75" fill="none" stroke="#b9c8cb" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<path d="M1684.75,669.25 L1709.5,640.75" fill="none" stroke="#b9c8cb" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<path d="M1684.75,669.25 L1717.75,687.25" fill="none" stroke="#b9c8cb" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<path d="M1709.5,640.75 L1717.75,687.25" fill="none" stroke="#b9c8cb" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<circle cx="1602.25" cy="619.75" r="4.875" fill="#159b8e" stroke="#159b8e" stroke-width="1.8"/>
+<circle cx="1637.5" cy="601.0" r="4.875" fill="white" stroke="#159b8e" stroke-width="1.8"/>
+<circle cx="1674.25" cy="619.75" r="4.875" fill="#159b8e" stroke="#159b8e" stroke-width="1.8"/>
+<circle cx="1606.0" cy="661.75" r="4.875" fill="white" stroke="#159b8e" stroke-width="1.8"/>
+<circle cx="1645.75" cy="648.25" r="4.875" fill="white" stroke="#159b8e" stroke-width="1.8"/>
+<circle cx="1684.75" cy="669.25" r="4.875" fill="white" stroke="#159b8e" stroke-width="1.8"/>
+<circle cx="1642.0" cy="694.75" r="4.875" fill="white" stroke="#159b8e" stroke-width="1.8"/>
+<circle cx="1709.5" cy="640.75" r="4.875" fill="#159b8e" stroke="#159b8e" stroke-width="1.8"/>
+<circle cx="1717.75" cy="687.25" r="4.875" fill="white" stroke="#159b8e" stroke-width="1.8"/>
+<text x="1822" y="641" fill="#159b8e" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" text-anchor="middle">Executed</text>
+<text x="1822" y="672" fill="#159b8e" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" text-anchor="middle">node IDs</text>
+<path d="M1575 727 H1941" fill="none" stroke="#b9c8cb" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<text x="1759" y="762" fill="#203d48" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="400" text-anchor="middle">Outcomes for all nodes</text>
+<text x="1759" y="798" fill="#203d48" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="400" text-anchor="middle">Record reward rₜ &amp; cumulative return</text>
+<text x="1759" y="835" fill="#74858a" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="400" text-anchor="middle">Persist session · resume next round</text>
+<path d="M1759 870 V907 Q1759 925 1741 925 H551 Q532 925 532 906 V880" fill="none" stroke="#c57e88" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" opacity="1" marker-end="url(#rose-arrow)"/>
+<rect x="893" y="904" width="516" height="39" rx="0" fill="white" stroke="white" stroke-width="1.8"/>
+<text x="1151" y="931" fill="#c57e88" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="500" text-anchor="middle">Update state &amp; history from execution feedback</text>
+<path d="M34 971 H1965" fill="none" stroke="#b9c8cb" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<text x="34" y="1001" fill="#74858a" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" text-anchor="start">t = own treatment   ·   s = strict-majority neighbor exposure (ties → low)</text>
+<text x="1965" y="1001" fill="#74858a" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" text-anchor="end">Static: predicted value   /   Sequential: observed feedback</text>
+</svg>

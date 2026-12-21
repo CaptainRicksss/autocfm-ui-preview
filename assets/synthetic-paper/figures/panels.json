@@ -1,0 +1,97 @@
+{
+  "network-accuracy": {
+    "ITE": {
+      "svg": "figures/network-accuracy-ite.svg",
+      "pdf": "figures/network-accuracy-ite.pdf",
+      "source_sha256": "b393a752a5920f5ce4726263bdc81e83215bd3d18af01bbbe26317752ac4de0b",
+      "clip": [
+        0.0,
+        38.0,
+        517.2479858398438,
+        205.0
+      ],
+      "legend_clip": [
+        0.0,
+        390.0,
+        517.2479858398438,
+        412.0
+      ],
+      "svg_sha256": "ce52492c0327e7fc345e057f7c500ed0f821e3740fbf5704f437f3afa725032d",
+      "pdf_sha256": "5cc0320a5b7f6d4ff036897d2d13055f7c1a101ae93921c0f087d5cfa3bd7b0e"
+    },
+    "ATE": {
+      "svg": "figures/network-accuracy-ate.svg",
+      "pdf": "figures/network-accuracy-ate.pdf",
+      "source_sha256": "b393a752a5920f5ce4726263bdc81e83215bd3d18af01bbbe26317752ac4de0b",
+      "clip": [
+        0.0,
+        208.0,
+        517.2479858398438,
+        375.0
+      ],
+      "legend_clip": [
+        0.0,
+        390.0,
+        517.2479858398438,
+        412.0
+      ],
+      "svg_sha256": "62688665080aa45572872b7ed1c9129e2a111d4312aced0a4fa30469647dc4f1",
+      "pdf_sha256": "3c846fbec37154a275c0a034ea467e6e127cd492e2c584fab0e2b43d9ab31fdb"
+    }
+  },
+  "no-interference-accuracy": {
+    "ITE": {
+      "svg": "figures/no-interference-accuracy-ite.svg",
+      "pdf": "figures/no-interference-accuracy-ite.pdf",
+      "source_sha256": "f8135e00cdd1e04c796ea6263b3d58bcab4eac4a14689509742ba095c10d16bc",
+      "clip": [
+        0.0,
+        38.0,
+        517.2479858398438,
+        205.0
+      ],
+      "legend_clip": [
+        0.0,
+        390.0,
+        517.2479858398438,
+        412.0
+      ],
+      "svg_sha256": "f1a3e7e78e49e17f785220a5e755cc4eeeabd28bebccb8161fc33733b2f0d40f",
+      "pdf_sha256": "27f1540ea66e9db198d8536ac729e12f872090c190b2a5363b1c9878ca22fb00"
+    },
+    "ATE": {
+      "svg": "figures/no-interference-accuracy-ate.svg",
+      "pdf": "figures/no-interference-accuracy-ate.pdf",
+      "source_sha256": "f8135e00cdd1e04c796ea6263b3d58bcab4eac4a14689509742ba095c10d16bc",
+      "clip": [
+        0.0,
+        208.0,
+        517.2479858398438,
+        375.0
+      ],
+      "legend_clip": [
+        0.0,
+        390.0,
+        517.2479858398438,
+        412.0
+      ],
+      "svg_sha256": "7f137c1a4b7b25f9eae987a61ffe2af5d87f526b1dbfaa6ff71b1d8fb1b4927e",
+      "pdf_sha256": "c8b54e26dbb3cb2c5a5f390f8fa9e42688f65259c63dbfd2c69edd43c1adf4dd"
+    }
+  },
+  "network-runtime": {
+    "plot": {
+      "svg": "figures/network-runtime-plot.svg",
+      "pdf": "figures/network-runtime-plot.pdf",
+      "source_sha256": "490bccc0d552ddf6761cdea3e96f2dac8f2a2c64212187ffaf08286fd48d6333",
+      "clip": [
+        0.0,
+        56.0,
+        512.0640258789062,
+        250.0
+      ],
+      "svg_sha256": "f0a6ae4417b25802cb30f9f0c0e673f07f69e79f1ae3e480fdc5e52955d0500b",
+      "pdf_sha256": "87833d04c9151c45e01c84f82638b607005cc0b285022f2a931632eb5bfb5d7b"
+    }
+  }
+}

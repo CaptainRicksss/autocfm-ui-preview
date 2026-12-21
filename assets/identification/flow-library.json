@@ -1,0 +1,1496 @@
+{
+  "nodes": {
+    "facts": {
+      "label": "六项研究信息",
+      "sub": "共同描述同一道题",
+      "shape": "paper",
+      "to": "facets"
+    },
+    "methods": {
+      "label": "匹配候选方法",
+      "sub": "五组可展开，可交叉",
+      "to": "methodFamilies"
+    },
+    "gate": {
+      "label": "满足适用条件？",
+      "sub": "原题、信息和条件",
+      "shape": "diamond",
+      "tone": "decision",
+      "to": "requirements"
+    },
+    "need": {
+      "label": "返回网页",
+      "sub": "补信息或确认前提",
+      "tone": "pause",
+      "note": "列出实际缺少的信息或尚未决定的必要条件。如果原文已有说明，只是模型漏读，先由后台处理。明确不采用或当前方法尚不支持的条件，不重复要求用户确认。"
+    },
+    "halt": {
+      "label": "当前方法不能继续",
+      "sub": "保留原目标和原因",
+      "tone": "pause",
+      "note": "说明具体原因：条件不满足、程序暂不支持，或证明核验失败。若检查其他方法，仍须保留原目标、全部已知信息和实际采用的条件。"
+    },
+    "compute": {
+      "label": "调用对应求解器",
+      "sub": "展开三店网络算例",
+      "tone": "cert",
+      "to": "networkDemo"
+    },
+    "replay": {
+      "label": "证明核验通过？",
+      "sub": "还须回答用户原题",
+      "shape": "diamond",
+      "tone": "decision",
+      "to": "replayChecks"
+    },
+    "point": {
+      "label": "点识别 POINT",
+      "sub": "目标唯一确定",
+      "shape": "paper",
+      "tone": "cert",
+      "note": "在已有总体信息和采用的假设下，目标可以唯一确定。识别结果可以是一条由总体分布计算目标的公式；具体数值还需用数据估计。"
+    },
+    "partial": {
+      "label": "部分识别 PARTIAL",
+      "sub": "有依据的上下界",
+      "shape": "paper",
+      "tone": "cert",
+      "note": "现有信息和假设还不能唯一确定目标，但可以给出上下界。是否为这些条件下最紧的界限，需要相应证明；上下界相同时，目标可以唯一确定。"
+    },
+    "witness": {
+      "label": "不可点识别的证明",
+      "sub": "证明无法唯一确定",
+      "shape": "paper",
+      "tone": "cert",
+      "note": "例如，找到两个都符合研究假设和已知信息的因果模型，却给出不同的目标值；一般图 ID 也可用相应图结构给出证明。这与程序暂不支持某个问题不同。"
+    },
+    "target": {
+      "label": "目标量",
+      "sub": "对谁、何时、两端谁减谁",
+      "to": "targets"
+    },
+    "design": {
+      "label": "分配机制",
+      "sub": "分配规则、单位和附加步骤",
+      "to": "designs"
+    },
+    "exposure": {
+      "label": "暴露映射",
+      "sub": "参考对象、汇总与分档",
+      "to": "exposures"
+    },
+    "structure": {
+      "label": "结构与模型",
+      "sub": "关系、因果模型与数学背景",
+      "to": "structures"
+    },
+    "info": {
+      "label": "可用信息",
+      "sub": "信息内容、层次、覆盖和来源",
+      "to": "information"
+    },
+    "science": {
+      "label": "科学假设",
+      "sub": "具体条件、采用决定及范围",
+      "to": "assumptions"
+    },
+    "random": {
+      "label": "随机化网络",
+      "sub": "局部均值、效应与政策",
+      "to": "randomFamily"
+    },
+    "observed": {
+      "label": "观察性网络",
+      "sub": "调整后的局部效应与政策",
+      "to": "observedFamily"
+    },
+    "graphs": {
+      "label": "变量因果图",
+      "sub": "后门、前门和一般 ID",
+      "to": "graphFamily"
+    },
+    "iv": {
+      "label": "总体平均效应与 IV",
+      "sub": "总体 ATE、工具变量",
+      "to": "ivFamily"
+    },
+    "bounds": {
+      "label": "有限模型联合求界",
+      "sub": "结果范围与均值约束",
+      "to": "boundFamily"
+    },
+    "rLoc": {
+      "label": "局部均值与效应比较",
+      "sub": "本人、同伴或两端同时变化",
+      "note": "按原来的分配规则，检查每个评价对象在比较两端的本人及同伴状态是否有正概率出现。用一个数字概括同伴状态，本身不表示所有相同状态下的平均结果都相同；后者是需要单独说明的假设。"
+    },
+    "rFull": {
+      "label": "完整政策均值或差",
+      "sub": "整张目标名单能否出现",
+      "note": "在采用随机化、一致性等必要条件后，检查目标完整安排是否有正概率出现，以及所需总体信息是否可用。"
+    },
+    "rSig": {
+      "label": "按暴露状态的政策",
+      "sub": "同一状态能否代表平均结果",
+      "note": "这类方法需要均值暴露充分性：对同一对象，在固定研究背景下，本人和同伴状态相同的不同完整安排应有相同的平均结果。还要检查假设覆盖范围和相应状态能否出现。"
+    },
+    "rMix": {
+      "label": "有限政策混合",
+      "sub": "保留政策概率与比较方向",
+      "note": "对明示的有限政策及其概率逐项核对，再依原目标组合。处理前评价名单与权重依各问保存。"
+    },
+    "oPol": {
+      "label": "观察性政策均值",
+      "sub": "完整政策或暴露状态政策",
+      "note": "处理并非随机分配。方法需检查相应的条件交换性，即给定规定的背景后，完整处理安排与相关潜在结果是否独立；还要有足够的总体信息和正支持。按同伴状态简化政策的方法，另需相应的均值充分性。"
+    },
+    "oLaw": {
+      "label": "按观测分配概率平均",
+      "sub": "保留原目标规定的平均方式",
+      "note": "其他对象的处理安排按原观测分布平均，而不是改用人为设定的新抽签规则。随后检查相应的条件交换性、支持及所需总体信息。"
+    },
+    "oAdj": {
+      "label": "共同分层或局部调整",
+      "sub": "两种平均方式分别审核",
+      "note": "一种按共同分层调整，另一种按各对象局部协变量调整。各自检查充分性、相应交换性和支持。"
+    },
+    "oBound": {
+      "label": "二元结果的政策界",
+      "sub": "结果取 0 或 1，检查条件",
+      "note": "在已有二元结果模型的要求下，利用实际安排的概率和相应观测均值，求指定政策平均结果的上下界。所有已采用的额外限制都须保留并检查。"
+    },
+    "gBack": {
+      "label": "后门与指定调整集",
+      "sub": "检查指定变量能否用于调整",
+      "note": "如果用户明确指定了调整变量，就检查这组变量是否满足相应图条件。不能悄悄换成另一组变量，再声称原方案可用。"
+    },
+    "gFront": {
+      "label": "经典前门",
+      "sub": "逐项核对前门条件",
+      "note": "有中介变量本身不足以套用前门公式，须按图核对经典前门条件及所需信息。"
+    },
+    "gID": {
+      "label": "一般图 ID",
+      "sub": "干预分布或不可识别证明",
+      "note": "当前路线支持其规定范围内的有限离散变量图和无条件联合干预分布，可以声明未观测的共同原因。信息和条件满足时，给出从观测分布计算干预分布的公式；不可点识别时，给出相应证明。"
+    },
+    "iPop": {
+      "label": "总体平均处理效应",
+      "sub": "双臂随机或单臂信息",
+      "note": "随机双臂 ATE 检查随机化、一致性、无干扰、有限均值及两臂支持。单臂信息按其模型处理可能范围。"
+    },
+    "iManski": {
+      "label": "二元结果 Manski 界",
+      "sub": "使用完整观测总体信息",
+      "note": "依一致性、无干扰及完整声明的二元模型求界，保留实际采用的额外限制。"
+    },
+    "iLate": {
+      "label": "二元 IV 的 LATE",
+      "sub": "区分随机工具 Z 和处理 D",
+      "note": "核对工具独立性、排除限制、相应单调性、非零第一阶段和总体信息。随机鼓励并不自动使实际处理随机。"
+    },
+    "iAte": {
+      "label": "二元 IV 的 ATE 界",
+      "sub": "使用该界限自己的条件",
+      "note": "检查工具变量、实际处理、结果的二元模型，以及总体条件概率和本次采用的限制。ATE 界与 LATE 点识别分别检查各自需要的条件。"
+    },
+    "bBox": {
+      "label": "有限均值范围",
+      "sub": "已知均值与结果上下限",
+      "note": "在完整指定的有限均值模型中，对同一个目标求最小值、最大值。"
+    },
+    "bOrder": {
+      "label": "顺序与线性约束",
+      "sub": "等式、不等式、均值顺序",
+      "note": "两政策之差在同一可行集合中联合求界，两端共用的未知量可以抵消。"
+    },
+    "bSymbol": {
+      "label": "符号参数界限",
+      "sub": "用参数写出上下界",
+      "note": "在已支持的系数和参数形式内，用未知参数写出上下界，并说明参数适用范围。超出支持范围时须说明限制，不能删掉条件后声称得到原题最紧的界限。"
+    },
+    "rq1": {
+      "label": "科学前提",
+      "sub": "哪些已采用，适用于谁",
+      "note": "逐项核对必要前提和适用范围。仅在部分对象或部分安排成立的假设不可扩大。"
+    },
+    "rq2": {
+      "label": "总体信息与正支持",
+      "sub": "信息够不够、目标状态能否出现",
+      "note": "核对方法所需的总体信息。网络随机化路线还会按原抽签规则和关系网，计算目标状态出现的概率。某一端概率为零时，不能删掉该对象或换个比较来凑出结果。"
+    },
+    "rq3": {
+      "label": "程序支持范围",
+      "sub": "目标、约束和规模能否处理",
+      "note": "保留所有已采用的条件，并检查程序是否支持目标、约束形式及问题规模。自然语言入口不能读取的某些组合，可能仍可通过明确数学规格的专用入口使用。"
+    },
+    "vp1": {
+      "label": "原始输入与目标",
+      "sub": "名单、权重、时期和方向",
+      "note": "核对返回的结论确实针对本次问题，各端、人群与权重均正确。"
+    },
+    "vp2": {
+      "label": "方法与假设范围",
+      "sub": "条件、范围及全部限制",
+      "note": "检查求解和证书核验使用的假设、适用对象和资料范围是否一致。"
+    },
+    "vp3": {
+      "label": "公式、界限或证明",
+      "sub": "按对应方法重新检查",
+      "note": "不同方法检查不同证据，例如图结构、网络状态的出现概率，或联合约束下上下界的证明。"
+    },
+    "positive": {
+      "label": "A 未中且有邻店中",
+      "sub": "两张名单符合 · 概率 2/3",
+      "tone": "cert",
+      "shape": "paper",
+      "note": "抽到 B 或 C 均满足该端，概率各为 1/3，合计 2/3。"
+    },
+    "zero": {
+      "label": "A 未中且邻店都未中",
+      "sub": "零张名单符合 · 概率 0",
+      "tone": "pause",
+      "shape": "paper",
+      "note": "原设计一定抽一家。A 和两家邻店都未中签的配置无法出现，因此原设计条件下的这项局部对比有一端零支持。这说明该局部均值公式不能直接用于这一端；不能只凭零支持就宣称所有方法都无法识别。其他路线须另查其前提。"
+    },
+    "target_intervention": {
+      "label": "干预与比较对象",
+      "sub": "采用哪种安排，与什么比较",
+      "note": "说明要改变哪个处理、设成什么值，以及与哪种安排比较。随机邀请或鼓励与实际接受处理是不同变量，不能混用。",
+      "catalog_keys": [
+        "target.intervention"
+      ]
+    },
+    "target_remaining_assignment": {
+      "label": "其他对象怎样安排",
+      "sub": "保持不变，或按规则平均",
+      "note": "当问题只指定某些对象或局部状态时，还要说明其余处理安排保持什么值，或按哪个分配规则平均。不能由程序随意补一种安排。",
+      "catalog_keys": [
+        "target.remaining_assignment"
+      ]
+    },
+    "target_endpoint_function": {
+      "label": "每种安排下看什么",
+      "sub": "平均结果、概率或分布",
+      "note": "可以关注一种安排下的平均评分、某事件发生的概率，或结果分布。具体计算形式仍要由对应方法支持。",
+      "catalog_keys": [
+        "target.endpoint_function"
+      ]
+    },
+    "target_operation": {
+      "label": "结果怎样比较",
+      "sub": "保留原值，或谁减谁",
+      "note": "把“每种安排下看什么”和“各结果怎样比较”分开记录。例如先求两个平均结果，再按用户要求的方向相减。",
+      "catalog_keys": [
+        "target.operation"
+      ]
+    },
+    "target_population": {
+      "label": "评价哪些对象",
+      "sub": "全体、明确子群或特定人群",
+      "note": "说明要评价全体对象、明确列出的子群，还是按条件定义的人群。工具变量中的依从者等人群，通常不能直接用一份可观测名单代替。",
+      "catalog_keys": [
+        "target.population"
+      ]
+    },
+    "target_aggregation": {
+      "label": "怎样汇总与混合",
+      "sub": "对象权重与政策概率分别记录",
+      "note": "评价对象可以等权或按指定权重汇总。若研究的是在几套政策间随机选择，还须另记每套政策被选中的概率。这两种权重含义不同。",
+      "catalog_keys": [
+        "target.aggregation"
+      ]
+    },
+    "target_outcome": {
+      "label": "结果变量与事件",
+      "sub": "测量什么，怎样编码",
+      "note": "明确结果变量、单位，以及关注哪个事件。例如“是否感染”要说明哪一个值表示感染，不能与另一结果或相反编码混用。",
+      "catalog_keys": [
+        "target.outcome"
+      ]
+    },
+    "target_time_context": {
+      "label": "时期与研究背景",
+      "sub": "看哪个时期，固定哪些背景",
+      "note": "记录结果时期，以及背景条件是固定还是按某个分布平均。数据中有一列背景特征，并不自动意味着目标要按它分组。",
+      "catalog_keys": [
+        "target.time_context"
+      ]
+    },
+    "target_label": {
+      "label": "效应名称",
+      "sub": "保留原称呼，核对具体含义",
+      "note": "ATE、直接效应、同伴效应等名称可保留，但须落实到具体人群、处理安排和比较方向。这些名称涉及不同属性，不作为只能选一个的菜单。",
+      "catalog_keys": [
+        "target.label"
+      ]
+    },
+    "assignment_assigned_quantity": {
+      "label": "分配什么",
+      "sub": "处理、邀请或鼓励",
+      "note": "记录随机或非随机分配的是哪个变量。随机发放邀请，并不意味着每个人实际参加活动也是随机的。",
+      "catalog_keys": [
+        "assignment.assigned_quantity"
+      ]
+    },
+    "assignment_randomization_unit": {
+      "label": "以谁为分配单位",
+      "sub": "个体，或整个组",
+      "note": "区分按个人、门店分别分配，还是整所学校、整个社区共同分配。整组分配时要保留组成员与组内共同接受处理的规则。",
+      "catalog_keys": [
+        "assignment.randomization_unit"
+      ]
+    },
+    "assignment_joint_law": {
+      "label": "完整分配规则",
+      "sub": "怎样产生整张处理名单",
+      "catalog_keys": [
+        "assignment.joint_law"
+      ],
+      "to": "assignment_rules"
+    },
+    "assignment_stratification": {
+      "label": "是否分层",
+      "sub": "哪些对象分在同一层",
+      "note": "分层是在抽签前按既定规则把对象分组，并分别处理。需要保留每层名单；设计中的分层不一定等于同伴状态使用的分组。",
+      "catalog_keys": [
+        "assignment.stratification"
+      ]
+    },
+    "assignment_quota": {
+      "label": "名额怎样规定",
+      "sub": "全体名额或各层名额",
+      "note": "明确全体或各层有多少名额，以及名额是否固定。分层和名额可以同时存在，不能只保留一个“固定名额”标签。",
+      "catalog_keys": [
+        "assignment.quota"
+      ]
+    },
+    "assignment_stages": {
+      "label": "是否分阶段",
+      "sub": "先选方案，再按方案分配",
+      "note": "例如先按给定概率选一套名额方案，再在各层按该方案抽名单。要保留每阶段规则和方案概率，不能只用平均名额代替。",
+      "catalog_keys": [
+        "assignment.stages"
+      ]
+    },
+    "assignment_acceptance": {
+      "label": "是否筛选抽签结果",
+      "sub": "保留基础规则与筛选条件",
+      "note": "例如先抽签，只接受两组背景特征足够平衡的名单。需要保留基础抽签规则、筛选条件和接受后的概率。当前接口支持的基础规则及筛选形式仍有限。",
+      "catalog_keys": [
+        "assignment.acceptance"
+      ]
+    },
+    "exposure_reference_set": {
+      "label": "参考哪些同伴",
+      "sub": "全部邻居、核心伙伴或分组",
+      "note": "明确用哪些对象的处理状态：全部直接邻居、处理前指定的核心伙伴，或按组划分的邻居。还须说明关系方向及名单来源。",
+      "catalog_keys": [
+        "exposure.reference_set"
+      ]
+    },
+    "exposure_statistic": {
+      "label": "怎样汇总同伴状态",
+      "sub": "人数、比例、加权或分组",
+      "catalog_keys": [
+        "exposure.statistic"
+      ],
+      "to": "exposure_summaries"
+    },
+    "exposure_labels": {
+      "label": "保留原值还是分档",
+      "sub": "精确值、阈值或区间",
+      "catalog_keys": [
+        "exposure.labels"
+      ],
+      "to": "exposure_labels"
+    },
+    "exposure_boundary": {
+      "label": "特殊情况怎样处理",
+      "sub": "没有邻居、平票或零分母",
+      "note": "说明没有邻居、核心集合为空、恰好平票或权重分母为零时怎样定义。不同映射的规定可能不同，不能统一默认为零。",
+      "catalog_keys": [
+        "exposure.boundary"
+      ]
+    },
+    "structure_representation": {
+      "label": "采用什么因果模型",
+      "sub": "潜在结果或结构因果模型",
+      "note": "说明如何表示干预和结果，例如用不同处理安排下的潜在结果，或用结构方程及因果图。表示方式与本次方法使用的数学含义要一致。",
+      "catalog_keys": [
+        "structure.representation"
+      ]
+    },
+    "structure_unit_network": {
+      "label": "对象之间的关系",
+      "sub": "人的关系网、门店合作网",
+      "note": "节点代表研究对象。记录哪些对象有关联、关系有无方向、记录是否完整，以及关系是在处理前还是处理后形成。",
+      "catalog_keys": [
+        "structure.unit_network"
+      ]
+    },
+    "structure_variable_graph": {
+      "label": "变量之间的因果关系",
+      "sub": "处理、结果、协变量及混杂",
+      "note": "节点代表变量。记录因果箭头及声明的未观测共同原因。对象之间有一条合作关系，不能直接当作变量因果图中的箭头。",
+      "catalog_keys": [
+        "structure.variable_graph"
+      ]
+    },
+    "structure_variable_roles": {
+      "label": "各变量承担什么角色",
+      "sub": "处理、结果、工具或背景",
+      "note": "明确哪个变量是处理、结果、工具变量或背景特征，以及其取值编码。同一列数据在不同问题中可能承担不同角色，需要按本题说明。",
+      "catalog_keys": [
+        "structure.variable_roles"
+      ]
+    },
+    "structure_domain": {
+      "label": "数学模型的适用范围",
+      "sub": "时间、取值与随机性",
+      "note": "记录单期还是多期、变量离散还是连续、关系网是否固定，以及在哪些背景下讨论。这里承接“数学背景”；能记录这些属性，不代表当前库支持所有相应模型或组合。",
+      "catalog_keys": [
+        "structure.domain"
+      ]
+    },
+    "information_object": {
+      "label": "已知什么信息",
+      "sub": "分布、条件均值或总体参数",
+      "note": "列出实际可用的量及其内容，例如联合分布、某些条件均值、各变量边际分布或已知总体参数。知道边际分布并不自动知道联合分布。",
+      "catalog_keys": [
+        "information.object"
+      ]
+    },
+    "information_level": {
+      "label": "信息处在哪个层次",
+      "sub": "总体数值、符号或样本记录",
+      "note": "区分已知的总体数值、允许在公式中使用的总体分布或均值，以及有限样本记录。把样本换成另一文件格式，不会使它变成精确总体信息。",
+      "catalog_keys": [
+        "information.level"
+      ]
+    },
+    "information_coverage": {
+      "label": "信息覆盖什么范围",
+      "sub": "对象、变量、时期与状态",
+      "note": "说明资料覆盖哪些对象、变量、时期和背景，以及哪些处理安排或同伴状态。某一状态下的均值不能自动当作其他状态的均值。",
+      "catalog_keys": [
+        "information.coverage"
+      ]
+    },
+    "information_closure": {
+      "label": "信息清单是否完整",
+      "sub": "哪些已知，是否还有其他信息",
+      "note": "记录用户是否明确说明“除此以外没有其他信息”，以及这句话针对哪份清单。未填写或空列表，不能自动解释为没有其他信息。",
+      "catalog_keys": [
+        "information.closure"
+      ]
+    },
+    "information_acquisition": {
+      "label": "资料怎样产生",
+      "sub": "抽样、缺失、选择与测量",
+      "note": "说明谁被记录、怎样抽样、哪些结果缺失及怎样测量。收集数据的过程与分配处理的过程分别记录；必要的科学假设另行确认。",
+      "catalog_keys": [
+        "information.acquisition"
+      ]
+    },
+    "information_source": {
+      "label": "信息来自哪里",
+      "sub": "原文、文件位置与版本",
+      "note": "保留支持该信息的原句、表格位置及文件版本。CSV、Excel、边表或邻接矩阵是输入形式，不是新的数学信息类别。",
+      "catalog_keys": [
+        "information.source"
+      ]
+    },
+    "assumptions_proposition": {
+      "label": "条件具体规定什么",
+      "sub": "按条件的作用展开",
+      "catalog_keys": [
+        "assumptions.proposition"
+      ],
+      "to": "assumption_roles"
+    },
+    "assumptions_polarity": {
+      "label": "原文肯定还是否定",
+      "sub": "命题内容与采用态度分开",
+      "note": "“我们不采用单调性”表示本次不加这项限制；“单调性不成立”是在否定命题本身。二者含义不同，读取时必须保留区别。",
+      "catalog_keys": [
+        "assumptions.polarity"
+      ]
+    },
+    "assumptions_scope": {
+      "label": "条件适用于谁",
+      "sub": "对象、处理安排与背景",
+      "note": "明确条件在哪些对象、哪些完整处理安排或背景下采用。只对一家店采用的条件不能自动扩大到全网。",
+      "catalog_keys": [
+        "assumptions.scope"
+      ]
+    },
+    "assumptions_adoption": {
+      "label": "本次是否采用",
+      "sub": "采用、不采用或尚未决定",
+      "note": "原文的采用态度单独记录。尚未决定不等于不采用；也不能为得到结果而自动采用。",
+      "catalog_keys": [
+        "assumptions.adoption"
+      ]
+    },
+    "assumptions_evidence": {
+      "label": "条件的原文依据",
+      "sub": "引用哪句话、哪份材料",
+      "note": "保留支持该条件及适用范围的原句和材料。列出文献或上传文件本身，不等于研究者已经同意采用其中所有假设。",
+      "catalog_keys": [
+        "assumptions.evidence"
+      ]
+    },
+    "assumptions_review": {
+      "label": "研究者的确认决定",
+      "sub": "确认内容与适用范围",
+      "note": "将材料中的说法与本次审核决定分别记录。相关输入未变时可沿用已确认的决定；条件、目标或范围发生变化时，需重新核对受影响部分。",
+      "catalog_keys": [
+        "assumptions.review"
+      ]
+    },
+    "rule_independent": {
+      "label": "独立抽签",
+      "sub": "各分配单位分别抽签",
+      "note": "每个分配单位分别抽签，概率可以相同，也可以不同。单位是个体还是整组，由“以谁为分配单位”另行说明。"
+    },
+    "rule_quota": {
+      "label": "固定名额抽签",
+      "sub": "合法名单等概率或不等概率",
+      "note": "在固定名额下抽取完整名单。合法名单可以等概率，也可按已知权重或明示概率抽取。全体名额还是分层名额，由名额与分层属性共同说明。"
+    },
+    "rule_observed": {
+      "label": "观察性分配",
+      "sub": "使用实际观测的分配规律",
+      "note": "处理并非按已声明的随机规则分配。记录可用的观测分布，另行检查相应方法需要的条件交换性等假设，不能把它直接当作随机试验。"
+    },
+    "summary_count": {
+      "label": "受处理人数",
+      "sub": "直接数有多少位同伴",
+      "note": "记录参考对象中有多少位接受处理。例如“恰好三位邻店启用”，保留的是精确人数。"
+    },
+    "summary_fraction": {
+      "label": "受处理比例",
+      "sub": "人数除以参考对象总数",
+      "note": "记录接受处理的同伴所占比例，并明确没有参考对象时怎样处理。之后可以保留比例，或按当前支持的区间生成标签。"
+    },
+    "summary_weighted": {
+      "label": "加权汇总",
+      "sub": "保留权重来源与分母",
+      "note": "按声明的权重计算加权和或加权比例。已有专用路线仍要求明确权重作用于哪些对象或关系，以及分母和支持范围；不是任意权重组合都已接通。"
+    },
+    "summary_grouped": {
+      "label": "按组分别计数",
+      "sub": "得到有固定顺序的一组人数",
+      "note": "分别统计各组中接受处理的人数，保留组成员及分量顺序。当前专用方法的设计、目标和假设要求仍需分别满足。"
+    },
+    "label_exact": {
+      "label": "保留精确值",
+      "sub": "例如精确的邻居人数",
+      "note": "不再把精确人数合成高低两档。人数相同定义了同一个状态，但不自动表示相同状态下的平均结果一定相同。"
+    },
+    "label_threshold": {
+      "label": "按阈值分为两档",
+      "sub": "例如严格过半、至少一位",
+      "note": "现有例子包括“严格超过一半”和“至少一位”。两者不是同一规则；平票或恰好达到阈值时属于哪档必须明确。不能据此推断任意阈值均已支持。"
+    },
+    "label_intervals": {
+      "label": "按区间分为多档",
+      "sub": "例如低、中、高三档",
+      "note": "现有比例三档例子为低于 1/3、从 1/3 到不足 2/3、以及至少 2/3。区间端点不能遗漏；其他分档形式需核对相应接口是否支持。"
+    },
+    "assumption_link": {
+      "label": "连接观察与干预",
+      "sub": "一致性、随机化或条件交换性",
+      "note": "一致性联系实际记录与对应处理安排下的潜在结果；随机化或相应条件交换性，使方法能在规定条件下利用观测结果推断干预结果。不同方法要求的具体形式不同。"
+    },
+    "assumption_relations": {
+      "label": "限制结果之间的关系",
+      "sub": "排除限制、均值充分性或顺序",
+      "note": "例如规定邀请只通过实际处理影响结果，或同一对象在本人及同伴状态相同的安排下有相同平均结果，或明确规定两种政策的均值顺序。这些是不同限制，不能相互代替。"
+    },
+    "assumption_defined": {
+      "label": "保证所求的量有定义",
+      "sub": "例如平均结果存在且有限",
+      "note": "使用均值公式时，需要相应的期望存在且有限。已知设计下目标状态出现的概率可由程序计算；这种可计算检查与研究者采用的假设应分别展示。"
+    }
+  },
+  "views": {
+    "main": {
+      "title": "数学库如何核验",
+      "caption": "六项信息描述问题，方法按适用条件匹配。点击节点展开。",
+      "kind": "layout",
+      "description": "六项研究信息用于准备候选，缺信息交回网页，条件不符停止该候选。适用时调用相应求解器，重放证据并对齐原题，再返回点识别、部分识别或不可点识别见证。",
+      "large": {
+        "height": 416,
+        "boxes": {
+          "facts": [
+            151,
+            43,
+            193,
+            55
+          ],
+          "methods": [
+            508,
+            43,
+            205,
+            55
+          ],
+          "gate": [
+            347,
+            152,
+            187,
+            89
+          ],
+          "need": [
+            77,
+            152,
+            139,
+            52
+          ],
+          "halt": [
+            618,
+            152,
+            145,
+            52
+          ],
+          "compute": [
+            182,
+            267,
+            196,
+            56
+          ],
+          "replay": [
+            472,
+            267,
+            179,
+            87
+          ],
+          "point": [
+            113,
+            370,
+            192,
+            56
+          ],
+          "partial": [
+            352,
+            370,
+            194,
+            56
+          ],
+          "witness": [
+            591,
+            370,
+            194,
+            56
+          ]
+        },
+        "edges": [
+          [
+            [
+              [
+                252,
+                43
+              ],
+              [
+                398,
+                43
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                508,
+                73
+              ],
+              [
+                508,
+                86
+              ],
+              [
+                347,
+                86
+              ],
+              [
+                347,
+                101
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                250,
+                152
+              ],
+              [
+                154,
+                152
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                443,
+                152
+              ],
+              [
+                538,
+                152
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                347,
+                200
+              ],
+              [
+                347,
+                221
+              ],
+              [
+                182,
+                221
+              ],
+              [
+                182,
+                233
+              ]
+            ],
+            "cert"
+          ],
+          [
+            [
+              [
+                283,
+                267
+              ],
+              [
+                376,
+                267
+              ]
+            ],
+            "cert"
+          ],
+          [
+            [
+              [
+                565,
+                267
+              ],
+              [
+                618,
+                267
+              ],
+              [
+                618,
+                185
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                472,
+                313
+              ],
+              [
+                472,
+                326
+              ]
+            ],
+            "cert",
+            false
+          ],
+          [
+            [
+              [
+                113,
+                326
+              ],
+              [
+                591,
+                326
+              ]
+            ],
+            "cert",
+            false
+          ],
+          [
+            [
+              [
+                113,
+                326
+              ],
+              [
+                113,
+                335
+              ]
+            ],
+            "cert"
+          ],
+          [
+            [
+              [
+                352,
+                326
+              ],
+              [
+                352,
+                335
+              ]
+            ],
+            "cert"
+          ],
+          [
+            [
+              [
+                591,
+                326
+              ],
+              [
+                591,
+                335
+              ]
+            ],
+            "cert"
+          ]
+        ],
+        "tags": [
+          [
+            "按属性匹配",
+            328,
+            31
+          ],
+          [
+            "缺信息或待确认",
+            201,
+            140
+          ],
+          [
+            "不符或未覆盖",
+            492,
+            140
+          ],
+          [
+            "满足",
+            281,
+            211
+          ],
+          [
+            "求解结果",
+            329,
+            255
+          ],
+          [
+            "失败",
+            628,
+            223,
+            "start"
+          ],
+          [
+            "通过",
+            486,
+            315,
+            "start"
+          ]
+        ]
+      },
+      "small": {
+        "height": 525,
+        "boxes": {
+          "facts": [
+            73,
+            35,
+            129,
+            53,
+            "六项研究信息",
+            "一起描述问题"
+          ],
+          "methods": [
+            242,
+            35,
+            139,
+            53,
+            "匹配候选方法",
+            "五组可展开"
+          ],
+          "gate": [
+            77,
+            147,
+            143,
+            80,
+            "要求满足？",
+            "逐项检查"
+          ],
+          "need": [
+            244,
+            126,
+            138,
+            46,
+            "缺信息或待确认",
+            "返回网页"
+          ],
+          "halt": [
+            244,
+            195,
+            138,
+            46,
+            "不符或未覆盖",
+            "当前方法停止"
+          ],
+          "compute": [
+            77,
+            261,
+            142,
+            53,
+            "调用求解器",
+            "展开三店算例"
+          ],
+          "replay": [
+            77,
+            365,
+            144,
+            80,
+            "证明核验通过？",
+            "须对应原题"
+          ],
+          "point": [
+            53,
+            480,
+            94,
+            53,
+            "点识别",
+            "目标唯一"
+          ],
+          "partial": [
+            160,
+            480,
+            94,
+            53,
+            "部分识别",
+            "上下界"
+          ],
+          "witness": [
+            267,
+            480,
+            94,
+            53,
+            "不可点识别",
+            "有数学证明"
+          ]
+        },
+        "edges": [
+          [
+            [
+              [
+                141,
+                35
+              ],
+              [
+                165,
+                35
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                242,
+                64
+              ],
+              [
+                242,
+                81
+              ],
+              [
+                77,
+                81
+              ],
+              [
+                77,
+                101
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                151,
+                147
+              ],
+              [
+                161,
+                147
+              ]
+            ],
+            "normal",
+            false
+          ],
+          [
+            [
+              [
+                161,
+                126
+              ],
+              [
+                161,
+                195
+              ]
+            ],
+            "normal",
+            false
+          ],
+          [
+            [
+              [
+                161,
+                126
+              ],
+              [
+                169,
+                126
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                161,
+                195
+              ],
+              [
+                169,
+                195
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                77,
+                191
+              ],
+              [
+                77,
+                228
+              ]
+            ],
+            "cert"
+          ],
+          [
+            [
+              [
+                77,
+                290
+              ],
+              [
+                77,
+                318
+              ]
+            ],
+            "cert"
+          ],
+          [
+            [
+              [
+                153,
+                365
+              ],
+              [
+                244,
+                365
+              ],
+              [
+                244,
+                225
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                77,
+                408
+              ],
+              [
+                77,
+                430
+              ]
+            ],
+            "cert",
+            false
+          ],
+          [
+            [
+              [
+                53,
+                430
+              ],
+              [
+                267,
+                430
+              ]
+            ],
+            "cert",
+            false
+          ],
+          [
+            [
+              [
+                53,
+                430
+              ],
+              [
+                53,
+                447
+              ]
+            ],
+            "cert"
+          ],
+          [
+            [
+              [
+                160,
+                430
+              ],
+              [
+                160,
+                447
+              ]
+            ],
+            "cert"
+          ],
+          [
+            [
+              [
+                267,
+                430
+              ],
+              [
+                267,
+                447
+              ]
+            ],
+            "cert"
+          ]
+        ],
+        "tags": [
+          [
+            "满足",
+            88,
+            213,
+            "start"
+          ],
+          [
+            "核验失败",
+            235,
+            298,
+            "end"
+          ],
+          [
+            "通过",
+            88,
+            417,
+            "start"
+          ]
+        ]
+      }
+    },
+    "facets": {
+      "navigationLabel": "六项研究信息",
+      "title": "六项信息怎样描述同一道题",
+      "caption": "点击任一项展开内部属性。六项共同描述研究，不是先后步骤，也不是每项只能选一种。",
+      "kind": "fan",
+      "parent": "main",
+      "hub": "同一道研究问题",
+      "hubSub": "六项信息",
+      "children": [
+        "target",
+        "design",
+        "exposure",
+        "structure",
+        "info",
+        "science"
+      ]
+    },
+    "targets": {
+      "title": "研究目标需要明确什么",
+      "caption": "这些属性共同描述本项，可以同时存在。点击查看含义；具体组合能否计算，仍由相应方法检查。",
+      "kind": "fan",
+      "parent": "facets",
+      "hub": "目标量",
+      "hubSub": "按含义记录属性",
+      "children": [
+        "target_intervention",
+        "target_remaining_assignment",
+        "target_endpoint_function",
+        "target_operation",
+        "target_population",
+        "target_aggregation",
+        "target_outcome",
+        "target_time_context",
+        "target_label"
+      ]
+    },
+    "designs": {
+      "title": "分配机制怎样描述",
+      "caption": "这些属性共同描述本项，可以同时存在。点击查看含义；具体组合能否计算，仍由相应方法检查。",
+      "kind": "fan",
+      "parent": "facets",
+      "hub": "分配机制",
+      "hubSub": "按含义记录属性",
+      "children": [
+        "assignment_assigned_quantity",
+        "assignment_randomization_unit",
+        "assignment_joint_law",
+        "assignment_stratification",
+        "assignment_quota",
+        "assignment_stages",
+        "assignment_acceptance"
+      ]
+    },
+    "exposures": {
+      "title": "同伴状态怎样定义",
+      "caption": "这些属性共同描述本项，可以同时存在。点击查看含义；具体组合能否计算，仍由相应方法检查。",
+      "kind": "fan",
+      "parent": "facets",
+      "hub": "暴露映射",
+      "hubSub": "按含义记录属性",
+      "children": [
+        "exposure_reference_set",
+        "exposure_statistic",
+        "exposure_labels",
+        "exposure_boundary"
+      ]
+    },
+    "methodFamilies": {
+      "title": "哪些数学方法可能适用",
+      "caption": "五组按研究场景和求解方式组织，便于浏览，可以交叉；不是互斥分类，也不代表已覆盖所有识别问题。",
+      "kind": "fan",
+      "parent": "main",
+      "hub": "现有方法",
+      "hubSub": "按属性匹配",
+      "children": [
+        "random",
+        "observed",
+        "graphs",
+        "iv",
+        "bounds"
+      ]
+    },
+    "randomFamily": {
+      "title": "随机化网络有哪些求解方法",
+      "caption": "分清按原抽签平均的局部问题与指定完整政策的问题。",
+      "kind": "fan",
+      "parent": "methodFamilies",
+      "hub": "随机化网络",
+      "hubSub": "设计、暴露与支持",
+      "children": [
+        "rLoc",
+        "rFull",
+        "rSig",
+        "rMix"
+      ]
+    },
+    "observedFamily": {
+      "title": "观察性网络有哪些求解方法",
+      "caption": "先明确可用的总体信息和目标怎样平均，再检查每种方法所需的假设。",
+      "kind": "fan",
+      "parent": "methodFamilies",
+      "hub": "观察性网络",
+      "hubSub": "固定研究背景",
+      "children": [
+        "oPol",
+        "oLaw",
+        "oAdj",
+        "oBound"
+      ]
+    },
+    "graphFamily": {
+      "title": "变量因果图有哪些求解方法",
+      "caption": "核对变量图、可用观测分布和具体干预目标。",
+      "kind": "fan",
+      "parent": "methodFamilies",
+      "hub": "变量因果图",
+      "hubSub": "干预分布",
+      "children": [
+        "gBack",
+        "gFront",
+        "gID"
+      ]
+    },
+    "ivFamily": {
+      "title": "总体 ATE 与工具变量怎样分流",
+      "caption": "区分抽签或鼓励、实际接受的处理和结果，再检查所问效果需要的条件。",
+      "kind": "fan",
+      "parent": "methodFamilies",
+      "hub": "ATE 与二元 IV",
+      "hubSub": "目标与条件分别核对",
+      "children": [
+        "iPop",
+        "iManski",
+        "iLate",
+        "iAte"
+      ]
+    },
+    "boundFamily": {
+      "title": "有限模型怎样联合求界",
+      "caption": "保留全部条件，求所有允许情况中目标的最小值和最大值。",
+      "kind": "fan",
+      "parent": "methodFamilies",
+      "hub": "联合求界",
+      "hubSub": "保留全部限制",
+      "children": [
+        "bBox",
+        "bOrder",
+        "bSymbol"
+      ]
+    },
+    "requirements": {
+      "title": "逐个候选检查三件事",
+      "caption": "匹配到方法后，还要逐项检查其条件，满足要求才能使用。",
+      "kind": "fan",
+      "parent": "main",
+      "hub": "适用性检查",
+      "hubSub": "同一个候选",
+      "children": [
+        "rq1",
+        "rq2",
+        "rq3"
+      ]
+    },
+    "replayChecks": {
+      "title": "怎样检查证明是否有效",
+      "caption": "既检查数学推导，也检查评价对象、研究条件和比较方向是否与原题一致。",
+      "kind": "fan",
+      "parent": "main",
+      "hub": "证据核验",
+      "hubSub": "逐问检查",
+      "children": [
+        "vp1",
+        "vp2",
+        "vp3"
+      ]
+    },
+    "networkDemo": {
+      "title": "三家店只抽一家，哪一端为零？",
+      "caption": "A 是焦点店，B、C 是它的邻店。每张名单概率为 1/3，实心圆是中签店。",
+      "kind": "network",
+      "parent": "main"
+    },
+    "structures": {
+      "title": "结构与数学背景怎样描述",
+      "caption": "这些属性共同描述本项，可以同时存在。点击查看含义；具体组合能否计算，仍由相应方法检查。",
+      "kind": "fan",
+      "parent": "facets",
+      "hub": "结构与模型",
+      "hubSub": "按含义记录属性",
+      "children": [
+        "structure_representation",
+        "structure_unit_network",
+        "structure_variable_graph",
+        "structure_variable_roles",
+        "structure_domain"
+      ]
+    },
+    "information": {
+      "title": "可用信息需要说明什么",
+      "caption": "这些属性共同描述本项，可以同时存在。点击查看含义；具体组合能否计算，仍由相应方法检查。",
+      "kind": "fan",
+      "parent": "facets",
+      "hub": "可用信息",
+      "hubSub": "按含义记录属性",
+      "children": [
+        "information_object",
+        "information_level",
+        "information_coverage",
+        "information_closure",
+        "information_acquisition",
+        "information_source"
+      ]
+    },
+    "assumptions": {
+      "title": "科学假设怎样记录",
+      "caption": "这些属性共同描述本项，可以同时存在。点击查看含义；具体组合能否计算，仍由相应方法检查。",
+      "kind": "fan",
+      "parent": "facets",
+      "hub": "科学假设",
+      "hubSub": "按含义记录属性",
+      "children": [
+        "assumptions_proposition",
+        "assumptions_polarity",
+        "assumptions_scope",
+        "assumptions_adoption",
+        "assumptions_evidence",
+        "assumptions_review"
+      ]
+    },
+    "assignment_rules": {
+      "title": "完整处理名单怎样产生",
+      "caption": "以下按规则含义说明。分层、分配单位、阶段和筛选仍由各自属性记录。",
+      "kind": "fan",
+      "parent": "designs",
+      "hub": "完整分配规则",
+      "hubSub": "查看含义与现有例子",
+      "children": [
+        "rule_independent",
+        "rule_quota",
+        "rule_observed"
+      ]
+    },
+    "exposure_summaries": {
+      "title": "怎样汇总同伴的处理状态",
+      "caption": "这里列出已有描述或专用路线中的形式；与设计、目标及假设的组合须分别检查。",
+      "kind": "fan",
+      "parent": "exposures",
+      "hub": "怎样汇总同伴状态",
+      "hubSub": "查看含义与现有例子",
+      "children": [
+        "summary_count",
+        "summary_fraction",
+        "summary_weighted",
+        "summary_grouped"
+      ]
+    },
+    "exposure_labels": {
+      "title": "怎样把汇总结果变成状态",
+      "caption": "阈值、区间端点与特殊情况都属于定义。以下是有明确规则的例子。",
+      "kind": "fan",
+      "parent": "exposures",
+      "hub": "保留原值还是分档",
+      "hubSub": "查看含义与现有例子",
+      "children": [
+        "label_exact",
+        "label_threshold",
+        "label_intervals"
+      ]
+    },
+    "assumption_roles": {
+      "title": "按作用理解科学假设",
+      "caption": "这是对条件作用的整理，不是自动采用清单。每条还须单独记录采用状态、范围和审核决定。",
+      "kind": "fan",
+      "parent": "assumptions",
+      "hub": "条件具体规定什么",
+      "hubSub": "查看含义与现有例子",
+      "children": [
+        "assumption_link",
+        "assumption_relations",
+        "assumption_defined"
+      ]
+    }
+  },
+  "catalog_binding": {
+    "source": "modules/identification/cfm_id/research_spec_catalog.py",
+    "registry": "FACET_DIMENSIONS",
+    "hidden_compatibility_attributes": [
+      "assignment.template",
+      "exposure.template"
+    ],
+    "note": "Public labels explain the existing attributes. Legacy template identifiers are not public categories. Describing attributes does not register executable combinations."
+  }
+}

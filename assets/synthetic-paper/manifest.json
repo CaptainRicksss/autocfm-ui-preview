@@ -1,0 +1,227 @@
+{
+  "scope": "archived_network_paper_experiment",
+  "source": "local iPFN manuscript and accompanying reproduction records",
+  "live_overleaf_verified": false,
+  "files": {
+    "iPFN/iPFN.tex": {
+      "sha256": "311a6aa996caae71603010ba8c36cf06902efd7f46a85322fefc8fa8e29ce32d"
+    },
+    "iPFN/reproduction/current_comparisons.csv": {
+      "sha256": "9c6ae967b85791504722a73b7a09fee755c6c410707eb6b486d5d9fd4d0cf881"
+    },
+    "iPFN/reproduction/named_ate_inputs.json": {
+      "sha256": "12315f6d843e337c257f53f8633b702de5241651a7c6b9318c86927c3c881c93"
+    },
+    "iPFN/sections/compact_named_ate_table.tex": {
+      "sha256": "1a9410b04525a5e61218b1d1dae23fc1adb58c7f3fe3dc47d361be49b8c9e082"
+    },
+    "iPFN/sections/compact_experimental_appendix.tex": {
+      "sha256": "b587ebd7b4ad288f8fff3d3cadd9dd2d38f0d634a45d88e8ebe7c89609881703"
+    },
+    "iPFN/sections/no_interference/id_m20.tex": {
+      "sha256": "190160173c4d34128157e373f2fe585961d3e4790dabc0ac35ae5d38b5050bdc"
+    },
+    "iPFN/sections/no_interference/id_m50.tex": {
+      "sha256": "90b7f38bf0aa4c3599c62c659d20f87507434fb4796991d30b00fd521ee26588"
+    },
+    "iPFN/sections/no_interference/id_m100.tex": {
+      "sha256": "b1637912bb95a37ae881b7e0d8d6aec894b85fea3c5efdf467e492afdef681d6"
+    },
+    "iPFN/sections/no_interference/families_ite.tex": {
+      "sha256": "5560f40accf6e32b37d2efb9eccc3bee5887b0d891fd154a60fe2a6976f114b1"
+    },
+    "iPFN/sections/no_interference/families_ate.tex": {
+      "sha256": "193b17da5c01b668b343261a8aaabb88401ab3e74a190ee6d80c49cdd6fcc12d"
+    },
+    "iPFN/sections/no_interference/training_seeds.tex": {
+      "sha256": "a13980d30d959bb153d0b74ed71348c5cb3cd7b6e15859ad507212250c176b42"
+    },
+    "iPFN/reproduction/no_interference/style_table_cells.csv": {
+      "sha256": "20208336dc4147850d4eebd1cc5fb462dc1d3c07b026e2da87275836bd4ce3aa",
+      "selection": "same-distribution results only",
+      "selected_rows": 695
+    },
+    "iPFN/reproduction/no_interference/teacher_summary.csv": {
+      "sha256": "cd9da046b12b5cc96de2633ef1190377e7f14fcb47113432a9decf2d67a651bb",
+      "selection": "same-distribution results only",
+      "selected_rows": 936
+    },
+    "iPFN/reproduction/no_interference/figure_style_provenance.json": {
+      "sha256": "2175ec21f7efa831205947a718bf0d9e76cb31d4e27a9ae3e73c13d62d2e7539"
+    },
+    "iPFN/reproduction/no_interference/teacher_style_figure_values.json": {
+      "sha256": "cb7e21fcf8644c73e28c34571bad705e6fd5bc3512b4b15d838ffa5e5d61333c"
+    }
+  },
+  "ite_selection": {
+    "level": "ITE",
+    "m": 100,
+    "methods": "named table methods, excluding ATE-only F-z2/Lin-z2",
+    "rows": 105
+  },
+  "paper_snapshot": "Local manuscript inspected 2026-11-30; live Overleaf access unavailable.",
+  "verified_numeric_cells": 96,
+  "additional_verified_table_cells": 695,
+  "verified_same_distribution_figure_values": 65,
+  "runtime_rows": 156,
+  "original_tables": [
+    {
+      "id": "paper-named-effects",
+      "rows": 16,
+      "columns": 10
+    },
+    {
+      "id": "paper-external-controls",
+      "rows": 3,
+      "columns": 5
+    },
+    {
+      "id": "paper-outcome-recovery",
+      "rows": 7,
+      "columns": 7
+    },
+    {
+      "id": "paper-ni-summary",
+      "rows": 4,
+      "columns": 5
+    },
+    {
+      "id": "paper-ni-id-m100-ite",
+      "rows": 11,
+      "columns": 10
+    },
+    {
+      "id": "paper-ni-id-m100-ate",
+      "rows": 15,
+      "columns": 10
+    },
+    {
+      "id": "paper-ni-id-m20-ite",
+      "rows": 10,
+      "columns": 10
+    },
+    {
+      "id": "paper-ni-id-m20-ate",
+      "rows": 15,
+      "columns": 10
+    },
+    {
+      "id": "paper-ni-id-m50-ite",
+      "rows": 11,
+      "columns": 10
+    },
+    {
+      "id": "paper-ni-id-m50-ate",
+      "rows": 15,
+      "columns": 10
+    },
+    {
+      "id": "paper-ni-families-ite",
+      "rows": 10,
+      "columns": 6
+    },
+    {
+      "id": "paper-ni-families-ate",
+      "rows": 14,
+      "columns": 6
+    },
+    {
+      "id": "paper-ni-training-seeds",
+      "rows": 4,
+      "columns": 5
+    }
+  ],
+  "original_figures": [
+    {
+      "id": "network-accuracy",
+      "sha256": "b393a752a5920f5ce4726263bdc81e83215bd3d18af01bbbe26317752ac4de0b"
+    },
+    {
+      "id": "network-runtime",
+      "sha256": "490bccc0d552ddf6761cdea3e96f2dac8f2a2c64212187ffaf08286fd48d6333"
+    },
+    {
+      "id": "no-interference-accuracy",
+      "sha256": "f8135e00cdd1e04c796ea6263b3d58bcab4eac4a14689509742ba095c10d16bc"
+    }
+  ],
+  "excluded": [
+    "OOD tables and figures",
+    "legacy no-interference timing figures (withdrawn in source provenance)"
+  ],
+  "table_markup_sha256": "9d382cbe4cf88a048be5fb234ba8157eb35d0f1f14faf2a9cd765084a0f64699",
+  "table_presentation": "Native LaTeX vectors without visible captions; original cells and footnotes retained.",
+  "table_rounding": "4 decimal places; every cell matched to archived TeX",
+  "variance": "Conditional repeated-simulation sample variance with divisor R-1, not posterior variance.",
+  "build_script_sha256": "8bb3c34171dd6d562ec16cecb4fff6b87ca8526e07c35001a3156d2d83c7ddf3",
+  "packaged_files": {
+    "accuracy.csv": "0cfb5552593ce66967a77485b99fb4a5344c0d24a6224eefc2e5d7fce825b3a6",
+    "figures/network-accuracy-ate.pdf": "3c846fbec37154a275c0a034ea467e6e127cd492e2c584fab0e2b43d9ab31fdb",
+    "figures/network-accuracy-ate.svg": "62688665080aa45572872b7ed1c9129e2a111d4312aced0a4fa30469647dc4f1",
+    "figures/network-accuracy-ite.pdf": "5cc0320a5b7f6d4ff036897d2d13055f7c1a101ae93921c0f087d5cfa3bd7b0e",
+    "figures/network-accuracy-ite.svg": "ce52492c0327e7fc345e057f7c500ed0f821e3740fbf5704f437f3afa725032d",
+    "figures/network-accuracy.pdf": "b393a752a5920f5ce4726263bdc81e83215bd3d18af01bbbe26317752ac4de0b",
+    "figures/network-accuracy.svg": "d2045499fb220ff72fdc502bee4343f8db1e3f0c593467182c5d8a30e40d49ca",
+    "figures/network-runtime-plot.pdf": "87833d04c9151c45e01c84f82638b607005cc0b285022f2a931632eb5bfb5d7b",
+    "figures/network-runtime-plot.svg": "f0a6ae4417b25802cb30f9f0c0e673f07f69e79f1ae3e480fdc5e52955d0500b",
+    "figures/network-runtime.pdf": "490bccc0d552ddf6761cdea3e96f2dac8f2a2c64212187ffaf08286fd48d6333",
+    "figures/network-runtime.svg": "0e6166c71394e161cd5de7cc9cafa30806ed17e3ac6b17be9f2eb974e116ce15",
+    "figures/no-interference-accuracy-ate.pdf": "c8b54e26dbb3cb2c5a5f390f8fa9e42688f65259c63dbfd2c69edd43c1adf4dd",
+    "figures/no-interference-accuracy-ate.svg": "7f137c1a4b7b25f9eae987a61ffe2af5d87f526b1dbfaa6ff71b1d8fb1b4927e",
+    "figures/no-interference-accuracy-ite.pdf": "27f1540ea66e9db198d8536ac729e12f872090c190b2a5363b1c9878ca22fb00",
+    "figures/no-interference-accuracy-ite.svg": "f1a3e7e78e49e17f785220a5e755cc4eeeabd28bebccb8161fc33733b2f0d40f",
+    "figures/no-interference-accuracy.pdf": "f8135e00cdd1e04c796ea6263b3d58bcab4eac4a14689509742ba095c10d16bc",
+    "figures/no-interference-accuracy.svg": "f9b8efa22c4cd4cea6de691f20d9840507c88888c93a70db1d3dd17805c4a2b4",
+    "figures/panels.json": "bea7399bd8899b0bd69a758c2d134d8b134428ebec77979352c348e1ac4918b9",
+    "ite_m100.csv": "0d90746f95ce9b85e06385e516e1cb0c3cb800ded7c298190ca9a42660660fde",
+    "matched_pilot.csv": "45a987371fd80181f1f41442b2c9577602080a24a77ea3766188587474d2ef4d",
+    "named_ate_inputs.json": "12315f6d843e337c257f53f8633b702de5241651a7c6b9318c86927c3c881c93",
+    "no_interference/families_ate.tex": "193b17da5c01b668b343261a8aaabb88401ab3e74a190ee6d80c49cdd6fcc12d",
+    "no_interference/families_ite.tex": "5560f40accf6e32b37d2efb9eccc3bee5887b0d891fd154a60fe2a6976f114b1",
+    "no_interference/figure_style_provenance.json": "2175ec21f7efa831205947a718bf0d9e76cb31d4e27a9ae3e73c13d62d2e7539",
+    "no_interference/id_m100.tex": "b1637912bb95a37ae881b7e0d8d6aec894b85fea3c5efdf467e492afdef681d6",
+    "no_interference/id_m20.tex": "190160173c4d34128157e373f2fe585961d3e4790dabc0ac35ae5d38b5050bdc",
+    "no_interference/id_m50.tex": "90b7f38bf0aa4c3599c62c659d20f87507434fb4796991d30b00fd521ee26588",
+    "no_interference/style_table_cells.csv": "5cc4ac78921b66174ef3ef7634347383cb9308397fd1c8cccf4ce51c3b3dcdd6",
+    "no_interference/summary.tex": "f311d9e35c5f11babbc2c1afb545d84179602339c1ca40648134128a56c09855",
+    "no_interference/teacher_style_figure_values.json": "cb7e21fcf8644c73e28c34571bad705e6fd5bc3512b4b15d838ffa5e5d61333c",
+    "no_interference/teacher_summary.csv": "d770b77f90c3fe167e80eed70285a61d1f7f29df1389a0cc50f683da7838799c",
+    "no_interference/training_seeds.tex": "a13980d30d959bb153d0b74ed71348c5cb3cd7b6e15859ad507212250c176b42",
+    "paper_appendix.tex": "b587ebd7b4ad288f8fff3d3cadd9dd2d38f0d634a45d88e8ebe7c89609881703",
+    "paper_table.tex": "1a9410b04525a5e61218b1d1dae23fc1adb58c7f3fe3dc47d361be49b8c9e082",
+    "pilot_manifest.json": "f0015236d699f21a2de93b794df9755f3173c29a234cf8245752d3d216ac376b",
+    "results.json": "b1e1800292c3d58a24655bfb8af87f7727fdabd091af69ff90f7bbfb1f1ada25",
+    "runtime_current.csv": "53c8ea99524123edf57c4e009c38f08664ebef876a656e3526eb944e3204990b",
+    "tables/manifest.json": "9a56cfdf2103f8ef928e2b784d4242f8da660f9d4d1a28f39fe04d494d04e435",
+    "tables/paper-external-controls.pdf": "7d1a7cac3ee962b48514fa39918edf775c21653e3ecaf3f13c838780f5571bbc",
+    "tables/paper-external-controls.svg": "15ac79912e3656d4710b12cc3203df08bb2a880a63b148fb01358c937fb99cdf",
+    "tables/paper-named-effects-ate.pdf": "ba37ec02c7c58dd8caa8900cca9b4b119adc33a911efa58fee4ea671935a2b09",
+    "tables/paper-named-effects-ate.svg": "e9d2455b1aa77ef161d30658d89800e5d68e87b9b617e82cd04d0fc6bc05eef2",
+    "tables/paper-named-effects-ite.pdf": "1e584cc759a30896dcee127d6997a2227426fa3a753aafac8664f37865c2cad8",
+    "tables/paper-named-effects-ite.svg": "96b994ea69e1d45fa7ed84ac86c0ab2f1a9e25017d520121f0c33cb548f00f58",
+    "tables/paper-named-effects.pdf": "12579de99b3cbd83439949100beb3a33081d9912bf3b27560808d7fd3d0d7cef",
+    "tables/paper-named-effects.svg": "1686220351cd2a88daef429dd4a7c2828db7b072ef77aeae15fe99496497ab67",
+    "tables/paper-ni-families-ate.pdf": "fabfd9b6d5f02266139da04e806afaf0b7ec2bb00ca9fd2551e4ebdaba493763",
+    "tables/paper-ni-families-ate.svg": "c5c2081adfbaf69c438bec4ff024a76ad029930b8507697e21f7b430c3d04687",
+    "tables/paper-ni-families-ite.pdf": "5e8bd596095bf6203e199f1c46d24f3aa803964268bd0209abdca5fc5942d4b2",
+    "tables/paper-ni-families-ite.svg": "0c67fb83dbc7a51ea96039f878b4599f66851e57c33c44483415d33855cb3ebe",
+    "tables/paper-ni-id-m100-ate.pdf": "cc93fc07f1059178998d9f2914bbafad1819ea3ef14e7adc52024dda8c99b980",
+    "tables/paper-ni-id-m100-ate.svg": "127c55e16106c829d2dd70dcd94a7c022bb15b2b0ff5676ed4e4aef9879d4a88",
+    "tables/paper-ni-id-m100-ite.pdf": "8baf89bcba1d65978931098f4d9b7efa3adb674295dd45fd6dbb3eb8f5eb9376",
+    "tables/paper-ni-id-m100-ite.svg": "4db7d103a1cfe7586833a931624fe2f287da05f4ffb7d592cb94c48fc7b1ab10",
+    "tables/paper-ni-id-m20-ate.pdf": "09777628759b99bf0b05d9c1a39370b411eb1ec818c6235428f71f00eb8a054b",
+    "tables/paper-ni-id-m20-ate.svg": "efd7928b95459819cbc9334629d29ee7d454ce43e851593ef2e0bf47b4b4d8b2",
+    "tables/paper-ni-id-m20-ite.pdf": "994a8c1703c4462394479c3971dc005301caef2ddc020787cb1ffefc9d7c8f3e",
+    "tables/paper-ni-id-m20-ite.svg": "e0568c8c3e3191f9e4246731bcb98c11a6dac381034c9c3f59e791b299960d1e",
+    "tables/paper-ni-id-m50-ate.pdf": "e329b95bc7765694e33b78e65f8dedb679085f75e6bc9190b303c00e5e760813",
+    "tables/paper-ni-id-m50-ate.svg": "e867e89ef41c023c83225d389447e49cd5ee817e142546cb926ee60224a6ce43",
+    "tables/paper-ni-id-m50-ite.pdf": "75110736271d786c975f6929da09e9afd9721bc40c7caf3cfec5e2a3a25c13be",
+    "tables/paper-ni-id-m50-ite.svg": "18c969e1da81311ad6acf7c7ba5dd4f4bc90a7307db719f2da0bb40c424ab120",
+    "tables/paper-ni-summary.pdf": "4671e24e128cfcca2f272cf33ac36a4e1258231b7cdeb6a79eb3d7295b67e322",
+    "tables/paper-ni-summary.svg": "99203d7a71e563bd769da19b468cd4adac8a38a357ade967f7c53e92a4d36c34",
+    "tables/paper-ni-training-seeds.pdf": "81c19807097ecea5e4446bc6c4997540dca930516565b7b57ea2b83fbc1ca1df",
+    "tables/paper-ni-training-seeds.svg": "e51fa9eae80c6d7aa7603ab8cec9ef6a9cccd37e09de09fb2de2ef319285f2ba",
+    "tables/paper-outcome-recovery.pdf": "0e0d0c892f923132385cd4dac0239fb3d34d45ce5a0af168cec92b5084c2f9f0",
+    "tables/paper-outcome-recovery.svg": "f02e8b479b360a8a4938ccbcef62308f61e0155e2f01db592514ba1d084d4973"
+  }
+}

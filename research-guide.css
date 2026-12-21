@@ -1,0 +1,36 @@
+/* A small, optional navigation companion. Research forms retain their own layout. */
+.apple-preview .hero-workflow{position:relative;overflow:visible}
+.home-guide-dock{position:absolute;right:-18px;top:-20px;z-index:5;text-align:left}
+.research-guide{position:fixed;right:24px;bottom:22px;width:138px;z-index:70;font-family:var(--font-text);color:#1d1d1f;text-align:center}
+.home-guide-dock .research-guide{position:relative;inset:auto;width:224px;z-index:auto}
+.apple-preview .research-guide button{font:inherit;box-shadow:none}
+.apple-preview .research-guide .guide-trigger{display:flex;flex-direction:column;align-items:center;gap:0;width:100%;padding:0;background:transparent;border:0;border-radius:18px;color:inherit;cursor:pointer}
+.apple-preview .research-guide .guide-trigger:hover{background:transparent;box-shadow:none}
+.guide-character{display:block;width:100%;height:auto;pointer-events:none;filter:drop-shadow(0 7px 8px #34465b0e)}
+.guide-label{display:inline-flex;align-items:center;gap:7px;position:relative;margin-top:-4px;padding:8px 13px;border:1px solid #e4e7ee;border-radius:999px;background:#ffffffed;color:#56616f;font-size:11px;line-height:1.2;box-shadow:0 4px 16px #23324808;white-space:nowrap}
+.guide-label::before{content:"";width:5px;height:5px;border-radius:50%;background:#6c81d8}
+.guide-tip{position:absolute;right:calc(100% - 4px);bottom:48px;padding:9px 13px;border:1px solid #e7eaf1;background:#fffffff5;border-radius:14px 14px 4px 14px;box-shadow:0 7px 24px #18295007;color:#6e6e73;font-size:12px;line-height:1.5;white-space:nowrap;pointer-events:none;opacity:0;transform:translateY(3px);transition:opacity .18s,transform .18s}
+.research-guide:not(.is-open):not(.is-compact):is(:hover,:focus-within) .guide-tip{opacity:1;transform:none}
+.apple-preview .research-guide .guide-minimize{position:absolute;right:0;top:13px;width:25px;height:25px;min-height:0;padding:0;border:1px solid #e5e8ef;border-radius:50%;background:#ffffffeb;color:#8b9099;font-size:15px;line-height:1;opacity:0;transition:opacity .18s}
+.research-guide:is(:hover,:focus-within) .guide-minimize{opacity:1}
+.research-guide.is-compact{width:auto}
+.research-guide.is-compact .guide-character,.research-guide.is-compact .guide-minimize,.research-guide.is-compact .guide-tip{display:none}
+.research-guide.is-compact .guide-label{margin:0;padding:11px 14px}
+.guide-panel{position:fixed;z-index:2;top:var(--guide-panel-top,84px);left:var(--guide-panel-left,24px);max-height:calc(100dvh - 96px);overflow:auto;width:340px;padding:23px;border:1px solid #e4e7ee;border-radius:22px;background:#fffffffa;box-shadow:0 18px 70px #1d29451f;text-align:left;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.guide-panel[hidden]{display:none}
+.guide-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.guide-heading h2{margin:0;font-size:19px;font-weight:600;line-height:1.4;letter-spacing:0}
+.guide-heading p{margin:5px 0 17px;font-size:12px;line-height:1.6;color:#86868b}
+.apple-preview .research-guide .guide-close{width:27px;height:27px;min-height:0;flex:none;padding:0;border:0;border-radius:50%;background:#f3f4f7;color:#737985;font-size:18px;line-height:1}
+.guide-links{display:grid;gap:9px}
+.guide-links span{margin:0;color:inherit}
+.guide-links a{display:flex;align-items:flex-start;gap:12px;border:1px solid #edf0f5;border-radius:14px;padding:14px 12px;text-decoration:none;color:#303846;background:#fafbfd}
+.guide-links a:hover{border-color:#c9d8ee;background:#f3f7fe}
+.guide-links a>span:first-child{display:grid;place-items:center;flex:none;width:25px;height:25px;border-radius:8px;background:#edf3ff;color:#587bd5;font-size:10px;margin-top:2px}
+.guide-links b{display:block;font-size:14px;font-weight:500;line-height:1.6}
+.guide-links small{display:block;margin-top:4px;font-size:12px;line-height:1.65;color:#737c89}
+.guide-footnote{margin:14px 1px 0;font-size:10px;line-height:1.6;color:#8c929b}
+.intro-playing .research-guide{visibility:hidden;pointer-events:none}
+@media(max-width:1100px){.home-guide-dock{right:0;top:0}.home-guide-dock .research-guide{width:180px}}
+@media(max-width:760px){.research-guide{width:94px;right:13px;bottom:16px}.home-guide-dock{right:0;top:5px}.home-guide-dock .research-guide{width:126px}.guide-label{font-size:9px;padding:7px 9px;gap:5px}.guide-tip{display:none}.apple-preview .research-guide .guide-minimize{opacity:1;right:-3px;top:3px;width:23px;height:23px}.guide-panel{position:fixed;top:auto;left:auto;right:14px;bottom:132px;width:min(340px,calc(100vw - 28px));max-height:calc(100dvh - 212px);overflow:auto;padding:20px;border-radius:20px}.home-guide-dock .guide-panel{bottom:24px;max-height:calc(100dvh - 108px)}.guide-heading h2{font-size:18px}}
+@media(prefers-reduced-motion:reduce){.guide-tip,.guide-minimize{transition:none}}

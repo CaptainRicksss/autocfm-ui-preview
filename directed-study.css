@@ -1,0 +1,61 @@
+#directed-study{margin:18px 0 24px;border:1px solid var(--line);border-radius:14px;background:#fff;padding:6px 22px;min-width:0}
+#directed-study>summary{font-size:15px;color:var(--ink);padding:14px 0}
+:is(#directed-study,#alternative-estimation) .directed-body{padding:0 0 20px;line-height:1.7;font-size:14px}
+:is(#directed-study,#alternative-estimation) p{margin:8px 0 14px;overflow-wrap:anywhere}
+:is(#directed-study,#alternative-estimation) .directed-chooser{display:flex;gap:16px;align-items:end;flex-wrap:wrap}
+:is(#directed-study,#alternative-estimation) .directed-chooser>label:first-child{flex:1;min-width:200px}
+:is(#directed-study,#alternative-estimation) .directed-upload{max-width:290px}:is(#directed-study,#alternative-estimation) input[type=file]{width:100%;font-size:12px}
+:is(#directed-study,#alternative-estimation) .directed-heading{display:flex;align-items:center;gap:15px;justify-content:space-between;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:26px;padding-top:22px}
+:is(#directed-study,#alternative-estimation) h3{font-size:21px;margin:0}:is(#directed-study,#alternative-estimation) h4{font-size:16px}
+:is(#directed-study,#alternative-estimation) .directed-kind{font-size:12px;color:var(--muted)}
+:is(#directed-study,#alternative-estimation) .directed-targets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:22px 0}
+:is(#directed-study,#alternative-estimation) article{padding:20px;border:1px solid var(--line);border-radius:12px;background:#f8fafb;min-width:0}
+:is(#directed-study,#alternative-estimation) .directed-number{font-size:32px;font-weight:650;color:var(--teal);font-variant-numeric:tabular-nums;margin:14px 0 0}
+:is(#directed-study,#alternative-estimation) details{margin:8px 0}:is(#directed-study,#alternative-estimation) details details{padding-left:12px}
+:is(#directed-study,#alternative-estimation) pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:260px;overflow:auto;font:12px/1.65 inherit;background:#f6f7f8;padding:12px;border-radius:6px}
+:is(#directed-study,#alternative-estimation) .directed-review,:is(#directed-study,#alternative-estimation) .directed-result{border-top:1px solid var(--line);padding-top:22px;margin-top:22px}
+:is(#directed-study,#alternative-estimation) .directed-choice{display:flex;gap:20px;align-items:start;padding:12px 0;border-bottom:1px solid var(--line)}
+:is(#directed-study,#alternative-estimation) .directed-choice>div{flex:1;min-width:0}:is(#directed-study,#alternative-estimation) .directed-choice>label{flex:0 0 170px}
+:is(#directed-study,#alternative-estimation) .directed-premises{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px}
+:is(#directed-study,#alternative-estimation) .directed-formula math{font-size:19px}:is(#directed-study,#alternative-estimation) .directed-heading{scroll-margin-top:90px}:is(#directed-study,#alternative-estimation) .directed-result{scroll-margin-top:90px}
+:is(#directed-study,#alternative-estimation) .directed-choice p{margin:5px 0;font-size:13px}:is(#directed-study,#alternative-estimation) .directed-choice summary{padding:4px 0;font-size:12px;color:var(--muted)}
+:is(#directed-study,#alternative-estimation) #directed-confirm{margin-top:18px}:is(#directed-study,#alternative-estimation) .directed-formula{max-width:100%;overflow-x:auto;padding:14px;background:#f6f7f8;border-radius:10px}
+:is(#directed-study,#alternative-estimation) .directed-message,:is(#directed-study,#alternative-estimation) .directed-error{color:#94392e}:is(#directed-study,#alternative-estimation) .tag{white-space:normal}
+@media(max-width:760px){#directed-study{padding:6px 14px}:is(#directed-study,#alternative-estimation) .directed-targets,:is(#directed-study,#alternative-estimation) .directed-premises{grid-template-columns:1fr}:is(#directed-study,#alternative-estimation) .directed-choice{flex-direction:column;gap:5px}:is(#directed-study,#alternative-estimation) .directed-choice>label{flex:auto;width:100%}}
+:is(#directed-study,#alternative-estimation) .directed-comparison{border-top:1px solid var(--line);padding-top:16px;margin-top:24px}
+:is(#directed-study,#alternative-estimation) .directed-comparison>summary{font-size:16px;font-weight:600;color:var(--ink)}
+:is(#directed-study,#alternative-estimation) .directed-comparison fieldset{border:1px solid var(--line);border-radius:12px;padding:18px;margin:20px 0;min-width:0}
+:is(#directed-study,#alternative-estimation) .directed-comparison label{display:block;margin:8px 0 16px}
+:is(#directed-study,#alternative-estimation) .directed-comparison input,:is(#directed-study,#alternative-estimation) .directed-comparison textarea{display:block;width:100%;box-sizing:border-box;margin-top:6px}
+:is(#directed-study,#alternative-estimation) .directed-range{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+:is(#directed-study,#alternative-estimation) .directed-comparison-card{margin:24px 0;scroll-margin-top:100px}
+:is(#directed-study,#alternative-estimation) .directed-comparison-card h4{margin:20px 0 10px}
+:is(#directed-study,#alternative-estimation) .directed-comparison-card h4:first-child{margin-top:0}
+:is(#directed-study,#alternative-estimation) .directed-outer-formulas .directed-formula{margin:8px 0;background:#fff}
+:is(#directed-study,#alternative-estimation) .directed-table-wrap{overflow-x:auto;max-width:100%;margin:18px 0}
+:is(#directed-study,#alternative-estimation) table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+:is(#directed-study,#alternative-estimation) th,:is(#directed-study,#alternative-estimation) td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);white-space:nowrap}
+:is(#directed-study,#alternative-estimation) th small{display:block;font-weight:400;color:var(--muted)}
+:is(#directed-study,#alternative-estimation) .directed-original-row{background:#eaf2f2}
+:is(#directed-study,#alternative-estimation) .directed-comparison-message{color:#94392e}
+#directed-study[data-origin=ordinary] .directed-chooser,#directed-study[data-origin=ordinary] .directed-chooser+p,#directed-study[data-origin=ordinary] .directed-body>p:first-child{display:none}
+:is(#directed-study,#alternative-estimation) .directed-clarification{border:1px solid var(--line);padding:20px;border-radius:12px;background:#fffaf2}
+:is(#directed-study,#alternative-estimation) .directed-clarification textarea{width:100%;margin:8px 0 12px;box-sizing:border-box}
+:is(#directed-study,#alternative-estimation) .directed-model{margin:18px 0}
+:is(#directed-study,#alternative-estimation) .directed-uncertainty{border:1px solid var(--line);border-radius:12px;padding:12px 18px;margin:18px 0;background:#f8fafb;scroll-margin-top:90px}
+:is(#directed-study,#alternative-estimation) .directed-uncertainty>summary{font-weight:600}
+:is(#directed-study,#alternative-estimation) .directed-confidence{border-top:1px solid var(--line);margin-top:24px;padding-top:12px}
+:is(#directed-study,#alternative-estimation) .directed-confidence-curve{border:1px solid var(--line);border-radius:12px;padding:16px;margin:20px 0;min-width:0;scroll-margin-top:100px}
+:is(#directed-study,#alternative-estimation) .directed-confidence svg{width:100%;height:auto;display:block;font-size:13px}
+:is(#directed-study,#alternative-estimation) .directed-legend{display:flex;align-items:center;gap:16px;flex-wrap:wrap;color:#1767b3;font-size:13px}
+:is(#directed-study,#alternative-estimation) .directed-legend label{display:flex;align-items:center;gap:6px;margin:0;color:#596878}
+:is(#directed-study,#alternative-estimation) .directed-legend input[type=checkbox]{display:inline-block;width:auto;margin:0}
+:is(#directed-study,#alternative-estimation) .directed-confidence-readout{font-variant-numeric:tabular-nums;min-height:2.5em}
+@media(max-width:600px){:is(#directed-study,#alternative-estimation) .directed-confidence svg text{font-size:25px}}
+@media(max-width:760px){:is(#directed-study,#alternative-estimation) .directed-range{grid-template-columns:1fr;gap:0}:is(#directed-study,#alternative-estimation) .directed-comparison-card{padding:12px}:is(#directed-study,#alternative-estimation) th,:is(#directed-study,#alternative-estimation) td{padding:9px;font-size:12px}}
+
+:is(#directed-study,#alternative-estimation) .directed-estimation{border-top:1px solid var(--line);margin:24px 0;padding-top:20px}
+:is(#directed-study,#alternative-estimation) .directed-mean-curve{border:1px solid var(--line);border-radius:12px;padding:16px;margin:20px 0;min-width:0}
+:is(#directed-study,#alternative-estimation) .directed-mean-curve svg{width:100%;height:auto;display:block;font-size:13px}
+:is(#directed-study,#alternative-estimation) .directed-mean-readout{font-variant-numeric:tabular-nums;min-height:2.5em}
+@media(max-width:600px){:is(#directed-study,#alternative-estimation) .directed-mean-curve svg text{font-size:25px}}

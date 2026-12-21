@@ -1,0 +1,14 @@
+{
+  "reference": "iPFN/code/sparse_j/make_figures.py",
+  "reference_sha256": "2685324dacbe1ed95b1700eb21cf97dab6ebc43e9353c3a78c897dde736e8e50",
+  "renderer_sha256": "73a46e69ef72658e651e414cc792216f356305bc24cbb9efd0275d7659517d8d",
+  "mechanisms_sha256": "71bc6855b5400eb0c093800204bb97ca5f7e9760447fd6a1d82ae23f3f3e67b5",
+  "summary_sha256": "cd9da046b12b5cc96de2633ef1190377e7f14fcb47113432a9decf2d67a651bb",
+  "style": "Import reference rcParams, palette and export function; reuse mechanism points and pooled diamonds",
+  "adaptations": [
+    "No-interference effect columns replaced by three budgets; two effect rows retained",
+    "ITE rows filtered by budget-specific support; ATE retains all methods",
+    "Panel spacing accommodates separate method labels",
+    "Historical runtime plot removed: loading and measurement scopes are not matched"
+  ]
+}

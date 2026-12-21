@@ -1,0 +1,1513 @@
+family_id,mechanism_id,m,method,level,effect,mse,absolute_bias,complete
+0,0,20,Phase5 graph-environment target-inflated Bayes,ITE,direct,0.37296848304580044,0.41787132767794666,True
+0,0,20,Phase5 graph-environment target-inflated Bayes,ITE,spillover,0.07368864965391944,0.22390221167769142,True
+0,0,20,Phase5 graph-environment target-inflated Bayes,ITE,total,0.27418490177121535,0.2541834554294626,True
+0,0,20,Phase5 graph-environment target-inflated Bayes,ATE,direct,0.28593974242911563,0.3909571836009286,True
+0,0,20,Phase5 graph-environment target-inflated Bayes,ATE,spillover,0.03945445620496112,0.1981477855540788,True
+0,0,20,Phase5 graph-environment target-inflated Bayes,ATE,total,0.16035179940200395,0.19280939804684993,True
+0,1,20,Phase5 graph-environment target-inflated Bayes,ITE,direct,0.13063817415736026,0.29062480417712044,True
+0,1,20,Phase5 graph-environment target-inflated Bayes,ITE,spillover,0.03270226423642288,0.15886948478774118,True
+0,1,20,Phase5 graph-environment target-inflated Bayes,ITE,total,0.1397455183426278,0.27738858026985974,True
+0,1,20,Phase5 graph-environment target-inflated Bayes,ATE,direct,0.003187031821414843,0.020409131294730626,True
+0,1,20,Phase5 graph-environment target-inflated Bayes,ATE,spillover,0.02338170069137767,0.14515089220107474,True
+0,1,20,Phase5 graph-environment target-inflated Bayes,ATE,total,0.037556321869114735,0.16556002349580506,True
+3,0,50,Phase5 graph-environment target-inflated Bayes,ITE,direct,0.04404892697917587,0.16312068548862008,True
+3,0,50,Phase5 graph-environment target-inflated Bayes,ITE,spillover,0.041371589510613885,0.15767295918011923,True
+3,0,50,Phase5 graph-environment target-inflated Bayes,ITE,total,0.11666444705095241,0.29436723997660386,True
+3,0,50,Phase5 graph-environment target-inflated Bayes,ATE,direct,0.028221541004883322,0.1513474229570646,True
+3,0,50,Phase5 graph-environment target-inflated Bayes,ATE,spillover,0.02126998215124297,0.14250020882696793,True
+3,0,50,Phase5 graph-environment target-inflated Bayes,ATE,total,0.0971521460728659,0.29384763178403256,True
+3,1,50,Phase5 graph-environment target-inflated Bayes,ITE,direct,0.04044535696122137,0.0916585959004481,True
+3,1,50,Phase5 graph-environment target-inflated Bayes,ITE,spillover,0.07595665572503456,0.24283847069213976,True
+3,1,50,Phase5 graph-environment target-inflated Bayes,ITE,total,0.11599117283719883,0.2460758660489064,True
+3,1,50,Phase5 graph-environment target-inflated Bayes,ATE,direct,0.01361194956370624,0.0017997801589380025,True
+3,1,50,Phase5 graph-environment target-inflated Bayes,ATE,spillover,0.06059419273604141,0.2408632108803793,True
+3,1,50,Phase5 graph-environment target-inflated Bayes,ATE,total,0.06322437833113317,0.24266299103931843,True
+3,0,100,Phase5 graph-environment target-inflated Bayes,ITE,direct,0.04670105303346814,0.1661536116073991,True
+3,0,100,Phase5 graph-environment target-inflated Bayes,ITE,spillover,0.05123294564251771,0.17218214594821965,True
+3,0,100,Phase5 graph-environment target-inflated Bayes,ITE,total,0.17559661303804883,0.3263538116369078,True
+3,0,100,Phase5 graph-environment target-inflated Bayes,ATE,direct,0.026386258931294454,0.15733826779814086,True
+3,0,100,Phase5 graph-environment target-inflated Bayes,ATE,spillover,0.025853499811396362,0.1607382694729655,True
+3,0,100,Phase5 graph-environment target-inflated Bayes,ATE,total,0.1031504746023329,0.31807653727110646,True
+3,1,100,Phase5 graph-environment target-inflated Bayes,ITE,direct,0.022437740329511596,0.10672607053350305,True
+3,1,100,Phase5 graph-environment target-inflated Bayes,ITE,spillover,0.0668318359440076,0.2256981039160928,True
+3,1,100,Phase5 graph-environment target-inflated Bayes,ITE,total,0.0931915834498215,0.22776181504021134,True
+3,1,100,Phase5 graph-environment target-inflated Bayes,ATE,direct,0.0006802426752268053,0.02570156051263972,True
+3,1,100,Phase5 graph-environment target-inflated Bayes,ATE,spillover,0.05077085051822341,0.2241691796727563,True
+3,1,100,Phase5 graph-environment target-inflated Bayes,ATE,total,0.0397260028276548,0.19846761916011835,True
+4,0,20,Phase5 graph-environment target-inflated Bayes,ITE,direct,0.15537318800987535,0.27709361637082425,True
+4,0,20,Phase5 graph-environment target-inflated Bayes,ITE,spillover,0.05781343939203824,0.1910321658964472,True
+4,0,20,Phase5 graph-environment target-inflated Bayes,ITE,total,0.2487192293904596,0.3324553440049947,True
+4,0,20,Phase5 graph-environment target-inflated Bayes,ATE,direct,0.06006793494338165,0.11709183217342009,True
+4,0,20,Phase5 graph-environment target-inflated Bayes,ATE,spillover,0.002628132602245503,0.012919792139277436,True
+4,0,20,Phase5 graph-environment target-inflated Bayes,ATE,total,0.08103355878381095,0.10417204003414227,True
+4,1,20,Phase5 graph-environment target-inflated Bayes,ITE,direct,0.06382738010675863,0.18405018441970739,True
+4,1,20,Phase5 graph-environment target-inflated Bayes,ITE,spillover,0.1926845471838567,0.4016947983003611,True
+4,1,20,Phase5 graph-environment target-inflated Bayes,ITE,total,0.4285055083458259,0.5850729191797481,True
+4,1,20,Phase5 graph-environment target-inflated Bayes,ATE,direct,0.04972364197212437,0.18405018441970716,True
+4,1,20,Phase5 graph-environment target-inflated Bayes,ATE,spillover,0.16199227161349186,0.4010227347600406,True
+4,1,20,Phase5 graph-environment target-inflated Bayes,ATE,total,0.3679561437155806,0.5850729191797475,True
+4,0,50,Phase5 graph-environment target-inflated Bayes,ITE,direct,0.1224128749558852,0.172430639726159,True
+4,0,50,Phase5 graph-environment target-inflated Bayes,ITE,spillover,0.0664499242049041,0.16719066680731565,True
+4,0,50,Phase5 graph-environment target-inflated Bayes,ITE,total,0.27048832495447755,0.2583281324213869,True
+4,0,50,Phase5 graph-environment target-inflated Bayes,ATE,direct,0.06435094101752643,0.023255974593498513,True
+4,0,50,Phase5 graph-environment target-inflated Bayes,ATE,spillover,0.02047717116004117,0.019604203619995028,True
+4,0,50,Phase5 graph-environment target-inflated Bayes,ATE,total,0.15552987191594542,0.00365177097350311,True
+4,1,50,Phase5 graph-environment target-inflated Bayes,ITE,direct,0.08712614440525814,0.2529711381654484,True
+4,1,50,Phase5 graph-environment target-inflated Bayes,ITE,spillover,0.12384272366698988,0.31061248428280186,True
+4,1,50,Phase5 graph-environment target-inflated Bayes,ITE,total,0.08824449047725375,0.2108219911398936,True
+4,1,50,Phase5 graph-environment target-inflated Bayes,ATE,direct,0.0634043262603535,0.2514148447427502,True
+4,1,50,Phase5 graph-environment target-inflated Bayes,ATE,spillover,0.09424583291325483,0.3049197543734042,True
+4,1,50,Phase5 graph-environment target-inflated Bayes,ATE,total,0.005322405165508642,0.053504909630654574,True
+4,0,100,Phase5 graph-environment target-inflated Bayes,ITE,direct,0.04670236079352001,0.14366916832611734,True
+4,0,100,Phase5 graph-environment target-inflated Bayes,ITE,spillover,0.06218964678419777,0.17232838478788992,True
+4,0,100,Phase5 graph-environment target-inflated Bayes,ITE,total,0.12889036501596024,0.23659167348142796,True
+4,0,100,Phase5 graph-environment target-inflated Bayes,ATE,direct,0.006400346733823135,0.03135350324132086,True
+4,0,100,Phase5 graph-environment target-inflated Bayes,ATE,spillover,0.012609159707026594,0.04117932935251953,True
+4,0,100,Phase5 graph-environment target-inflated Bayes,ATE,total,0.03180535366468326,0.009825826111198865,True
+4,1,100,Phase5 graph-environment target-inflated Bayes,ITE,direct,0.04878256156291325,0.11887130638658051,True
+4,1,100,Phase5 graph-environment target-inflated Bayes,ITE,spillover,0.1023800860597252,0.2801567858404607,True
+4,1,100,Phase5 graph-environment target-inflated Bayes,ITE,total,0.1443150642465477,0.3034110176617732,True
+4,1,100,Phase5 graph-environment target-inflated Bayes,ATE,direct,0.008768207834636395,0.09293401554215142,True
+4,1,100,Phase5 graph-environment target-inflated Bayes,ATE,spillover,0.06979036974415491,0.26306667436934134,True
+4,1,100,Phase5 graph-environment target-inflated Bayes,ATE,total,0.0302181729228648,0.17013265882719075,True
+5,0,20,Phase5 graph-environment target-inflated Bayes,ITE,direct,0.05056589974961046,0.16459920805265493,True
+5,0,20,Phase5 graph-environment target-inflated Bayes,ITE,spillover,0.020026065102214545,0.1016719290028316,True
+5,0,20,Phase5 graph-environment target-inflated Bayes,ITE,total,0.07705569131011065,0.23262862267101514,True
+5,0,20,Phase5 graph-environment target-inflated Bayes,ATE,direct,0.00615169474635004,0.018060946247952625,True
+5,0,20,Phase5 graph-environment target-inflated Bayes,ATE,spillover,0.002732582832559166,0.025259786738614107,True
+5,0,20,Phase5 graph-environment target-inflated Bayes,ATE,total,0.0009856728193851833,0.007198840490661551,True
+5,1,20,Phase5 graph-environment target-inflated Bayes,ITE,direct,0.2998532187277534,0.4604346664224749,True
+5,1,20,Phase5 graph-environment target-inflated Bayes,ITE,spillover,0.03684536977458139,0.16119272188316977,True
+5,1,20,Phase5 graph-environment target-inflated Bayes,ITE,total,0.4458440680644764,0.579176460256613,True
+5,1,20,Phase5 graph-environment target-inflated Bayes,ATE,direct,0.21580633412882116,0.4125967504264692,True
+5,1,20,Phase5 graph-environment target-inflated Bayes,ATE,spillover,0.005626953691442342,0.06853554721678984,True
+5,1,20,Phase5 graph-environment target-inflated Bayes,ATE,total,0.26496951227939836,0.4811322976432588,True
+5,0,50,Phase5 graph-environment target-inflated Bayes,ITE,direct,0.148207267811587,0.3150560663988922,True
+5,0,50,Phase5 graph-environment target-inflated Bayes,ITE,spillover,0.04606285027527433,0.1386118945042614,True
+5,0,50,Phase5 graph-environment target-inflated Bayes,ITE,total,0.30211270022898,0.42901650941327774,True
+5,0,50,Phase5 graph-environment target-inflated Bayes,ATE,direct,0.07756776498623501,0.2720555848639974,True
+5,0,50,Phase5 graph-environment target-inflated Bayes,ATE,spillover,0.024239718223324467,0.1022393916399026,True
+5,0,50,Phase5 graph-environment target-inflated Bayes,ATE,total,0.17143590812083567,0.37429497650389987,True
+5,1,50,Phase5 graph-environment target-inflated Bayes,ITE,direct,0.13251399100339145,0.20262505326746816,True
+5,1,50,Phase5 graph-environment target-inflated Bayes,ITE,spillover,0.05346429181120425,0.16964158711470317,True
+5,1,50,Phase5 graph-environment target-inflated Bayes,ITE,total,0.19210083319119695,0.3566147101357945,True
+5,1,50,Phase5 graph-environment target-inflated Bayes,ATE,direct,0.06532251328217163,0.05572412389021848,True
+5,1,50,Phase5 graph-environment target-inflated Bayes,ATE,spillover,0.022695379197539983,0.08406321329697472,True
+5,1,50,Phase5 graph-environment target-inflated Bayes,ATE,total,0.03502058953424375,0.13978733718719336,True
+5,0,100,Phase5 graph-environment target-inflated Bayes,ITE,direct,0.2724121150680217,0.4630517754292015,True
+5,0,100,Phase5 graph-environment target-inflated Bayes,ITE,spillover,0.020815812162729444,0.10243548090301925,True
+5,0,100,Phase5 graph-environment target-inflated Bayes,ITE,total,0.28728886193104897,0.4205838548098379,True
+5,0,100,Phase5 graph-environment target-inflated Bayes,ATE,direct,0.21866679935395117,0.4488539413559192,True
+5,0,100,Phase5 graph-environment target-inflated Bayes,ATE,spillover,0.0036116995637295026,0.036744655343997346,True
+5,0,100,Phase5 graph-environment target-inflated Bayes,ATE,total,0.20176512459437465,0.41210928601192187,True
+5,1,100,Phase5 graph-environment target-inflated Bayes,ITE,direct,0.11395486555784767,0.21302070115887267,True
+5,1,100,Phase5 graph-environment target-inflated Bayes,ITE,spillover,0.04563855908945344,0.18350451688558309,True
+5,1,100,Phase5 graph-environment target-inflated Bayes,ITE,total,0.23117805529607488,0.38072340699899,True
+5,1,100,Phase5 graph-environment target-inflated Bayes,ATE,direct,0.042460611997001026,0.07694056529350235,True
+5,1,100,Phase5 graph-environment target-inflated Bayes,ATE,spillover,0.009995725279125714,0.09872439301031175,True
+5,1,100,Phase5 graph-environment target-inflated Bayes,ATE,total,0.061612706416686695,0.175664958303814,True
+6,0,20,Phase5 graph-environment target-inflated Bayes,ITE,direct,0.03269551239504443,0.1310646931083876,True
+6,0,20,Phase5 graph-environment target-inflated Bayes,ITE,spillover,0.015030673365015831,0.10168869276606383,True
+6,0,20,Phase5 graph-environment target-inflated Bayes,ITE,total,0.05622269907749244,0.17207779817093297,True
+6,0,20,Phase5 graph-environment target-inflated Bayes,ATE,direct,0.00210410645598438,0.03937938470843144,True
+6,0,20,Phase5 graph-environment target-inflated Bayes,ATE,spillover,0.011448390775065967,0.10123022001099405,True
+6,0,20,Phase5 graph-environment target-inflated Bayes,ATE,total,0.003949385220420142,0.06185083530256236,True
+6,1,20,Phase5 graph-environment target-inflated Bayes,ITE,direct,0.17758898765073078,0.31891916309415863,True
+6,1,20,Phase5 graph-environment target-inflated Bayes,ITE,spillover,0.00838424005719371,0.06542485237044394,True
+6,1,20,Phase5 graph-environment target-inflated Bayes,ITE,total,0.14406731513875948,0.26751248564879704,True
+6,1,20,Phase5 graph-environment target-inflated Bayes,ATE,direct,0.04375583045276036,0.17526809918332498,True
+6,1,20,Phase5 graph-environment target-inflated Bayes,ATE,spillover,0.004022309392915708,0.05327979318661945,True
+6,1,20,Phase5 graph-environment target-inflated Bayes,ATE,total,0.03695788999400858,0.12198830599670554,True
+6,0,50,Phase5 graph-environment target-inflated Bayes,ITE,direct,0.0378522096935756,0.12931913771445627,True
+6,0,50,Phase5 graph-environment target-inflated Bayes,ITE,spillover,0.006200257529538403,0.05702831065519108,True
+6,0,50,Phase5 graph-environment target-inflated Bayes,ITE,total,0.05761469345437309,0.15146215263801246,True
+6,0,50,Phase5 graph-environment target-inflated Bayes,ATE,direct,0.013374081138137721,0.06359388732300691,True
+6,0,50,Phase5 graph-environment target-inflated Bayes,ATE,spillover,0.002083426709828627,0.023902521062667777,True
+6,0,50,Phase5 graph-environment target-inflated Bayes,ATE,total,0.0199294441774493,0.039691366260339866,True
+6,1,50,Phase5 graph-environment target-inflated Bayes,ITE,direct,0.1173550280975209,0.26065272614216073,True
+6,1,50,Phase5 graph-environment target-inflated Bayes,ITE,spillover,0.007711942387716477,0.06829407538403091,True
+6,1,50,Phase5 graph-environment target-inflated Bayes,ITE,total,0.07579183358101485,0.21022064416619973,True
+6,1,50,Phase5 graph-environment target-inflated Bayes,ATE,direct,0.025248478465480673,0.10647101287729546,True
+6,1,50,Phase5 graph-environment target-inflated Bayes,ATE,spillover,0.004443637175141373,0.059771350888569455,True
+6,1,50,Phase5 graph-environment target-inflated Bayes,ATE,total,0.010002094054712234,0.04669966198872577,True
+0,0,50,Phase5 graph-environment target-inflated Bayes,ITE,direct,0.25147820741284,0.21268829275363912,True
+0,0,50,Phase5 graph-environment target-inflated Bayes,ITE,spillover,0.06737266629191438,0.2079844838263751,True
+0,0,50,Phase5 graph-environment target-inflated Bayes,ITE,total,0.2570979201737872,0.21160290845636268,True
+0,0,50,Phase5 graph-environment target-inflated Bayes,ATE,direct,0.20779741836413695,0.15345629001812172,True
+0,0,50,Phase5 graph-environment target-inflated Bayes,ATE,spillover,0.029559999697581316,0.171910468856598,True
+0,0,50,Phase5 graph-environment target-inflated Bayes,ATE,total,0.18235886240203938,0.018454178838475888,True
+0,1,50,Phase5 graph-environment target-inflated Bayes,ITE,direct,0.16235361655822153,0.23386594211891976,True
+0,1,50,Phase5 graph-environment target-inflated Bayes,ITE,spillover,0.04668381064165125,0.1972352274888116,True
+0,1,50,Phase5 graph-environment target-inflated Bayes,ITE,total,0.222363285379856,0.2939762381616746,True
+0,1,50,Phase5 graph-environment target-inflated Bayes,ATE,direct,0.06523518578746473,0.07768082960908429,True
+0,1,50,Phase5 graph-environment target-inflated Bayes,ATE,spillover,0.03543981421032842,0.18694830577237365,True
+0,1,50,Phase5 graph-environment target-inflated Bayes,ATE,total,0.14049308925706205,0.2646291353814586,True
+6,0,100,Phase5 graph-environment target-inflated Bayes,ITE,direct,0.0561527684661997,0.2020926709264711,True
+6,0,100,Phase5 graph-environment target-inflated Bayes,ITE,spillover,0.016125645796463563,0.08982503325932271,True
+6,0,100,Phase5 graph-environment target-inflated Bayes,ITE,total,0.12355364587922349,0.29123447875660263,True
+6,0,100,Phase5 graph-environment target-inflated Bayes,ATE,direct,0.04281990735904456,0.201187939322724,True
+6,0,100,Phase5 graph-environment target-inflated Bayes,ATE,spillover,0.010875719361508161,0.08935662780739709,True
+6,0,100,Phase5 graph-environment target-inflated Bayes,ATE,total,0.094856268625973,0.29054456713012133,True
+6,1,100,Phase5 graph-environment target-inflated Bayes,ITE,direct,0.09711773953334682,0.23593584280766636,True
+6,1,100,Phase5 graph-environment target-inflated Bayes,ITE,spillover,0.014318852776688033,0.07759951890960154,True
+6,1,100,Phase5 graph-environment target-inflated Bayes,ITE,total,0.08915307864522935,0.23068145861439746,True
+6,1,100,Phase5 graph-environment target-inflated Bayes,ATE,direct,0.01311404976967507,0.10692081281016085,True
+6,1,100,Phase5 graph-environment target-inflated Bayes,ATE,spillover,0.010249874815865792,0.06823241638306352,True
+6,1,100,Phase5 graph-environment target-inflated Bayes,ATE,total,0.03181990425831048,0.1751532291932244,True
+0,0,100,Phase5 graph-environment target-inflated Bayes,ITE,direct,0.14950937928693736,0.1715782518233251,True
+0,0,100,Phase5 graph-environment target-inflated Bayes,ITE,spillover,0.06605041908470179,0.1980840865698574,True
+0,0,100,Phase5 graph-environment target-inflated Bayes,ITE,total,0.11025333782533286,0.1797019872395547,True
+0,0,100,Phase5 graph-environment target-inflated Bayes,ATE,direct,0.11385000213089509,0.10246472127331814,True
+0,0,100,Phase5 graph-environment target-inflated Bayes,ATE,spillover,0.032930615400480284,0.16649803464470858,True
+0,0,100,Phase5 graph-environment target-inflated Bayes,ATE,total,0.06625521135095455,0.06403331337138984,True
+0,1,100,Phase5 graph-environment target-inflated Bayes,ITE,direct,0.06685816534231315,0.18326486545458132,True
+0,1,100,Phase5 graph-environment target-inflated Bayes,ITE,spillover,0.03926810558132271,0.16623067398533045,True
+0,1,100,Phase5 graph-environment target-inflated Bayes,ITE,total,0.08526671289275026,0.22509336049298967,True
+0,1,100,Phase5 graph-environment target-inflated Bayes,ATE,direct,0.004445087563096375,0.06222121025476504,True
+0,1,100,Phase5 graph-environment target-inflated Bayes,ATE,spillover,0.021661918829707572,0.147168877698729,True
+0,1,100,Phase5 graph-environment target-inflated Bayes,ATE,total,0.04450728175982871,0.20939008795349479,True
+1,0,20,Phase5 graph-environment target-inflated Bayes,ITE,direct,0.3731985424054784,0.5720337654367774,True
+1,0,20,Phase5 graph-environment target-inflated Bayes,ITE,spillover,0.06092143187928322,0.20982260488811327,True
+1,0,20,Phase5 graph-environment target-inflated Bayes,ITE,total,0.5250158471094227,0.7019577901801793,True
+1,0,20,Phase5 graph-environment target-inflated Bayes,ATE,direct,0.3273877973282512,0.5720337654367773,True
+1,0,20,Phase5 graph-environment target-inflated Bayes,ATE,spillover,0.019630609748781166,0.12992402474340195,True
+1,0,20,Phase5 graph-environment target-inflated Bayes,ATE,total,0.49700826008564114,0.7019577901801788,True
+1,1,20,Phase5 graph-environment target-inflated Bayes,ITE,direct,0.03573033061987006,0.14387961257993706,True
+1,1,20,Phase5 graph-environment target-inflated Bayes,ITE,spillover,0.05329765711483134,0.1795848186655488,True
+1,1,20,Phase5 graph-environment target-inflated Bayes,ITE,total,0.02521498463723207,0.09594076106842364,True
+1,1,20,Phase5 graph-environment target-inflated Bayes,ATE,direct,0.003722718408828879,0.054512321614391845,True
+1,1,20,Phase5 graph-environment target-inflated Bayes,ATE,spillover,0.006519813895940585,0.01224978478713537,True
+1,1,20,Phase5 graph-environment target-inflated Bayes,ATE,total,0.01595275374239947,0.06676210640152713,True
+1,0,50,Phase5 graph-environment target-inflated Bayes,ITE,direct,0.17085946676552377,0.3060702367753694,True
+1,0,50,Phase5 graph-environment target-inflated Bayes,ITE,spillover,0.05705540327763585,0.20551083660316913,True
+1,0,50,Phase5 graph-environment target-inflated Bayes,ITE,total,0.2126721746409016,0.41097351996517306,True
+1,0,50,Phase5 graph-environment target-inflated Bayes,ATE,direct,0.1193352804476627,0.3012027638539771,True
+1,0,50,Phase5 graph-environment target-inflated Bayes,ATE,spillover,0.012583226998580749,0.10977075611119574,True
+1,0,50,Phase5 graph-environment target-inflated Bayes,ATE,total,0.1902302397482504,0.4109735199651732,True
+1,1,50,Phase5 graph-environment target-inflated Bayes,ITE,direct,0.1195212076049943,0.30642786553844636,True
+1,1,50,Phase5 graph-environment target-inflated Bayes,ITE,spillover,0.05726908161954115,0.2024089418815417,True
+1,1,50,Phase5 graph-environment target-inflated Bayes,ITE,total,0.19257210215414833,0.3822155364255596,True
+1,1,50,Phase5 graph-environment target-inflated Bayes,ATE,direct,0.10670306790548273,0.3064278655384467,True
+1,1,50,Phase5 graph-environment target-inflated Bayes,ATE,spillover,0.008799931841330653,0.0757285133136027,True
+1,1,50,Phase5 graph-environment target-inflated Bayes,ATE,total,0.17444345914835183,0.382156378852049,True
+1,0,100,Phase5 graph-environment target-inflated Bayes,ITE,direct,0.2042591836973374,0.3996844762558524,True
+1,0,100,Phase5 graph-environment target-inflated Bayes,ITE,spillover,0.081884449700195,0.24041948842050978,True
+1,0,100,Phase5 graph-environment target-inflated Bayes,ITE,total,0.3592374333404246,0.5705722914322444,True
+1,0,100,Phase5 graph-environment target-inflated Bayes,ATE,direct,0.17666418028588174,0.39968447625585257,True
+1,0,100,Phase5 graph-environment target-inflated Bayes,ATE,spillover,0.030379261065941462,0.1708878151763921,True
+1,0,100,Phase5 graph-environment target-inflated Bayes,ATE,total,0.33472302624266587,0.5705722914322446,True
+1,1,100,Phase5 graph-environment target-inflated Bayes,ITE,direct,0.23104104582574972,0.4611125051430123,True
+1,1,100,Phase5 graph-environment target-inflated Bayes,ITE,spillover,0.07305686548658513,0.2316045227503764,True
+1,1,100,Phase5 graph-environment target-inflated Bayes,ITE,total,0.3965758056876203,0.6040427221881072,True
+1,1,100,Phase5 graph-environment target-inflated Bayes,ATE,direct,0.2126658396446649,0.46111250514301255,True
+1,1,100,Phase5 graph-environment target-inflated Bayes,ATE,spillover,0.021957495055185867,0.1429302170450949,True
+1,1,100,Phase5 graph-environment target-inflated Bayes,ATE,total,0.36593589713979413,0.6040427221881068,True
+2,0,20,Phase5 graph-environment target-inflated Bayes,ITE,direct,0.24504865934382822,0.354534102467953,True
+2,0,20,Phase5 graph-environment target-inflated Bayes,ITE,spillover,0.004441770477731696,0.04953111728271767,True
+2,0,20,Phase5 graph-environment target-inflated Bayes,ITE,total,0.21913414558963484,0.33820366407137015,True
+2,0,20,Phase5 graph-environment target-inflated Bayes,ATE,direct,0.12386058515007614,0.316013736212147,True
+2,0,20,Phase5 graph-environment target-inflated Bayes,ATE,spillover,0.0004321631102831247,0.001969289352789838,True
+2,0,20,Phase5 graph-environment target-inflated Bayes,ATE,total,0.11912581438198332,0.3179830255649364,True
+2,1,20,Phase5 graph-environment target-inflated Bayes,ITE,direct,0.1444712718501272,0.29909613627655146,True
+2,1,20,Phase5 graph-environment target-inflated Bayes,ITE,spillover,0.019365143470526366,0.11941637715919771,True
+2,1,20,Phase5 graph-environment target-inflated Bayes,ITE,total,0.24736703406690602,0.40118634476380294,True
+2,1,20,Phase5 graph-environment target-inflated Bayes,ATE,direct,0.027628712125828712,0.14726819715037814,True
+2,1,20,Phase5 graph-environment target-inflated Bayes,ATE,spillover,2.152886113885809e-05,0.0027807583010343168,True
+2,1,20,Phase5 graph-environment target-inflated Bayes,ATE,total,0.026258631249090038,0.1444874388493435,True
+2,0,50,Phase5 graph-environment target-inflated Bayes,ITE,direct,0.2619911838639118,0.3850323793681244,True
+2,0,50,Phase5 graph-environment target-inflated Bayes,ITE,spillover,0.003059488756051693,0.033010597078941564,True
+2,0,50,Phase5 graph-environment target-inflated Bayes,ITE,total,0.25251756237979406,0.36635551323579435,True
+2,0,50,Phase5 graph-environment target-inflated Bayes,ATE,direct,0.0815895505538603,0.28128783753819575,True
+2,0,50,Phase5 graph-environment target-inflated Bayes,ATE,spillover,0.00020339611429066518,0.0015489936046475666,True
+2,0,50,Phase5 graph-environment target-inflated Bayes,ATE,total,0.08407263305943684,0.28283683114284286,True
+2,1,50,Phase5 graph-environment target-inflated Bayes,ITE,direct,0.1914496191762887,0.3016035755311157,True
+2,1,50,Phase5 graph-environment target-inflated Bayes,ITE,spillover,0.023970107082182585,0.13182946307423,True
+2,1,50,Phase5 graph-environment target-inflated Bayes,ITE,total,0.30497155443909046,0.4105126112447836,True
+2,1,50,Phase5 graph-environment target-inflated Bayes,ATE,direct,0.06472026520913454,0.07823154473177146,True
+2,1,50,Phase5 graph-environment target-inflated Bayes,ATE,spillover,0.006002955560020864,0.0697168093821024,True
+2,1,50,Phase5 graph-environment target-inflated Bayes,ATE,total,0.07617994099121943,0.00851473534966879,True
+2,0,100,Phase5 graph-environment target-inflated Bayes,ITE,direct,0.14105926667809146,0.2849362129232581,True
+2,0,100,Phase5 graph-environment target-inflated Bayes,ITE,spillover,0.0048911284282179964,0.030865419351548434,True
+2,0,100,Phase5 graph-environment target-inflated Bayes,ITE,total,0.12583165268469165,0.26740091189659515,True
+2,0,100,Phase5 graph-environment target-inflated Bayes,ATE,direct,0.028898828983960394,0.16998846014015373,True
+2,0,100,Phase5 graph-environment target-inflated Bayes,ATE,spillover,0.0013476497396584487,0.010546330074337293,True
+2,0,100,Phase5 graph-environment target-inflated Bayes,ATE,total,0.02654429704373326,0.15944213006581606,True
+2,1,100,Phase5 graph-environment target-inflated Bayes,ITE,direct,0.08355490082464312,0.20994953030816213,True
+2,1,100,Phase5 graph-environment target-inflated Bayes,ITE,spillover,0.016859286543485973,0.09650789731047739,True
+2,1,100,Phase5 graph-environment target-inflated Bayes,ITE,total,0.13953487341515206,0.2966024345133818,True
+2,1,100,Phase5 graph-environment target-inflated Bayes,ATE,direct,0.013613781654836581,0.049342372799030004,True
+2,1,100,Phase5 graph-environment target-inflated Bayes,ATE,spillover,0.0035339098659535055,0.02022789966908685,True
+2,1,100,Phase5 graph-environment target-inflated Bayes,ATE,total,0.003330873609527257,0.02911447312994292,True
+3,0,20,Phase5 graph-environment target-inflated Bayes,ITE,direct,0.06743461668457063,0.24630535032004106,True
+3,0,20,Phase5 graph-environment target-inflated Bayes,ITE,spillover,0.028642800251236052,0.13525410126326767,True
+3,0,20,Phase5 graph-environment target-inflated Bayes,ITE,total,0.09545393767944767,0.24681371827003326,True
+3,0,20,Phase5 graph-environment target-inflated Bayes,ATE,direct,0.062108819314999494,0.2463053503200407,True
+3,0,20,Phase5 graph-environment target-inflated Bayes,ATE,spillover,0.0006470537976904199,0.001370275566847122,True
+3,0,20,Phase5 graph-environment target-inflated Bayes,ATE,total,0.06401027775035517,0.24493507475319387,True
+3,1,20,Phase5 graph-environment target-inflated Bayes,ITE,direct,0.05364475502826926,0.17637655157284265,True
+3,1,20,Phase5 graph-environment target-inflated Bayes,ITE,spillover,0.06043754827870929,0.21977562478633914,True
+3,1,20,Phase5 graph-environment target-inflated Bayes,ITE,total,0.19110295605680627,0.390569605731273,True
+3,1,20,Phase5 graph-environment target-inflated Bayes,ATE,direct,0.031980727096581146,0.17624669014184718,True
+3,1,20,Phase5 graph-environment target-inflated Bayes,ATE,spillover,0.04595487867952197,0.21432291558942518,True
+3,1,20,Phase5 graph-environment target-inflated Bayes,ATE,total,0.15320823042920767,0.3905696057312733,True
+0,0,20,Population auxiliary-fitted kernel-linear Bayes mixture,ITE,direct,0.19607716832396235,0.29398352532261157,True
+0,0,20,Population auxiliary-fitted kernel-linear Bayes mixture,ITE,spillover,0.036995537976533384,0.1531514803731849,True
+0,0,20,Population auxiliary-fitted kernel-linear Bayes mixture,ITE,total,0.2529565918507137,0.3044372858328729,True
+0,0,20,Population auxiliary-fitted kernel-linear Bayes mixture,ATE,direct,0.09983790040600374,0.20428114998156327,True
+0,0,20,Population auxiliary-fitted kernel-linear Bayes mixture,ATE,spillover,0.0018278538889688097,0.04025812073998286,True
+0,0,20,Population auxiliary-fitted kernel-linear Bayes mixture,ATE,total,0.11117506853152584,0.2445392707215468,True
+0,1,20,Population auxiliary-fitted kernel-linear Bayes mixture,ITE,direct,0.11369632338466458,0.25662846802247474,True
+0,1,20,Population auxiliary-fitted kernel-linear Bayes mixture,ITE,spillover,0.04123760091118972,0.1847438697786294,True
+0,1,20,Population auxiliary-fitted kernel-linear Bayes mixture,ITE,total,0.1624811165414674,0.31032808338091833,True
+0,1,20,Population auxiliary-fitted kernel-linear Bayes mixture,ATE,direct,0.00590832878331948,0.0760663630694563,True
+0,1,20,Population auxiliary-fitted kernel-linear Bayes mixture,ATE,spillover,0.032219773688159314,0.17593335614473699,True
+0,1,20,Population auxiliary-fitted kernel-linear Bayes mixture,ATE,total,0.06568047635139274,0.2519997192141938,True
+3,0,50,Population auxiliary-fitted kernel-linear Bayes mixture,ITE,direct,0.04408036843340623,0.14942927984329463,True
+3,0,50,Population auxiliary-fitted kernel-linear Bayes mixture,ITE,spillover,0.07376557508044038,0.20023379048888126,True
+3,0,50,Population auxiliary-fitted kernel-linear Bayes mixture,ITE,total,0.11895446787318882,0.3091102067296789,True
+3,0,50,Population auxiliary-fitted kernel-linear Bayes mixture,ATE,direct,0.02385299509522761,0.1265521382899908,True
+3,0,50,Population auxiliary-fitted kernel-linear Bayes mixture,ATE,spillover,0.03334085698979566,0.1825580684396876,True
+3,0,50,Population auxiliary-fitted kernel-linear Bayes mixture,ATE,total,0.1027517254467099,0.30911020672967876,True
+3,1,50,Population auxiliary-fitted kernel-linear Bayes mixture,ITE,direct,0.05411918201061588,0.08074316205902272,True
+3,1,50,Population auxiliary-fitted kernel-linear Bayes mixture,ITE,spillover,0.047239417923983736,0.18821978292813749,True
+3,1,50,Population auxiliary-fitted kernel-linear Bayes mixture,ITE,total,0.10855325568178754,0.22287377682084084,True
+3,1,50,Population auxiliary-fitted kernel-linear Bayes mixture,ATE,direct,0.027161804062169226,0.03601896981918429,True
+3,1,50,Population auxiliary-fitted kernel-linear Bayes mixture,ATE,spillover,0.03532969355510911,0.18481607270777728,True
+3,1,50,Population auxiliary-fitted kernel-linear Bayes mixture,ATE,total,0.06479044796488796,0.2208350425269625,True
+3,0,100,Population auxiliary-fitted kernel-linear Bayes mixture,ITE,direct,0.03660686517944086,0.14075548129688906,True
+3,0,100,Population auxiliary-fitted kernel-linear Bayes mixture,ITE,spillover,0.12223423838695156,0.25768823607623104,True
+3,0,100,Population auxiliary-fitted kernel-linear Bayes mixture,ITE,total,0.2410926665392452,0.39012758480185683,True
+3,0,100,Population auxiliary-fitted kernel-linear Bayes mixture,ATE,direct,0.021285683817810392,0.13793784856367397,True
+3,0,100,Population auxiliary-fitted kernel-linear Bayes mixture,ATE,spillover,0.06395238475301576,0.24975449773027603,True
+3,0,100,Population auxiliary-fitted kernel-linear Bayes mixture,ATE,total,0.15036682046168134,0.38769234629394994,True
+3,1,100,Population auxiliary-fitted kernel-linear Bayes mixture,ITE,direct,0.026781647936625283,0.08998178574791556,True
+3,1,100,Population auxiliary-fitted kernel-linear Bayes mixture,ITE,spillover,0.0351488117950536,0.15023923414101573,True
+3,1,100,Population auxiliary-fitted kernel-linear Bayes mixture,ITE,total,0.07899361008096635,0.1880410908034709,True
+3,1,100,Population auxiliary-fitted kernel-linear Bayes mixture,ATE,direct,0.0018129308339090659,0.04209084135855379,True
+3,1,100,Population auxiliary-fitted kernel-linear Bayes mixture,ATE,spillover,0.01974703741072393,0.13853592645544788,True
+3,1,100,Population auxiliary-fitted kernel-linear Bayes mixture,ATE,total,0.03291943350328786,0.18062676781400389,True
+4,0,20,Population auxiliary-fitted kernel-linear Bayes mixture,ITE,direct,0.11544170449744794,0.2471097320572041,True
+4,0,20,Population auxiliary-fitted kernel-linear Bayes mixture,ITE,spillover,0.07861709807060398,0.2128338373366758,True
+4,0,20,Population auxiliary-fitted kernel-linear Bayes mixture,ITE,total,0.2572513571146649,0.3241292048897371,True
+4,0,20,Population auxiliary-fitted kernel-linear Bayes mixture,ATE,direct,0.04320343489672237,0.10807464615821388,True
+4,0,20,Population auxiliary-fitted kernel-linear Bayes mixture,ATE,spillover,0.023470270061111655,0.09222861281073114,True
+4,0,20,Population auxiliary-fitted kernel-linear Bayes mixture,ATE,total,0.13004706663373483,0.2003032589689444,True
+4,1,20,Population auxiliary-fitted kernel-linear Bayes mixture,ITE,direct,0.04937684643135452,0.14898105416590066,True
+4,1,20,Population auxiliary-fitted kernel-linear Bayes mixture,ITE,spillover,0.10728485206249343,0.2772141861948608,True
+4,1,20,Population auxiliary-fitted kernel-linear Bayes mixture,ITE,total,0.2599776466589362,0.41861268817650527,True
+4,1,20,Population auxiliary-fitted kernel-linear Bayes mixture,ATE,direct,0.0369792641844268,0.1489810541659008,True
+4,1,20,Population auxiliary-fitted kernel-linear Bayes mixture,ATE,spillover,0.07569241619161424,0.2696316340106046,True
+4,1,20,Population auxiliary-fitted kernel-linear Bayes mixture,ATE,total,0.2063115556363416,0.418612688176505,True
+4,0,50,Population auxiliary-fitted kernel-linear Bayes mixture,ITE,direct,0.11855954464606765,0.16406158774491886,True
+4,0,50,Population auxiliary-fitted kernel-linear Bayes mixture,ITE,spillover,0.1062077743939112,0.1912797434067273,True
+4,0,50,Population auxiliary-fitted kernel-linear Bayes mixture,ITE,total,0.37412126538688883,0.3009229533798974,True
+4,0,50,Population auxiliary-fitted kernel-linear Bayes mixture,ATE,direct,0.06989210797907228,0.03897567850463132,True
+4,0,50,Population auxiliary-fitted kernel-linear Bayes mixture,ATE,spillover,0.04758302443210048,0.012804514389405927,True
+4,0,50,Population auxiliary-fitted kernel-linear Bayes mixture,ATE,total,0.2323536235677749,0.05178019289403657,True
+4,1,50,Population auxiliary-fitted kernel-linear Bayes mixture,ITE,direct,0.08934774148107447,0.259299916031659,True
+4,1,50,Population auxiliary-fitted kernel-linear Bayes mixture,ITE,spillover,0.0773468625528388,0.20992587395086518,True
+4,1,50,Population auxiliary-fitted kernel-linear Bayes mixture,ITE,total,0.1100671750138972,0.2540323914235108,True
+4,1,50,Population auxiliary-fitted kernel-linear Bayes mixture,ATE,direct,0.061865273729357184,0.2442075062040825,True
+4,1,50,Population auxiliary-fitted kernel-linear Bayes mixture,ATE,spillover,0.04054520812511986,0.16443598161252942,True
+4,1,50,Population auxiliary-fitted kernel-linear Bayes mixture,ATE,total,0.011126433085661486,0.07977152459155379,True
+4,0,100,Population auxiliary-fitted kernel-linear Bayes mixture,ITE,direct,0.05293501853426342,0.15384528840008893,True
+4,0,100,Population auxiliary-fitted kernel-linear Bayes mixture,ITE,spillover,0.0845868717091278,0.1888035572903707,True
+4,0,100,Population auxiliary-fitted kernel-linear Bayes mixture,ITE,total,0.1726086634356832,0.2674075746720451,True
+4,0,100,Population auxiliary-fitted kernel-linear Bayes mixture,ATE,direct,0.011093515649180933,0.06161793800959464,True
+4,0,100,Population auxiliary-fitted kernel-linear Bayes mixture,ATE,spillover,0.026423270055674592,0.06485966190675198,True
+4,0,100,Population auxiliary-fitted kernel-linear Bayes mixture,ATE,total,0.05498808444491299,0.003241723897157711,True
+4,1,100,Population auxiliary-fitted kernel-linear Bayes mixture,ITE,direct,0.04341848666324854,0.14940275489114185,True
+4,1,100,Population auxiliary-fitted kernel-linear Bayes mixture,ITE,spillover,0.06006822834642856,0.2018866221215366,True
+4,1,100,Population auxiliary-fitted kernel-linear Bayes mixture,ITE,total,0.13104777801694248,0.29123921400797925,True
+4,1,100,Population auxiliary-fitted kernel-linear Bayes mixture,ATE,direct,0.006911863757660344,0.06158377318108865,True
+4,1,100,Population auxiliary-fitted kernel-linear Bayes mixture,ATE,spillover,0.01994208335583345,0.14037559112521603,True
+4,1,100,Population auxiliary-fitted kernel-linear Bayes mixture,ATE,total,0.007845418291447127,0.07879181794412649,True
+5,0,20,Population auxiliary-fitted kernel-linear Bayes mixture,ITE,direct,0.05515165059664534,0.16309856565174216,True
+5,0,20,Population auxiliary-fitted kernel-linear Bayes mixture,ITE,spillover,0.0240625081933429,0.11383120217057895,True
+5,0,20,Population auxiliary-fitted kernel-linear Bayes mixture,ITE,total,0.10060315864273733,0.23824458469524742,True
+5,0,20,Population auxiliary-fitted kernel-linear Bayes mixture,ATE,direct,0.011373585278377596,0.01166519882479583,True
+5,0,20,Population auxiliary-fitted kernel-linear Bayes mixture,ATE,spillover,0.006294908886046242,0.07859915900905294,True
+5,0,20,Population auxiliary-fitted kernel-linear Bayes mixture,ATE,total,0.021796322894568478,0.09026435783384923,True
+5,1,20,Population auxiliary-fitted kernel-linear Bayes mixture,ITE,direct,0.21147378288318205,0.3755596277848565,True
+5,1,20,Population auxiliary-fitted kernel-linear Bayes mixture,ITE,spillover,0.03663727288947582,0.13026939388652156,True
+5,1,20,Population auxiliary-fitted kernel-linear Bayes mixture,ITE,total,0.2646019596652573,0.42754355226491486,True
+5,1,20,Population auxiliary-fitted kernel-linear Bayes mixture,ATE,direct,0.13531145976573067,0.30922517349768047,True
+5,1,20,Population auxiliary-fitted kernel-linear Bayes mixture,ATE,spillover,0.0045561882858156716,0.05446549142169341,True
+5,1,20,Population auxiliary-fitted kernel-linear Bayes mixture,ATE,total,0.09029670626590129,0.2547596820759869,True
+5,0,50,Population auxiliary-fitted kernel-linear Bayes mixture,ITE,direct,0.15208247813730258,0.3094613805459192,True
+5,0,50,Population auxiliary-fitted kernel-linear Bayes mixture,ITE,spillover,0.043797960853762995,0.15220279357065433,True
+5,0,50,Population auxiliary-fitted kernel-linear Bayes mixture,ITE,total,0.31480897562340987,0.4386216671691767,True
+5,0,50,Population auxiliary-fitted kernel-linear Bayes mixture,ATE,direct,0.07961386315920044,0.2694261314466315,True
+5,0,50,Population auxiliary-fitted kernel-linear Bayes mixture,ATE,spillover,0.02454589704700202,0.1376442133326129,True
+5,0,50,Population auxiliary-fitted kernel-linear Bayes mixture,ATE,total,0.19087253294519332,0.4070703447792446,True
+5,1,50,Population auxiliary-fitted kernel-linear Bayes mixture,ITE,direct,0.14056118867388048,0.1808418083534705,True
+5,1,50,Population auxiliary-fitted kernel-linear Bayes mixture,ITE,spillover,0.04350370766294077,0.12915187463435676,True
+5,1,50,Population auxiliary-fitted kernel-linear Bayes mixture,ITE,total,0.18204944162325234,0.28464994715855974,True
+5,1,50,Population auxiliary-fitted kernel-linear Bayes mixture,ATE,direct,0.07749478370973514,0.031168026945919608,True
+5,1,50,Population auxiliary-fitted kernel-linear Bayes mixture,ATE,spillover,0.012028637296622433,0.028201268624315712,True
+5,1,50,Population auxiliary-fitted kernel-linear Bayes mixture,ATE,total,0.029127198497242178,0.0029667583216039517,True
+5,0,100,Population auxiliary-fitted kernel-linear Bayes mixture,ITE,direct,0.2739661695263473,0.4761198922013712,True
+5,0,100,Population auxiliary-fitted kernel-linear Bayes mixture,ITE,spillover,0.01994516380604729,0.10103744117106388,True
+5,0,100,Population auxiliary-fitted kernel-linear Bayes mixture,ITE,total,0.36114620551068405,0.5462126067122525,True
+5,0,100,Population auxiliary-fitted kernel-linear Bayes mixture,ATE,direct,0.22732724162091508,0.4628448418650094,True
+5,0,100,Population auxiliary-fitted kernel-linear Bayes mixture,ATE,spillover,0.006892237357060377,0.08280006973957768,True
+5,0,100,Population auxiliary-fitted kernel-linear Bayes mixture,ATE,total,0.30948574674296914,0.5456449116045873,True
+5,1,100,Population auxiliary-fitted kernel-linear Bayes mixture,ITE,direct,0.104892444194338,0.21352841290853516,True
+5,1,100,Population auxiliary-fitted kernel-linear Bayes mixture,ITE,spillover,0.03509683477418472,0.13469598543500466,True
+5,1,100,Population auxiliary-fitted kernel-linear Bayes mixture,ITE,total,0.17861151925028879,0.3223271261682126,True
+5,1,100,Population auxiliary-fitted kernel-linear Bayes mixture,ATE,direct,0.04039910123532122,0.10856640261926559,True
+5,1,100,Population auxiliary-fitted kernel-linear Bayes mixture,ATE,spillover,0.004057965273337071,0.01643346559950755,True
+5,1,100,Population auxiliary-fitted kernel-linear Bayes mixture,ATE,total,0.02720404904348025,0.12499986821877312,True
+6,0,20,Population auxiliary-fitted kernel-linear Bayes mixture,ITE,direct,0.03242426541278823,0.11003166665638191,True
+6,0,20,Population auxiliary-fitted kernel-linear Bayes mixture,ITE,spillover,0.0184561838491185,0.12502209961323563,True
+6,0,20,Population auxiliary-fitted kernel-linear Bayes mixture,ITE,total,0.05086429274022285,0.15822257667403414,True
+6,0,20,Population auxiliary-fitted kernel-linear Bayes mixture,ATE,direct,0.011876759506365346,0.03494112430868751,True
+6,0,20,Population auxiliary-fitted kernel-linear Bayes mixture,ATE,spillover,0.01576602636987992,0.12502209961323563,True
+6,0,20,Population auxiliary-fitted kernel-linear Bayes mixture,ATE,total,0.016502727769923446,0.09008097530454856,True
+6,1,20,Population auxiliary-fitted kernel-linear Bayes mixture,ITE,direct,0.15945305496309975,0.30959698753359066,True
+6,1,20,Population auxiliary-fitted kernel-linear Bayes mixture,ITE,spillover,0.024293247073829276,0.13811083333018562,True
+6,1,20,Population auxiliary-fitted kernel-linear Bayes mixture,ITE,total,0.12541760462754642,0.25132402757444916,True
+6,1,20,Population auxiliary-fitted kernel-linear Bayes mixture,ATE,direct,0.03760238420547386,0.158682187461073,True
+6,1,20,Population auxiliary-fitted kernel-linear Bayes mixture,ATE,spillover,0.020563607604719997,0.1372214406465907,True
+6,1,20,Population auxiliary-fitted kernel-linear Bayes mixture,ATE,total,0.023898800812179908,0.021460746814482318,True
+6,0,50,Population auxiliary-fitted kernel-linear Bayes mixture,ITE,direct,0.01791973566343968,0.09610411135900147,True
+6,0,50,Population auxiliary-fitted kernel-linear Bayes mixture,ITE,spillover,0.009621853352301264,0.02881131489379559,True
+6,0,50,Population auxiliary-fitted kernel-linear Bayes mixture,ITE,total,0.03907950587529886,0.11846026617928215,True
+6,0,50,Population auxiliary-fitted kernel-linear Bayes mixture,ATE,direct,0.003432773847645361,0.053424681017076425,True
+6,0,50,Population auxiliary-fitted kernel-linear Bayes mixture,ATE,spillover,0.008433863056502653,0.017326456730500234,True
+6,0,50,Population auxiliary-fitted kernel-linear Bayes mixture,ATE,total,0.018056597781946918,0.07075113774757674,True
+6,1,50,Population auxiliary-fitted kernel-linear Bayes mixture,ITE,direct,0.13898419484164698,0.2961128279055247,True
+6,1,50,Population auxiliary-fitted kernel-linear Bayes mixture,ITE,spillover,0.0225462583624295,0.13938550063201616,True
+6,1,50,Population auxiliary-fitted kernel-linear Bayes mixture,ITE,total,0.09651253688757869,0.23949190373221702,True
+6,1,50,Population auxiliary-fitted kernel-linear Bayes mixture,ATE,direct,0.026399688744516762,0.13446482363776924,True
+6,1,50,Population auxiliary-fitted kernel-linear Bayes mixture,ATE,spillover,0.019287563128065816,0.1386642740230794,True
+6,1,50,Population auxiliary-fitted kernel-linear Bayes mixture,ATE,total,0.00698589571198101,0.004199450385310374,True
+0,0,50,Population auxiliary-fitted kernel-linear Bayes mixture,ITE,direct,0.22545462916364148,0.18776226147845954,True
+0,0,50,Population auxiliary-fitted kernel-linear Bayes mixture,ITE,spillover,0.03736687998011718,0.1501497841460555,True
+0,0,50,Population auxiliary-fitted kernel-linear Bayes mixture,ITE,total,0.30725650171290836,0.2119078939704604,True
+0,0,50,Population auxiliary-fitted kernel-linear Bayes mixture,ATE,direct,0.1739485468287639,0.0974526294678218,True
+0,0,50,Population auxiliary-fitted kernel-linear Bayes mixture,ATE,spillover,0.002392678071959664,0.001007998633357099,True
+0,0,50,Population auxiliary-fitted kernel-linear Bayes mixture,ATE,total,0.2158089753338236,0.09644463083446461,True
+0,1,50,Population auxiliary-fitted kernel-linear Bayes mixture,ITE,direct,0.1623373534411593,0.23719950993749314,True
+0,1,50,Population auxiliary-fitted kernel-linear Bayes mixture,ITE,spillover,0.06087968978962617,0.22189658546526936,True
+0,1,50,Population auxiliary-fitted kernel-linear Bayes mixture,ITE,total,0.2978236262704761,0.3856103880153603,True
+0,1,50,Population auxiliary-fitted kernel-linear Bayes mixture,ATE,direct,0.07570364708316867,0.15028523735602306,True
+0,1,50,Population auxiliary-fitted kernel-linear Bayes mixture,ATE,spillover,0.05038133008960242,0.2170239051770368,True
+0,1,50,Population auxiliary-fitted kernel-linear Bayes mixture,ATE,total,0.2177228370721394,0.3673091425330603,True
+6,0,100,Population auxiliary-fitted kernel-linear Bayes mixture,ITE,direct,0.05317808571774123,0.19076191231692835,True
+6,0,100,Population auxiliary-fitted kernel-linear Bayes mixture,ITE,spillover,0.026280411944823345,0.14005494188253323,True
+6,0,100,Population auxiliary-fitted kernel-linear Bayes mixture,ITE,total,0.1384235404906473,0.33012347336952785,True
+6,0,100,Population auxiliary-fitted kernel-linear Bayes mixture,ATE,direct,0.03612879500393837,0.1900685314869942,True
+6,0,100,Population auxiliary-fitted kernel-linear Bayes mixture,ATE,spillover,0.024863328671703662,0.14005494188253312,True
+6,0,100,Population auxiliary-fitted kernel-linear Bayes mixture,ATE,total,0.11447239070100199,0.3301234733695274,True
+6,1,100,Population auxiliary-fitted kernel-linear Bayes mixture,ITE,direct,0.12015437393432662,0.2608106300166879,True
+6,1,100,Population auxiliary-fitted kernel-linear Bayes mixture,ITE,spillover,0.03311806993606543,0.14100569917633077,True
+6,1,100,Population auxiliary-fitted kernel-linear Bayes mixture,ITE,total,0.12111892417011932,0.26518919619728787,True
+6,1,100,Population auxiliary-fitted kernel-linear Bayes mixture,ATE,direct,0.00814348634154048,0.042185930411323354,True
+6,1,100,Population auxiliary-fitted kernel-linear Bayes mixture,ATE,spillover,0.02922572428901548,0.1400068177590919,True
+6,1,100,Population auxiliary-fitted kernel-linear Bayes mixture,ATE,total,0.03353009130978943,0.1821927481704152,True
+0,0,100,Population auxiliary-fitted kernel-linear Bayes mixture,ITE,direct,0.1457891027986306,0.17146208156993312,True
+0,0,100,Population auxiliary-fitted kernel-linear Bayes mixture,ITE,spillover,0.029137763586990564,0.13236055856243664,True
+0,0,100,Population auxiliary-fitted kernel-linear Bayes mixture,ITE,total,0.16534424705006046,0.19062831298903882,True
+0,0,100,Population auxiliary-fitted kernel-linear Bayes mixture,ATE,direct,0.0961591666953664,0.07137972883201982,True
+0,0,100,Population auxiliary-fitted kernel-linear Bayes mixture,ATE,spillover,0.00011509487494900227,0.008093137388910016,True
+0,0,100,Population auxiliary-fitted kernel-linear Bayes mixture,ATE,total,0.09317926156178924,0.07947286622093067,True
+0,1,100,Population auxiliary-fitted kernel-linear Bayes mixture,ITE,direct,0.07342228274744898,0.18767802489270605,True
+0,1,100,Population auxiliary-fitted kernel-linear Bayes mixture,ITE,spillover,0.029890954223706547,0.13915823413221756,True
+0,1,100,Population auxiliary-fitted kernel-linear Bayes mixture,ITE,total,0.09760203617746747,0.2446078477052792,True
+0,1,100,Population auxiliary-fitted kernel-linear Bayes mixture,ATE,direct,0.013854519547181827,0.11180745639864847,True
+0,1,100,Population auxiliary-fitted kernel-linear Bayes mixture,ATE,spillover,0.015231264761135793,0.12105719769771395,True
+0,1,100,Population auxiliary-fitted kernel-linear Bayes mixture,ATE,total,0.05438934527856871,0.2328646540963626,True
+1,0,20,Population auxiliary-fitted kernel-linear Bayes mixture,ITE,direct,0.3135374282015412,0.503728789378108,True
+1,0,20,Population auxiliary-fitted kernel-linear Bayes mixture,ITE,spillover,0.05421258706868838,0.15154856775511594,True
+1,0,20,Population auxiliary-fitted kernel-linear Bayes mixture,ITE,total,0.35167257553060743,0.5206577188257313,True
+1,0,20,Population auxiliary-fitted kernel-linear Bayes mixture,ATE,direct,0.26364116026245865,0.5037287893781083,True
+1,0,20,Population auxiliary-fitted kernel-linear Bayes mixture,ATE,spillover,0.017398149197101455,0.016928929447623108,True
+1,0,20,Population auxiliary-fitted kernel-linear Bayes mixture,ATE,total,0.32412356513484514,0.5206577188257309,True
+1,1,20,Population auxiliary-fitted kernel-linear Bayes mixture,ITE,direct,0.030363942722077587,0.11948964171973088,True
+1,1,20,Population auxiliary-fitted kernel-linear Bayes mixture,ITE,spillover,0.05803242657218627,0.18932471911669574,True
+1,1,20,Population auxiliary-fitted kernel-linear Bayes mixture,ITE,total,0.04269657899107493,0.1770290977094201,True
+1,1,20,Population auxiliary-fitted kernel-linear Bayes mixture,ATE,direct,0.009919524055096492,0.0979197484254985,True
+1,1,20,Population auxiliary-fitted kernel-linear Bayes mixture,ATE,spillover,0.008340682809492829,0.04050623449987119,True
+1,1,20,Population auxiliary-fitted kernel-linear Bayes mixture,ATE,total,0.02321344396109704,0.138425982925369,True
+1,0,50,Population auxiliary-fitted kernel-linear Bayes mixture,ITE,direct,0.12709255191414748,0.26481421565909785,True
+1,0,50,Population auxiliary-fitted kernel-linear Bayes mixture,ITE,spillover,0.05057023472086996,0.14938619158148098,True
+1,0,50,Population auxiliary-fitted kernel-linear Bayes mixture,ITE,total,0.07505722566538196,0.20893803824726906,True
+1,0,50,Population auxiliary-fitted kernel-linear Bayes mixture,ATE,direct,0.0763468965211778,0.2511135397488732,True
+1,0,50,Population auxiliary-fitted kernel-linear Bayes mixture,ATE,spillover,0.007885900294018033,0.04425692216552215,True
+1,0,50,Population auxiliary-fitted kernel-linear Bayes mixture,ATE,total,0.04425570465536885,0.2068566175833509,True
+1,1,50,Population auxiliary-fitted kernel-linear Bayes mixture,ITE,direct,0.15329132321371486,0.3676309849128087,True
+1,1,50,Population auxiliary-fitted kernel-linear Bayes mixture,ITE,spillover,0.07411885774118296,0.23460887415303802,True
+1,1,50,Population auxiliary-fitted kernel-linear Bayes mixture,ITE,total,0.2975310879261499,0.5072421626735044,True
+1,1,50,Population auxiliary-fitted kernel-linear Bayes mixture,ATE,direct,0.14298772497069998,0.3676309849128089,True
+1,1,50,Population auxiliary-fitted kernel-linear Bayes mixture,ATE,spillover,0.01953170047270464,0.13961117776069568,True
+1,1,50,Population auxiliary-fitted kernel-linear Bayes mixture,ATE,total,0.26404470295435656,0.507242162673504,True
+1,0,100,Population auxiliary-fitted kernel-linear Bayes mixture,ITE,direct,0.18725031038326861,0.3988893006131551,True
+1,0,100,Population auxiliary-fitted kernel-linear Bayes mixture,ITE,spillover,0.060690995214809036,0.1817431868407638,True
+1,0,100,Population auxiliary-fitted kernel-linear Bayes mixture,ITE,total,0.24194658056508067,0.46521353277181404,True
+1,0,100,Population auxiliary-fitted kernel-linear Bayes mixture,ATE,direct,0.16509576934918357,0.3988893006131552,True
+1,0,100,Population auxiliary-fitted kernel-linear Bayes mixture,ATE,spillover,0.017016430939816612,0.06632423215865896,True
+1,0,100,Population auxiliary-fitted kernel-linear Bayes mixture,ATE,total,0.21764704235907215,0.46521353277181393,True
+1,1,100,Population auxiliary-fitted kernel-linear Bayes mixture,ITE,direct,0.2539009118842599,0.47466349390497586,True
+1,1,100,Population auxiliary-fitted kernel-linear Bayes mixture,ITE,spillover,0.12135589882365086,0.2881382270716687,True
+1,1,100,Population auxiliary-fitted kernel-linear Bayes mixture,ITE,total,0.5702518862222227,0.7120674101502869,True
+1,1,100,Population auxiliary-fitted kernel-linear Bayes mixture,ATE,direct,0.22534833740073096,0.47466349390497575,True
+1,1,100,Population auxiliary-fitted kernel-linear Bayes mixture,ATE,spillover,0.06620384702602514,0.2374039162453111,True
+1,1,100,Population auxiliary-fitted kernel-linear Bayes mixture,ATE,total,0.5156264011081333,0.7120674101502866,True
+2,0,20,Population auxiliary-fitted kernel-linear Bayes mixture,ITE,direct,0.22068307305626506,0.33913260982883353,True
+2,0,20,Population auxiliary-fitted kernel-linear Bayes mixture,ITE,spillover,0.013845751492740027,0.0987938258615988,True
+2,0,20,Population auxiliary-fitted kernel-linear Bayes mixture,ITE,total,0.14570393355878897,0.2672796820813935,True
+2,0,20,Population auxiliary-fitted kernel-linear Bayes mixture,ATE,direct,0.11222871924760074,0.31067130262310055,True
+2,0,20,Population auxiliary-fitted kernel-linear Bayes mixture,ATE,spillover,0.010046905720450191,0.09450360515718216,True
+2,0,20,Population auxiliary-fitted kernel-linear Bayes mixture,ATE,total,0.055181723540485485,0.21616769746591813,True
+2,1,20,Population auxiliary-fitted kernel-linear Bayes mixture,ITE,direct,0.22292333417916446,0.3797921867645627,True
+2,1,20,Population auxiliary-fitted kernel-linear Bayes mixture,ITE,spillover,0.02359115498897083,0.12883172475850102,True
+2,1,20,Population auxiliary-fitted kernel-linear Bayes mixture,ITE,total,0.3756405418928061,0.49688544302488025,True
+2,1,20,Population auxiliary-fitted kernel-linear Bayes mixture,ATE,direct,0.025621941313998566,0.15413323273811855,True
+2,1,20,Population auxiliary-fitted kernel-linear Bayes mixture,ATE,spillover,0.0005494687977715695,0.018236908276333397,True
+2,1,20,Population auxiliary-fitted kernel-linear Bayes mixture,ATE,total,0.030521287219002054,0.1723701410144517,True
+2,0,50,Population auxiliary-fitted kernel-linear Bayes mixture,ITE,direct,0.27299656620411683,0.394543577917138,True
+2,0,50,Population auxiliary-fitted kernel-linear Bayes mixture,ITE,spillover,0.007057170854432963,0.06640154315881286,True
+2,0,50,Population auxiliary-fitted kernel-linear Bayes mixture,ITE,total,0.22554443750915545,0.34825689600585846,True
+2,0,50,Population auxiliary-fitted kernel-linear Bayes mixture,ATE,direct,0.09895359082209598,0.31289051411155433,True
+2,0,50,Population auxiliary-fitted kernel-linear Bayes mixture,ATE,spillover,0.0036850773780645316,0.060394514798007407,True
+2,0,50,Population auxiliary-fitted kernel-linear Bayes mixture,ATE,total,0.06524280146126886,0.252495999313547,True
+2,1,50,Population auxiliary-fitted kernel-linear Bayes mixture,ITE,direct,0.2379601352217857,0.35278456888947674,True
+2,1,50,Population auxiliary-fitted kernel-linear Bayes mixture,ITE,spillover,0.02465105527365598,0.13483945724857022,True
+2,1,50,Population auxiliary-fitted kernel-linear Bayes mixture,ITE,total,0.3813966182875823,0.4696787592060385,True
+2,1,50,Population auxiliary-fitted kernel-linear Bayes mixture,ATE,direct,0.06014483090407038,0.13332017957187092,True
+2,1,50,Population auxiliary-fitted kernel-linear Bayes mixture,ATE,spillover,0.002500903038856791,0.037953044328349075,True
+2,1,50,Population auxiliary-fitted kernel-linear Bayes mixture,ATE,total,0.06593229006752027,0.09536713524352153,True
+2,0,100,Population auxiliary-fitted kernel-linear Bayes mixture,ITE,direct,0.13750156624819102,0.2796363887488065,True
+2,0,100,Population auxiliary-fitted kernel-linear Bayes mixture,ITE,spillover,0.013034099880460694,0.08795118223654341,True
+2,0,100,Population auxiliary-fitted kernel-linear Bayes mixture,ITE,total,0.09734983402157965,0.23669611912832045,True
+2,0,100,Population auxiliary-fitted kernel-linear Bayes mixture,ATE,direct,0.034670740916067574,0.1850464784976836,True
+2,0,100,Population auxiliary-fitted kernel-linear Bayes mixture,ATE,spillover,0.009084134046866782,0.08683871249488305,True
+2,0,100,Population auxiliary-fitted kernel-linear Bayes mixture,ATE,total,0.009990055272419786,0.09820776600280046,True
+2,1,100,Population auxiliary-fitted kernel-linear Bayes mixture,ITE,direct,0.11698518056582977,0.2606757408650115,True
+2,1,100,Population auxiliary-fitted kernel-linear Bayes mixture,ITE,spillover,0.02538655773722436,0.12118124739164206,True
+2,1,100,Population auxiliary-fitted kernel-linear Bayes mixture,ITE,total,0.20277415821326408,0.3658265291086728,True
+2,1,100,Population auxiliary-fitted kernel-linear Bayes mixture,ATE,direct,0.01743654933140195,0.09948279066087323,True
+2,1,100,Population auxiliary-fitted kernel-linear Bayes mixture,ATE,spillover,0.005877877371400234,0.025811651063677138,True
+2,1,100,Population auxiliary-fitted kernel-linear Bayes mixture,ATE,total,0.005641764081829342,0.07367113959719584,True
+3,0,20,Population auxiliary-fitted kernel-linear Bayes mixture,ITE,direct,0.06049389594861194,0.21509244317293288,True
+3,0,20,Population auxiliary-fitted kernel-linear Bayes mixture,ITE,spillover,0.0540085437685418,0.17555186723163999,True
+3,0,20,Population auxiliary-fitted kernel-linear Bayes mixture,ITE,total,0.13075786940950715,0.3006134436168355,True
+3,0,20,Population auxiliary-fitted kernel-linear Bayes mixture,ATE,direct,0.05189613064991676,0.21509244317293252,True
+3,0,20,Population auxiliary-fitted kernel-linear Bayes mixture,ATE,spillover,0.007382867841571505,0.08520837079670432,True
+3,0,20,Population auxiliary-fitted kernel-linear Bayes mixture,ATE,total,0.09759481883072137,0.30030081396963704,True
+3,1,20,Population auxiliary-fitted kernel-linear Bayes mixture,ITE,direct,0.04885468997530022,0.15683527543423484,True
+3,1,20,Population auxiliary-fitted kernel-linear Bayes mixture,ITE,spillover,0.05614541951110344,0.20857222675614465,True
+3,1,20,Population auxiliary-fitted kernel-linear Bayes mixture,ITE,total,0.17707111983992793,0.36393114685401273,True
+3,1,20,Population auxiliary-fitted kernel-linear Bayes mixture,ATE,direct,0.025874062412898517,0.15683027107758363,True
+3,1,20,Population auxiliary-fitted kernel-linear Bayes mixture,ATE,spillover,0.04400000949249399,0.20710087577642833,True
+3,1,20,Population auxiliary-fitted kernel-linear Bayes mixture,ATE,total,0.13721501489356916,0.3639311468540143,True
+0,0,20,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ITE,direct,0.23584800935903993,0.2933560883092228,True
+0,0,20,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ITE,spillover,0.0333859824615176,0.14898789938166174,True
+0,0,20,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ITE,total,0.23863333561567313,0.2528959425285522,True
+0,0,20,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ATE,direct,0.13691588040244088,0.21752730162241912,True
+0,0,20,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ATE,spillover,0.0039086283918647186,0.06251800708956531,True
+0,0,20,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ATE,total,0.11383925833766441,0.15500929453285406,True
+0,1,20,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ITE,direct,0.10511912461590185,0.24662034995835802,True
+0,1,20,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ITE,spillover,0.025468558578148823,0.1411178198325184,True
+0,1,20,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ITE,total,0.14063295105228457,0.2941861137737545,True
+0,1,20,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ATE,direct,0.008945107354552683,0.08326383625081757,True
+0,1,20,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ATE,spillover,0.018457167391112944,0.12794569214952184,True
+0,1,20,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ATE,total,0.04461014786151214,0.21120952840033924,True
+3,0,50,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ITE,direct,0.04701227004752196,0.13426759881188782,True
+3,0,50,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ITE,spillover,0.05602366619347216,0.16502991473627796,True
+3,0,50,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ITE,total,0.09824470983182577,0.21848688028991822,True
+3,0,50,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ATE,direct,0.018893567854417075,0.07413127977900785,True
+3,0,50,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ATE,spillover,0.024333575088957973,0.14435560051090982,True
+3,0,50,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ATE,total,0.07831571216854827,0.21848688028991808,True
+3,1,50,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ITE,direct,0.04998748397266008,0.08362899404693248,True
+3,1,50,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ITE,spillover,0.038489740503858096,0.1553555480053232,True
+3,1,50,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ITE,total,0.07589857481396121,0.16122399815531543,True
+3,1,50,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ATE,direct,0.018619047637963237,0.004849928513169899,True
+3,1,50,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ATE,spillover,0.02733990576177462,0.14879594094983206,True
+3,1,50,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ATE,total,0.02773597024216415,0.1536458694630043,True
+3,0,100,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ITE,direct,0.0389488064781101,0.13993560323393092,True
+3,0,100,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ITE,spillover,0.08703234533616047,0.21335298512941386,True
+3,0,100,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ITE,total,0.18858012511333777,0.3292489687503823,True
+3,0,100,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ATE,direct,0.016259222384702062,0.1119167925557854,True
+3,0,100,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ATE,spillover,0.038771107210891956,0.19688102132735313,True
+3,0,100,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ATE,total,0.09873288108508374,0.30879781388313887,True
+3,1,100,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ITE,direct,0.028707386445399434,0.0925988633071571,True
+3,1,100,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ITE,spillover,0.023836461970238185,0.12357414356863192,True
+3,1,100,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ITE,total,0.05929057446292663,0.14553693201355575,True
+3,1,100,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ATE,direct,0.00047683970812739695,0.017026286444547067,True
+3,1,100,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ATE,spillover,0.012299959966235521,0.10915968423384359,True
+3,1,100,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ATE,total,0.015958019878191204,0.1261859706783922,True
+4,0,20,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ITE,direct,0.12091632666244571,0.24865845590226182,True
+4,0,20,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ITE,spillover,0.059959434427790365,0.18998377550471623,True
+4,0,20,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ITE,total,0.2090178642740881,0.31302289836147906,True
+4,0,20,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ATE,direct,0.03338500479088269,0.056681667118521045,True
+4,0,20,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ATE,spillover,0.005688193525730153,0.018593178654611672,True
+4,0,20,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ATE,total,0.06657346681730511,0.07527484577313176,True
+4,1,20,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ITE,direct,0.07818674799952909,0.17611692728602152,True
+4,1,20,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ITE,spillover,0.07833722187394232,0.23482102042071815,True
+4,1,20,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ITE,total,0.2633413355598796,0.3961322161629451,True
+4,1,20,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ATE,direct,0.020488279719136887,0.04115605091011176,True
+4,1,20,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ATE,spillover,0.0198540102907886,0.14018109585023647,True
+4,1,20,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ATE,total,0.055790039947844955,0.18133714676034818,True
+4,0,50,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ITE,direct,0.10071473637329863,0.17209508812927055,True
+4,0,50,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ITE,spillover,0.0835964396994746,0.18553177991209327,True
+4,0,50,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ITE,total,0.2692392168266714,0.2713833888670306,True
+4,0,50,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ATE,direct,0.05041277584044143,0.014779207297088176,True
+4,0,50,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ATE,spillover,0.02877234557014223,0.008992510769714385,True
+4,0,50,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ATE,total,0.1553495484271787,0.023771718066802117,True
+4,1,50,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ITE,direct,0.21186183117581764,0.3667629750714092,True
+4,1,50,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ITE,spillover,0.07809637445804953,0.2378520914829795,True
+4,1,50,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ITE,total,0.3379207099241537,0.4373306512687371,True
+4,1,50,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ATE,direct,0.11394127607569043,0.3365830924497494,True
+4,1,50,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ATE,spillover,0.016654799689893286,0.12375479678246087,True
+4,1,50,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ATE,total,0.045417855176954,0.21282829566729022,True
+4,0,100,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ITE,direct,0.050899499213975366,0.14982678453401857,True
+4,0,100,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ITE,spillover,0.06893436185827526,0.1797972576290456,True
+4,0,100,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ITE,total,0.13350169325009137,0.24112531774367496,True
+4,0,100,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ATE,direct,0.0055994234343129026,0.01648650603512697,True
+4,0,100,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ATE,spillover,0.014872481079500366,0.043959940207107945,True
+4,0,100,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ATE,total,0.035628364736771,0.02747343417198217,True
+4,1,100,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ITE,direct,0.11490712407128363,0.24936907970542482,True
+4,1,100,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ITE,spillover,0.07277081939282824,0.22756171320121588,True
+4,1,100,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ITE,total,0.28413125046696036,0.4231669154565121,True
+4,1,100,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ATE,direct,0.018511450880795956,0.1312660724011635,True
+4,1,100,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ATE,spillover,0.013084391460458748,0.10571016971073427,True
+4,1,100,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ATE,total,0.00697130975365775,0.0255559026904304,True
+5,0,20,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ITE,direct,0.07111893370727429,0.18748321224182696,True
+5,0,20,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ITE,spillover,0.021689257145542196,0.10843685128227921,True
+5,0,20,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ITE,total,0.1208114096607407,0.2643210533717607,True
+5,0,20,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ATE,direct,0.021376723995233906,0.08316498738152162,True
+5,0,20,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ATE,spillover,0.002606310857025767,0.05088473886599551,True
+5,0,20,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ATE,total,0.03145349711942011,0.13404972624751754,True
+5,1,20,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ITE,direct,0.32556445719149346,0.49012576370491573,True
+5,1,20,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ITE,spillover,0.03619564355182585,0.13305588676692762,True
+5,1,20,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ITE,total,0.39256049001693727,0.5417889994921181,True
+5,1,20,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ATE,direct,0.24856656562558183,0.4472508066431109,True
+5,1,20,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ATE,spillover,0.001897672946555242,0.027240405101267934,True
+5,1,20,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ATE,total,0.21111944473108316,0.42001040154184277,True
+5,0,50,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ITE,direct,0.1685224915130811,0.3235064003708628,True
+5,0,50,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ITE,spillover,0.03765244765521322,0.11504150827256433,True
+5,0,50,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ITE,total,0.29153343567280515,0.3947512774364256,True
+5,0,50,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ATE,direct,0.08470420821223186,0.2768525946507174,True
+5,0,50,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ATE,spillover,0.013309130198140973,0.028669710163576348,True
+5,0,50,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ATE,total,0.1339485445277884,0.3055223048142938,True
+5,1,50,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ITE,direct,0.13729053555042556,0.22718793877353627,True
+5,1,50,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ITE,spillover,0.06405302937741507,0.14589292302198362,True
+5,1,50,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ITE,total,0.20737690087872326,0.3257245613584841,True
+5,1,50,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ATE,direct,0.07223614557443575,0.11001132225204041,True
+5,1,50,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ATE,spillover,0.015398083896217175,0.05306278924036116,True
+5,1,50,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ATE,total,0.02094550120595293,0.056948533011679126,True
+5,0,100,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ITE,direct,0.3174852583585808,0.512093405495028,True
+5,0,100,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ITE,spillover,0.020444144733477575,0.08175733144708744,True
+5,0,100,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ITE,total,0.3729237767655769,0.5408791545297938,True
+5,0,100,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ATE,direct,0.2589344961158402,0.497203086740599,True
+5,0,100,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ATE,spillover,0.0034833678318628544,0.04042382045376293,True
+5,0,100,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ATE,total,0.2933031549715059,0.5376269071943619,True
+5,1,100,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ITE,direct,0.11173060198384151,0.25483505810610546,True
+5,1,100,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ITE,spillover,0.061479857345975795,0.15520804873246635,True
+5,1,100,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ITE,total,0.24493370373293177,0.3745039726537269,True
+5,1,100,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ATE,direct,0.045472284540052796,0.1736771790708082,True
+5,1,100,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ATE,spillover,0.007896368008522725,0.04656922981096012,True
+5,1,100,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ATE,total,0.0508169187867925,0.22024640888176839,True
+6,0,20,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ITE,direct,0.06073004514450858,0.15994924340867783,True
+6,0,20,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ITE,spillover,0.018048151355276074,0.1182917779063102,True
+6,0,20,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ITE,total,0.11060609490328314,0.24549111758811556,True
+6,0,20,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ATE,direct,0.01909723925062016,0.07699784538024673,True
+6,0,20,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ATE,spillover,0.015013147685161118,0.11829177790631022,True
+6,0,20,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ATE,total,0.0449961588356047,0.19528962328655697,True
+6,1,20,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ITE,direct,0.14290608151806508,0.29334405171590305,True
+6,1,20,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ITE,spillover,0.013241939453084528,0.08765460607014788,True
+6,1,20,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ITE,total,0.11313571451562066,0.23727709457257304,True
+6,1,20,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ATE,direct,0.03354222811325487,0.16079976295741064,True
+6,1,20,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ATE,spillover,0.008947221680183082,0.0816374644056591,True
+6,1,20,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ATE,total,0.024611724950826842,0.07916229855175153,True
+6,0,50,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ITE,direct,0.02673076407621527,0.11754486632919525,True
+6,0,50,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ITE,spillover,0.014430106960213167,0.03545935708063141,True
+6,0,50,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ITE,total,0.05859018201977964,0.13247913866709957,True
+6,0,50,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ATE,direct,0.0033668874294916283,0.02600288505964271,True
+6,0,50,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ATE,spillover,0.013361750800276425,0.03073347008444726,True
+6,0,50,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ATE,total,0.026690845842837575,0.004730585024804279,True
+6,1,50,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ITE,direct,0.13329074811668482,0.287889578154808,True
+6,1,50,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ITE,spillover,0.014638081065174264,0.10646323283894031,True
+6,1,50,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ITE,total,0.08473391871497009,0.2270941142218012,True
+6,1,50,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ATE,direct,0.03049876476264981,0.14856506494598604,True
+6,1,50,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ATE,spillover,0.010993614055350681,0.10284185812690944,True
+6,1,50,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ATE,total,0.007185010623888429,0.045723206819076795,True
+0,0,50,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ITE,direct,0.2446382992634979,0.18504507787892266,True
+0,0,50,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ITE,spillover,0.030747142106494395,0.13864149491593464,True
+0,0,50,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ITE,total,0.27454041456608935,0.19850790730840762,True
+0,0,50,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ATE,direct,0.19292910000731125,0.11074797491018534,True
+0,0,50,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ATE,spillover,0.0002105927125271014,0.014203794858240887,True
+0,0,50,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ATE,total,0.1925218179484317,0.09654418005194512,True
+0,1,50,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ITE,direct,0.17804615505069077,0.23912775022965463,True
+0,1,50,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ITE,spillover,0.04965606681500322,0.19020989023612883,True
+0,1,50,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ITE,total,0.3116413037294621,0.3417125585264943,True
+0,1,50,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ATE,direct,0.08773015138907159,0.11693614188212675,True
+0,1,50,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ATE,spillover,0.04002200487737649,0.18207552524604897,True
+0,1,50,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ATE,total,0.2154478973011177,0.29901166712817673,True
+6,0,100,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ITE,direct,0.037037699787026056,0.14032748325102426,True
+6,0,100,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ITE,spillover,0.04902496323642943,0.18127991955073341,True
+6,0,100,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ITE,total,0.15142953374236146,0.3086968071577551,True
+6,0,100,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ATE,direct,0.019347532160822304,0.12740281364853195,True
+6,0,100,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ATE,spillover,0.04784908081608269,0.18127991955073353,True
+6,0,100,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ATE,total,0.12705513329187007,0.30868273319926526,True
+6,1,100,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ITE,direct,0.10011015555189173,0.238473600542752,True
+6,1,100,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ITE,spillover,0.03275060359617742,0.1231182274180643,True
+6,1,100,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ITE,total,0.09186945011488021,0.22482103541195486,True
+6,1,100,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ATE,direct,0.004814196157114683,0.024066067596321142,True
+6,1,100,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ATE,spillover,0.02818454236020521,0.11910574811294611,True
+6,1,100,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ATE,total,0.023332415437388423,0.14317181570926724,True
+0,0,100,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ITE,direct,0.15180390495721116,0.15400355267511873,True
+0,0,100,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ITE,spillover,0.03480917459788422,0.12707887769374623,True
+0,0,100,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ITE,total,0.12402645400419679,0.1765972929080986,True
+0,0,100,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ATE,direct,0.10724963617663524,0.06456012547695081,True
+0,0,100,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ATE,spillover,0.005600104563486961,0.014213077108878841,True
+0,0,100,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ATE,total,0.06383640539610344,0.05034704836807233,True
+0,1,100,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ITE,direct,0.06864821640231834,0.19350557831239343,True
+0,1,100,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ITE,spillover,0.018728378687988063,0.10555277210887626,True
+0,1,100,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ITE,total,0.07621264853444559,0.21308944829143145,True
+0,1,100,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ATE,direct,0.012144295467474262,0.1070007934695173,True
+0,1,100,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ATE,spillover,0.0067783878277383885,0.08157022448408197,True
+0,1,100,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ATE,total,0.035790036397124206,0.18857101795359987,True
+1,0,20,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ITE,direct,0.37072095163893143,0.5607429569712536,True
+1,0,20,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ITE,spillover,0.06732487469984638,0.1957945127403894,True
+1,0,20,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ITE,total,0.5254003776527173,0.6732872671554989,True
+1,0,20,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ATE,direct,0.3194801532843802,0.5607429569712536,True
+1,0,20,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ATE,spillover,0.028694695775821857,0.11254431018424552,True
+1,0,20,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ATE,total,0.49238098823282445,0.6732872671554988,True
+1,1,20,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ITE,direct,0.03487657783327535,0.1370104565945928,True
+1,1,20,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ITE,spillover,0.06435467827294103,0.18517941286864606,True
+1,1,20,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ITE,total,0.056072351917761554,0.16712782733366505,True
+1,1,20,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ATE,direct,0.017273702560819327,0.12847103603290377,True
+1,1,20,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ATE,spillover,0.011757323066582202,0.01912716620448482,True
+1,1,20,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ATE,total,0.030035523831742655,0.10934386982841915,True
+1,0,50,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ITE,direct,0.16162853649128098,0.3088503304562594,True
+1,0,50,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ITE,spillover,0.05064706793556863,0.17152301140896667,True
+1,0,50,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ITE,total,0.15260365439753096,0.35435099308609985,True
+1,0,50,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ATE,direct,0.10509591146276726,0.3039558151086492,True
+1,0,50,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ATE,spillover,0.009292450091006451,0.0503951779774507,True
+1,0,50,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ATE,total,0.12649787077259778,0.35435099308609963,True
+1,1,50,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ITE,direct,0.15751566045830606,0.3688676082119511,True
+1,1,50,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ITE,spillover,0.06687292718982993,0.22327890582060508,True
+1,1,50,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ITE,total,0.27684026891901026,0.4657180325558565,True
+1,1,50,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ATE,direct,0.1487285125325252,0.368867608211951,True
+1,1,50,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ATE,spillover,0.009140915186637212,0.09523262498848148,True
+1,1,50,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ATE,total,0.23003126834389306,0.4641002332004327,True
+1,0,100,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ITE,direct,0.21159061817571798,0.4151473237265679,True
+1,0,100,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ITE,spillover,0.07556223106491627,0.22278395898483502,True
+1,0,100,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ITE,total,0.34487853911162797,0.5616771480473006,True
+1,0,100,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ATE,direct,0.18584250140519518,0.4151473237265681,True
+1,0,100,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ATE,spillover,0.028605483894100718,0.14652982432073297,True
+1,0,100,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ATE,total,0.3164862931525375,0.5616771480473008,True
+1,1,100,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ITE,direct,0.2812049908933836,0.5024553676983053,True
+1,1,100,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ITE,spillover,0.10383251426172187,0.27339348596627666,True
+1,1,100,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ITE,total,0.5773783600456288,0.6983690823997545,True
+1,1,100,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ATE,direct,0.2525726013130192,0.502455367698305,True
+1,1,100,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ATE,spillover,0.037847402875532246,0.19412499447162707,True
+1,1,100,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ATE,total,0.4852291180237756,0.6965803621699322,True
+2,0,20,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ITE,direct,0.2689014798528417,0.38013395963100366,True
+2,0,20,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ITE,spillover,0.0053505349062969556,0.05769398141987528,True
+2,0,20,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ITE,total,0.21633028388423867,0.3397337106029459,True
+2,0,20,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ATE,direct,0.1390171881827723,0.3425630377397221,True
+2,0,20,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ATE,spillover,0.0021584221476622658,0.04160079392972438,True
+2,0,20,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ATE,total,0.1065846902784987,0.30096224380999725,True
+2,1,20,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ITE,direct,0.19644331039528204,0.35079701501307775,True
+2,1,20,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ITE,spillover,0.02295234045976129,0.13218994123130146,True
+2,1,20,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ITE,total,0.3158771073675104,0.45960122640548945,True
+2,1,20,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ATE,direct,0.02591569257051569,0.15355275984342603,True
+2,1,20,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ATE,spillover,0.0022018233198332583,0.04676152739132959,True
+2,1,20,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ATE,total,0.014133547615760524,0.10679123245209604,True
+2,0,50,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ITE,direct,0.2818978918644526,0.4101068131623308,True
+2,0,50,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ITE,spillover,0.00385941323005729,0.04297849654897483,True
+2,0,50,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ITE,total,0.2493393897549662,0.3794742975089551,True
+2,0,50,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ATE,direct,0.09507653604103064,0.3082577119001409,True
+2,0,50,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ATE,spillover,0.0008872899690993013,0.029719843476308627,True
+2,0,50,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ATE,total,0.07767047783112023,0.2785378684238322,True
+2,1,50,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ITE,direct,0.21961384151846897,0.32497135404621247,True
+2,1,50,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ITE,spillover,0.03425008658202077,0.15816614661548634,True
+2,1,50,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ITE,total,0.34329644784196117,0.44532545810041135,True
+2,1,50,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ATE,direct,0.06698024388482426,0.11729324613267228,True
+2,1,50,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ATE,spillover,0.014576285800093122,0.11590177569709083,True
+2,1,50,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ATE,total,0.06996712554909489,0.001391470435580966,True
+2,0,100,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ITE,direct,0.16505115882923505,0.3112408123680978,True
+2,0,100,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ITE,spillover,0.011670776990618885,0.054966570121349874,True
+2,0,100,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ITE,total,0.12790437764893314,0.2710087070534909,True
+2,0,100,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ATE,direct,0.051610163057669814,0.22682742828600877,True
+2,0,100,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ATE,spillover,0.008222159269999006,0.052890927952906466,True
+2,0,100,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ATE,total,0.033977841041195625,0.17393650033310212,True
+2,1,100,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ITE,direct,0.10551132309034354,0.24868981954226627,True
+2,1,100,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ITE,spillover,0.028591666952696757,0.11813768824691635,True
+2,1,100,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ITE,total,0.1692469053747694,0.3514858569454357,True
+2,1,100,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ATE,direct,0.015892334468561677,0.06652744298773242,True
+2,1,100,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ATE,spillover,0.013562897446545702,0.06558501518603924,True
+2,1,100,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ATE,total,0.00011849636466568906,0.0009424278016932353,True
+3,0,20,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ITE,direct,0.059094509639567395,0.18833859446837953,True
+3,0,20,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ITE,spillover,0.043792386350013555,0.17156702718263003,True
+3,0,20,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ITE,total,0.07374096705710144,0.1644804973234977,True
+3,0,20,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ATE,direct,0.046893011708935325,0.18779085959442798,True
+3,0,20,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ATE,spillover,0.006005609523821901,0.055442574646178314,True
+3,0,20,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ATE,total,0.04375256140374203,0.1323482849482499,True
+3,1,20,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ITE,direct,0.06509719721300683,0.18947785361707348,True
+3,1,20,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ITE,spillover,0.03627537314654332,0.1585727992597878,True
+3,1,20,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ITE,total,0.16969824279358242,0.33740538195599,True
+3,1,20,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ATE,direct,0.035902279423300945,0.1894778536170727,True
+3,1,20,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ATE,spillover,0.022800716497110764,0.14546599593247245,True
+3,1,20,Sparse-calibrated Phase5 kernel-linear Bayes mixture,ATE,total,0.1137755189992362,0.33494384954954637,True
+0,0,20,HINet (masked outcomes),ITE,direct,0.19321275780399944,0.3377269223197375,True
+0,0,20,HINet (masked outcomes),ITE,spillover,0.217285368205687,0.23497031741748373,True
+0,0,20,HINet (masked outcomes),ITE,total,0.44478346824398907,0.36330631493425075,True
+0,0,20,HINet (masked outcomes),ATE,direct,0.09148665461712077,0.3009530628436057,True
+0,0,20,HINet (masked outcomes),ATE,spillover,0.12563746257975414,0.02448519309014635,True
+0,0,20,HINet (masked outcomes),ATE,total,0.22376606237085733,0.2764678697534601,True
+0,0,20,Stabilized TNet (masked outcomes),ITE,direct,1.9358239151949772,1.03380250450401,True
+0,0,20,Stabilized TNet (masked outcomes),ITE,spillover,0.46769827097600414,0.33552362214006903,True
+0,0,20,Stabilized TNet (masked outcomes),ITE,total,2.8687630172138587,1.2424915968361832,True
+0,0,20,Stabilized TNet (masked outcomes),ATE,direct,0.4909516604986184,0.6999609061304678,True
+0,0,20,Stabilized TNet (masked outcomes),ATE,spillover,0.38356701268677923,0.3115898449382093,True
+0,0,20,Stabilized TNet (masked outcomes),ATE,total,1.3446794511655764,1.0115507510686774,True
+0,1,20,HINet (masked outcomes),ITE,direct,0.45335730105516214,0.6336816119467162,True
+0,1,20,HINet (masked outcomes),ITE,spillover,0.2483920396643275,0.4031855199305295,True
+0,1,20,HINet (masked outcomes),ITE,total,1.129254327586317,1.0337788599901327,True
+0,1,20,HINet (masked outcomes),ATE,direct,0.4163716993857104,0.6330848060876872,True
+0,1,20,HINet (masked outcomes),ATE,spillover,0.21725790620583127,0.39933929307252986,True
+0,1,20,HINet (masked outcomes),ATE,total,1.079259668967484,1.0324240991602176,True
+0,1,20,Stabilized TNet (masked outcomes),ITE,direct,1.742901955475547,0.6992479117985401,True
+0,1,20,Stabilized TNet (masked outcomes),ITE,spillover,2.5960787823767957,1.2914445086133615,True
+0,1,20,Stabilized TNet (masked outcomes),ITE,total,2.585422278000694,1.0984447964007245,True
+0,1,20,Stabilized TNet (masked outcomes),ATE,direct,0.253196718797512,0.336944201260975,True
+0,1,20,Stabilized TNet (masked outcomes),ATE,spillover,2.506757015282828,1.291444508613362,True
+0,1,20,Stabilized TNet (masked outcomes),ATE,total,1.2050646240591778,0.9545003073523876,True
+3,0,50,HINet (masked outcomes),ITE,direct,0.0976847536986182,0.25121671367428783,True
+3,0,50,HINet (masked outcomes),ITE,spillover,0.0791812848167338,0.18108619608824966,True
+3,0,50,HINet (masked outcomes),ITE,total,0.18695687406028239,0.3799971761101098,True
+3,0,50,HINet (masked outcomes),ATE,direct,0.08949264593652512,0.251216713674287,True
+3,0,50,HINet (masked outcomes),ATE,spillover,0.03563875466685399,0.12864636716002348,True
+3,0,50,HINet (masked outcomes),ATE,total,0.1448847694004201,0.37986308083431103,True
+3,0,50,Stabilized TNet (masked outcomes),ITE,direct,0.20379088587674768,0.31042254345323345,True
+3,0,50,Stabilized TNet (masked outcomes),ITE,spillover,0.3644110617973358,0.5386631614634101,True
+3,0,50,Stabilized TNet (masked outcomes),ITE,total,0.23236606079438463,0.24749676816238633,True
+3,0,50,Stabilized TNet (masked outcomes),ATE,direct,0.1705754061669786,0.31041340625638525,True
+3,0,50,Stabilized TNet (masked outcomes),ATE,spillover,0.29614485100539545,0.5386631614634101,True
+3,0,50,Stabilized TNet (masked outcomes),ATE,total,0.17446235374449487,0.22824975520702512,True
+3,1,50,HINet (masked outcomes),ITE,direct,0.10446804861971003,0.2172934129510158,True
+3,1,50,HINet (masked outcomes),ITE,spillover,0.23731388995083433,0.3321469849328724,True
+3,1,50,HINet (masked outcomes),ITE,total,0.47221519800405576,0.4651364490967946,True
+3,1,50,HINet (masked outcomes),ATE,direct,0.01976182803482578,0.13560285807475203,True
+3,1,50,HINet (masked outcomes),ATE,spillover,0.10688035593136809,0.28042953929408243,True
+3,1,50,HINet (masked outcomes),ATE,total,0.19023954023908796,0.416032397368836,True
+3,1,50,Stabilized TNet (masked outcomes),ITE,direct,0.5275472743487315,0.4223296316474942,True
+3,1,50,Stabilized TNet (masked outcomes),ITE,spillover,1.7035385029697638,0.866999490743396,True
+3,1,50,Stabilized TNet (masked outcomes),ITE,total,1.812776634222289,0.8554561630205615,True
+3,1,50,Stabilized TNet (masked outcomes),ATE,direct,0.04256206602018277,0.05196149566723929,True
+3,1,50,Stabilized TNet (masked outcomes),ATE,spillover,1.2282623563490669,0.866999490743396,True
+3,1,50,Stabilized TNet (masked outcomes),ATE,total,0.9050623253960562,0.8150379950761584,True
+3,0,100,HINet (masked outcomes),ITE,direct,0.08938621132270683,0.2777003805299196,True
+3,0,100,HINet (masked outcomes),ITE,spillover,0.07794432409412826,0.20005665648131235,True
+3,0,100,HINet (masked outcomes),ITE,total,0.2613220678262302,0.4399993994823371,True
+3,0,100,HINet (masked outcomes),ATE,direct,0.07818471686194396,0.277700380529919,True
+3,0,100,HINet (masked outcomes),ATE,spillover,0.03283983435901044,0.16229901895241755,True
+3,0,100,HINet (masked outcomes),ATE,total,0.20643268845186835,0.4399993994823367,True
+3,0,100,Stabilized TNet (masked outcomes),ITE,direct,0.6090562844519724,0.4643184712383905,True
+3,0,100,Stabilized TNet (masked outcomes),ITE,spillover,0.2569977401519912,0.4482005855398023,True
+3,0,100,Stabilized TNet (masked outcomes),ITE,total,0.9359427108180324,0.7071825712431972,True
+3,0,100,Stabilized TNet (masked outcomes),ATE,direct,0.017250765915720463,0.10732440449761627,True
+3,0,100,Stabilized TNet (masked outcomes),ATE,spillover,0.20090189855143148,0.44820058553980235,True
+3,0,100,Stabilized TNet (masked outcomes),ATE,total,0.3150032011478411,0.5555249900374184,True
+3,1,100,HINet (masked outcomes),ITE,direct,0.11320725890932888,0.21081935073072636,True
+3,1,100,HINet (masked outcomes),ITE,spillover,0.15140182460618784,0.27344279034447444,True
+3,1,100,HINet (masked outcomes),ITE,total,0.30108915881411435,0.34748936456078394,True
+3,1,100,HINet (masked outcomes),ATE,direct,0.01805863584870921,0.07689621174261496,True
+3,1,100,HINet (masked outcomes),ATE,spillover,0.04396828763115887,0.20530820355785342,True
+3,1,100,HINet (masked outcomes),ATE,total,0.03984707509227493,0.12841199181523977,True
+3,1,100,Stabilized TNet (masked outcomes),ITE,direct,0.2725973042476451,0.3410007666833687,True
+3,1,100,Stabilized TNet (masked outcomes),ITE,spillover,0.12626853723921078,0.2150902071970279,True
+3,1,100,Stabilized TNet (masked outcomes),ITE,total,0.3204774294020122,0.341665794304217,True
+3,1,100,Stabilized TNet (masked outcomes),ATE,direct,0.03154492085749265,0.17540081340218372,True
+3,1,100,Stabilized TNet (masked outcomes),ATE,spillover,0.09126308348673014,0.20768124089382212,True
+3,1,100,Stabilized TNet (masked outcomes),ATE,total,0.03770279860694015,0.032280427491639396,True
+4,0,20,HINet (masked outcomes),ITE,direct,0.35224702847760175,0.4444098505457217,True
+4,0,20,HINet (masked outcomes),ITE,spillover,0.1764639597785368,0.28431802264651684,True
+4,0,20,HINet (masked outcomes),ITE,total,0.8179190449468139,0.6301831623996411,True
+4,0,20,HINet (masked outcomes),ATE,direct,0.10362115733954003,0.17634386766571516,True
+4,0,20,HINet (masked outcomes),ATE,spillover,0.1192916320494675,0.2620850967390532,True
+4,0,20,HINet (masked outcomes),ATE,total,0.4365069544307599,0.4384289644047679,True
+4,0,20,Stabilized TNet (masked outcomes),ITE,direct,0.4332539399122288,0.443170898923439,True
+4,0,20,Stabilized TNet (masked outcomes),ITE,spillover,12.84748387303415,2.1989498497251105,True
+4,0,20,Stabilized TNet (masked outcomes),ITE,total,13.479565562291945,2.1252395261727015,True
+4,0,20,Stabilized TNet (masked outcomes),ATE,direct,0.011464498655548761,0.07708212542174747,True
+4,0,20,Stabilized TNet (masked outcomes),ATE,spillover,10.366785665566898,2.19894984972511,True
+4,0,20,Stabilized TNet (masked outcomes),ATE,total,10.38881667573155,2.1218677243033635,True
+4,1,20,HINet (masked outcomes),ITE,direct,0.12262114828362997,0.27239400480683995,True
+4,1,20,HINet (masked outcomes),ITE,spillover,0.14641312587049438,0.22878227872378112,True
+4,1,20,HINet (masked outcomes),ITE,total,0.32058442733880155,0.35530619069380703,True
+4,1,20,HINet (masked outcomes),ATE,direct,0.061086818022163494,0.24263699058568022,True
+4,1,20,HINet (masked outcomes),ATE,spillover,0.024915921178356008,0.07112439224132727,True
+4,1,20,HINet (masked outcomes),ATE,total,0.13377894294212656,0.3137613828270064,True
+4,1,20,Stabilized TNet (masked outcomes),ITE,direct,1.9329297616174574,0.8692831509607005,True
+4,1,20,Stabilized TNet (masked outcomes),ITE,spillover,2.4504854049454132,1.1555084358504433,True
+4,1,20,Stabilized TNet (masked outcomes),ITE,total,2.779442759664146,0.8465699887898686,True
+4,1,20,Stabilized TNet (masked outcomes),ATE,direct,0.3912030681148747,0.6247036162849348,True
+4,1,20,Stabilized TNet (masked outcomes),ATE,spillover,1.6282069190667228,1.155508435850443,True
+4,1,20,Stabilized TNet (masked outcomes),ATE,total,0.6090503894730208,0.5308048195655078,True
+4,0,50,HINet (masked outcomes),ITE,direct,0.4651031601592747,0.45382895329365797,True
+4,0,50,HINet (masked outcomes),ITE,spillover,0.5183808011854169,0.26963310575095606,True
+4,0,50,HINet (masked outcomes),ITE,total,1.7216541902813611,0.6501056165310728,True
+4,0,50,HINet (masked outcomes),ATE,direct,0.22876187983638227,0.24925098575901733,True
+4,0,50,HINet (masked outcomes),ATE,spillover,0.39582046429703566,0.18836599455406228,True
+4,0,50,HINet (masked outcomes),ATE,total,1.2085661756204606,0.4376169803130794,True
+4,0,50,Stabilized TNet (masked outcomes),ITE,direct,0.5583035945048106,0.5755835155585715,True
+4,0,50,Stabilized TNet (masked outcomes),ITE,spillover,0.4201432641819848,0.4112183421448033,True
+4,0,50,Stabilized TNet (masked outcomes),ITE,total,0.9696701273483916,0.46677687384050304,True
+4,0,50,Stabilized TNet (masked outcomes),ATE,direct,0.35782120284928265,0.49309969374019846,True
+4,0,50,Stabilized TNet (masked outcomes),ATE,spillover,0.31583248787615814,0.34182165214647514,True
+4,0,50,Stabilized TNet (masked outcomes),ATE,total,0.6386686313366805,0.1512780415937227,True
+4,1,50,HINet (masked outcomes),ITE,direct,0.09250802983757155,0.16998822582878081,True
+4,1,50,HINet (masked outcomes),ITE,spillover,0.14412954087064977,0.28106598843807207,True
+4,1,50,HINet (masked outcomes),ITE,total,0.22438751787723996,0.3001829939040275,True
+4,1,50,HINet (masked outcomes),ATE,direct,0.0015930331654387402,0.0225024668139987,True
+4,1,50,HINet (masked outcomes),ATE,spillover,0.0017776123599944735,0.03299101739646709,True
+4,1,50,HINet (masked outcomes),ATE,total,0.006586230493082804,0.05549348421046574,True
+4,1,50,Stabilized TNet (masked outcomes),ITE,direct,2.3007334639879344,0.8914634834742108,True
+4,1,50,Stabilized TNet (masked outcomes),ITE,spillover,0.2535207430565986,0.2519267166379393,True
+4,1,50,Stabilized TNet (masked outcomes),ITE,total,2.6139020191626696,0.9975519924387924,True
+4,1,50,Stabilized TNet (masked outcomes),ATE,direct,0.37639051312471705,0.47888147401062753,True
+4,1,50,Stabilized TNet (masked outcomes),ATE,spillover,0.08686975221985885,0.05577049971169634,True
+4,1,50,Stabilized TNet (masked outcomes),ATE,total,0.2947029951818029,0.5346519737223241,True
+4,0,100,HINet (masked outcomes),ITE,direct,0.28557226826930715,0.3801502067926739,True
+4,0,100,HINet (masked outcomes),ITE,spillover,0.11207922152994883,0.23572106119505518,True
+4,0,100,HINet (masked outcomes),ITE,total,0.5016578136026437,0.5039630638737411,True
+4,0,100,HINet (masked outcomes),ATE,direct,0.007956246895218063,0.0472371777384184,True
+4,0,100,HINet (masked outcomes),ATE,spillover,0.005671808420073593,0.06752266215042588,True
+4,0,100,HINet (masked outcomes),ATE,total,0.025054566382559096,0.11475983988884453,True
+4,0,100,Stabilized TNet (masked outcomes),ITE,direct,0.4870766986863137,0.5155631853040848,True
+4,0,100,Stabilized TNet (masked outcomes),ITE,spillover,0.2651852435922329,0.38064504012782713,True
+4,0,100,Stabilized TNet (masked outcomes),ITE,total,0.5632516009885967,0.5098764806270861,True
+4,0,100,Stabilized TNet (masked outcomes),ATE,direct,0.0941487483292188,0.3043391073996188,True
+4,0,100,Stabilized TNet (masked outcomes),ATE,spillover,0.12366409670757501,0.26192147073977423,True
+4,0,100,Stabilized TNet (masked outcomes),ATE,total,0.04005135124896884,0.04241763665984388,True
+4,1,100,HINet (masked outcomes),ITE,direct,0.11479209113424485,0.2456475375819771,True
+4,1,100,HINet (masked outcomes),ITE,spillover,0.1377898764696592,0.270368467056892,True
+4,1,100,HINet (masked outcomes),ITE,total,0.2573659035067075,0.39475603399995096,True
+4,1,100,HINet (masked outcomes),ATE,direct,0.052889531561901466,0.2092199328696588,True
+4,1,100,HINet (masked outcomes),ATE,spillover,0.013345469158572966,0.11175926546918569,True
+4,1,100,HINet (masked outcomes),ATE,total,0.10741465599548156,0.3209791983388455,True
+4,1,100,Stabilized TNet (masked outcomes),ITE,direct,1.4465776024695243,0.6480305506909428,True
+4,1,100,Stabilized TNet (masked outcomes),ITE,spillover,0.14533148946914173,0.22749232752992804,True
+4,1,100,Stabilized TNet (masked outcomes),ITE,total,1.8258566683536903,0.7664277716404985,True
+4,1,100,Stabilized TNet (masked outcomes),ATE,direct,0.06224963849691634,0.037818878141726575,True
+4,1,100,Stabilized TNet (masked outcomes),ATE,spillover,0.09235720535236132,0.17870803373518646,True
+4,1,100,Stabilized TNet (masked outcomes),ATE,total,0.289363277878296,0.21652691187691175,True
+5,0,20,HINet (masked outcomes),ITE,direct,0.07860354431909361,0.18183625191004832,True
+5,0,20,HINet (masked outcomes),ITE,spillover,0.05397301664223062,0.18099034934056749,True
+5,0,20,HINet (masked outcomes),ITE,total,0.0998880746024615,0.204451437957161,True
+5,0,20,HINet (masked outcomes),ATE,direct,0.02789374654689238,0.1463742716166323,True
+5,0,20,HINet (masked outcomes),ATE,spillover,0.03596123846034907,0.18004492524623972,True
+5,0,20,HINet (masked outcomes),ATE,total,0.02072427688847689,0.03367065362960747,True
+5,0,20,Stabilized TNet (masked outcomes),ITE,direct,5.13321807491885,1.4988072799908412,True
+5,0,20,Stabilized TNet (masked outcomes),ITE,spillover,4.17825034449381,2.009021204946319,True
+5,0,20,Stabilized TNet (masked outcomes),ITE,total,3.508062277568846,1.2337751014066953,True
+5,0,20,Stabilized TNet (masked outcomes),ATE,direct,2.000054318188722,1.4136830643263314,True
+5,0,20,Stabilized TNet (masked outcomes),ATE,spillover,4.064020336930731,2.009021204946319,True
+5,0,20,Stabilized TNet (masked outcomes),ATE,total,0.3969966321266578,0.5953381406199884,True
+5,1,20,HINet (masked outcomes),ITE,direct,0.15238539400186904,0.32408156167942836,True
+5,1,20,HINet (masked outcomes),ITE,spillover,0.034730207757171054,0.14444671168754225,True
+5,1,20,HINet (masked outcomes),ITE,total,0.2531302969231747,0.4322692640027813,True
+5,1,20,HINet (masked outcomes),ATE,direct,0.08665288275825256,0.25014634484930764,True
+5,1,20,HINet (masked outcomes),ATE,spillover,0.0004654235041385192,0.020125517717295427,True
+5,1,20,HINet (masked outcomes),ATE,total,0.09477523331728553,0.2702718625666032,True
+5,1,20,Stabilized TNet (masked outcomes),ITE,direct,1.7111124554874422,0.9457816557775744,True
+5,1,20,Stabilized TNet (masked outcomes),ITE,spillover,0.3314269199986741,0.22205205718012067,True
+5,1,20,Stabilized TNet (masked outcomes),ITE,total,2.1068403206839754,0.8833184778135788,True
+5,1,20,Stabilized TNet (masked outcomes),ATE,direct,1.0101426313113053,0.9149033696404579,True
+5,1,20,Stabilized TNet (masked outcomes),ATE,spillover,0.2453652146279317,0.09574208150072303,True
+5,1,20,Stabilized TNet (masked outcomes),ATE,total,1.484717548254864,0.819161288139735,True
+5,0,50,HINet (masked outcomes),ITE,direct,0.20619184445025276,0.3584271980902395,True
+5,0,50,HINet (masked outcomes),ITE,spillover,0.20058351512936912,0.4270875191012453,True
+5,0,50,HINet (masked outcomes),ITE,total,0.7101385194171513,0.773551183541013,True
+5,0,50,HINet (masked outcomes),ATE,direct,0.1585712395545202,0.34646366443976784,True
+5,0,50,HINet (masked outcomes),ATE,spillover,0.18265221512652735,0.42708751910124537,True
+5,0,50,HINet (masked outcomes),ATE,total,0.6309755511448141,0.7735511835410132,True
+5,0,50,Stabilized TNet (masked outcomes),ITE,direct,2.9525809028402246,1.0376390866248253,True
+5,0,50,Stabilized TNet (masked outcomes),ITE,spillover,0.6192554305542471,0.7479007630976361,True
+5,0,50,Stabilized TNet (masked outcomes),ITE,total,3.699226164422861,1.2769710054407304,True
+5,0,50,Stabilized TNet (masked outcomes),ATE,direct,0.006954496523138369,0.0384887130808691,True
+5,0,50,Stabilized TNet (masked outcomes),ATE,spillover,0.589655656691909,0.747900763097636,True
+5,0,50,Stabilized TNet (masked outcomes),ATE,total,0.6799370925076977,0.7863894761785052,True
+5,1,50,HINet (masked outcomes),ITE,direct,0.11831879385943747,0.2726046169504861,True
+5,1,50,HINet (masked outcomes),ITE,spillover,0.21615009786309983,0.2019615605088024,True
+5,1,50,HINet (masked outcomes),ITE,total,0.3921507359338092,0.4401086290294318,True
+5,1,50,HINet (masked outcomes),ATE,direct,0.0369659364849332,0.17446008622072606,True
+5,1,50,HINet (masked outcomes),ATE,spillover,0.13506030130829327,0.08501745729113439,True
+5,1,50,HINet (masked outcomes),ATE,total,0.14390833548004814,0.25947754351186036,True
+5,1,50,Stabilized TNet (masked outcomes),ITE,direct,1.7445237970196354,0.7883662945026564,True
+5,1,50,Stabilized TNet (masked outcomes),ITE,spillover,0.10753234312848482,0.14742792034190785,True
+5,1,50,Stabilized TNet (masked outcomes),ITE,total,1.6739343473262756,0.7947716837986519,True
+5,1,50,Stabilized TNet (masked outcomes),ATE,direct,0.1708281545184559,0.08270336321312977,True
+5,1,50,Stabilized TNet (masked outcomes),ATE,spillover,0.07149476607884428,0.11522208933215372,True
+5,1,50,Stabilized TNet (masked outcomes),ATE,total,0.027845112436002333,0.032518726119023775,True
+5,0,100,HINet (masked outcomes),ITE,direct,0.22372322531973177,0.36450638382433953,True
+5,0,100,HINet (masked outcomes),ITE,spillover,0.10292396002930097,0.2226980791870303,True
+5,0,100,HINet (masked outcomes),ITE,total,0.4096863925639183,0.5737325404806536,True
+5,0,100,HINet (masked outcomes),ATE,direct,0.17619464061917223,0.3523905581833564,True
+5,0,100,HINet (masked outcomes),ATE,spillover,0.08220521253741382,0.22134198229729704,True
+5,0,100,HINet (masked outcomes),ATE,total,0.33126895590406363,0.5737325404806538,True
+5,0,100,Stabilized TNet (masked outcomes),ITE,direct,0.440653096616758,0.39224741465350854,True
+5,0,100,Stabilized TNet (masked outcomes),ITE,spillover,0.2926383879822675,0.45721745970521027,True
+5,0,100,Stabilized TNet (masked outcomes),ITE,total,0.7658278074155734,0.6461409346904452,True
+5,0,100,Stabilized TNet (masked outcomes),ATE,direct,0.048804288822444086,0.12824835595395456,True
+5,0,100,Stabilized TNet (masked outcomes),ATE,spillover,0.2691443938564045,0.45721745970521,True
+5,0,100,Stabilized TNet (masked outcomes),ATE,total,0.34702993964036155,0.585465815659165,True
+5,1,100,HINet (masked outcomes),ITE,direct,0.23923690450230528,0.378740175371253,True
+5,1,100,HINet (masked outcomes),ITE,spillover,0.3468719448219111,0.36193980315329605,True
+5,1,100,HINet (masked outcomes),ITE,total,0.4189137347969957,0.41793768917280644,True
+5,1,100,HINet (masked outcomes),ATE,direct,0.09896834137038178,0.29601776483268805,True
+5,1,100,HINet (masked outcomes),ATE,spillover,0.17476465692371673,0.30317074892402773,True
+5,1,100,HINet (masked outcomes),ATE,total,0.03293626733078209,0.007152984091339659,True
+5,1,100,Stabilized TNet (masked outcomes),ITE,direct,1.0723831517533469,0.6297486070824279,True
+5,1,100,Stabilized TNet (masked outcomes),ITE,spillover,0.07425708241295612,0.17831322656528698,True
+5,1,100,Stabilized TNet (masked outcomes),ITE,total,1.1993767856343105,0.7027391885322765,True
+5,1,100,Stabilized TNet (masked outcomes),ATE,direct,0.018043675097736307,0.06713523323786603,True
+5,1,100,Stabilized TNet (masked outcomes),ATE,spillover,0.038090481879706144,0.10610345809808719,True
+5,1,100,Stabilized TNet (masked outcomes),ATE,total,0.03226407546803698,0.17323869133595315,True
+6,0,20,HINet (masked outcomes),ITE,direct,0.17265094699213457,0.358960855050709,True
+6,0,20,HINet (masked outcomes),ITE,spillover,0.01094455005105907,0.08449180672813333,True
+6,0,20,HINet (masked outcomes),ITE,total,0.16185911334073746,0.32158414375778144,True
+6,0,20,HINet (masked outcomes),ATE,direct,0.12814970309313106,0.3557879180201017,True
+6,0,20,HINet (masked outcomes),ATE,spillover,0.004956281058917089,0.06816839187931532,True
+6,0,20,HINet (masked outcomes),ATE,total,0.08320755852789696,0.28761952614078634,True
+6,0,20,Stabilized TNet (masked outcomes),ITE,direct,1.0303371861653847,0.5330862763859018,True
+6,0,20,Stabilized TNet (masked outcomes),ITE,spillover,0.14814164491073442,0.26597468823370746,True
+6,0,20,Stabilized TNet (masked outcomes),ITE,total,1.0631120737351774,0.5882000024032007,True
+6,0,20,Stabilized TNet (masked outcomes),ATE,direct,0.1265364873236841,0.01709938861132171,True
+6,0,20,Stabilized TNet (masked outcomes),ATE,spillover,0.14033280697575629,0.26597468823370746,True
+6,0,20,Stabilized TNet (masked outcomes),ATE,total,0.08850478853740701,0.2830740768450287,True
+6,1,20,HINet (masked outcomes),ITE,direct,0.14519192217064242,0.24270918923697507,True
+6,1,20,HINet (masked outcomes),ITE,spillover,0.08855642944932424,0.2405232288444418,True
+6,1,20,HINet (masked outcomes),ITE,total,0.3337661639284019,0.36786333316032055,True
+6,1,20,HINet (masked outcomes),ATE,direct,0.061115287401746515,0.10689233280395243,True
+6,1,20,HINet (masked outcomes),ATE,spillover,0.083926778988707,0.24052322884444183,True
+6,1,20,HINet (masked outcomes),ATE,total,0.2684529824110837,0.34741556164839443,True
+6,1,20,Stabilized TNet (masked outcomes),ITE,direct,0.7174989835702607,0.5039604981947362,True
+6,1,20,Stabilized TNet (masked outcomes),ITE,spillover,0.04488231239135585,0.18109422541630318,True
+6,1,20,Stabilized TNet (masked outcomes),ITE,total,0.827007939478446,0.5537906941441452,True
+6,1,20,Stabilized TNet (masked outcomes),ATE,direct,0.1498448807388115,0.10760309665481399,True
+6,1,20,Stabilized TNet (masked outcomes),ATE,spillover,0.03648573333590733,0.18028914224814796,True
+6,1,20,Stabilized TNet (masked outcomes),ATE,total,0.27205610796292784,0.2878922389029623,True
+6,0,50,HINet (masked outcomes),ITE,direct,0.13225083688525435,0.270547450615504,True
+6,0,50,HINet (masked outcomes),ITE,spillover,0.0625360796545181,0.22250148351821258,True
+6,0,50,HINet (masked outcomes),ITE,total,0.30318703930357044,0.4708321379289319,True
+6,0,50,HINet (masked outcomes),ATE,direct,0.07336833929788893,0.23585521865462983,True
+6,0,50,HINet (masked outcomes),ATE,spillover,0.05429548962323842,0.2218981976940215,True
+6,0,50,HINet (masked outcomes),ATE,total,0.2133925781564061,0.4577534163486516,True
+6,0,50,Stabilized TNet (masked outcomes),ITE,direct,0.4372600847752126,0.3677703976404773,True
+6,0,50,Stabilized TNet (masked outcomes),ITE,spillover,0.02284910569474936,0.12240778140152919,True
+6,0,50,Stabilized TNet (masked outcomes),ITE,total,0.46335285198646103,0.39675155757740527,True
+6,0,50,Stabilized TNet (masked outcomes),ATE,direct,0.019742596165591052,0.10674014017376043,True
+6,0,50,Stabilized TNet (masked outcomes),ATE,spillover,0.01383539567294191,0.11559905845622566,True
+6,0,50,Stabilized TNet (masked outcomes),ATE,total,0.004928520645811477,0.008858918282464545,True
+6,1,50,HINet (masked outcomes),ITE,direct,0.11463802782330827,0.25436278804100154,True
+6,1,50,HINet (masked outcomes),ITE,spillover,0.042609212008760465,0.06085656221032981,True
+6,1,50,HINet (masked outcomes),ITE,total,0.09003790673850418,0.22847652401405782,True
+6,1,50,HINet (masked outcomes),ATE,direct,0.013887730969509796,0.06065933806783906,True
+6,1,50,HINet (masked outcomes),ATE,spillover,0.03547394055097657,0.002855797649012351,True
+6,1,50,HINet (masked outcomes),ATE,total,0.011653385000935778,0.06351513571685119,True
+6,1,50,Stabilized TNet (masked outcomes),ITE,direct,1.5863644555598762,0.8249294469022408,True
+6,1,50,Stabilized TNet (masked outcomes),ITE,spillover,0.08273262008687901,0.2549367781365502,True
+6,1,50,Stabilized TNet (masked outcomes),ITE,total,1.7668201626220776,0.874072503886651,True
+6,1,50,Stabilized TNet (masked outcomes),ATE,direct,0.02467397461637162,0.11584996493816586,True
+6,1,50,Stabilized TNet (masked outcomes),ATE,spillover,0.07802164675780893,0.25493677813655025,True
+6,1,50,Stabilized TNet (masked outcomes),ATE,total,0.18598105502973847,0.37078674307471615,True
+0,0,50,HINet (masked outcomes),ITE,direct,0.36207442743812396,0.3573933131482886,True
+0,0,50,HINet (masked outcomes),ITE,spillover,0.1765005048531556,0.28356429791945936,True
+0,0,50,HINet (masked outcomes),ITE,total,0.6059400643028193,0.5284395802162506,True
+0,0,50,HINet (masked outcomes),ATE,direct,0.21947541756909714,0.32147400338970944,True
+0,0,50,HINet (masked outcomes),ATE,spillover,0.036937618715459766,0.13110086952807776,True
+0,0,50,HINet (masked outcomes),ATE,total,0.24492127951193884,0.4525748729177878,True
+0,0,50,Stabilized TNet (masked outcomes),ITE,direct,1.0058745434310794,0.5876976973173907,True
+0,0,50,Stabilized TNet (masked outcomes),ITE,spillover,0.21887925252140839,0.3837557697310977,True
+0,0,50,Stabilized TNet (masked outcomes),ITE,total,1.6146178817995849,0.8604693019029096,True
+0,0,50,Stabilized TNet (masked outcomes),ATE,direct,0.2647243229343249,0.4356799944254258,True
+0,0,50,Stabilized TNet (masked outcomes),ATE,spillover,0.13066273327893066,0.35597009051157674,True
+0,0,50,Stabilized TNet (masked outcomes),ATE,total,0.739959101913721,0.7916500849370025,True
+0,1,50,HINet (masked outcomes),ITE,direct,0.39035566916627423,0.43124699645873604,True
+0,1,50,HINet (masked outcomes),ITE,spillover,0.19271410565098937,0.24531321891139626,True
+0,1,50,HINet (masked outcomes),ITE,total,0.5384633275177769,0.6473607180880728,True
+0,1,50,HINet (masked outcomes),ATE,direct,0.30662935260733964,0.42669397456057195,True
+0,1,50,HINet (masked outcomes),ATE,spillover,0.12633004877389245,0.21229640960014245,True
+0,1,50,HINet (masked outcomes),ATE,total,0.412915179310031,0.638990384160715,True
+0,1,50,Stabilized TNet (masked outcomes),ITE,direct,1.7884411612730076,0.7606741239460121,True
+0,1,50,Stabilized TNet (masked outcomes),ITE,spillover,0.7772004987720443,0.6668644637097583,True
+0,1,50,Stabilized TNet (masked outcomes),ITE,total,2.1542898777182744,0.7570705172972267,True
+0,1,50,Stabilized TNet (masked outcomes),ATE,direct,0.16799148981815903,0.409096041381142,True
+0,1,50,Stabilized TNet (masked outcomes),ATE,spillover,0.7351263976712994,0.6668644637097589,True
+0,1,50,Stabilized TNet (masked outcomes),ATE,total,0.3845886250384385,0.25776842232861735,True
+6,0,100,HINet (masked outcomes),ITE,direct,0.10550864951701765,0.24547501082576553,True
+6,0,100,HINet (masked outcomes),ITE,spillover,0.14739851099733892,0.3326475050707418,True
+6,0,100,HINet (masked outcomes),ITE,total,0.35705470026216657,0.48930385202575055,True
+6,0,100,HINet (masked outcomes),ATE,direct,0.02138599885759343,0.14432290127491126,True
+6,0,100,HINet (masked outcomes),ATE,spillover,0.1347955759046683,0.3326475050707418,True
+6,0,100,HINet (masked outcomes),ATE,total,0.24486560921603753,0.47697040634565335,True
+6,0,100,Stabilized TNet (masked outcomes),ITE,direct,1.279951884258773,0.572615762192788,True
+6,0,100,Stabilized TNet (masked outcomes),ITE,spillover,0.02473872783220413,0.10162447493803413,True
+6,0,100,Stabilized TNet (masked outcomes),ITE,total,1.4057962678443832,0.6236048738611535,True
+6,0,100,Stabilized TNet (masked outcomes),ATE,direct,0.14524570596340003,0.3803129958116719,True
+6,0,100,Stabilized TNet (masked outcomes),ATE,spillover,0.01689432271957479,0.0896847105066941,True
+6,0,100,Stabilized TNet (masked outcomes),ATE,total,0.23499509072026473,0.4699977063183665,True
+6,1,100,HINet (masked outcomes),ITE,direct,0.11908100103730593,0.2570930546062207,True
+6,1,100,HINet (masked outcomes),ITE,spillover,0.16697843702893705,0.12120821868088871,True
+6,1,100,HINet (masked outcomes),ITE,total,0.26865719282623873,0.21673987176872359,True
+6,1,100,HINet (masked outcomes),ATE,direct,0.026092163391913312,0.15504341795406973,True
+6,1,100,HINet (masked outcomes),ATE,spillover,0.1494259513121459,0.10518316188720611,True
+6,1,100,HINet (masked outcomes),ATE,total,0.17661601046928416,0.0498602560668637,True
+6,1,100,Stabilized TNet (masked outcomes),ITE,direct,1.9455546316968582,0.8038856214193325,True
+6,1,100,Stabilized TNet (masked outcomes),ITE,spillover,0.08156061101245106,0.19130695790217075,True
+6,1,100,Stabilized TNet (masked outcomes),ITE,total,2.0333049262038725,0.8349935975518659,True
+6,1,100,Stabilized TNet (masked outcomes),ATE,direct,0.01879566227933376,0.1250307105283408,True
+6,1,100,Stabilized TNet (masked outcomes),ATE,spillover,0.07705784397090362,0.19126106039525564,True
+6,1,100,Stabilized TNet (masked outcomes),ATE,total,0.12105060480613263,0.3162917709235965,True
+0,0,100,HINet (masked outcomes),ITE,direct,0.17823042080723922,0.26812090142472916,True
+0,0,100,HINet (masked outcomes),ITE,spillover,0.3903364812295632,0.43364745281964856,True
+0,0,100,HINet (masked outcomes),ITE,total,0.8079211100433416,0.566801502594508,True
+0,0,100,HINet (masked outcomes),ATE,direct,0.02716594706849495,0.026184756699794795,True
+0,0,100,HINet (masked outcomes),ATE,spillover,0.22672141481110533,0.3964514754083127,True
+0,0,100,HINet (masked outcomes),ATE,total,0.36047806510188546,0.4226362321081072,True
+0,0,100,Stabilized TNet (masked outcomes),ITE,direct,1.068953617018095,0.592222549537634,True
+0,0,100,Stabilized TNet (masked outcomes),ITE,spillover,0.12183591110880063,0.2357960776580873,True
+0,0,100,Stabilized TNet (masked outcomes),ITE,total,1.230139870306431,0.5997873379084429,True
+0,0,100,Stabilized TNet (masked outcomes),ATE,direct,0.08340777034490929,0.23034302731273576,True
+0,0,100,Stabilized TNet (masked outcomes),ATE,spillover,0.06599600929888795,0.1751498438746144,True
+0,0,100,Stabilized TNet (masked outcomes),ATE,total,0.13419484773284937,0.05519318343812191,True
+0,1,100,HINet (masked outcomes),ITE,direct,0.08636749399933681,0.1678058034843729,True
+0,1,100,HINet (masked outcomes),ITE,spillover,0.15809077194022883,0.2289964577840918,True
+0,1,100,HINet (masked outcomes),ITE,total,0.24263711741928307,0.281002349515152,True
+0,1,100,HINet (masked outcomes),ATE,direct,0.0036158144439500444,0.0297925857991726,True
+0,1,100,HINet (masked outcomes),ATE,spillover,0.04018548306628199,0.0087839662031724,True
+0,1,100,HINet (masked outcomes),ATE,total,0.022356700251358917,0.021008619596000866,True
+0,1,100,Stabilized TNet (masked outcomes),ITE,direct,2.1357861664604347,0.748528561465107,True
+0,1,100,Stabilized TNet (masked outcomes),ITE,spillover,0.1014624922549589,0.13306486117307914,True
+0,1,100,Stabilized TNet (masked outcomes),ITE,total,2.206538471905178,0.7429291465468236,True
+0,1,100,Stabilized TNet (masked outcomes),ATE,direct,0.09886140253089265,0.2755033267981246,True
+0,1,100,Stabilized TNet (masked outcomes),ATE,spillover,0.07543660262198146,0.09042987731860741,True
+0,1,100,Stabilized TNet (masked outcomes),ATE,total,0.04587736621085313,0.18507344947951765,True
+1,0,20,HINet (masked outcomes),ITE,direct,0.3677247374636163,0.5208477806865237,True
+1,0,20,HINet (masked outcomes),ITE,spillover,0.050202058643761836,0.18291828419882325,True
+1,0,20,HINet (masked outcomes),ITE,total,0.44712771528166995,0.5920661009293657,True
+1,0,20,HINet (masked outcomes),ATE,direct,0.2601309107544359,0.5079121264777797,True
+1,0,20,HINet (masked outcomes),ATE,spillover,0.0074692690312487,0.07864460595068035,True
+1,0,20,HINet (masked outcomes),ATE,total,0.3508174451864381,0.5865567324284602,True
+1,0,20,Stabilized TNet (masked outcomes),ITE,direct,1.850782227226813,0.7690859326803872,True
+1,0,20,Stabilized TNet (masked outcomes),ITE,spillover,8.130916506240215,0.1561472148432094,True
+1,0,20,Stabilized TNet (masked outcomes),ITE,total,6.658541922192101,0.7042292455215017,True
+1,0,20,Stabilized TNet (masked outcomes),ATE,direct,0.687000838573394,0.6189096938175283,True
+1,0,20,Stabilized TNet (masked outcomes),ATE,spillover,8.008586316050982,0.08588695313296157,True
+1,0,20,Stabilized TNet (masked outcomes),ATE,total,5.47031277850315,0.5330227406845678,True
+1,1,20,HINet (masked outcomes),ITE,direct,0.6407833086245422,0.5250645956238814,True
+1,1,20,HINet (masked outcomes),ITE,spillover,0.18409759909057605,0.339113346540249,True
+1,1,20,HINet (masked outcomes),ITE,total,1.2637613102161445,0.8057024330791471,True
+1,1,20,HINet (masked outcomes),ATE,direct,0.5336264143495563,0.5245200873519429,True
+1,1,20,HINet (masked outcomes),ATE,spillover,0.10121382288288351,0.27973086936594305,True
+1,1,20,HINet (masked outcomes),ATE,total,1.0823856307800077,0.8042509567178858,True
+1,1,20,Stabilized TNet (masked outcomes),ITE,direct,6.268841240076631,1.5769985693979374,True
+1,1,20,Stabilized TNet (masked outcomes),ITE,spillover,1.6634493467134446,0.2739739584773772,True
+1,1,20,Stabilized TNet (masked outcomes),ITE,total,10.072086602335803,1.632346426433374,True
+1,1,20,Stabilized TNet (masked outcomes),ATE,direct,0.8060503279862672,0.2956528350246421,True
+1,1,20,Stabilized TNet (masked outcomes),ATE,spillover,1.4923278182308044,0.08496669530100043,True
+1,1,20,Stabilized TNet (masked outcomes),ATE,total,4.4147829860562755,0.3806195303256431,True
+1,0,50,HINet (masked outcomes),ITE,direct,0.20468851302613408,0.3388021333044541,True
+1,0,50,HINet (masked outcomes),ITE,spillover,1.0067814817276675,0.5365201051587521,True
+1,0,50,HINet (masked outcomes),ITE,total,1.3279273545684174,0.8258332277369803,True
+1,0,50,HINet (masked outcomes),ATE,direct,0.10034252116821293,0.2963604203037189,True
+1,0,50,HINet (masked outcomes),ATE,spillover,0.8953885579535523,0.5278080126129601,True
+1,0,50,HINet (masked outcomes),ATE,total,1.1328681899372555,0.8241684329166787,True
+1,0,50,Stabilized TNet (masked outcomes),ITE,direct,3.415738885836747,0.9664257272329573,True
+1,0,50,Stabilized TNet (masked outcomes),ITE,spillover,1.4478830734915134,0.5081815125904209,True
+1,0,50,Stabilized TNet (masked outcomes),ITE,total,2.64326611955724,1.020641987142934,True
+1,0,50,Stabilized TNet (masked outcomes),ATE,direct,0.768384209164059,0.11179606722579599,True
+1,0,50,Stabilized TNet (masked outcomes),ATE,spillover,1.3355321808139726,0.5081815125904208,True
+1,0,50,Stabilized TNet (masked outcomes),ATE,total,0.18551563851593517,0.3963854453646251,True
+1,1,50,HINet (masked outcomes),ITE,direct,1.4546943651874367,0.46745688037298677,True
+1,1,50,HINet (masked outcomes),ITE,spillover,0.6075426802651769,0.6520419643132953,True
+1,1,50,HINet (masked outcomes),ITE,total,2.0752696267387294,1.0645331319473774,True
+1,1,50,HINet (masked outcomes),ATE,direct,1.2292778016671986,0.4300810182156136,True
+1,1,50,HINet (masked outcomes),ATE,spillover,0.4404798000662278,0.6333419245373058,True
+1,1,50,HINet (masked outcomes),ATE,total,1.8090633102597558,1.0634229427529198,True
+1,1,50,Stabilized TNet (masked outcomes),ITE,direct,3.9741959264929982,1.0691483774530486,True
+1,1,50,Stabilized TNet (masked outcomes),ITE,spillover,1.6672147168715514,1.1161237268910482,True
+1,1,50,Stabilized TNet (masked outcomes),ITE,total,5.13892685770556,1.5122975820029214,True
+1,1,50,Stabilized TNet (masked outcomes),ATE,direct,0.4118995663720622,0.0725084977719963,True
+1,1,50,Stabilized TNet (masked outcomes),ATE,spillover,1.5939694126022041,1.1161237268910482,True
+1,1,50,Stabilized TNet (masked outcomes),ATE,total,1.4151093418222818,1.188632224663044,True
+1,0,100,HINet (masked outcomes),ITE,direct,1.3963116008832117,1.0642167489513676,True
+1,0,100,HINet (masked outcomes),ITE,spillover,0.7767221504608754,0.42525512569338647,True
+1,0,100,HINet (masked outcomes),ITE,total,3.3286431166592325,1.4481223328745363,True
+1,0,100,HINet (masked outcomes),ATE,direct,1.18792393435843,1.0640016779287174,True
+1,0,100,HINet (masked outcomes),ATE,spillover,0.637328944711209,0.38400174382799523,True
+1,0,100,HINet (masked outcomes),ATE,total,2.9731470593264935,1.4480034217567113,True
+1,0,100,Stabilized TNet (masked outcomes),ITE,direct,3.048584024062493,0.9709289398221607,True
+1,0,100,Stabilized TNet (masked outcomes),ITE,spillover,0.8277665732700676,0.7465125429210703,True
+1,0,100,Stabilized TNet (masked outcomes),ITE,total,3.870566809910234,1.2176573523383156,True
+1,0,100,Stabilized TNet (masked outcomes),ATE,direct,0.29314430643172945,0.2032323847126944,True
+1,0,100,Stabilized TNet (masked outcomes),ATE,spillover,0.7612099874572913,0.7465125429210706,True
+1,0,100,Stabilized TNet (masked outcomes),ATE,total,0.9045407442766834,0.949744927633764,True
+1,1,100,HINet (masked outcomes),ITE,direct,0.9069217696887606,0.472958861504372,True
+1,1,100,HINet (masked outcomes),ITE,spillover,1.215975308824535,1.0303825439175283,True
+1,1,100,HINet (masked outcomes),ITE,total,3.0385803004268768,1.5014671029919726,True
+1,1,100,HINet (masked outcomes),ATE,direct,0.8071562204277211,0.47108455907444446,True
+1,1,100,HINet (masked outcomes),ATE,spillover,1.0620496301257836,1.0303825439175278,True
+1,1,100,HINet (masked outcomes),ATE,total,2.810912357093355,1.5014671029919726,True
+1,1,100,Stabilized TNet (masked outcomes),ITE,direct,5.4187553369150985,1.4121159094290072,True
+1,1,100,Stabilized TNet (masked outcomes),ITE,spillover,0.7022222896531639,0.47531060588402796,True
+1,1,100,Stabilized TNet (masked outcomes),ITE,total,5.676114333883121,1.4490758294240782,True
+1,1,100,Stabilized TNet (masked outcomes),ATE,direct,0.1856605685365992,0.03205062161534322,True
+1,1,100,Stabilized TNet (masked outcomes),ATE,spillover,0.5850626696665227,0.4528294765591,True
+1,1,100,Stabilized TNet (masked outcomes),ATE,total,0.26998733344909565,0.48488009817444344,True
+2,0,20,HINet (masked outcomes),ITE,direct,0.18054729743940834,0.30002343047641705,True
+2,0,20,HINet (masked outcomes),ITE,spillover,0.06149203666208101,0.07139372666637997,True
+2,0,20,HINet (masked outcomes),ITE,total,0.3032597150833499,0.28982566807790205,True
+2,0,20,HINet (masked outcomes),ATE,direct,0.0249240911995504,0.003565145805613179,True
+2,0,20,HINet (masked outcomes),ATE,spillover,0.050433493023787475,0.003632650729682746,True
+2,0,20,HINet (masked outcomes),ATE,total,0.14626477337999702,0.007197796535295786,True
+2,0,20,Stabilized TNet (masked outcomes),ITE,direct,1.7535314125121124,0.7434460674840355,True
+2,0,20,Stabilized TNet (masked outcomes),ITE,spillover,0.05638129210826409,0.11168088196661426,True
+2,0,20,Stabilized TNet (masked outcomes),ITE,total,1.747527709554507,0.7619144204996278,True
+2,0,20,Stabilized TNet (masked outcomes),ATE,direct,0.11298808254018987,0.09515809823532984,True
+2,0,20,Stabilized TNet (masked outcomes),ATE,spillover,0.04902802209289832,0.10555264699310492,True
+2,0,20,Stabilized TNet (masked outcomes),ATE,total,0.016425932990897053,0.010394548757775054,True
+2,1,20,HINet (masked outcomes),ITE,direct,0.43744548343957107,0.5331195602990175,True
+2,1,20,HINet (masked outcomes),ITE,spillover,0.05734601685025533,0.15952130400603867,True
+2,1,20,HINet (masked outcomes),ITE,total,0.7178406789407387,0.6814106905860364,True
+2,1,20,HINet (masked outcomes),ATE,direct,0.040176088322038964,0.19219161336394772,True
+2,1,20,HINet (masked outcomes),ATE,spillover,0.015996748433009484,0.02123081383541657,True
+2,1,20,HINet (masked outcomes),ATE,total,0.05014272248943884,0.21342242719936444,True
+2,1,20,Stabilized TNet (masked outcomes),ITE,direct,2.1721972139463857,0.6125804545638611,True
+2,1,20,Stabilized TNet (masked outcomes),ITE,spillover,1.6396444277576903,1.2587525979706395,True
+2,1,20,Stabilized TNet (masked outcomes),ITE,total,3.23151561028726,1.050177232810063,True
+2,1,20,Stabilized TNet (masked outcomes),ATE,direct,1.1151212508206472,0.3333684860653591,True
+2,1,20,Stabilized TNet (masked outcomes),ATE,spillover,1.5852120124940665,1.25875259797064,True
+2,1,20,Stabilized TNet (masked outcomes),ATE,total,1.9161005516239864,0.9253841119052808,True
+2,0,50,HINet (masked outcomes),ITE,direct,0.2400419324100773,0.2920165843753308,True
+2,0,50,HINet (masked outcomes),ITE,spillover,0.08323197684190749,0.25144167251870114,True
+2,0,50,HINet (masked outcomes),ITE,total,0.3592850796847516,0.3779216183709436,True
+2,0,50,HINet (masked outcomes),ATE,direct,0.08359096517121765,0.10244138084211446,True
+2,0,50,HINet (masked outcomes),ATE,spillover,0.06302283088372153,0.2500492935784114,True
+2,0,50,HINet (masked outcomes),ATE,total,0.18577554284199832,0.3524906744205257,True
+2,0,50,Stabilized TNet (masked outcomes),ITE,direct,2.2967729475334653,1.1031717766199527,True
+2,0,50,Stabilized TNet (masked outcomes),ITE,spillover,0.03643165613681301,0.11316535582030497,True
+2,0,50,Stabilized TNet (masked outcomes),ITE,total,2.3823151541731913,1.1324714926332602,True
+2,0,50,Stabilized TNet (masked outcomes),ATE,direct,0.05081059445782488,0.2061170280024692,True
+2,0,50,Stabilized TNet (masked outcomes),ATE,spillover,0.02777213801769958,0.11009045069334883,True
+2,0,50,Stabilized TNet (masked outcomes),ATE,total,0.14679786476179624,0.31620747869581833,True
+2,1,50,HINet (masked outcomes),ITE,direct,0.5439002587460282,0.509650512082171,True
+2,1,50,HINet (masked outcomes),ITE,spillover,0.16947293252026335,0.2244804736691692,True
+2,1,50,HINet (masked outcomes),ITE,total,1.1268614860995776,0.6714872637757796,True
+2,1,50,HINet (masked outcomes),ATE,direct,0.17876958738326393,0.042204257120733724,True
+2,1,50,HINet (masked outcomes),ATE,spillover,0.09690112168155547,0.15076449755351856,True
+2,1,50,HINet (masked outcomes),ATE,total,0.4920949749017984,0.10856024043278506,True
+2,1,50,Stabilized TNet (masked outcomes),ITE,direct,0.8400177388836816,0.47168396965054216,True
+2,1,50,Stabilized TNet (masked outcomes),ITE,spillover,0.8214956765961982,0.779059121439353,True
+2,1,50,Stabilized TNet (masked outcomes),ITE,total,1.9495227536036175,0.814488857820875,True
+2,1,50,Stabilized TNet (masked outcomes),ATE,direct,0.342801850332975,0.1635845541734247,True
+2,1,50,Stabilized TNet (masked outcomes),ATE,spillover,0.754315255423436,0.779059121439353,True
+2,1,50,Stabilized TNet (masked outcomes),ATE,total,1.2738761128964025,0.6154745672659288,True
+2,0,100,HINet (masked outcomes),ITE,direct,0.2557402318659674,0.36756509970173196,True
+2,0,100,HINet (masked outcomes),ITE,spillover,0.33207564616133417,0.2950271967195907,True
+2,0,100,HINet (masked outcomes),ITE,total,0.4737390661367337,0.5643319745542439,True
+2,0,100,HINet (masked outcomes),ATE,direct,0.09302317976311265,0.19742461825889357,True
+2,0,100,HINet (masked outcomes),ATE,spillover,0.3098967384397703,0.29497160315667087,True
+2,0,100,HINet (masked outcomes),ATE,total,0.2998771586819236,0.4923962214155646,True
+2,0,100,Stabilized TNet (masked outcomes),ITE,direct,1.876079754744475,0.9012240474363904,True
+2,0,100,Stabilized TNet (masked outcomes),ITE,spillover,0.011092674586565312,0.0667529819295962,True
+2,0,100,Stabilized TNet (masked outcomes),ITE,total,1.9563256984328052,0.9265443699558702,True
+2,0,100,Stabilized TNet (masked outcomes),ATE,direct,0.10173481411634616,0.29951499712296775,True
+2,0,100,Stabilized TNet (masked outcomes),ATE,spillover,0.005149003620903878,0.049294241490147744,True
+2,0,100,Stabilized TNet (masked outcomes),ATE,total,0.14784907303100706,0.3488092386131155,True
+2,1,100,HINet (masked outcomes),ITE,direct,0.4543826448189347,0.5217061316835663,True
+2,1,100,HINet (masked outcomes),ITE,spillover,0.2208940330313233,0.4130066410602661,True
+2,1,100,HINet (masked outcomes),ITE,total,0.7012637743581908,0.6879921541108251,True
+2,1,100,HINet (masked outcomes),ATE,direct,0.05913264794509179,0.22190276150869506,True
+2,1,100,HINet (masked outcomes),ATE,spillover,0.1683918514733257,0.40867755970164704,True
+2,1,100,HINet (masked outcomes),ATE,total,0.05352578227485215,0.18677479819295184,True
+2,1,100,Stabilized TNet (masked outcomes),ITE,direct,0.8767811854732653,0.5273925872665807,True
+2,1,100,Stabilized TNet (masked outcomes),ITE,spillover,0.2739588039914701,0.45466182371408026,True
+2,1,100,Stabilized TNet (masked outcomes),ITE,total,1.0486273855636528,0.6819285606440456,True
+2,1,100,Stabilized TNet (masked outcomes),ATE,direct,0.11614820065789212,0.10608997504454087,True
+2,1,100,Stabilized TNet (masked outcomes),ATE,spillover,0.23942734436065566,0.45466182371408015,True
+2,1,100,Stabilized TNet (masked outcomes),ATE,total,0.14195507783334338,0.34857184866953966,True
+3,0,20,HINet (masked outcomes),ITE,direct,0.1044188007950482,0.2923059046687629,True
+3,0,20,HINet (masked outcomes),ITE,spillover,0.24808249595931003,0.44521686307118585,True
+3,0,20,HINet (masked outcomes),ITE,total,0.09948672091564514,0.2365993807513813,True
+3,0,20,HINet (masked outcomes),ATE,direct,0.08560215802721176,0.29188446248597955,True
+3,0,20,HINet (masked outcomes),ATE,spillover,0.18932423533311976,0.4350543078578609,True
+3,0,20,HINet (masked outcomes),ATE,total,0.02066478807072014,0.14316984537188115,True
+3,0,20,Stabilized TNet (masked outcomes),ITE,direct,0.7544420570478918,0.5087042858531866,True
+3,0,20,Stabilized TNet (masked outcomes),ITE,spillover,1.0712612705362632,0.6997402307014805,True
+3,0,20,Stabilized TNet (masked outcomes),ITE,total,1.5093010362502526,0.7986065086133093,True
+3,0,20,Stabilized TNet (masked outcomes),ATE,direct,0.017749138081255486,0.011449152698791598,True
+3,0,20,Stabilized TNet (masked outcomes),ATE,spillover,0.7563064888829029,0.6997402307014807,True
+3,0,20,Stabilized TNet (masked outcomes),ATE,total,0.6209458042931283,0.6882910780026884,True
+3,1,20,HINet (masked outcomes),ITE,direct,0.34340502866786293,0.5433328123598656,True
+3,1,20,HINet (masked outcomes),ITE,spillover,0.28770078514542186,0.4957520235786933,True
+3,1,20,HINet (masked outcomes),ITE,total,1.1836193243793502,1.0380047309055045,True
+3,1,20,HINet (masked outcomes),ATE,direct,0.2981360488867329,0.5433328123598653,True
+3,1,20,HINet (masked outcomes),ATE,spillover,0.24488052443205935,0.49467191854563886,True
+3,1,20,HINet (masked outcomes),ATE,total,1.07910733500785,1.038004730905505,True
+3,1,20,Stabilized TNet (masked outcomes),ITE,direct,1.1663730563296208,0.5635543014958819,True
+3,1,20,Stabilized TNet (masked outcomes),ITE,spillover,1.1125270475450828,0.4317183566142996,True
+3,1,20,Stabilized TNet (masked outcomes),ITE,total,2.8345762661297322,0.8284348192886708,True
+3,1,20,Stabilized TNet (masked outcomes),ATE,direct,0.12735973765157513,0.2570099302852634,True
+3,1,20,Stabilized TNet (masked outcomes),ATE,spillover,0.7762020800518036,0.42552449455502056,True
+3,1,20,Stabilized TNet (masked outcomes),ATE,total,1.5043101829098893,0.6825344248402857,True
+0,0,20,"HyperSCI (masked outcomes,1601 epochs)",ITE,direct,1.8215802967766206,0.8702720706382249,True
+0,0,20,"HyperSCI (masked outcomes,1601 epochs)",ITE,spillover,0.2037602137332213,0.3837346671443324,True
+0,0,20,"HyperSCI (masked outcomes,1601 epochs)",ITE,total,1.770583159884087,0.8474443040992142,True
+0,0,20,"HyperSCI (masked outcomes,1601 epochs)",ATE,direct,0.21878725754698672,0.4237492624375031,True
+0,0,20,"HyperSCI (masked outcomes,1601 epochs)",ATE,spillover,0.14126198173457483,0.37584834938380196,True
+0,0,20,"HyperSCI (masked outcomes,1601 epochs)",ATE,total,0.041518402889148404,0.04790091305370131,True
+0,1,20,"HyperSCI (masked outcomes,1601 epochs)",ITE,direct,2.807139578342178,1.0650477254418238,True
+0,1,20,"HyperSCI (masked outcomes,1601 epochs)",ITE,spillover,0.5552243063757729,0.7268010719857468,True
+0,1,20,"HyperSCI (masked outcomes,1601 epochs)",ITE,total,4.329210794751013,1.5371232807116484,True
+0,1,20,"HyperSCI (masked outcomes,1601 epochs)",ATE,direct,0.5156559413027967,0.6982495969466571,True
+0,1,20,"HyperSCI (masked outcomes,1601 epochs)",ATE,spillover,0.5282397982396312,0.7268010719857465,True
+0,1,20,"HyperSCI (masked outcomes,1601 epochs)",ATE,total,2.058872839887994,1.425050668932404,True
+3,0,50,"HyperSCI (masked outcomes,1601 epochs)",ITE,direct,3.7417084719349076,1.0735143039474788,True
+3,0,50,"HyperSCI (masked outcomes,1601 epochs)",ITE,spillover,0.04732801142769989,0.1675187498745003,True
+3,0,50,"HyperSCI (masked outcomes,1601 epochs)",ITE,total,3.6237816145053556,1.0367716345273872,True
+3,0,50,"HyperSCI (masked outcomes,1601 epochs)",ATE,direct,0.04017993865629148,0.0861631539664448,True
+3,0,50,"HyperSCI (masked outcomes,1601 epochs)",ATE,spillover,0.005303492575530738,0.07282508111275349,True
+3,0,50,"HyperSCI (masked outcomes,1601 epochs)",ATE,total,0.03292952559847959,0.013338072853691152,True
+3,1,50,"HyperSCI (masked outcomes,1601 epochs)",ITE,direct,3.6127280466745155,1.026535258322597,True
+3,1,50,"HyperSCI (masked outcomes,1601 epochs)",ITE,spillover,0.5606233139091725,0.7254613209394831,True
+3,1,50,"HyperSCI (masked outcomes,1601 epochs)",ITE,total,4.3270299836656765,1.2296579320276642,True
+3,1,50,"HyperSCI (masked outcomes,1601 epochs)",ATE,direct,0.00917580746199513,0.011197352088941348,True
+3,1,50,"HyperSCI (masked outcomes,1601 epochs)",ATE,spillover,0.5262941284122153,0.7254613209394831,True
+3,1,50,"HyperSCI (masked outcomes,1601 epochs)",ATE,total,0.5192205401694809,0.7142639688505434,True
+3,0,100,"HyperSCI (masked outcomes,1601 epochs)",ITE,direct,1.3026912903376513,0.6386917585996018,True
+3,0,100,"HyperSCI (masked outcomes,1601 epochs)",ITE,spillover,0.04732540463245355,0.16751609981384313,True
+3,0,100,"HyperSCI (masked outcomes,1601 epochs)",ITE,total,1.3295307533194078,0.6527070211222968,True
+3,0,100,"HyperSCI (masked outcomes,1601 epochs)",ATE,direct,0.06509727286663416,0.07176710799203867,True
+3,0,100,"HyperSCI (masked outcomes,1601 epochs)",ATE,spillover,0.005301623720641283,0.07281224766888343,True
+3,0,100,"HyperSCI (masked outcomes,1601 epochs)",ATE,total,0.08085856783193672,0.1445793556609224,True
+3,1,100,"HyperSCI (masked outcomes,1601 epochs)",ITE,direct,1.5973776562252036,0.7572908254629022,True
+3,1,100,"HyperSCI (masked outcomes,1601 epochs)",ITE,spillover,0.5606024434492819,0.7254477321438406,True
+3,1,100,"HyperSCI (masked outcomes,1601 epochs)",ITE,total,2.0560425198353887,0.9056665831809332,True
+3,1,100,"HyperSCI (masked outcomes,1601 epochs)",ATE,direct,0.0289727823435361,0.16973532512498923,True
+3,1,100,"HyperSCI (masked outcomes,1601 epochs)",ATE,spillover,0.5262744143224249,0.7254477321438406,True
+3,1,100,"HyperSCI (masked outcomes,1601 epochs)",ATE,total,0.30897777328183956,0.555712407018853,True
+4,0,20,"HyperSCI (masked outcomes,1601 epochs)",ITE,direct,2.8251187696987614,1.0753532040663312,True
+4,0,20,"HyperSCI (masked outcomes,1601 epochs)",ITE,spillover,0.12384406042883672,0.286314804439544,True
+4,0,20,"HyperSCI (masked outcomes,1601 epochs)",ITE,total,3.1557644818754125,1.1733935987398874,True
+4,0,20,"HyperSCI (masked outcomes,1601 epochs)",ATE,direct,0.24666434139922833,0.49657621862573553,True
+4,0,20,"HyperSCI (masked outcomes,1601 epochs)",ATE,spillover,0.07277560961122526,0.269769549080739,True
+4,0,20,"HyperSCI (masked outcomes,1601 epochs)",ATE,total,0.5873622361497843,0.766345767706474,True
+4,1,20,"HyperSCI (masked outcomes,1601 epochs)",ITE,direct,4.33318405124229,1.0567484878975486,True
+4,1,20,"HyperSCI (masked outcomes,1601 epochs)",ITE,spillover,1.0066399419728012,0.9709478400178437,True
+4,1,20,"HyperSCI (masked outcomes,1601 epochs)",ITE,total,6.114872098290002,1.5772927309674571,True
+4,1,20,"HyperSCI (masked outcomes,1601 epochs)",ATE,direct,0.261630949287142,0.42617136896730834,True
+4,1,20,"HyperSCI (masked outcomes,1601 epochs)",ATE,spillover,0.9427397080451227,0.9709478400178436,True
+4,1,20,"HyperSCI (masked outcomes,1601 epochs)",ATE,total,2.031952769258748,1.3971192089851514,True
+4,0,50,"HyperSCI (masked outcomes,1601 epochs)",ITE,direct,4.555138422109,1.0673302358534205,True
+4,0,50,"HyperSCI (masked outcomes,1601 epochs)",ITE,spillover,0.123843214328576,0.28631366354140275,True
+4,0,50,"HyperSCI (masked outcomes,1601 epochs)",ITE,total,4.812316702161244,1.1362429513108154,True
+4,0,50,"HyperSCI (masked outcomes,1601 epochs)",ATE,direct,0.38527032969651986,0.057516162374898816,True
+4,0,50,"HyperSCI (masked outcomes,1601 epochs)",ATE,spillover,0.07277481270897143,0.2697680720670458,True
+4,0,50,"HyperSCI (masked outcomes,1601 epochs)",ATE,total,0.4890790245110285,0.32728423444194366,True
+4,1,50,"HyperSCI (masked outcomes,1601 epochs)",ITE,direct,5.166011369603826,1.3460985931816418,True
+4,1,50,"HyperSCI (masked outcomes,1601 epochs)",ITE,spillover,1.0066737150113212,0.970964554998765,True
+4,1,50,"HyperSCI (masked outcomes,1601 epochs)",ITE,total,5.414484538252168,1.361984253412344,True
+4,1,50,"HyperSCI (masked outcomes,1601 epochs)",ATE,direct,0.132740235052143,0.21667246378834215,True
+4,1,50,"HyperSCI (masked outcomes,1601 epochs)",ATE,spillover,0.9427721672522108,0.9709645549987649,True
+4,1,50,"HyperSCI (masked outcomes,1601 epochs)",ATE,total,0.6547417997393115,0.7542920912104224,True
+4,0,100,"HyperSCI (masked outcomes,1601 epochs)",ITE,direct,1.7730967903439034,0.7077536342745677,True
+4,0,100,"HyperSCI (masked outcomes,1601 epochs)",ITE,spillover,0.1238439016132148,0.28631456457512755,True
+4,0,100,"HyperSCI (masked outcomes,1601 epochs)",ITE,total,1.9677841416117063,0.7907040614121142,True
+4,0,100,"HyperSCI (masked outcomes,1601 epochs)",ATE,direct,0.013495500584169247,0.08965965786577035,True
+4,0,100,"HyperSCI (masked outcomes,1601 epochs)",ATE,spillover,0.07277544985404916,0.26976925298115734,True
+4,0,100,"HyperSCI (masked outcomes,1601 epochs)",ATE,total,0.13464581689299776,0.3594289108469276,True
+4,1,100,"HyperSCI (masked outcomes,1601 epochs)",ITE,direct,2.475055905954583,0.81634330881957,True
+4,1,100,"HyperSCI (masked outcomes,1601 epochs)",ITE,spillover,1.0062282717170918,0.9707386314166996,True
+4,1,100,"HyperSCI (masked outcomes,1601 epochs)",ITE,total,3.2880860618674435,1.121754871254425,True
+4,1,100,"HyperSCI (masked outcomes,1601 epochs)",ATE,direct,0.011342839176205616,0.07102803949010683,True
+4,1,100,"HyperSCI (masked outcomes,1601 epochs)",ATE,spillover,0.9423335380499472,0.9707386314166995,True
+4,1,100,"HyperSCI (masked outcomes,1601 epochs)",ATE,total,0.8157424525625314,0.8997105919265922,True
+5,0,20,"HyperSCI (masked outcomes,1601 epochs)",ITE,direct,3.4603693728658995,1.0026312678235871,True
+5,0,20,"HyperSCI (masked outcomes,1601 epochs)",ITE,spillover,0.07231773847661645,0.23397876970343254,True
+5,0,20,"HyperSCI (masked outcomes,1601 epochs)",ITE,total,3.5393896757819867,1.0321082601536928,True
+5,0,20,"HyperSCI (masked outcomes,1601 epochs)",ATE,direct,0.03528684681550543,0.1807645424112146,True
+5,0,20,"HyperSCI (masked outcomes,1601 epochs)",ATE,spillover,0.05474606467202074,0.2339787697034325,True
+5,0,20,"HyperSCI (masked outcomes,1601 epochs)",ATE,total,0.005442811467125887,0.05321422729221792,True
+5,1,20,"HyperSCI (masked outcomes,1601 epochs)",ITE,direct,1.2474105163523834,0.7187326826241415,True
+5,1,20,"HyperSCI (masked outcomes,1601 epochs)",ITE,spillover,0.10524315375821694,0.2976580175695391,True
+5,1,20,"HyperSCI (masked outcomes,1601 epochs)",ITE,total,1.6353037490628524,0.8962575098991704,True
+5,1,20,"HyperSCI (masked outcomes,1601 epochs)",ATE,direct,0.20771514487049114,0.45172157044248284,True
+5,1,20,"HyperSCI (masked outcomes,1601 epochs)",ATE,spillover,0.07505581525569668,0.2739631640488239,True
+5,1,20,"HyperSCI (masked outcomes,1601 epochs)",ATE,total,0.5302811296371354,0.7256847344913064,True
+5,0,50,"HyperSCI (masked outcomes,1601 epochs)",ITE,direct,4.588982091416808,1.1501983922194028,True
+5,0,50,"HyperSCI (masked outcomes,1601 epochs)",ITE,spillover,0.07232248122113359,0.23398899672391316,True
+5,0,50,"HyperSCI (masked outcomes,1601 epochs)",ITE,total,4.804840811199154,1.2200904700307278,True
+5,0,50,"HyperSCI (masked outcomes,1601 epochs)",ATE,direct,0.041738962858683476,0.1939811940356816,True
+5,0,50,"HyperSCI (masked outcomes,1601 epochs)",ATE,spillover,0.05475085059475818,0.2339889967239131,True
+5,0,50,"HyperSCI (masked outcomes,1601 epochs)",ATE,total,0.187269080090174,0.4279701907595952,True
+5,1,50,"HyperSCI (masked outcomes,1601 epochs)",ITE,direct,3.529965521379828,1.208260015847707,True
+5,1,50,"HyperSCI (masked outcomes,1601 epochs)",ITE,spillover,0.1052430181592246,0.2976578045810042,True
+5,1,50,"HyperSCI (masked outcomes,1601 epochs)",ITE,total,3.880216840988725,1.2826559542950702,True
+5,1,50,"HyperSCI (masked outcomes,1601 epochs)",ATE,direct,0.024299351619819845,0.1256824618666315,True
+5,1,50,"HyperSCI (masked outcomes,1601 epochs)",ATE,spillover,0.0750556800353699,0.27396291726321076,True
+5,1,50,"HyperSCI (masked outcomes,1601 epochs)",ATE,total,0.1682196934836446,0.3996453791298422,True
+5,0,100,"HyperSCI (masked outcomes,1601 epochs)",ITE,direct,1.6733704548504749,0.831920740395489,True
+5,0,100,"HyperSCI (masked outcomes,1601 epochs)",ITE,spillover,0.07232172310058006,0.23398729531840662,True
+5,0,100,"HyperSCI (masked outcomes,1601 epochs)",ITE,total,1.865869567426483,0.9055806698345934,True
+5,0,100,"HyperSCI (masked outcomes,1601 epochs)",ATE,direct,0.08892285321486226,0.2937460126824497,True
+5,0,100,"HyperSCI (masked outcomes,1601 epochs)",ATE,spillover,0.05475005437042832,0.23398729531840656,True
+5,0,100,"HyperSCI (masked outcomes,1601 epochs)",ATE,total,0.2811385849608051,0.527733308000856,True
+5,1,100,"HyperSCI (masked outcomes,1601 epochs)",ITE,direct,1.5938574244124073,0.7817322399371478,True
+5,1,100,"HyperSCI (masked outcomes,1601 epochs)",ITE,spillover,0.1052430100755793,0.2976577916341529,True
+5,1,100,"HyperSCI (masked outcomes,1601 epochs)",ITE,total,1.8675951101519097,0.8961610513283013,True
+5,1,100,"HyperSCI (masked outcomes,1601 epochs)",ATE,direct,0.03732289940340659,0.1356718655300994,True
+5,1,100,"HyperSCI (masked outcomes,1601 epochs)",ATE,spillover,0.07505567240013025,0.2739629033284067,True
+5,1,100,"HyperSCI (masked outcomes,1601 epochs)",ATE,total,0.18671669312941858,0.40963476885850614,True
+6,0,20,"HyperSCI (masked outcomes,1601 epochs)",ITE,direct,1.5169293360079847,0.6975173298023876,True
+6,0,20,"HyperSCI (masked outcomes,1601 epochs)",ITE,spillover,0.00978126196560491,0.08137312300112018,True
+6,0,20,"HyperSCI (masked outcomes,1601 epochs)",ITE,total,1.5644110115580059,0.7092847152191886,True
+6,0,20,"HyperSCI (masked outcomes,1601 epochs)",ATE,direct,0.05501572494459098,0.07727710494477041,True
+6,0,20,"HyperSCI (masked outcomes,1601 epochs)",ATE,spillover,0.004139872365875212,0.06434183992935871,True
+6,0,20,"HyperSCI (masked outcomes,1601 epochs)",ATE,total,0.06909962651322692,0.14161894487412957,True
+6,1,20,"HyperSCI (masked outcomes,1601 epochs)",ITE,direct,1.05724208893973,0.6544676545994199,True
+6,1,20,"HyperSCI (masked outcomes,1601 epochs)",ITE,spillover,0.013085255857242281,0.10127320147046567,True
+6,1,20,"HyperSCI (masked outcomes,1601 epochs)",ITE,total,1.0234590268228272,0.6426070147369504,True
+6,1,20,"HyperSCI (masked outcomes,1601 epochs)",ATE,direct,0.0024854126633887647,0.03967191502578131,True
+6,1,20,"HyperSCI (masked outcomes,1601 epochs)",ATE,spillover,0.009405286087706341,0.09698085423270897,True
+6,1,20,"HyperSCI (masked outcomes,1601 epochs)",ATE,total,0.0041958651308972176,0.05730893920692773,True
+6,0,50,"HyperSCI (masked outcomes,1601 epochs)",ITE,direct,3.3768161842128666,0.9831138566902864,True
+6,0,50,"HyperSCI (masked outcomes,1601 epochs)",ITE,spillover,0.00978037647108868,0.08136923795909545,True
+6,0,50,"HyperSCI (masked outcomes,1601 epochs)",ITE,total,3.4504523949522534,1.0046874717916439,True
+6,0,50,"HyperSCI (masked outcomes,1601 epochs)",ATE,direct,0.09220242119509942,0.048930779287406356,True
+6,0,50,"HyperSCI (masked outcomes,1601 epochs)",ATE,spillover,0.004138980244453036,0.06433490687661697,True
+6,0,50,"HyperSCI (masked outcomes,1601 epochs)",ATE,total,0.10263655047156098,0.11326568616402327,True
+6,1,50,"HyperSCI (masked outcomes,1601 epochs)",ITE,direct,4.96119944376702,1.1726406048857019,True
+6,1,50,"HyperSCI (masked outcomes,1601 epochs)",ITE,spillover,0.013085119955540656,0.10127261422216552,True
+6,1,50,"HyperSCI (masked outcomes,1601 epochs)",ITE,total,4.930233874050947,1.1620748179380178,True
+6,1,50,"HyperSCI (masked outcomes,1601 epochs)",ATE,direct,0.08978797115327225,0.17137836505556747,True
+6,1,50,"HyperSCI (masked outcomes,1601 epochs)",ATE,spillover,0.009405152589267534,0.0969801659551375,True
+6,1,50,"HyperSCI (masked outcomes,1601 epochs)",ATE,total,0.06595289405673153,0.07439819910042991,True
+0,0,50,"HyperSCI (masked outcomes,1601 epochs)",ITE,direct,3.4828047973637415,1.0089423819141914,True
+0,0,50,"HyperSCI (masked outcomes,1601 epochs)",ITE,spillover,0.20376323677013794,0.38373835331569156,True
+0,0,50,"HyperSCI (masked outcomes,1601 epochs)",ITE,total,3.3605407523526276,0.9797853984852333,True
+0,0,50,"HyperSCI (masked outcomes,1601 epochs)",ATE,direct,0.5653013359357776,0.39641909518356055,True
+0,0,50,"HyperSCI (masked outcomes,1601 epochs)",ATE,spillover,0.14126504446599286,0.37585242376476957,True
+0,0,50,"HyperSCI (masked outcomes,1601 epochs)",ATE,total,0.40857109148542325,0.020566671418791815,True
+0,1,50,"HyperSCI (masked outcomes,1601 epochs)",ITE,direct,4.138990831099373,0.9559958049284631,True
+0,1,50,"HyperSCI (masked outcomes,1601 epochs)",ITE,spillover,0.5552243521456175,0.7268011007406436,True
+0,1,50,"HyperSCI (masked outcomes,1601 epochs)",ITE,total,5.205457011690191,1.2911567783172346,True
+0,1,50,"HyperSCI (masked outcomes,1601 epochs)",ATE,direct,0.13509081198724252,0.34157031015302053,True
+0,1,50,"HyperSCI (masked outcomes,1601 epochs)",ATE,spillover,0.5282398400378103,0.726801100740643,True
+0,1,50,"HyperSCI (masked outcomes,1601 epochs)",ATE,total,1.1598380059182851,1.068371410893664,True
+6,0,100,"HyperSCI (masked outcomes,1601 epochs)",ITE,direct,1.7744446495974966,0.7287567146207149,True
+6,0,100,"HyperSCI (masked outcomes,1601 epochs)",ITE,spillover,0.009780456131916242,0.08136954677208529,True
+6,0,100,"HyperSCI (masked outcomes,1601 epochs)",ITE,total,1.761143916487281,0.7184822306827289,True
+6,0,100,"HyperSCI (masked outcomes,1601 epochs)",ATE,direct,0.06479251475794125,0.2531961542400992,True
+6,0,100,"HyperSCI (masked outcomes,1601 epochs)",ATE,spillover,0.004139085825880836,0.06433572743635084,True
+6,0,100,"HyperSCI (masked outcomes,1601 epochs)",ATE,total,0.03635253832605519,0.1888604268037486,True
+6,1,100,"HyperSCI (masked outcomes,1601 epochs)",ITE,direct,2.0775304162573285,0.8383232591571744,True
+6,1,100,"HyperSCI (masked outcomes,1601 epochs)",ITE,spillover,0.013085260609951885,0.10127322108366901,True
+6,1,100,"HyperSCI (masked outcomes,1601 epochs)",ITE,total,2.050237176715131,0.8292294103384037,True
+6,1,100,"HyperSCI (masked outcomes,1601 epochs)",ATE,direct,0.009988725505448803,0.02358747847847386,True
+6,1,100,"HyperSCI (masked outcomes,1601 epochs)",ATE,spillover,0.00940529033012727,0.09698087610517483,True
+6,1,100,"HyperSCI (masked outcomes,1601 epochs)",ATE,total,0.023969084531174707,0.12056835458364869,True
+0,0,100,"HyperSCI (masked outcomes,1601 epochs)",ITE,direct,1.7664836001556359,0.6986713253833221,True
+0,0,100,"HyperSCI (masked outcomes,1601 epochs)",ITE,spillover,0.20375965379517005,0.3837339799387464,True
+0,0,100,"HyperSCI (masked outcomes,1601 epochs)",ITE,total,1.9626440950087078,0.795259899131803,True
+0,0,100,"HyperSCI (masked outcomes,1601 epochs)",ATE,direct,0.2531304575213738,0.09757702653363484,True
+0,0,100,"HyperSCI (masked outcomes,1601 epochs)",ATE,spillover,0.14126141616002963,0.3758475969845918,True
+0,0,100,"HyperSCI (masked outcomes,1601 epochs)",ATE,total,0.32104464757179824,0.278270570450957,True
+0,1,100,"HyperSCI (masked outcomes,1601 epochs)",ITE,direct,1.8100024242311883,0.652946646664214,True
+0,1,100,"HyperSCI (masked outcomes,1601 epochs)",ITE,spillover,0.55522406071734,0.7268009079481778,True
+0,1,100,"HyperSCI (masked outcomes,1601 epochs)",ITE,total,2.4104409512096896,0.9965357110722401,True
+0,1,100,"HyperSCI (masked outcomes,1601 epochs)",ATE,direct,0.0362836535059448,0.10483089756961442,True
+0,1,100,"HyperSCI (masked outcomes,1601 epochs)",ATE,spillover,0.5282395597943184,0.7268009079481772,True
+0,1,100,"HyperSCI (masked outcomes,1601 epochs)",ATE,total,0.7169056453042785,0.8316318055177921,True
+1,0,20,"HyperSCI (masked outcomes,1601 epochs)",ITE,direct,5.2844778850033185,1.3812558967632764,True
+1,0,20,"HyperSCI (masked outcomes,1601 epochs)",ITE,spillover,0.07741103118721002,0.20825862862529732,True
+1,0,20,"HyperSCI (masked outcomes,1601 epochs)",ITE,total,5.174822712307378,1.3526406599889775,True
+1,0,20,"HyperSCI (masked outcomes,1601 epochs)",ATE,direct,0.08806481809085173,0.29598131245644344,True
+1,0,20,"HyperSCI (masked outcomes,1601 epochs)",ATE,spillover,0.04236079396470503,0.2058173801313063,True
+1,0,20,"HyperSCI (masked outcomes,1601 epochs)",ATE,total,0.008589448415780432,0.09016393232513714,True
+1,1,20,"HyperSCI (masked outcomes,1601 epochs)",ITE,direct,7.096536265711061,1.5738242259839952,True
+1,1,20,"HyperSCI (masked outcomes,1601 epochs)",ITE,spillover,0.18327652728152877,0.3783582606428225,True
+1,1,20,"HyperSCI (masked outcomes,1601 epochs)",ITE,total,7.620472293570133,1.7028545096379402,True
+1,1,20,"HyperSCI (masked outcomes,1601 epochs)",ATE,direct,0.07076889570928646,0.13879006085317658,True
+1,1,20,"HyperSCI (masked outcomes,1601 epochs)",ATE,spillover,0.12260828237101395,0.35015465493262143,True
+1,1,20,"HyperSCI (masked outcomes,1601 epochs)",ATE,total,0.29057322939695557,0.4889447157857984,True
+1,0,50,"HyperSCI (masked outcomes,1601 epochs)",ITE,direct,9.718596659937413,1.7963900621811137,True
+1,0,50,"HyperSCI (masked outcomes,1601 epochs)",ITE,spillover,0.07741133667422014,0.20825929613644184,True
+1,0,50,"HyperSCI (masked outcomes,1601 epochs)",ITE,total,10.059867476618454,1.8575553701390797,True
+1,0,50,"HyperSCI (masked outcomes,1601 epochs)",ATE,direct,0.2823935301088276,0.4245260146756953,True
+1,0,50,"HyperSCI (masked outcomes,1601 epochs)",ATE,spillover,0.04236110114782064,0.20581812638302807,True
+1,0,50,"HyperSCI (masked outcomes,1601 epochs)",ATE,total,0.49950491448681317,0.6303441410587236,True
+1,1,50,"HyperSCI (masked outcomes,1601 epochs)",ITE,direct,10.11564420052926,1.8796874520598672,True
+1,1,50,"HyperSCI (masked outcomes,1601 epochs)",ITE,spillover,0.18327669517978726,0.37835845061969964,True
+1,1,50,"HyperSCI (masked outcomes,1601 epochs)",ITE,total,10.746431580865243,2.020518090944941,True
+1,1,50,"HyperSCI (masked outcomes,1601 epochs)",ATE,direct,0.7439381124590243,0.837899311346862,True
+1,1,50,"HyperSCI (masked outcomes,1601 epochs)",ATE,spillover,0.12260845046410397,0.3501548949595078,True
+1,1,50,"HyperSCI (masked outcomes,1601 epochs)",ATE,total,1.4533356520949605,1.18805420630637,True
+1,0,100,"HyperSCI (masked outcomes,1601 epochs)",ITE,direct,5.744215812468292,1.4166188648441977,True
+1,0,100,"HyperSCI (masked outcomes,1601 epochs)",ITE,spillover,0.07741133142875813,0.20825929545068536,True
+1,0,100,"HyperSCI (masked outcomes,1601 epochs)",ITE,total,5.60869931830877,1.3851143824752519,True
+1,0,100,"HyperSCI (masked outcomes,1601 epochs)",ATE,direct,0.32516063841323517,0.567385510814847,True
+1,0,100,"HyperSCI (masked outcomes,1601 epochs)",ATE,spillover,0.04236109862734769,0.2058181202599687,True
+1,0,100,"HyperSCI (masked outcomes,1601 epochs)",ATE,total,0.13396530157348518,0.3615673905548786,True
+1,1,100,"HyperSCI (masked outcomes,1601 epochs)",ITE,direct,7.442687191665729,1.5157555632523383,True
+1,1,100,"HyperSCI (masked outcomes,1601 epochs)",ITE,spillover,0.18327669663282659,0.3783584521863236,True
+1,1,100,"HyperSCI (masked outcomes,1601 epochs)",ITE,total,7.922924888103393,1.6345934199275631,True
+1,1,100,"HyperSCI (masked outcomes,1601 epochs)",ATE,direct,0.23891577291161625,0.43206192402783605,True
+1,1,100,"HyperSCI (masked outcomes,1601 epochs)",ATE,spillover,0.12260845209042796,0.35015489728180005,True
+1,1,100,"HyperSCI (masked outcomes,1601 epochs)",ATE,total,0.6641014227677225,0.7822168213096365,True
+2,0,20,"HyperSCI (masked outcomes,1601 epochs)",ITE,direct,3.834525318143518,1.3999934673941425,True
+2,0,20,"HyperSCI (masked outcomes,1601 epochs)",ITE,spillover,0.043571597108454825,0.19747296550029814,True
+2,0,20,"HyperSCI (masked outcomes,1601 epochs)",ITE,total,3.8187084602540726,1.3986570333305344,True
+2,0,20,"HyperSCI (masked outcomes,1601 epochs)",ATE,direct,0.24147844830815157,0.1641810309238039,True
+2,0,20,"HyperSCI (masked outcomes,1601 epochs)",ATE,spillover,0.03899557210348191,0.19747296550029803,True
+2,0,20,"HyperSCI (masked outcomes,1601 epochs)",ATE,total,0.21563139448243973,0.0332919345764944,True
+2,1,20,"HyperSCI (masked outcomes,1601 epochs)",ITE,direct,1.81251160840787,0.7436251312617554,True
+2,1,20,"HyperSCI (masked outcomes,1601 epochs)",ITE,spillover,0.05023659488186077,0.16343056416348478,True
+2,1,20,"HyperSCI (masked outcomes,1601 epochs)",ITE,total,2.022235945935264,0.8262379736123847,True
+2,1,20,"HyperSCI (masked outcomes,1601 epochs)",ATE,direct,0.0866019267592818,0.28908786530885666,True
+2,1,20,"HyperSCI (masked outcomes,1601 epochs)",ATE,spillover,0.020899625737830007,0.14456702852943337,True
+2,1,20,"HyperSCI (masked outcomes,1601 epochs)",ATE,total,0.19108669983490323,0.4336548938382898,True
+2,0,50,"HyperSCI (masked outcomes,1601 epochs)",ITE,direct,3.1005663610643706,1.13624117023421,True
+2,0,50,"HyperSCI (masked outcomes,1601 epochs)",ITE,spillover,0.04357111094683184,0.19747168075014815,True
+2,0,50,"HyperSCI (masked outcomes,1601 epochs)",ITE,total,3.1229115176710134,1.1672503099769822,True
+2,0,50,"HyperSCI (masked outcomes,1601 epochs)",ATE,direct,0.12885787298117435,0.13955627074875035,True
+2,0,50,"HyperSCI (masked outcomes,1601 epochs)",ATE,spillover,0.03899506469992956,0.1974716807501481,True
+2,0,50,"HyperSCI (masked outcomes,1601 epochs)",ATE,total,0.11273526761429577,0.057915410001397744,True
+2,1,50,"HyperSCI (masked outcomes,1601 epochs)",ITE,direct,3.1322809440601924,1.18192864741236,True
+2,1,50,"HyperSCI (masked outcomes,1601 epochs)",ITE,spillover,0.050236592552824824,0.1634305608360271,True
+2,1,50,"HyperSCI (masked outcomes,1601 epochs)",ITE,total,3.3242897859994334,1.2239276701008628,True
+2,1,50,"HyperSCI (masked outcomes,1601 epochs)",ATE,direct,0.28280360262129756,0.5254536922697646,True
+2,1,50,"HyperSCI (masked outcomes,1601 epochs)",ATE,spillover,0.020899623410002996,0.14456702047840286,True
+2,1,50,"HyperSCI (masked outcomes,1601 epochs)",ATE,total,0.4556297743754615,0.6700207127481672,True
+2,0,100,"HyperSCI (masked outcomes,1601 epochs)",ITE,direct,1.4817215427051473,0.6007405287084537,True
+2,0,100,"HyperSCI (masked outcomes,1601 epochs)",ITE,spillover,0.04357159598232935,0.1974729624157959,True
+2,0,100,"HyperSCI (masked outcomes,1601 epochs)",ITE,total,1.549939567511977,0.6596812386168419,True
+2,0,100,"HyperSCI (masked outcomes,1601 epochs)",ATE,direct,0.010531189068139192,0.0937045120040794,True
+2,0,100,"HyperSCI (masked outcomes,1601 epochs)",ATE,spillover,0.038995570885270316,0.19747296241579582,True
+2,0,100,"HyperSCI (masked outcomes,1601 epochs)",ATE,total,0.08653497515727454,0.2911774744198754,True
+2,1,100,"HyperSCI (masked outcomes,1601 epochs)",ITE,direct,0.9077703365865898,0.444245669074302,True
+2,1,100,"HyperSCI (masked outcomes,1601 epochs)",ITE,spillover,0.050236506943773344,0.16343046315714296,True
+2,1,100,"HyperSCI (masked outcomes,1601 epochs)",ITE,total,0.9809951557686073,0.4892144123023283,True
+2,1,100,"HyperSCI (masked outcomes,1601 epochs)",ATE,direct,0.00888703657024523,0.08397998333236745,True
+2,1,100,"HyperSCI (masked outcomes,1601 epochs)",ATE,spillover,0.020899530590922904,0.14456669945336556,True
+2,1,100,"HyperSCI (masked outcomes,1601 epochs)",ATE,total,0.0540680098871551,0.2285466827857329,True
+3,0,20,"HyperSCI (masked outcomes,1601 epochs)",ITE,direct,2.7267199417904893,0.639359346043804,True
+3,0,20,"HyperSCI (masked outcomes,1601 epochs)",ITE,spillover,0.04732947008476547,0.1675191556653079,True
+3,0,20,"HyperSCI (masked outcomes,1601 epochs)",ITE,total,2.7009193645811806,0.6330396699480498,True
+3,0,20,"HyperSCI (masked outcomes,1601 epochs)",ATE,direct,0.09215119831691967,0.2908958458659577,True
+3,0,20,"HyperSCI (masked outcomes,1601 epochs)",ATE,spillover,0.005304766796223869,0.07283383001337285,True
+3,0,20,"HyperSCI (masked outcomes,1601 epochs)",ATE,total,0.13983031559846995,0.3637296758793305,True
+3,1,20,"HyperSCI (masked outcomes,1601 epochs)",ITE,direct,2.214961847807429,0.884091208340009,True
+3,1,20,"HyperSCI (masked outcomes,1601 epochs)",ITE,spillover,0.5606655556993212,0.7254888814906423,True
+3,1,20,"HyperSCI (masked outcomes,1601 epochs)",ITE,total,3.474695891847922,1.3358867199207207,True
+3,1,20,"HyperSCI (masked outcomes,1601 epochs)",ATE,direct,0.26152852876202126,0.5084101425334139,True
+3,1,20,"HyperSCI (masked outcomes,1601 epochs)",ATE,spillover,0.5263341171665588,0.7254888814906424,True
+3,1,20,"HyperSCI (masked outcomes,1601 epochs)",ATE,total,1.525554470987108,1.2338990240240575,True

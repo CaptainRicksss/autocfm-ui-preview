@@ -1,0 +1,33 @@
+% Generated with the network reference table skeleton and rank palette.
+\begin{table}[tb]
+\centering
+\caption{\textbf{ATE RMSE by ID family at $m=100$.} Each family contains ten independent mechanisms.}
+\label{tab:ni-families-ate}
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}l*{5}{r}@{}}
+\toprule
+Method&Dictionary&Smooth&Interaction&Threshold&Composition\\
+\midrule
+iPFN & \cellcolor{blue!24}\textbf{0.2075} & \cellcolor{blue!24}\textbf{0.2259} & \cellcolor{blue!24}\textbf{0.2242} & \cellcolor{blue!24}\textbf{0.2030} & \cellcolor{blue!24}\textbf{0.1866} \\
+Difference & \cellcolor{blue!1}0.3695 & \cellcolor{blue!1}0.3083 & \cellcolor{blue!1}0.2661 & \cellcolor{blue!11}0.2451 & \cellcolor{blue!1}0.2719 \\
+Horvitz--Thompson & \cellcolor{blue!1}0.3790 & \cellcolor{blue!1}0.3189 & \cellcolor{blue!1}0.3212 & \cellcolor{blue!1}0.3331 & \cellcolor{blue!1}0.2902 \\
+H\'ajek & \cellcolor{blue!1}0.3695 & \cellcolor{blue!1}0.3083 & \cellcolor{blue!1}0.2661 & \cellcolor{blue!11}0.2451 & \cellcolor{blue!1}0.2719 \\
+OLS & \cellcolor{blue!11}0.2338 & \cellcolor{blue!11}0.2589 & \cellcolor{blue!4}0.2505 & \cellcolor{blue!1}0.2661 & \cellcolor{blue!7}0.2244 \\
+Ridge & \cellcolor{blue!17}0.2293 & \cellcolor{blue!17}0.2553 & \cellcolor{blue!11}0.2472 & \cellcolor{blue!1}0.2608 & \cellcolor{blue!17}0.2197 \\
+S-learner & \cellcolor{blue!1}0.5178 & \cellcolor{blue!1}0.6740 & \cellcolor{blue!1}0.5567 & \cellcolor{blue!1}0.5322 & \cellcolor{blue!1}0.5340 \\
+T-learner & \cellcolor{blue!1}0.3220 & \cellcolor{blue!1}0.2748 & \cellcolor{blue!2}0.2559 & \cellcolor{blue!4}0.2494 & \cellcolor{blue!1}0.2438 \\
+X-learner & \cellcolor{blue!2}0.3041 & \cellcolor{blue!4}0.2623 & \cellcolor{blue!1}0.2565 & \cellcolor{blue!2}0.2502 & \cellcolor{blue!4}0.2344 \\
+Forest DR & \cellcolor{blue!1}0.3464 & \cellcolor{blue!1}0.2899 & \cellcolor{blue!1}0.2701 & \cellcolor{blue!1}0.2790 & \cellcolor{blue!2}0.2428 \\
+AIPW$^{\dagger}$ & \cellcolor{blue!1}0.3183 & \cellcolor{blue!1}0.2729 & \cellcolor{blue!7}0.2473 & \cellcolor{blue!17}0.2393 & \cellcolor{blue!1}0.2472 \\
+Forest DML & \cellcolor{blue!4}0.2985 & \cellcolor{blue!2}0.2625 & \cellcolor{blue!1}0.2688 & \cellcolor{blue!1}0.2513 & \cellcolor{blue!1}0.2435 \\
+CausalPFN & \cellcolor{blue!7}0.2434 & \cellcolor{blue!7}0.2597 & \cellcolor{blue!17}0.2358 & \cellcolor{blue!1}0.2512 & \cellcolor{blue!11}0.2244 \\
+\bottomrule
+\end{tabular*}
+\endgroup
+\vspace{3pt}
+\begin{minipage}{\linewidth}\scriptsize
+All numeric entries use complete-repeat mechanisms. The same reference blue rank palette and bold-minimum convention apply; dashes denote unsupported targets. OOD shifts remain separate.
+\end{minipage}
+\end{table}

@@ -1,0 +1,9 @@
+\begin{table}[t]\centering\small
+\caption{No-interference in-distribution RMSE. The smallest supported comparator RMSE is selected descriptively within each target and budget from the recorded baseline set. Aggregation gives equal weight to five families, mechanisms within families, repeats, and the three fixed models. Structural zero spillover is not scored.}\label{tab:none_summary}
+\begin{tabularx}{\linewidth}{@{}r r X r X@{}}\toprule
+Observed & iPFN ITE & Best baseline ITE & iPFN ATE & Best baseline ATE\\\midrule
+20 & 0.5825 & 0.8345 (Ridge) & 0.3602 & 0.6723 (CausalPFN) \\
+50 & 0.5165 & 0.6236 (Forest DML) & 0.2792 & 0.3786 (CausalPFN) \\
+100 & 0.4765 & 0.5373 (Ridge) & 0.2100 & 0.2430 (Ridge) \\
+\bottomrule\end{tabularx}
+\end{table}

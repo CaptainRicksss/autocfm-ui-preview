@@ -1,0 +1,2732 @@
+{
+  "version": "ipfn-synthetic-1000-v1",
+  "protocol": {
+    "seed": 331030,
+    "estimator_seed": 331029,
+    "nodes": 200,
+    "observed": 100,
+    "contexts": 1000,
+    "families": 7,
+    "spillover_scale": 1.0,
+    "timing": "per-worker-warmup",
+    "mechanism_ids": [
+      1000,
+      1001,
+      1002,
+      1003,
+      1004,
+      1005,
+      1006,
+      1007,
+      1008,
+      1009,
+      1010,
+      1011
+    ],
+    "methods": [
+      "j",
+      "kernel-old",
+      "kernel-new",
+      "f-z2",
+      "lin-z2",
+      "non-interference",
+      "causalpfn",
+      "hinet",
+      "hypersci",
+      "tnet"
+    ],
+    "effects": [
+      "direct",
+      "spillover",
+      "total"
+    ],
+    "script_sha256": "691a81c85c146aa8fccdb8c0c1732f384518cdeb83938225c0167c968803ba8e",
+    "cohort": "family=i%7; mechanism=1000+(i//7)%12; repeat=i//84; i=0..999",
+    "runtime": "One timed online call per method/context, including per-context fitting. Loaded weights, CPU/BLAS single thread. Receipts identify each worker's first context; excludes data generation, loading and I/O.",
+    "original_generator_sha256": "fdb1cff0281af61e67e9f13721eb5beda3d1406d0364e651926d7de19475de5b",
+    "workers": 160,
+    "checkpoint": "b1bdb2602c59e35399b70f6e01cf251817d8ab7c6f3db9b9d90b347c8006928c",
+    "epoch": 19,
+    "threads_per_worker": 1,
+    "order_seed": [
+      331029,
+      "index",
+      42
+    ],
+    "gpu": false
+  },
+  "verified": {
+    "distinct_factual_datasets": 1000,
+    "unique_mechanisms": 84,
+    "observed_outcomes_per_dataset": 100,
+    "method_context_calls": 10000
+  },
+  "family_counts": {
+    "0": 143,
+    "1": 143,
+    "2": 143,
+    "3": 143,
+    "4": 143,
+    "5": 143,
+    "6": 142
+  },
+  "post_warmup_indices": [
+    160,
+    161,
+    162,
+    163,
+    164,
+    165,
+    166,
+    167,
+    168,
+    169,
+    170,
+    171,
+    172,
+    173,
+    174,
+    175,
+    176,
+    177,
+    178,
+    179,
+    180,
+    181,
+    182,
+    183,
+    184,
+    185,
+    186,
+    187,
+    188,
+    189,
+    190,
+    191,
+    192,
+    193,
+    194,
+    195,
+    196,
+    197,
+    198,
+    199,
+    200,
+    201,
+    202,
+    203,
+    204,
+    205,
+    206,
+    207,
+    208,
+    209,
+    210,
+    211,
+    212,
+    213,
+    214,
+    215,
+    216,
+    217,
+    218,
+    219,
+    220,
+    221,
+    222,
+    223,
+    224,
+    225,
+    226,
+    227,
+    228,
+    229,
+    230,
+    231,
+    232,
+    233,
+    234,
+    235,
+    236,
+    237,
+    238,
+    239,
+    240,
+    241,
+    242,
+    243,
+    244,
+    245,
+    246,
+    247,
+    248,
+    249,
+    250,
+    251,
+    252,
+    253,
+    254,
+    255,
+    256,
+    257,
+    258,
+    259,
+    260,
+    261,
+    262,
+    263,
+    264,
+    265,
+    266,
+    267,
+    268,
+    269,
+    270,
+    271,
+    272,
+    273,
+    274,
+    275,
+    276,
+    277,
+    278,
+    279,
+    280,
+    281,
+    282,
+    283,
+    284,
+    285,
+    286,
+    287,
+    288,
+    289,
+    290,
+    291,
+    292,
+    293,
+    294,
+    295,
+    296,
+    297,
+    298,
+    299,
+    300,
+    301,
+    302,
+    303,
+    304,
+    305,
+    306,
+    307,
+    308,
+    309,
+    310,
+    311,
+    312,
+    313,
+    314,
+    315,
+    316,
+    317,
+    318,
+    319,
+    320,
+    321,
+    322,
+    323,
+    324,
+    325,
+    326,
+    327,
+    328,
+    329,
+    330,
+    331,
+    332,
+    333,
+    334,
+    335,
+    336,
+    337,
+    338,
+    339,
+    340,
+    341,
+    342,
+    343,
+    344,
+    345,
+    346,
+    347,
+    348,
+    349,
+    350,
+    351,
+    352,
+    353,
+    354,
+    355,
+    356,
+    357,
+    358,
+    359,
+    360,
+    361,
+    362,
+    363,
+    364,
+    365,
+    366,
+    367,
+    368,
+    369,
+    370,
+    371,
+    372,
+    373,
+    374,
+    375,
+    376,
+    377,
+    378,
+    379,
+    380,
+    381,
+    382,
+    383,
+    384,
+    385,
+    386,
+    387,
+    388,
+    389,
+    390,
+    391,
+    392,
+    393,
+    394,
+    395,
+    396,
+    397,
+    398,
+    399,
+    400,
+    401,
+    402,
+    403,
+    404,
+    405,
+    406,
+    407,
+    408,
+    409,
+    410,
+    411,
+    412,
+    413,
+    414,
+    415,
+    416,
+    417,
+    418,
+    419,
+    420,
+    421,
+    422,
+    423,
+    424,
+    425,
+    426,
+    427,
+    428,
+    429,
+    430,
+    431,
+    432,
+    433,
+    434,
+    435,
+    436,
+    437,
+    438,
+    439,
+    440,
+    441,
+    442,
+    443,
+    444,
+    445,
+    446,
+    447,
+    448,
+    449,
+    450,
+    451,
+    452,
+    453,
+    454,
+    455,
+    456,
+    457,
+    458,
+    459,
+    460,
+    461,
+    462,
+    463,
+    464,
+    465,
+    466,
+    467,
+    468,
+    469,
+    470,
+    471,
+    472,
+    473,
+    474,
+    475,
+    476,
+    477,
+    478,
+    479,
+    480,
+    481,
+    482,
+    483,
+    484,
+    485,
+    486,
+    487,
+    488,
+    489,
+    490,
+    491,
+    492,
+    493,
+    494,
+    495,
+    496,
+    497,
+    498,
+    499,
+    500,
+    501,
+    502,
+    503,
+    504,
+    505,
+    506,
+    507,
+    508,
+    509,
+    510,
+    511,
+    512,
+    513,
+    514,
+    515,
+    516,
+    517,
+    518,
+    519,
+    520,
+    521,
+    522,
+    523,
+    524,
+    525,
+    526,
+    527,
+    528,
+    529,
+    530,
+    531,
+    532,
+    533,
+    534,
+    535,
+    536,
+    537,
+    538,
+    539,
+    540,
+    541,
+    542,
+    543,
+    544,
+    545,
+    546,
+    547,
+    548,
+    549,
+    550,
+    551,
+    552,
+    553,
+    554,
+    555,
+    556,
+    557,
+    558,
+    559,
+    560,
+    561,
+    562,
+    563,
+    564,
+    565,
+    566,
+    567,
+    568,
+    569,
+    570,
+    571,
+    572,
+    573,
+    574,
+    575,
+    576,
+    577,
+    578,
+    579,
+    580,
+    581,
+    582,
+    583,
+    584,
+    585,
+    586,
+    587,
+    588,
+    589,
+    590,
+    591,
+    592,
+    593,
+    594,
+    595,
+    596,
+    597,
+    598,
+    599,
+    600,
+    601,
+    602,
+    603,
+    604,
+    605,
+    606,
+    607,
+    608,
+    609,
+    610,
+    611,
+    612,
+    613,
+    614,
+    615,
+    616,
+    617,
+    618,
+    619,
+    620,
+    621,
+    622,
+    623,
+    624,
+    625,
+    626,
+    627,
+    628,
+    629,
+    630,
+    631,
+    632,
+    633,
+    634,
+    635,
+    636,
+    637,
+    638,
+    639,
+    640,
+    641,
+    642,
+    643,
+    644,
+    645,
+    646,
+    647,
+    648,
+    649,
+    650,
+    651,
+    652,
+    653,
+    654,
+    655,
+    656,
+    657,
+    658,
+    659,
+    660,
+    661,
+    662,
+    663,
+    664,
+    665,
+    666,
+    667,
+    668,
+    669,
+    670,
+    671,
+    672,
+    673,
+    674,
+    675,
+    676,
+    677,
+    678,
+    679,
+    680,
+    681,
+    682,
+    683,
+    684,
+    685,
+    686,
+    687,
+    688,
+    689,
+    690,
+    691,
+    692,
+    693,
+    694,
+    695,
+    696,
+    697,
+    698,
+    699,
+    700,
+    701,
+    702,
+    703,
+    704,
+    705,
+    706,
+    707,
+    708,
+    709,
+    710,
+    711,
+    712,
+    713,
+    714,
+    715,
+    716,
+    717,
+    718,
+    719,
+    720,
+    721,
+    722,
+    723,
+    724,
+    725,
+    726,
+    727,
+    728,
+    729,
+    730,
+    731,
+    732,
+    733,
+    734,
+    735,
+    736,
+    737,
+    738,
+    739,
+    740,
+    741,
+    742,
+    743,
+    744,
+    745,
+    746,
+    747,
+    748,
+    749,
+    750,
+    751,
+    752,
+    753,
+    754,
+    755,
+    756,
+    757,
+    758,
+    759,
+    760,
+    761,
+    762,
+    763,
+    764,
+    765,
+    766,
+    767,
+    768,
+    769,
+    770,
+    771,
+    772,
+    773,
+    774,
+    775,
+    776,
+    777,
+    778,
+    779,
+    780,
+    781,
+    782,
+    783,
+    784,
+    785,
+    786,
+    787,
+    788,
+    789,
+    790,
+    791,
+    792,
+    793,
+    794,
+    795,
+    796,
+    797,
+    798,
+    799,
+    800,
+    801,
+    802,
+    803,
+    804,
+    805,
+    806,
+    807,
+    808,
+    809,
+    810,
+    811,
+    812,
+    813,
+    814,
+    815,
+    816,
+    817,
+    818,
+    819,
+    820,
+    821,
+    822,
+    823,
+    824,
+    825,
+    826,
+    827,
+    828,
+    829,
+    830,
+    831,
+    832,
+    833,
+    834,
+    835,
+    836,
+    837,
+    838,
+    839,
+    840,
+    841,
+    842,
+    843,
+    844,
+    845,
+    846,
+    847,
+    848,
+    849,
+    850,
+    851,
+    852,
+    853,
+    854,
+    855,
+    856,
+    857,
+    858,
+    859,
+    860,
+    861,
+    862,
+    863,
+    864,
+    865,
+    866,
+    867,
+    868,
+    869,
+    870,
+    871,
+    872,
+    873,
+    874,
+    875,
+    876,
+    877,
+    878,
+    879,
+    880,
+    881,
+    882,
+    883,
+    884,
+    885,
+    886,
+    887,
+    888,
+    889,
+    890,
+    891,
+    892,
+    893,
+    894,
+    895,
+    896,
+    897,
+    898,
+    899,
+    900,
+    901,
+    902,
+    903,
+    904,
+    905,
+    906,
+    907,
+    908,
+    909,
+    910,
+    911,
+    912,
+    913,
+    914,
+    915,
+    916,
+    917,
+    918,
+    919,
+    920,
+    921,
+    922,
+    923,
+    924,
+    925,
+    926,
+    927,
+    928,
+    929,
+    930,
+    931,
+    932,
+    933,
+    934,
+    935,
+    936,
+    937,
+    938,
+    939,
+    940,
+    941,
+    942,
+    943,
+    944,
+    945,
+    946,
+    947,
+    948,
+    949,
+    950,
+    951,
+    952,
+    953,
+    954,
+    955,
+    956,
+    957,
+    958,
+    959,
+    960,
+    961,
+    962,
+    963,
+    964,
+    965,
+    966,
+    967,
+    968,
+    969,
+    970,
+    971,
+    972,
+    973,
+    974,
+    975,
+    976,
+    977,
+    978,
+    979,
+    980,
+    981,
+    982,
+    983,
+    984,
+    985,
+    986,
+    987,
+    988,
+    989,
+    990,
+    991,
+    992,
+    993,
+    994,
+    995,
+    996,
+    997,
+    998,
+    999
+  ],
+  "tables": {
+    "ITE": [
+      {
+        "method": "j",
+        "effect": "direct",
+        "n": 1000,
+        "mechanisms": 84,
+        "rmse": 0.36547599970220085,
+        "bias": 0.2131735861433726,
+        "variance": 0.05207436071942743
+      },
+      {
+        "method": "j",
+        "effect": "spillover",
+        "n": 1000,
+        "mechanisms": 84,
+        "rmse": 0.2314130286733439,
+        "bias": 0.15462179022448946,
+        "variance": 0.015152407618532496
+      },
+      {
+        "method": "j",
+        "effect": "total",
+        "n": 1000,
+        "mechanisms": 84,
+        "rmse": 0.43986152452238175,
+        "bias": 0.2546770286274559,
+        "variance": 0.07744908289755054
+      },
+      {
+        "method": "kernel-old",
+        "effect": "direct",
+        "n": 1000,
+        "mechanisms": 84,
+        "rmse": 0.37444170723883524,
+        "bias": 0.2246730647721644,
+        "variance": 0.052715585433778155
+      },
+      {
+        "method": "kernel-old",
+        "effect": "spillover",
+        "n": 1000,
+        "mechanisms": 84,
+        "rmse": 0.2513234957871378,
+        "bias": 0.1591261172124226,
+        "variance": 0.023106868538545558
+      },
+      {
+        "method": "kernel-old",
+        "effect": "total",
+        "n": 1000,
+        "mechanisms": 84,
+        "rmse": 0.45770940786275804,
+        "bias": 0.27282699873920435,
+        "variance": 0.08439939614507933
+      },
+      {
+        "method": "kernel-new",
+        "effect": "direct",
+        "n": 1000,
+        "mechanisms": 84,
+        "rmse": 0.3755389145949576,
+        "bias": 0.22200806168433007,
+        "variance": 0.055802295166603226
+      },
+      {
+        "method": "kernel-new",
+        "effect": "spillover",
+        "n": 1000,
+        "mechanisms": 84,
+        "rmse": 0.24155529486090835,
+        "bias": 0.1462347370238336,
+        "variance": 0.024847391682298093
+      },
+      {
+        "method": "kernel-new",
+        "effect": "total",
+        "n": 1000,
+        "mechanisms": 84,
+        "rmse": 0.45202074982112855,
+        "bias": 0.25502271797135406,
+        "variance": 0.0922652083501472
+      },
+      {
+        "method": "non-interference",
+        "effect": "direct",
+        "n": 1000,
+        "mechanisms": 84,
+        "rmse": 0.4739483486832193,
+        "bias": 0.28154343099981877,
+        "variance": 0.08101028205169247
+      },
+      {
+        "method": "non-interference",
+        "effect": "spillover",
+        "n": 1000,
+        "mechanisms": 84,
+        "rmse": 0.44025686000095027,
+        "bias": 0.34940709813754445,
+        "variance": 6.490705694749392e-33
+      },
+      {
+        "method": "non-interference",
+        "effect": "total",
+        "n": 1000,
+        "mechanisms": 84,
+        "rmse": 0.6659854897548217,
+        "bias": 0.4778031745721715,
+        "variance": 0.08101028205169249
+      },
+      {
+        "method": "causalpfn",
+        "effect": "direct",
+        "n": 1000,
+        "mechanisms": 84,
+        "rmse": 0.74855887293718,
+        "bias": 0.24738840222576539,
+        "variance": 0.4973479451017774
+      },
+      {
+        "method": "hinet",
+        "effect": "direct",
+        "n": 1000,
+        "mechanisms": 84,
+        "rmse": 0.5759570164934479,
+        "bias": 0.2910572587458493,
+        "variance": 0.1955522245107652
+      },
+      {
+        "method": "hinet",
+        "effect": "spillover",
+        "n": 1000,
+        "mechanisms": 84,
+        "rmse": 0.4908760855155043,
+        "bias": 0.1854379256758429,
+        "variance": 0.20118620753220803
+      },
+      {
+        "method": "hinet",
+        "effect": "total",
+        "n": 1000,
+        "mechanisms": 84,
+        "rmse": 0.8060649384297548,
+        "bias": 0.36132840300802793,
+        "variance": 0.4562243065377763
+      },
+      {
+        "method": "hypersci",
+        "effect": "direct",
+        "n": 1000,
+        "mechanisms": 84,
+        "rmse": 1.5493436002778258,
+        "bias": 0.36468493760908466,
+        "variance": 2.371607305318455
+      },
+      {
+        "method": "hypersci",
+        "effect": "spillover",
+        "n": 1000,
+        "mechanisms": 84,
+        "rmse": 0.440247815523089,
+        "bias": 0.3493994063310402,
+        "variance": 2.4891995119775005e-08
+      },
+      {
+        "method": "hypersci",
+        "effect": "total",
+        "n": 1000,
+        "mechanisms": 84,
+        "rmse": 1.613159399840899,
+        "bias": 0.5197555270929427,
+        "variance": 2.3716152636245247
+      },
+      {
+        "method": "tnet",
+        "effect": "direct",
+        "n": 1000,
+        "mechanisms": 84,
+        "rmse": 1.3799010507171297,
+        "bias": 0.33578526935559055,
+        "variance": 1.8649283455519121
+      },
+      {
+        "method": "tnet",
+        "effect": "spillover",
+        "n": 1000,
+        "mechanisms": 84,
+        "rmse": 0.4963880878126696,
+        "bias": 0.1613556394301581,
+        "variance": 0.21708166540285947
+      },
+      {
+        "method": "tnet",
+        "effect": "total",
+        "n": 1000,
+        "mechanisms": 84,
+        "rmse": 1.4359594128400455,
+        "bias": 0.3795391295380347,
+        "variance": 1.98241337516439
+      }
+    ],
+    "ATE": [
+      {
+        "method": "j",
+        "effect": "direct",
+        "n": 1000,
+        "mechanisms": 84,
+        "rmse": 0.22729045335296016,
+        "bias": 0.10553217834895655,
+        "variance": 0.03473730149403815
+      },
+      {
+        "method": "j",
+        "effect": "spillover",
+        "n": 1000,
+        "mechanisms": 84,
+        "rmse": 0.17825178853011156,
+        "bias": 0.1133904512520353,
+        "variance": 0.011936409181049535
+      },
+      {
+        "method": "j",
+        "effect": "total",
+        "n": 1000,
+        "mechanisms": 84,
+        "rmse": 0.27987799662772944,
+        "bias": 0.1376827423824274,
+        "variance": 0.05178677024281832
+      },
+      {
+        "method": "kernel-old",
+        "effect": "direct",
+        "n": 1000,
+        "mechanisms": 84,
+        "rmse": 0.23378831462791302,
+        "bias": 0.11538249899389512,
+        "variance": 0.03445269592003987
+      },
+      {
+        "method": "kernel-old",
+        "effect": "spillover",
+        "n": 1000,
+        "mechanisms": 84,
+        "rmse": 0.19798666376156338,
+        "bias": 0.11402831535934507,
+        "variance": 0.01934474552042649
+      },
+      {
+        "method": "kernel-old",
+        "effect": "total",
+        "n": 1000,
+        "mechanisms": 84,
+        "rmse": 0.29252590015496166,
+        "bias": 0.15022462013856175,
+        "variance": 0.05503576772140796
+      },
+      {
+        "method": "kernel-new",
+        "effect": "direct",
+        "n": 1000,
+        "mechanisms": 84,
+        "rmse": 0.23255512494314637,
+        "bias": 0.11076901242623952,
+        "variance": 0.03603798409391707
+      },
+      {
+        "method": "kernel-new",
+        "effect": "spillover",
+        "n": 1000,
+        "mechanisms": 84,
+        "rmse": 0.18739076387476725,
+        "bias": 0.09932179342077341,
+        "variance": 0.0205076604673377
+      },
+      {
+        "method": "kernel-new",
+        "effect": "total",
+        "n": 1000,
+        "mechanisms": 84,
+        "rmse": 0.2818752878829179,
+        "bias": 0.12370909807199408,
+        "variance": 0.059131895681696356
+      },
+      {
+        "method": "f-z2",
+        "effect": "direct",
+        "n": 1000,
+        "mechanisms": 84,
+        "rmse": 0.3165969356872246,
+        "bias": 0.07260247469670666,
+        "variance": 0.09983803943575739
+      },
+      {
+        "method": "f-z2",
+        "effect": "spillover",
+        "n": 1000,
+        "mechanisms": 84,
+        "rmse": 0.3961534380582713,
+        "bias": 0.09017935851970052,
+        "variance": 0.15644202039231347
+      },
+      {
+        "method": "f-z2",
+        "effect": "total",
+        "n": 1000,
+        "mechanisms": 84,
+        "rmse": 0.39442762251184826,
+        "bias": 0.09506202102896007,
+        "variance": 0.1527163147831303
+      },
+      {
+        "method": "lin-z2",
+        "effect": "direct",
+        "n": 1000,
+        "mechanisms": 84,
+        "rmse": 0.3225987037456228,
+        "bias": 0.07373865768396085,
+        "variance": 0.10345846948609941
+      },
+      {
+        "method": "lin-z2",
+        "effect": "spillover",
+        "n": 1000,
+        "mechanisms": 84,
+        "rmse": 0.4289563343539982,
+        "bias": 0.10032526817246412,
+        "variance": 0.17918807561793967
+      },
+      {
+        "method": "lin-z2",
+        "effect": "total",
+        "n": 1000,
+        "mechanisms": 84,
+        "rmse": 0.4288556623764446,
+        "bias": 0.1043832410189223,
+        "variance": 0.17754564662543235
+      },
+      {
+        "method": "non-interference",
+        "effect": "direct",
+        "n": 1000,
+        "mechanisms": 84,
+        "rmse": 0.29061057990577044,
+        "bias": 0.080840370254205,
+        "variance": 0.08101028205169244
+      },
+      {
+        "method": "non-interference",
+        "effect": "spillover",
+        "n": 1000,
+        "mechanisms": 84,
+        "rmse": 0.4037702235407223,
+        "bias": 0.3287258417792992,
+        "variance": 4.149636484112623e-33
+      },
+      {
+        "method": "non-interference",
+        "effect": "total",
+        "n": 1000,
+        "mechanisms": 84,
+        "rmse": 0.4888339936560047,
+        "bias": 0.33106437495891755,
+        "variance": 0.08101028205169246
+      },
+      {
+        "method": "causalpfn",
+        "effect": "direct",
+        "n": 1000,
+        "mechanisms": 84,
+        "rmse": 0.301476861076434,
+        "bias": 0.09453306241893034,
+        "variance": 0.08345145101137219
+      },
+      {
+        "method": "hinet",
+        "effect": "direct",
+        "n": 1000,
+        "mechanisms": 84,
+        "rmse": 0.34902414812384747,
+        "bias": 0.11323597776750666,
+        "variance": 0.11017731267038472
+      },
+      {
+        "method": "hinet",
+        "effect": "spillover",
+        "n": 1000,
+        "mechanisms": 84,
+        "rmse": 0.350609641332162,
+        "bias": 0.10607663115429404,
+        "variance": 0.11482981355337199
+      },
+      {
+        "method": "hinet",
+        "effect": "total",
+        "n": 1000,
+        "mechanisms": 84,
+        "rmse": 0.495776352652201,
+        "bias": 0.13782715378513666,
+        "variance": 0.2344309625772992
+      },
+      {
+        "method": "hypersci",
+        "effect": "direct",
+        "n": 1000,
+        "mechanisms": 84,
+        "rmse": 0.31768502906743007,
+        "bias": 0.09462529738438423,
+        "variance": 0.09447723722113836
+      },
+      {
+        "method": "hypersci",
+        "effect": "spillover",
+        "n": 1000,
+        "mechanisms": 84,
+        "rmse": 0.40376028604063935,
+        "bias": 0.328717838750648,
+        "variance": 1.6442148908248104e-08
+      },
+      {
+        "method": "hypersci",
+        "effect": "total",
+        "n": 1000,
+        "mechanisms": 84,
+        "rmse": 0.5142543551716785,
+        "bias": 0.3516964387775796,
+        "variance": 0.09448618250466613
+      },
+      {
+        "method": "tnet",
+        "effect": "direct",
+        "n": 1000,
+        "mechanisms": 84,
+        "rmse": 0.36352327748511015,
+        "bias": 0.08954035895263071,
+        "variance": 0.13022645159640453
+      },
+      {
+        "method": "tnet",
+        "effect": "spillover",
+        "n": 1000,
+        "mechanisms": 84,
+        "rmse": 0.4439713046523402,
+        "bias": 0.10347061477602446,
+        "variance": 0.1945350459586536
+      },
+      {
+        "method": "tnet",
+        "effect": "total",
+        "n": 1000,
+        "mechanisms": 84,
+        "rmse": 0.4511053503032119,
+        "bias": 0.11371184821267193,
+        "variance": 0.1987227426095391
+      }
+    ]
+  },
+  "pareto": [
+    {
+      "method": "j",
+      "effect": "direct",
+      "ms": 6.852898572105914,
+      "rmse": 0.22729045335296016,
+      "n": 1000,
+      "timing_n": 840
+    },
+    {
+      "method": "kernel-old",
+      "effect": "direct",
+      "ms": 46.996457036584616,
+      "rmse": 0.23378831462791302,
+      "n": 1000,
+      "timing_n": 840
+    },
+    {
+      "method": "kernel-new",
+      "effect": "direct",
+      "ms": 30.78139148419723,
+      "rmse": 0.23255512494314637,
+      "n": 1000,
+      "timing_n": 840
+    },
+    {
+      "method": "f-z2",
+      "effect": "direct",
+      "ms": 2.0166225149296224,
+      "rmse": 0.3165969356872246,
+      "n": 1000,
+      "timing_n": 840
+    },
+    {
+      "method": "lin-z2",
+      "effect": "direct",
+      "ms": 2.1318509825505316,
+      "rmse": 0.3225987037456228,
+      "n": 1000,
+      "timing_n": 840
+    },
+    {
+      "method": "non-interference",
+      "effect": "direct",
+      "ms": 0.7379890303127468,
+      "rmse": 0.29061057990577044,
+      "n": 1000,
+      "timing_n": 840
+    },
+    {
+      "method": "causalpfn",
+      "effect": "direct",
+      "ms": 209.50003754114732,
+      "rmse": 0.301476861076434,
+      "n": 1000,
+      "timing_n": 840
+    },
+    {
+      "method": "hinet",
+      "effect": "direct",
+      "ms": 23130.350486491807,
+      "rmse": 0.34902414812384747,
+      "n": 1000,
+      "timing_n": 840
+    },
+    {
+      "method": "hypersci",
+      "effect": "direct",
+      "ms": 14812.959938019048,
+      "rmse": 0.31768502906743007,
+      "n": 1000,
+      "timing_n": 840
+    },
+    {
+      "method": "tnet",
+      "effect": "direct",
+      "ms": 40421.0511840065,
+      "rmse": 0.36352327748511015,
+      "n": 1000,
+      "timing_n": 840
+    },
+    {
+      "method": "j",
+      "effect": "spillover",
+      "ms": 6.852898572105914,
+      "rmse": 0.17825178853011156,
+      "n": 1000,
+      "timing_n": 840
+    },
+    {
+      "method": "kernel-old",
+      "effect": "spillover",
+      "ms": 46.996457036584616,
+      "rmse": 0.19798666376156338,
+      "n": 1000,
+      "timing_n": 840
+    },
+    {
+      "method": "kernel-new",
+      "effect": "spillover",
+      "ms": 30.78139148419723,
+      "rmse": 0.18739076387476725,
+      "n": 1000,
+      "timing_n": 840
+    },
+    {
+      "method": "f-z2",
+      "effect": "spillover",
+      "ms": 2.0166225149296224,
+      "rmse": 0.3961534380582713,
+      "n": 1000,
+      "timing_n": 840
+    },
+    {
+      "method": "lin-z2",
+      "effect": "spillover",
+      "ms": 2.1318509825505316,
+      "rmse": 0.4289563343539982,
+      "n": 1000,
+      "timing_n": 840
+    },
+    {
+      "method": "non-interference",
+      "effect": "spillover",
+      "ms": 0.7379890303127468,
+      "rmse": 0.4037702235407223,
+      "n": 1000,
+      "timing_n": 840
+    },
+    {
+      "method": "hinet",
+      "effect": "spillover",
+      "ms": 23130.350486491807,
+      "rmse": 0.350609641332162,
+      "n": 1000,
+      "timing_n": 840
+    },
+    {
+      "method": "hypersci",
+      "effect": "spillover",
+      "ms": 14812.959938019048,
+      "rmse": 0.40376028604063935,
+      "n": 1000,
+      "timing_n": 840
+    },
+    {
+      "method": "tnet",
+      "effect": "spillover",
+      "ms": 40421.0511840065,
+      "rmse": 0.4439713046523402,
+      "n": 1000,
+      "timing_n": 840
+    },
+    {
+      "method": "j",
+      "effect": "total",
+      "ms": 6.852898572105914,
+      "rmse": 0.27987799662772944,
+      "n": 1000,
+      "timing_n": 840
+    },
+    {
+      "method": "kernel-old",
+      "effect": "total",
+      "ms": 46.996457036584616,
+      "rmse": 0.29252590015496166,
+      "n": 1000,
+      "timing_n": 840
+    },
+    {
+      "method": "kernel-new",
+      "effect": "total",
+      "ms": 30.78139148419723,
+      "rmse": 0.2818752878829179,
+      "n": 1000,
+      "timing_n": 840
+    },
+    {
+      "method": "f-z2",
+      "effect": "total",
+      "ms": 2.0166225149296224,
+      "rmse": 0.39442762251184826,
+      "n": 1000,
+      "timing_n": 840
+    },
+    {
+      "method": "lin-z2",
+      "effect": "total",
+      "ms": 2.1318509825505316,
+      "rmse": 0.4288556623764446,
+      "n": 1000,
+      "timing_n": 840
+    },
+    {
+      "method": "non-interference",
+      "effect": "total",
+      "ms": 0.7379890303127468,
+      "rmse": 0.4888339936560047,
+      "n": 1000,
+      "timing_n": 840
+    },
+    {
+      "method": "hinet",
+      "effect": "total",
+      "ms": 23130.350486491807,
+      "rmse": 0.495776352652201,
+      "n": 1000,
+      "timing_n": 840
+    },
+    {
+      "method": "hypersci",
+      "effect": "total",
+      "ms": 14812.959938019048,
+      "rmse": 0.5142543551716785,
+      "n": 1000,
+      "timing_n": 840
+    },
+    {
+      "method": "tnet",
+      "effect": "total",
+      "ms": 40421.0511840065,
+      "rmse": 0.4511053503032119,
+      "n": 1000,
+      "timing_n": 840
+    }
+  ],
+  "display_tables": {
+    "ITE": {
+      "id": "ite-table",
+      "title": "Individual effects (ITE)",
+      "caption_html": "Individual effects (ITE)",
+      "rows": [
+        {
+          "header": true,
+          "section": false,
+          "cells": [
+            {
+              "html": "",
+              "colspan": 1,
+              "color": null,
+              "shade": null
+            },
+            {
+              "html": "Direct",
+              "colspan": 3,
+              "color": null,
+              "shade": null
+            },
+            {
+              "html": "Treated spillover",
+              "colspan": 3,
+              "color": null,
+              "shade": null
+            },
+            {
+              "html": "Total",
+              "colspan": 3,
+              "color": null,
+              "shade": null
+            }
+          ]
+        },
+        {
+          "header": true,
+          "section": false,
+          "cells": [
+            {
+              "html": "Method",
+              "colspan": 1,
+              "color": null,
+              "shade": null
+            },
+            {
+              "html": "|Bias|",
+              "colspan": 1,
+              "color": null,
+              "shade": null
+            },
+            {
+              "html": "Variance",
+              "colspan": 1,
+              "color": null,
+              "shade": null
+            },
+            {
+              "html": "RMSE",
+              "colspan": 1,
+              "color": null,
+              "shade": null
+            },
+            {
+              "html": "|Bias|",
+              "colspan": 1,
+              "color": null,
+              "shade": null
+            },
+            {
+              "html": "Variance",
+              "colspan": 1,
+              "color": null,
+              "shade": null
+            },
+            {
+              "html": "RMSE",
+              "colspan": 1,
+              "color": null,
+              "shade": null
+            },
+            {
+              "html": "|Bias|",
+              "colspan": 1,
+              "color": null,
+              "shade": null
+            },
+            {
+              "html": "Variance",
+              "colspan": 1,
+              "color": null,
+              "shade": null
+            },
+            {
+              "html": "RMSE",
+              "colspan": 1,
+              "color": null,
+              "shade": null
+            }
+          ]
+        },
+        {
+          "header": false,
+          "section": true,
+          "cells": [
+            {
+              "html": "<strong>A. Individual effects (ITE)</strong>",
+              "colspan": 10,
+              "color": null,
+              "shade": null
+            }
+          ]
+        },
+        {
+          "header": false,
+          "section": false,
+          "cells": [
+            {
+              "html": "iPFN",
+              "colspan": 1,
+              "color": null,
+              "shade": null
+            },
+            {
+              "html": "<strong>0.2132</strong>",
+              "colspan": 1,
+              "color": "blue",
+              "shade": 24
+            },
+            {
+              "html": "<strong>0.0521</strong>",
+              "colspan": 1,
+              "color": "blue",
+              "shade": 24
+            },
+            {
+              "html": "<strong>0.3655</strong>",
+              "colspan": 1,
+              "color": "blue",
+              "shade": 24
+            },
+            {
+              "html": "0.1546",
+              "colspan": 1,
+              "color": "blue",
+              "shade": 17
+            },
+            {
+              "html": "0.0152",
+              "colspan": 1,
+              "color": "blue",
+              "shade": 17
+            },
+            {
+              "html": "<strong>0.2314</strong>",
+              "colspan": 1,
+              "color": "blue",
+              "shade": 24
+            },
+            {
+              "html": "<strong>0.2547</strong>",
+              "colspan": 1,
+              "color": "blue",
+              "shade": 24
+            },
+            {
+              "html": "<strong>0.0774</strong>",
+              "colspan": 1,
+              "color": "blue",
+              "shade": 24
+            },
+            {
+              "html": "<strong>0.4399</strong>",
+              "colspan": 1,
+              "color": "blue",
+              "shade": 24
+            }
+          ]
+        },
+        {
+          "header": false,
+          "section": false,
+          "cells": [
+            {
+              "html": "Kernel prior",
+              "colspan": 1,
+              "color": null,
+              "shade": null
+            },
+            {
+              "html": "0.2247",
+              "colspan": 1,
+              "color": "blue",
+              "shade": 11
+            },
+            {
+              "html": "0.0527",
+              "colspan": 1,
+              "color": "blue",
+              "shade": 17
+            },
+            {
+              "html": "0.3744",
+              "colspan": 1,
+              "color": "blue",
+              "shade": 17
+            },
+            {
+              "html": "0.1591",
+              "colspan": 1,
+              "color": "blue",
+              "shade": 11
+            },
+            {
+              "html": "0.0231",
+              "colspan": 1,
+              "color": "blue",
+              "shade": 11
+            },
+            {
+              "html": "0.2513",
+              "colspan": 1,
+              "color": "blue",
+              "shade": 11
+            },
+            {
+              "html": "0.2728",
+              "colspan": 1,
+              "color": "blue",
+              "shade": 11
+            },
+            {
+              "html": "0.0844",
+              "colspan": 1,
+              "color": "blue",
+              "shade": 17
+            },
+            {
+              "html": "0.4577",
+              "colspan": 1,
+              "color": "blue",
+              "shade": 11
+            }
+          ]
+        },
+        {
+          "header": false,
+          "section": false,
+          "cells": [
+            {
+              "html": "Calibrated kernel",
+              "colspan": 1,
+              "color": null,
+              "shade": null
+            },
+            {
+              "html": "0.2220",
+              "colspan": 1,
+              "color": "blue",
+              "shade": 17
+            },
+            {
+              "html": "0.0558",
+              "colspan": 1,
+              "color": "blue",
+              "shade": 11
+            },
+            {
+              "html": "0.3755",
+              "colspan": 1,
+              "color": "blue",
+              "shade": 11
+            },
+            {
+              "html": "<strong>0.1462</strong>",
+              "colspan": 1,
+              "color": "blue",
+              "shade": 24
+            },
+            {
+              "html": "0.0248",
+              "colspan": 1,
+              "color": "blue",
+              "shade": 7
+            },
+            {
+              "html": "0.2416",
+              "colspan": 1,
+              "color": "blue",
+              "shade": 17
+            },
+            {
+              "html": "0.2550",
+              "colspan": 1,
+              "color": "blue",
+              "shade": 17
+            },
+            {
+              "html": "0.0923",
+              "colspan": 1,
+              "color": "blue",
+              "shade": 11
+            },
+            {
+              "html": "0.4520",
+              "colspan": 1,
+              "color": "blue",
+              "shade": 17
+            }
+          ]
+        },
+        {
+          "header": false,
+          "section": false,
+          "cells": [
+            {
+              "html": "HINet",
+              "colspan": 1,
+              "color": null,
+              "shade": null
+            },
+            {
+              "html": "0.2911",
+              "colspan": 1,
+              "color": "blue",
+              "shade": 7
+            },
+            {
+              "html": "0.1956",
+              "colspan": 1,
+              "color": "blue",
+              "shade": 7
+            },
+            {
+              "html": "0.5760",
+              "colspan": 1,
+              "color": "blue",
+              "shade": 7
+            },
+            {
+              "html": "0.1854",
+              "colspan": 1,
+              "color": "blue",
+              "shade": 4
+            },
+            {
+              "html": "0.2012",
+              "colspan": 1,
+              "color": "blue",
+              "shade": 4
+            },
+            {
+              "html": "0.4909",
+              "colspan": 1,
+              "color": "blue",
+              "shade": 4
+            },
+            {
+              "html": "0.3613",
+              "colspan": 1,
+              "color": "blue",
+              "shade": 7
+            },
+            {
+              "html": "0.4562",
+              "colspan": 1,
+              "color": "blue",
+              "shade": 7
+            },
+            {
+              "html": "0.8061",
+              "colspan": 1,
+              "color": "blue",
+              "shade": 7
+            }
+          ]
+        },
+        {
+          "header": false,
+          "section": false,
+          "cells": [
+            {
+              "html": "HyperSCI*",
+              "colspan": 1,
+              "color": null,
+              "shade": null
+            },
+            {
+              "html": "0.3647",
+              "colspan": 1,
+              "color": "blue",
+              "shade": 2
+            },
+            {
+              "html": "2.3716",
+              "colspan": 1,
+              "color": "blue",
+              "shade": 2
+            },
+            {
+              "html": "1.5493",
+              "colspan": 1,
+              "color": "blue",
+              "shade": 2
+            },
+            {
+              "html": "0.3494",
+              "colspan": 1,
+              "color": "blue",
+              "shade": 2
+            },
+            {
+              "html": "<strong>2.49×10<sup>-8</sup></strong>",
+              "colspan": 1,
+              "color": "blue",
+              "shade": 24
+            },
+            {
+              "html": "0.4402",
+              "colspan": 1,
+              "color": "blue",
+              "shade": 7
+            },
+            {
+              "html": "0.5198",
+              "colspan": 1,
+              "color": "blue",
+              "shade": 2
+            },
+            {
+              "html": "2.3716",
+              "colspan": 1,
+              "color": "blue",
+              "shade": 2
+            },
+            {
+              "html": "1.6132",
+              "colspan": 1,
+              "color": "blue",
+              "shade": 2
+            }
+          ]
+        },
+        {
+          "header": false,
+          "section": false,
+          "cells": [
+            {
+              "html": "Stabilized TNet",
+              "colspan": 1,
+              "color": null,
+              "shade": null
+            },
+            {
+              "html": "0.3358",
+              "colspan": 1,
+              "color": "blue",
+              "shade": 4
+            },
+            {
+              "html": "1.8649",
+              "colspan": 1,
+              "color": "blue",
+              "shade": 4
+            },
+            {
+              "html": "1.3799",
+              "colspan": 1,
+              "color": "blue",
+              "shade": 4
+            },
+            {
+              "html": "0.1614",
+              "colspan": 1,
+              "color": "blue",
+              "shade": 7
+            },
+            {
+              "html": "0.2171",
+              "colspan": 1,
+              "color": "blue",
+              "shade": 2
+            },
+            {
+              "html": "0.4964",
+              "colspan": 1,
+              "color": "blue",
+              "shade": 2
+            },
+            {
+              "html": "0.3795",
+              "colspan": 1,
+              "color": "blue",
+              "shade": 4
+            },
+            {
+              "html": "1.9824",
+              "colspan": 1,
+              "color": "blue",
+              "shade": 4
+            },
+            {
+              "html": "1.4360",
+              "colspan": 1,
+              "color": "blue",
+              "shade": 4
+            }
+          ]
+        }
+      ],
+      "notes_html": "",
+      "columns": 10,
+      "render": {
+        "svg": "ite-table.svg",
+        "width": 475.66606,
+        "height": 129.92633
+      }
+    },
+    "ATE": {
+      "id": "ate-table",
+      "title": "Average effects (ATE)",
+      "caption_html": "Average effects (ATE)",
+      "rows": [
+        {
+          "header": true,
+          "section": false,
+          "cells": [
+            {
+              "html": "",
+              "colspan": 1,
+              "color": null,
+              "shade": null
+            },
+            {
+              "html": "Direct",
+              "colspan": 3,
+              "color": null,
+              "shade": null
+            },
+            {
+              "html": "Treated spillover",
+              "colspan": 3,
+              "color": null,
+              "shade": null
+            },
+            {
+              "html": "Total",
+              "colspan": 3,
+              "color": null,
+              "shade": null
+            }
+          ]
+        },
+        {
+          "header": true,
+          "section": false,
+          "cells": [
+            {
+              "html": "Method",
+              "colspan": 1,
+              "color": null,
+              "shade": null
+            },
+            {
+              "html": "|Bias|",
+              "colspan": 1,
+              "color": null,
+              "shade": null
+            },
+            {
+              "html": "Variance",
+              "colspan": 1,
+              "color": null,
+              "shade": null
+            },
+            {
+              "html": "RMSE",
+              "colspan": 1,
+              "color": null,
+              "shade": null
+            },
+            {
+              "html": "|Bias|",
+              "colspan": 1,
+              "color": null,
+              "shade": null
+            },
+            {
+              "html": "Variance",
+              "colspan": 1,
+              "color": null,
+              "shade": null
+            },
+            {
+              "html": "RMSE",
+              "colspan": 1,
+              "color": null,
+              "shade": null
+            },
+            {
+              "html": "|Bias|",
+              "colspan": 1,
+              "color": null,
+              "shade": null
+            },
+            {
+              "html": "Variance",
+              "colspan": 1,
+              "color": null,
+              "shade": null
+            },
+            {
+              "html": "RMSE",
+              "colspan": 1,
+              "color": null,
+              "shade": null
+            }
+          ]
+        },
+        {
+          "header": false,
+          "section": true,
+          "cells": [
+            {
+              "html": "<strong>B. Average effects (ATE)</strong>",
+              "colspan": 10,
+              "color": null,
+              "shade": null
+            }
+          ]
+        },
+        {
+          "header": false,
+          "section": false,
+          "cells": [
+            {
+              "html": "iPFN",
+              "colspan": 1,
+              "color": null,
+              "shade": null
+            },
+            {
+              "html": "0.1055",
+              "colspan": 1,
+              "color": "blue",
+              "shade": 4
+            },
+            {
+              "html": "0.0347",
+              "colspan": 1,
+              "color": "blue",
+              "shade": 17
+            },
+            {
+              "html": "<strong>0.2273</strong>",
+              "colspan": 1,
+              "color": "blue",
+              "shade": 24
+            },
+            {
+              "html": "0.1134",
+              "colspan": 1,
+              "color": "blue",
+              "shade": 7
+            },
+            {
+              "html": "0.0119",
+              "colspan": 1,
+              "color": "blue",
+              "shade": 17
+            },
+            {
+              "html": "<strong>0.1783</strong>",
+              "colspan": 1,
+              "color": "blue",
+              "shade": 24
+            },
+            {
+              "html": "0.1377",
+              "colspan": 1,
+              "color": "blue",
+              "shade": 7
+            },
+            {
+              "html": "<strong>0.0518</strong>",
+              "colspan": 1,
+              "color": "blue",
+              "shade": 24
+            },
+            {
+              "html": "<strong>0.2799</strong>",
+              "colspan": 1,
+              "color": "blue",
+              "shade": 24
+            }
+          ]
+        },
+        {
+          "header": false,
+          "section": false,
+          "cells": [
+            {
+              "html": "F-z2",
+              "colspan": 1,
+              "color": null,
+              "shade": null
+            },
+            {
+              "html": "<strong>0.0726</strong>",
+              "colspan": 1,
+              "color": "blue",
+              "shade": 24
+            },
+            {
+              "html": "0.0998",
+              "colspan": 1,
+              "color": "blue",
+              "shade": 2
+            },
+            {
+              "html": "0.3166",
+              "colspan": 1,
+              "color": "blue",
+              "shade": 2
+            },
+            {
+              "html": "<strong>0.0902</strong>",
+              "colspan": 1,
+              "color": "blue",
+              "shade": 24
+            },
+            {
+              "html": "0.1564",
+              "colspan": 1,
+              "color": "blue",
+              "shade": 4
+            },
+            {
+              "html": "0.3962",
+              "colspan": 1,
+              "color": "blue",
+              "shade": 7
+            },
+            {
+              "html": "<strong>0.0951</strong>",
+              "colspan": 1,
+              "color": "blue",
+              "shade": 24
+            },
+            {
+              "html": "0.1527",
+              "colspan": 1,
+              "color": "blue",
+              "shade": 4
+            },
+            {
+              "html": "0.3944",
+              "colspan": 1,
+              "color": "blue",
+              "shade": 7
+            }
+          ]
+        },
+        {
+          "header": false,
+          "section": false,
+          "cells": [
+            {
+              "html": "Lin-z2",
+              "colspan": 1,
+              "color": null,
+              "shade": null
+            },
+            {
+              "html": "0.0737",
+              "colspan": 1,
+              "color": "blue",
+              "shade": 17
+            },
+            {
+              "html": "0.1035",
+              "colspan": 1,
+              "color": "blue",
+              "shade": 1
+            },
+            {
+              "html": "0.3226",
+              "colspan": 1,
+              "color": "blue",
+              "shade": 1
+            },
+            {
+              "html": "0.1003",
+              "colspan": 1,
+              "color": "blue",
+              "shade": 11
+            },
+            {
+              "html": "0.1792",
+              "colspan": 1,
+              "color": "blue",
+              "shade": 2
+            },
+            {
+              "html": "0.4290",
+              "colspan": 1,
+              "color": "blue",
+              "shade": 2
+            },
+            {
+              "html": "0.1044",
+              "colspan": 1,
+              "color": "blue",
+              "shade": 17
+            },
+            {
+              "html": "0.1775",
+              "colspan": 1,
+              "color": "blue",
+              "shade": 2
+            },
+            {
+              "html": "0.4289",
+              "colspan": 1,
+              "color": "blue",
+              "shade": 4
+            }
+          ]
+        },
+        {
+          "header": false,
+          "section": false,
+          "cells": [
+            {
+              "html": "CausalPFN (S0)",
+              "colspan": 1,
+              "color": null,
+              "shade": null
+            },
+            {
+              "html": "0.0945",
+              "colspan": 1,
+              "color": "blue",
+              "shade": 7
+            },
+            {
+              "html": "0.0835",
+              "colspan": 1,
+              "color": "blue",
+              "shade": 4
+            },
+            {
+              "html": "0.3015",
+              "colspan": 1,
+              "color": "blue",
+              "shade": 4
+            },
+            {
+              "html": "–",
+              "colspan": 1,
+              "color": null,
+              "shade": null
+            },
+            {
+              "html": "–",
+              "colspan": 1,
+              "color": null,
+              "shade": null
+            },
+            {
+              "html": "–",
+              "colspan": 1,
+              "color": null,
+              "shade": null
+            },
+            {
+              "html": "–",
+              "colspan": 1,
+              "color": null,
+              "shade": null
+            },
+            {
+              "html": "–",
+              "colspan": 1,
+              "color": null,
+              "shade": null
+            },
+            {
+              "html": "–",
+              "colspan": 1,
+              "color": null,
+              "shade": null
+            }
+          ]
+        },
+        {
+          "header": false,
+          "section": false,
+          "cells": [
+            {
+              "html": "Non-interference OLS",
+              "colspan": 1,
+              "color": null,
+              "shade": null
+            },
+            {
+              "html": "0.0808",
+              "colspan": 1,
+              "color": "blue",
+              "shade": 11
+            },
+            {
+              "html": "0.0810",
+              "colspan": 1,
+              "color": "blue",
+              "shade": 7
+            },
+            {
+              "html": "0.2906",
+              "colspan": 1,
+              "color": "blue",
+              "shade": 7
+            },
+            {
+              "html": "0.3287",
+              "colspan": 1,
+              "color": "blue",
+              "shade": 2
+            },
+            {
+              "html": "<strong>0.0000</strong>",
+              "colspan": 1,
+              "color": "red",
+              "shade": 24
+            },
+            {
+              "html": "0.4038",
+              "colspan": 1,
+              "color": "blue",
+              "shade": 4
+            },
+            {
+              "html": "0.3311",
+              "colspan": 1,
+              "color": "blue",
+              "shade": 2
+            },
+            {
+              "html": "0.0810",
+              "colspan": 1,
+              "color": "blue",
+              "shade": 7
+            },
+            {
+              "html": "0.4888",
+              "colspan": 1,
+              "color": "blue",
+              "shade": 2
+            }
+          ]
+        },
+        {
+          "header": false,
+          "section": false,
+          "cells": [
+            {
+              "html": "Kernel prior",
+              "colspan": 1,
+              "color": null,
+              "shade": null
+            },
+            {
+              "html": "0.1154",
+              "colspan": 1,
+              "color": "blue",
+              "shade": 1
+            },
+            {
+              "html": "<strong>0.0345</strong>",
+              "colspan": 1,
+              "color": "blue",
+              "shade": 24
+            },
+            {
+              "html": "0.2338",
+              "colspan": 1,
+              "color": "blue",
+              "shade": 11
+            },
+            {
+              "html": "0.1140",
+              "colspan": 1,
+              "color": "blue",
+              "shade": 4
+            },
+            {
+              "html": "0.0193",
+              "colspan": 1,
+              "color": "blue",
+              "shade": 11
+            },
+            {
+              "html": "0.1980",
+              "colspan": 1,
+              "color": "blue",
+              "shade": 11
+            },
+            {
+              "html": "0.1502",
+              "colspan": 1,
+              "color": "blue",
+              "shade": 4
+            },
+            {
+              "html": "0.0550",
+              "colspan": 1,
+              "color": "blue",
+              "shade": 17
+            },
+            {
+              "html": "0.2925",
+              "colspan": 1,
+              "color": "blue",
+              "shade": 11
+            }
+          ]
+        },
+        {
+          "header": false,
+          "section": false,
+          "cells": [
+            {
+              "html": "Calibrated kernel",
+              "colspan": 1,
+              "color": null,
+              "shade": null
+            },
+            {
+              "html": "0.1108",
+              "colspan": 1,
+              "color": "blue",
+              "shade": 2
+            },
+            {
+              "html": "0.0360",
+              "colspan": 1,
+              "color": "blue",
+              "shade": 11
+            },
+            {
+              "html": "0.2326",
+              "colspan": 1,
+              "color": "blue",
+              "shade": 17
+            },
+            {
+              "html": "0.0993",
+              "colspan": 1,
+              "color": "blue",
+              "shade": 17
+            },
+            {
+              "html": "0.0205",
+              "colspan": 1,
+              "color": "blue",
+              "shade": 7
+            },
+            {
+              "html": "0.1874",
+              "colspan": 1,
+              "color": "blue",
+              "shade": 17
+            },
+            {
+              "html": "0.1237",
+              "colspan": 1,
+              "color": "blue",
+              "shade": 11
+            },
+            {
+              "html": "0.0591",
+              "colspan": 1,
+              "color": "blue",
+              "shade": 11
+            },
+            {
+              "html": "0.2819",
+              "colspan": 1,
+              "color": "blue",
+              "shade": 17
+            }
+          ]
+        }
+      ],
+      "notes_html": "",
+      "columns": 10,
+      "render": {
+        "svg": "ate-table.svg",
+        "width": 475.66606,
+        "height": 141.76197
+      }
+    }
+  },
+  "parameter_counts": {
+    "j": 22565,
+    "causalpfn": 18841984,
+    "hinet": 3906,
+    "hypersci": 5900,
+    "tnet": 41264
+  },
+  "pareto_methods": [
+    "j",
+    "f-z2",
+    "lin-z2",
+    "causalpfn",
+    "non-interference",
+    "kernel-old",
+    "kernel-new",
+    "hinet",
+    "hypersci",
+    "tnet"
+  ],
+  "labels": {
+    "j": "iPFN",
+    "kernel-old": "Kernel prior",
+    "kernel-new": "Calibrated kernel",
+    "f-z2": "F-z2",
+    "lin-z2": "Lin-z2",
+    "non-interference": "Non-interference OLS",
+    "causalpfn": "CausalPFN (S0)",
+    "hinet": "HINet",
+    "hypersci": "HyperSCI*",
+    "tnet": "Stabilized TNet"
+  }
+}

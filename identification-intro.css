@@ -1,0 +1,44 @@
+/* Product introduction only; selectors do not apply to the workbench. */
+.apple-preview .process-columns .id-intro-open{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;margin:0 0 26px;padding:15px 17px;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);font-size:14px;text-align:left;font-weight:500}
+.apple-preview .id-intro-open:hover{background:#eaf3ff;border-color:#b4d5f6}
+.id-intro-open span:last-child{color:var(--teal);font-size:19px}
+#identification-intro{--foreground:var(--ink);--background:var(--paper);--muted-foreground:var(--muted);--viz-series-1:var(--teal);--viz-series-2:#9b751b;--ring:var(--teal);--font-size-base:14px;width:min(1040px,calc(100% - 40px));max-width:none;max-height:90dvh;margin:auto;padding:0;border:1px solid var(--line);border-radius:22px;background:var(--paper);color:var(--ink);box-shadow:0 24px 90px #0003;overflow:auto;overscroll-behavior:contain;font-size:14px;line-height:1.65}
+#identification-intro{height:min(880px,90dvh);scrollbar-gutter:stable}
+#identification-intro::backdrop{background:#15213366;backdrop-filter:blur(5px)}
+#identification-intro .id-intro-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;padding:26px 30px 20px}
+#identification-intro .id-intro-kicker{font-size:11px;color:var(--teal);letter-spacing:1px;margin:0 0 4px}
+#identification-intro .id-intro-heading h2{font-size:25px;line-height:1.4;margin:0;font-weight:600}
+#identification-intro .id-intro-close{flex:none;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:50%;width:40px;height:40px;padding:0;font-size:26px;line-height:1;font-weight:400}
+#identification-intro .id-intro-tabs{display:flex;gap:6px;margin:0 30px 20px;padding:4px;background:var(--bg);border-radius:12px}
+#identification-intro .id-intro-tabs button{flex:1;min-height:42px;padding:10px 14px;background:transparent;color:var(--muted);font-size:14px;border-radius:9px;font-weight:500}
+#identification-intro .id-intro-tabs button[aria-selected="true"]{background:var(--paper);color:var(--ink);box-shadow:0 1px 5px #00000012}
+#identification-intro [role="tabpanel"]{padding:0 30px 26px;min-height:340px}
+#identification-intro .id-flow-retry{display:block;margin-top:16px;color:var(--teal);background:var(--bg)}
+#identification-intro .id-intro-footnote{margin:0;padding:16px 30px 20px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+#identification-intro .id-flow-chart{--unit:14px;--wire:color-mix(in srgb,var(--foreground) 50%,var(--background));--rule:color-mix(in srgb,var(--foreground) 22%,var(--background));--ink:var(--foreground);--quiet:var(--muted-foreground);color:var(--foreground)}
+#identification-intro .id-flow-chart h3,#identification-intro .id-flow-chart p,#identification-intro .id-flow-chart figure{margin:0}
+#identification-intro .id-flow-chart h3{font-size:18px;font-weight:600;line-height:1.5}
+#identification-intro .navrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:8px}
+#identification-intro .navrow:has(.back[hidden]){display:none}
+#identification-intro .back{padding:7px 10px;background:var(--bg);color:var(--teal);font-size:13px;font-weight:500;border-radius:7px}
+#identification-intro .caption{color:var(--quiet);font-size:13px;margin:6px 0 16px!important}
+#identification-intro .network-chart{display:block;width:100%;overflow:visible;font-family:inherit;font-size:14px}
+#identification-intro .network-chart text{fill:var(--ink);text-anchor:middle;dominant-baseline:central}
+#identification-intro .node-name{font-weight:500}
+#identification-intro .network-chart .minor{fill:var(--quiet)}
+#identification-intro .network-chart .text-small{font-size:12px}
+#identification-intro .node-plate{fill:color-mix(in srgb,var(--foreground) 2.5%,var(--background));stroke:var(--rule);stroke-width:1.2;stroke-linejoin:round}
+#identification-intro .paper .node-plate{fill:var(--background)}
+#identification-intro .decision .node-plate{fill:color-mix(in srgb,var(--viz-series-2) 8%,var(--background))}
+#identification-intro .cert .node-plate{fill:color-mix(in srgb,var(--viz-series-1) 8%,var(--background))}
+#identification-intro .pause .node-plate{fill:color-mix(in srgb,var(--foreground) 4%,var(--background))}
+#identification-intro .wire{fill:none;stroke:var(--wire);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+#identification-intro .wire.cert-wire{stroke:var(--viz-series-1);stroke-width:1.8}
+#identification-intro .wire.loop-wire{stroke-dasharray:4 4}
+#identification-intro .edge-text{paint-order:stroke;stroke:var(--background);stroke-width:4px;stroke-linejoin:round;pointer-events:none}
+#identification-intro a:focus-visible .node-plate,#identification-intro a[data-selected="yes"] .node-plate{stroke:var(--ring);stroke-width:2.1}
+#identification-intro .doc-fold{fill:none;stroke:var(--rule);stroke-width:1.1;pointer-events:none}
+#identification-intro .readout{margin-top:16px!important;padding:15px 18px;background:var(--bg);border-radius:12px;display:flex;flex-direction:column;gap:6px;line-height:1.8;font-size:14px}
+#identification-intro .readout strong{font-weight:600}
+@media(hover:hover){#identification-intro a:hover .node-plate{stroke:var(--teal)}}
+@media(max-width:600px){#identification-intro{width:calc(100% - 16px);max-height:94dvh;border-radius:16px}#identification-intro .id-intro-heading{padding:20px 16px 16px;gap:12px}#identification-intro .id-intro-heading h2{font-size:21px}#identification-intro .id-intro-tabs{margin:0 16px 18px}#identification-intro .id-intro-tabs button{font-size:13px;padding:9px 6px}#identification-intro [role="tabpanel"]{padding:0 12px 20px}#identification-intro .id-intro-footnote{padding:14px 16px}#identification-intro .id-flow-chart h3,#identification-intro .caption{margin-left:4px!important;margin-right:4px!important}#identification-intro .network-chart{font-size:13px}#identification-intro .network-chart .text-small{font-size:11px}}

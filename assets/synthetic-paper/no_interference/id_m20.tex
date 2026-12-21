@@ -1,0 +1,68 @@
+% Generated with the network reference table skeleton and rank palette.
+\begin{table}[!htbp]
+\centering
+\caption{\textbf{Named-baseline ITE accuracy with 20 observed outcomes.} All five ID families are retained. Bias is mean absolute conditional bias, variance uses divisor $R-1$, and RMSE takes the square root after pooling squared errors. Complete-support entries are rank-shaded and the smallest is bold.}
+\label{tab:ni-id-20-ite}
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}l*{9}{r}@{}}
+\toprule
+&\multicolumn{3}{c}{Direct}&\multicolumn{3}{c}{Treated spillover}&\multicolumn{3}{c}{Total}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}
+Method&$|\mathrm{Bias}|$&Variance&RMSE&$|\mathrm{Bias}|$&Variance&RMSE&$|\mathrm{Bias}|$&Variance&RMSE\\
+\midrule
+
+iPFN & \cellcolor{blue!7}0.4172 & \cellcolor{blue!17}0.0755 & \cellcolor{blue!24}\textbf{0.5825} & 0.0000$^{S}$ & 0.0000$^{S}$ & 0.0000$^{S}$ & \cellcolor{blue!7}0.4172 & \cellcolor{blue!17}0.0755 & \cellcolor{blue!24}\textbf{0.5825} \\
+Ridge & \cellcolor{blue!2}0.4411 & \cellcolor{blue!11}0.4346 & \cellcolor{blue!17}0.8345 & 0.0000$^{S}$ & 0.0000$^{S}$ & 0.0000$^{S}$ & \cellcolor{blue!2}0.4411 & \cellcolor{blue!11}0.4346 & \cellcolor{blue!17}0.8345 \\
+S-learner & \cellcolor{blue!1}0.7464 & \cellcolor{blue!24}\textbf{0.0652} & \cellcolor{blue!4}0.9121 & 0.0000$^{S}$ & 0.0000$^{S}$ & 0.0000$^{S}$ & \cellcolor{blue!1}0.7464 & \cellcolor{blue!24}\textbf{0.0652} & \cellcolor{blue!4}0.9121 \\
+T-learner & \cellcolor{blue!17}0.4018 & \cellcolor{blue!1}0.8884 & \cellcolor{blue!1}1.0336 & 0.0000$^{S}$ & 0.0000$^{S}$ & 0.0000$^{S}$ & \cellcolor{blue!17}0.4018 & \cellcolor{blue!1}0.8884 & \cellcolor{blue!1}1.0336 \\
+X-learner & \cellcolor{blue!11}0.4035 & \cellcolor{blue!4}0.5726 & \cellcolor{blue!7}0.8825 & 0.0000$^{S}$ & 0.0000$^{S}$ & 0.0000$^{S}$ & \cellcolor{blue!11}0.4035 & \cellcolor{blue!4}0.5726 & \cellcolor{blue!7}0.8825 \\
+Forest DR & \cellcolor{blue!1}0.4648 & \cellcolor{blue!2}0.7286 & \cellcolor{blue!1}1.0031 & 0.0000$^{S}$ & 0.0000$^{S}$ & 0.0000$^{S}$ & \cellcolor{blue!1}0.4648 & \cellcolor{blue!2}0.7286 & \cellcolor{blue!1}1.0031 \\
+Forest DML & \cellcolor{blue!4}0.4183 & \cellcolor{blue!7}0.5029 & \cellcolor{blue!11}0.8567 & 0.0000$^{S}$ & 0.0000$^{S}$ & 0.0000$^{S}$ & \cellcolor{blue!4}0.4183 & \cellcolor{blue!7}0.5029 & \cellcolor{blue!11}0.8567 \\
+CausalPFN & \cellcolor{blue!24}\textbf{0.3751} & \cellcolor{blue!1}0.7944 & \cellcolor{blue!2}0.9732 & 0.0000$^{S}$ & 0.0000$^{S}$ & 0.0000$^{S}$ & \cellcolor{blue!24}\textbf{0.3751} & \cellcolor{blue!1}0.7944 & \cellcolor{blue!2}0.9732 \\
+\bottomrule
+\end{tabular*}
+\endgroup
+\vspace{3pt}
+\begin{minipage}{\linewidth}\scriptsize
+All supported entries use 50 mechanisms with all 12 repeats, averaged over three fixed trained models. $S$: structural zero, excluded from ranking; Total equals Direct. $\dagger$AIPW retains its native cross-fitted ATE and is omitted from ITE comparisons. The reference blue rank levels are retained; ranks beyond seven use its lightest level. Colors are descriptive, not significance. Only methods with ITE estimates at this budget are shown; omitted methods remain in the ATE tables and numerical archive.
+\end{minipage}
+\end{table}
+
+% Generated with the network reference table skeleton and rank palette.
+\begin{table}[!htbp]
+\centering
+\caption{\textbf{Named-baseline ATE accuracy with 20 observed outcomes.} All five ID families are retained. Bias is mean absolute conditional bias, variance uses divisor $R-1$, and RMSE takes the square root after pooling squared errors. Complete-support entries are rank-shaded and the smallest is bold.}
+\label{tab:ni-id-20}
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}l*{9}{r}@{}}
+\toprule
+&\multicolumn{3}{c}{Direct}&\multicolumn{3}{c}{Treated spillover}&\multicolumn{3}{c}{Total}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}
+Method&$|\mathrm{Bias}|$&Variance&RMSE&$|\mathrm{Bias}|$&Variance&RMSE&$|\mathrm{Bias}|$&Variance&RMSE\\
+\midrule
+
+iPFN & \cellcolor{blue!1}0.2180 & \cellcolor{blue!24}\textbf{0.0611} & \cellcolor{blue!24}\textbf{0.3602} & 0.0000$^{S}$ & 0.0000$^{S}$ & 0.0000$^{S}$ & \cellcolor{blue!1}0.2180 & \cellcolor{blue!24}\textbf{0.0611} & \cellcolor{blue!24}\textbf{0.3602} \\
+Difference & \cellcolor{blue!4}0.1639 & \cellcolor{blue!1}0.4799 & \cellcolor{blue!2}0.6912 & 0.0000$^{S}$ & 0.0000$^{S}$ & 0.0000$^{S}$ & \cellcolor{blue!4}0.1639 & \cellcolor{blue!1}0.4799 & \cellcolor{blue!2}0.6912 \\
+Horvitz--Thompson & \cellcolor{blue!1}0.1809 & \cellcolor{blue!1}0.5705 & \cellcolor{blue!1}0.7571 & 0.0000$^{S}$ & 0.0000$^{S}$ & 0.0000$^{S}$ & \cellcolor{blue!1}0.1809 & \cellcolor{blue!1}0.5705 & \cellcolor{blue!1}0.7571 \\
+H\'ajek & \cellcolor{blue!4}0.1639 & \cellcolor{blue!1}0.4799 & \cellcolor{blue!2}0.6912 & 0.0000$^{S}$ & 0.0000$^{S}$ & 0.0000$^{S}$ & \cellcolor{blue!4}0.1639 & \cellcolor{blue!1}0.4799 & \cellcolor{blue!2}0.6912 \\
+OLS & \multicolumn{1}{c}{--} & \multicolumn{1}{c}{--} & \multicolumn{1}{c}{--} & \multicolumn{1}{c}{--} & \multicolumn{1}{c}{--} & \multicolumn{1}{c}{--} & \multicolumn{1}{c}{--} & \multicolumn{1}{c}{--} & \multicolumn{1}{c}{--} \\
+Ridge & \cellcolor{blue!1}0.2127 & \cellcolor{blue!11}0.4346 & \cellcolor{blue!11}0.6832 & 0.0000$^{S}$ & 0.0000$^{S}$ & 0.0000$^{S}$ & \cellcolor{blue!1}0.2127 & \cellcolor{blue!11}0.4346 & \cellcolor{blue!11}0.6832 \\
+S-learner & \cellcolor{blue!1}0.6769 & \cellcolor{blue!17}0.0620 & \cellcolor{blue!1}0.7756 & 0.0000$^{S}$ & 0.0000$^{S}$ & 0.0000$^{S}$ & \cellcolor{blue!1}0.6769 & \cellcolor{blue!17}0.0620 & \cellcolor{blue!1}0.7756 \\
+T-learner & \cellcolor{blue!17}0.1500 & \cellcolor{blue!1}0.5009 & \cellcolor{blue!1}0.7027 & 0.0000$^{S}$ & 0.0000$^{S}$ & 0.0000$^{S}$ & \cellcolor{blue!17}0.1500 & \cellcolor{blue!1}0.5009 & \cellcolor{blue!1}0.7027 \\
+X-learner & \cellcolor{blue!11}0.1588 & \cellcolor{blue!2}0.4757 & \cellcolor{blue!4}0.6884 & 0.0000$^{S}$ & 0.0000$^{S}$ & 0.0000$^{S}$ & \cellcolor{blue!11}0.1588 & \cellcolor{blue!2}0.4757 & \cellcolor{blue!4}0.6884 \\
+Forest DR & \cellcolor{blue!1}0.2599 & \cellcolor{blue!1}0.7286 & \cellcolor{blue!1}0.8812 & 0.0000$^{S}$ & 0.0000$^{S}$ & 0.0000$^{S}$ & \cellcolor{blue!1}0.2599 & \cellcolor{blue!1}0.7286 & \cellcolor{blue!1}0.8812 \\
+AIPW$^{\dagger}$ & \cellcolor{blue!1}0.1679 & \cellcolor{blue!4}0.4707 & \cellcolor{blue!7}0.6866 & 0.0000$^{S}$ & 0.0000$^{S}$ & 0.0000$^{S}$ & \cellcolor{blue!1}0.1679 & \cellcolor{blue!4}0.4707 & \cellcolor{blue!7}0.6866 \\
+Forest DML & \cellcolor{blue!7}0.1605 & \cellcolor{blue!1}0.5029 & \cellcolor{blue!1}0.7101 & 0.0000$^{S}$ & 0.0000$^{S}$ & 0.0000$^{S}$ & \cellcolor{blue!7}0.1605 & \cellcolor{blue!1}0.5029 & \cellcolor{blue!1}0.7101 \\
+CausalPFN & \cellcolor{blue!24}\textbf{0.1447} & \cellcolor{blue!7}0.4544 & \cellcolor{blue!17}0.6723 & 0.0000$^{S}$ & 0.0000$^{S}$ & 0.0000$^{S}$ & \cellcolor{blue!24}\textbf{0.1447} & \cellcolor{blue!7}0.4544 & \cellcolor{blue!17}0.6723 \\
+\bottomrule
+\end{tabular*}
+\endgroup
+\vspace{3pt}
+\begin{minipage}{\linewidth}\scriptsize
+All supported entries use 50 mechanisms with all 12 repeats, averaged over three fixed trained models. $S$: structural zero, excluded from ranking; Total equals Direct. $\dagger$AIPW retains its native cross-fitted ATE and is omitted from ITE comparisons. The reference blue rank levels are retained; ranks beyond seven use its lightest level. Colors are descriptive, not significance. All thirteen methods are retained; a dash denotes an unsupported ATE.
+\end{minipage}
+\end{table}

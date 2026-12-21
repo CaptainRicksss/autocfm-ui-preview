@@ -1,0 +1,23 @@
+% Generated with the network reference table skeleton and rank palette.
+\begin{table}[tb]
+\centering
+\caption{\textbf{Training-seed variation on the same ID cohort, $m=100$.}}
+\label{tab:ni-seeds}
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrr@{}}
+\toprule
+Training seed & Selected step & ATE RMSE & ITE RMSE & Mean PEHE \\
+\midrule
+641107 & 12000 & 0.2077 & 0.4654 & 0.4577 \\
+641108 & 12000 & 0.2032 & 0.4658 & 0.4585 \\
+641109 & 6000 & 0.2187 & 0.4977 & 0.4893 \\
+\bottomrule
+\end{tabular*}
+\endgroup
+\vspace{3pt}
+\begin{minipage}{\linewidth}\scriptsize
+Checkpoints are selected on fixed ID development loss. The three models share the same test mechanisms.
+\end{minipage}
+\end{table}

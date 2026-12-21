@@ -1,0 +1,239 @@
+/* Scoped to Policy; the research and Estimation workspaces keep their styles. */
+#policy-workspace { margin-top: 32px; scroll-margin-top: 88px; }
+#policy-workspace [hidden] { display: none !important; }
+#policy-workspace .policy-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; padding-top: 24px; border-top: 1px solid #e7e7eb; }
+#policy-workspace .policy-mode-choice { min-width: 0; }
+#policy-workspace .policy-tabs button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  min-width: 190px;
+  min-height: 48px;
+  padding: 12px 22px;
+  border: 1px solid #d9dde3;
+  border-radius: 999px;
+  background: #fff;
+  color: #515154;
+  text-align: left;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  box-shadow: none;
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+#policy-workspace .policy-tabs button::before {
+  content: '';
+  width: 16px;
+  height: 16px;
+  box-sizing: border-box;
+  flex: 0 0 auto;
+  border: 1.5px solid #9ca7b3;
+  border-radius: 50%;
+  background: #fff;
+}
+#policy-workspace .policy-tabs button[aria-selected="true"] { background: #edf5fc; border-color: #a6c8ed; color: #005db3; }
+#policy-workspace .policy-tabs button[aria-selected="true"]::before { border-color: #0063bc; background: #0063bc; box-shadow: inset 0 0 0 3px #fff; }
+#policy-workspace .policy-tabs button:hover { background: #f3f7fb; border-color: #a6c8ed; color: #005db3; }
+#policy-workspace .policy-tabs button[aria-selected="true"]:hover { background: #e3effb; }
+#policy-workspace .policy-tabs button:active { transform: translateY(1px); }
+#policy-workspace .policy-tabs button:focus-visible { outline: 3px solid #0071e3; outline-offset: 3px; }
+#policy-workspace .policy-mode-description { padding: 16px 2px 0; }
+#policy-workspace .policy-mode-description h3 { margin: 0 0 8px; font-size: 18px; line-height: 1.4; }
+#policy-workspace .policy-mode-description p { margin: 0; color: #515154; font-size: 14px; line-height: 1.7; }
+#policy-panel-sequential #policy-sequential { margin-top: 0; }
+#policy-panel-sequential #policy-sequential > summary { display: none; }
+#policy-workspace .store-trial { margin-top: 0; }
+@media (max-width: 600px) {
+  #policy-workspace .policy-tabs { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  #policy-workspace .policy-mode-description { padding-top: 12px; }
+}
+
+#policy-workspace .policy-tabs { margin-bottom: 32px; }
+#policy-workspace #policy-real { padding-top: 8px; }
+#policy-workspace #policy-offline-empty { margin: 12px 0 4px; color: #86868b; font-size: 14px; }
+
+#policy-workspace .policy-data-views {
+  display:flex;
+  gap:4px;
+  width:300px;
+  max-width:100%;
+  box-sizing:border-box;
+  padding:5px;
+  margin:0 0 28px;
+  border:1px solid #e9e9ed;
+  border-radius:999px;
+  background:#f5f5f7;
+}
+#policy-workspace .policy-data-views button {
+  flex:1;
+  min-width:0;
+  min-height:44px;
+  margin:0;
+  padding:11px 20px;
+  border:0;
+  border-radius:999px;
+  background:transparent;
+  color:#6e6e73;
+  font:inherit;
+  font-size:14px;
+  font-weight:500;
+  line-height:1.5;
+  white-space:nowrap;
+  cursor:pointer;
+}
+#policy-workspace .policy-data-views button:hover {background:#eaeaf0;color:#1d1d1f}
+#policy-workspace .policy-data-views button[aria-pressed="true"] {
+  background:#fff;
+  color:#1d1d1f;
+  box-shadow:0 1px 3px #1d1d1f0a,0 3px 8px #1d1d1f0a;
+}
+#policy-workspace .policy-data-views button:focus-visible {outline:2px solid #0071e3;outline-offset:3px}
+
+#policy-controls .policy-budget-row { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; }
+#policy-controls .policy-budget-row label { width: min(100%, 240px); margin: 0; }
+#policy-controls .policy-budget-row input { margin: 8px 0 0; }
+
+.policy-example {
+  --policy-example-accent: #0063bc;
+  color: #1d1d1f;
+  margin: 0 0 28px;
+}
+.policy-example h3 {
+  font-size: clamp(20px, 2vw, 22px);
+  line-height: 1.4;
+  text-wrap: balance;
+  margin: 0 0 6px;
+}
+.policy-example .policy-objective { margin: 0 0 20px; color: #515154; line-height: 1.6; }
+.policy-example-toolbar, .policy-example-footer, .policy-example-plan-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  flex-wrap: wrap;
+}
+.policy-example-toolbar { margin-bottom: 6px; color: #515154; font-size: 13px; }
+.policy-example-setup, .policy-example-rule { font-size: 13px; line-height: 1.7; color: #515154; }
+.policy-example .policy-example-setup { margin: 0 0 4px; }
+.policy-example .policy-example-rule { margin: 0 0 16px; }
+.policy-example-toolbar label {
+  display: inline-flex;
+  align-items: center;
+  flex-direction: row;
+  gap: 8px;
+  min-height: 40px;
+  margin: 0;
+  cursor: pointer;
+}
+#policy-example-spillover {
+  appearance: none;
+  display: inline-grid;
+  align-items: center;
+  width: 34px;
+  height: 20px;
+  min-height: 0;
+  margin: 0;
+  padding: 2px;
+  border: 1px solid #75818e;
+  border-radius: 20px;
+  background: #75818e;
+  cursor: pointer;
+}
+#policy-example-spillover::before {
+  content: '';
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fff;
+}
+#policy-example-spillover:checked { border-color: var(--policy-example-accent); background: var(--policy-example-accent); }
+#policy-example-spillover:checked::before { justify-self: end; }
+#policy-example-spillover:focus-visible { outline: 2px solid var(--policy-example-accent); outline-offset: 3px; }
+.policy-example-plans { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.policy-example-plan { min-width: 0; padding: 20px 24px; border: 1px solid #e7e7eb; border-radius: 16px; background: #f8f8fa; }
+.policy-example-plan[data-leading="true"] { border-color: #b1cde9; background: #f2f7fc; }
+.policy-example-plan h4 { margin: 0; font-size: 17px; }
+.policy-example-verdict { min-height: 20px; color: var(--policy-example-accent); font-size: 12px; font-weight: 600; }
+.policy-example .policy-example-graph-label { margin: 22px 0 12px; color: #515154; font-size: 12px; }
+.policy-example-calculation { display: flex; align-items: end; justify-content: space-between; gap: 12px; margin-top: 24px; padding-top: 16px; border-top: 1px solid #dee3e9; }
+.policy-example-formula { display: grid; gap: 6px; font-size: 15px; font-variant-numeric: tabular-nums; }
+.policy-example-formula span:first-child { color: #515154; font-size: 12px; }
+.policy-example-mean { display: grid; text-align: right; gap: 1px; }
+.policy-example-mean span { color: #515154; font-size: 12px; }
+.policy-example-mean strong { font-size: 32px; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.policy-example-plan[data-leading="true"] .policy-example-mean strong { color: var(--policy-example-accent); }
+.policy-example-graph {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.policy-example-graph li {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  position: relative;
+  font-variant-numeric: tabular-nums;
+}
+.policy-example-graph li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 22px;
+  left: calc(50% + 23px);
+  width: calc(100% - 46px);
+  border-top: 2px solid #b8c1cc;
+}
+.policy-example-dot, .policy-example-legend i {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #75818e;
+  border-radius: 50%;
+  background: #fff;
+  font-size: 16px;
+}
+.policy-example-node-score { display: flex; align-items: baseline; gap: 4px; margin-top: 6px; font-size: 12px; color: #515154; }
+.policy-example-node-score b { font-size: 22px; font-weight: 600; line-height: 1.2; color: #1d1d1f; }
+.policy-example-source { font-size: 12px; line-height: 1.4; color: #515154; text-align: center; }
+.policy-example-spillover-source { color: var(--policy-example-accent); }
+.policy-example-graph .policy-example-treated, .policy-example-legend .policy-example-treated {
+  border-color: var(--policy-example-accent);
+  background: var(--policy-example-accent);
+  color: #fff;
+}
+.policy-example-footer { margin-top: 14px; font-size: 13px; }
+.policy-example-footer p { margin: 0; }
+.policy-example-footer #policy-example-result { flex-basis: 100%; margin-top: 4px; font-size: 14px; line-height: 1.6; }
+.policy-example-legend { display: flex; gap: 8px 16px; flex-wrap: wrap; color: #515154; }
+.policy-example-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.policy-example-legend i { width: 10px; height: 10px; }
+@media (max-width: 760px) {
+  .policy-example-plans { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .policy-example-plan { padding: 18px 16px; }
+}
+
+#policy-workspace .policy-technical-document {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+  margin-top: 32px;
+  padding: 24px 0 0;
+  border-top: 1px solid #e7e7eb;
+}
+#policy-workspace .policy-technical-document h3 { margin: 0 0 6px; font-size: 18px; }
+#policy-workspace .policy-technical-document p { margin: 0; color: #515154; font-size: 14px; line-height: 1.6; }
+#policy-workspace .policy-technical-document a { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; color: #0063bc; font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+#policy-workspace .policy-technical-document a:hover { text-decoration: underline; text-underline-offset: 4px; }
+#policy-workspace .policy-technical-document a:focus-visible { outline: 2px solid #0071e3; outline-offset: 4px; border-radius: 4px; }
+@media (max-width: 600px) {
+  #policy-workspace .policy-technical-document { align-items: flex-start; flex-direction: column; gap: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #policy-workspace .policy-tabs button { transition: none; }
+  #policy-workspace .policy-tabs button:active { transform: none; }
+}

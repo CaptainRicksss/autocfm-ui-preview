@@ -1,0 +1,53 @@
+% Generated from the current fixed-N limited-outcome metric records.
+% ITE inputs: reproduction/current_comparisons.csv (level=ITE, m=100).
+% ATE inputs: reproduction/named_ate_inputs.json.
+\begin{table}[tb]
+\centering
+\caption{\textbf{Named-baseline ITE and ATE accuracy with 100 observed outcomes.}
+All seven 200-node families are retained. Full-support entries pool eight
+independent mechanisms per family and 12 assignment/noise repeats per
+mechanism. The budget is chosen for regression estimability. Bias is mean
+absolute conditional bias, variance uses divisor $R-1$, and RMSE takes the
+square root after pooling squared errors. ITE bias and variance are computed per node before averaging. Within each panel and metric column,
+complete-support entries are rank-shaded and the smallest is bold.}
+\label{tab:compact-named-ate}\label{tab:compact-named-effects}
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}l*{9}{r}@{}}
+\toprule
+&\multicolumn{3}{c}{Direct}&\multicolumn{3}{c}{Treated spillover}&\multicolumn{3}{c}{Total}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}
+Method&$|\mathrm{Bias}|$&Variance&RMSE&$|\mathrm{Bias}|$&Variance&RMSE&$|\mathrm{Bias}|$&Variance&RMSE\\
+\midrule
+\multicolumn{10}{l}{\textbf{A. Individual effects (ITE)}}\\\addlinespace[2pt]
+iPFN (J) & \cellcolor{blue!24}\textbf{0.2052} & \cellcolor{blue!17}0.0543 & \cellcolor{blue!11}0.3649 & \cellcolor{blue!11}0.1499 & \cellcolor{blue!17}0.0150 & \cellcolor{blue!24}\textbf{0.2274} & \cellcolor{blue!17}0.2679 & \cellcolor{blue!17}0.0837 & \cellcolor{blue!24}\textbf{0.4600} \\
+CausalPFN (S0) & \cellcolor{blue!7}0.2455 & \cellcolor{blue!4}0.4928 & \cellcolor{blue!4}0.7440 & \multicolumn{1}{c}{--} & \multicolumn{1}{c}{--} & \multicolumn{1}{c}{--} & \multicolumn{1}{c}{--} & \multicolumn{1}{c}{--} & \multicolumn{1}{c}{--} \\
+Non-interference OLS & \cellcolor{blue!4}0.2890 & \cellcolor{blue!7}0.0779 & \cellcolor{blue!7}0.4811 & \cellcolor{blue!7}0.3231 & \cellcolor{red!24}\textbf{0.0000} & \cellcolor{blue!7}0.4086 & \cellcolor{blue!7}0.4860 & \cellcolor{blue!24}\textbf{0.0779} & \cellcolor{blue!7}0.6687 \\
+Kernel prior & \cellcolor{blue!11}0.2066 & \cellcolor{blue!24}\textbf{0.0539} & \cellcolor{blue!17}0.3609 & \cellcolor{blue!17}0.1468 & \cellcolor{blue!11}0.0250 & \cellcolor{blue!17}0.2435 & \cellcolor{blue!11}0.2685 & \cellcolor{blue!11}0.0958 & \cellcolor{blue!11}0.4660 \\
+Calibrated kernel & \cellcolor{blue!17}0.2058 & \cellcolor{blue!11}0.0556 & \cellcolor{blue!24}\textbf{0.3606} & \cellcolor{blue!24}\textbf{0.1384} & \cellcolor{blue!7}0.0287 & \cellcolor{blue!11}0.2437 & \cellcolor{blue!24}\textbf{0.2563} & \cellcolor{blue!7}0.1053 & \cellcolor{blue!17}0.4627 \\
+\midrule
+\multicolumn{10}{l}{\textbf{B. Average effects (ATE)}}\\\addlinespace[2pt]
+iPFN (J) & \cellcolor{blue!4}0.0885 & \cellcolor{blue!11}0.0371 & \cellcolor{blue!24}\textbf{0.2178} & \cellcolor{blue!7}0.0975 & \cellcolor{blue!17}0.0118 & \cellcolor{blue!24}\textbf{0.1667} & \cellcolor{blue!11}0.1267 & \cellcolor{blue!24}\textbf{0.0576} & \cellcolor{blue!24}\textbf{0.2783} \\
+F-z2 & \cellcolor{blue!7}0.0882 & \cellcolor{blue!2}0.1164 & \cellcolor{blue!1}0.3457 & \cellcolor{blue!17}0.0941 & \cellcolor{blue!4}0.1696 & \cellcolor{blue!4}0.4105 & \cellcolor{blue!24}\textbf{0.1011} & \cellcolor{blue!4}0.1717 & \cellcolor{blue!7}0.4178 \\
+Lin-z2 & \cellcolor{blue!17}0.0813 & \cellcolor{blue!1}0.1165 & \cellcolor{blue!2}0.3433 & 0.0996$^{\dagger}$ & 0.1804$^{\dagger}$ & 0.4252$^{\dagger}$ & 0.0963$^{\dagger}$ & 0.1918$^{\dagger}$ & 0.4386$^{\dagger}$ \\
+CausalPFN (S0) & \cellcolor{blue!11}0.0836 & \cellcolor{blue!4}0.0852 & \cellcolor{blue!4}0.2999 & \multicolumn{1}{c}{--} & \multicolumn{1}{c}{--} & \multicolumn{1}{c}{--} & \multicolumn{1}{c}{--} & \multicolumn{1}{c}{--} & \multicolumn{1}{c}{--} \\
+Non-interference OLS & \cellcolor{blue!24}\textbf{0.0707} & \cellcolor{blue!7}0.0779 & \cellcolor{blue!7}0.2840 & \cellcolor{blue!4}0.3003 & \cellcolor{red!24}\textbf{0.0000} & \cellcolor{blue!7}0.3655 & \cellcolor{blue!4}0.3113 & \cellcolor{blue!7}0.0779 & \cellcolor{blue!4}0.4560 \\
+Kernel prior & \cellcolor{blue!1}0.0944 & \cellcolor{blue!24}\textbf{0.0355} & \cellcolor{blue!11}0.2207 & \cellcolor{blue!11}0.0972 & \cellcolor{blue!11}0.0208 & \cellcolor{blue!11}0.1830 & \cellcolor{blue!7}0.1290 & \cellcolor{blue!17}0.0654 & \cellcolor{blue!11}0.2914 \\
+Calibrated kernel & \cellcolor{blue!2}0.0921 & \cellcolor{blue!17}0.0362 & \cellcolor{blue!17}0.2198 & \cellcolor{blue!24}\textbf{0.0860} & \cellcolor{blue!7}0.0227 & \cellcolor{blue!17}0.1817 & \cellcolor{blue!17}0.1165 & \cellcolor{blue!11}0.0690 & \cellcolor{blue!17}0.2897 \\
+\bottomrule
+\end{tabular*}
+\endgroup
+\vspace{3pt}
+\begin{minipage}{\linewidth}\scriptsize
+F-z2 and Lin-z2 supply ATE only and appear in panel B. They use the common two-dimensional auxiliary-training projection.
+CausalPFN queries the low-exposure direct contrast and supplies no spillover
+or total estimate.
+$^{\dagger}$Lin-z2 spillover and total are conditional on the 55 mechanisms
+with all 12 repeats estimable, retain all seven families, and are unranked;
+one additional mechanism has 11 of 12 supported repeats. All other numeric
+entries use all 56 mechanisms. Non-interference OLS fixes spillover to zero,
+so its spillover variance is zero. These descriptive point summaries compare
+the named methods and do not assert significance or uniform superiority.
+\end{minipage}
+\end{table}

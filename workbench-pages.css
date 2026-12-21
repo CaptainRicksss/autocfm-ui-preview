@@ -1,0 +1,125 @@
+/* Page organization uses the existing Apple theme's colors and typography. */
+[data-workbench-page][hidden], .workflow-footer [hidden] {display:none!important}
+.apple-preview .sidebar-nav a[aria-current="page"] {background:#e7edf7;color:#0071e3}
+.apple-preview .sidebar-nav a[aria-current="page"] svg {color:inherit}
+.apple-preview .project-progress {display:flex;gap:16px;list-style:none;padding:0;margin:0 0 28px}
+.apple-preview .project-progress li {flex:1;min-width:0;border-top:2px solid #dedee3;padding-top:12px;color:#86868b;font-size:12px}
+.apple-preview .project-progress li[aria-current="step"] {border-color:#0071e3;color:#1d1d1f}
+.apple-preview .project-progress b,.apple-preview .project-progress span {display:block}
+.apple-preview .project-progress b {font-weight:500}
+.apple-preview .project-progress span {font-size:11px;margin-top:5px;color:#6e6e73}
+.apple-preview #research-input>.section-head {justify-content:flex-end}
+.apple-preview #estimation-section {padding-block-start:24px}
+.apple-preview .project-notice {padding:16px 20px;background:#fff4dd;border:1px solid #ead8b3;border-radius:14px;color:#795321;font-size:13px;line-height:1.8;margin-bottom:24px}
+.apple-preview .workflow-footer {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;border-top:1px solid #dedee3;padding:24px 0;margin-top:32px}
+.apple-preview .workflow-footer a {text-decoration:none;display:inline-flex;align-items:center;justify-content:center;min-height:40px;border-radius:999px;padding:10px 18px;font-size:12px}
+.apple-preview .workflow-footer .primary {background:#0071e3;color:white}
+.apple-preview .workflow-footer .secondary {background:#e8e8ed;color:#515154}
+.apple-preview .workflow-footer #next-module {margin-inline-start:auto}
+.apple-preview #project-history {margin-bottom:22px;padding-bottom:16px;border-bottom:1px solid #dedee3}
+.apple-preview #project-history summary {font-size:13px}
+.apple-preview #project-runs button {display:block;text-align:left;width:100%;font-size:12px;margin-top:10px;overflow-wrap:anywhere}
+.apple-preview #estimation-review-slot:has(>section:not([hidden])),.apple-preview #policy-review-slot:has(>section:not([hidden])) {padding:24px;margin-bottom:24px;background:white;border-radius:20px}
+.apple-preview #alternative-estimation:empty {display:none}
+.apple-preview #alternative-estimation {margin-bottom:24px}
+.apple-preview .stage-readiness {border:1px solid #e5e5ea;border-radius:20px;padding:24px;margin:8px 0 28px;background:#fbfbfd}
+.apple-preview .stage-readiness[hidden] {display:none!important}
+.apple-preview .stage-readiness-heading {display:flex;align-items:center;justify-content:space-between;gap:16px}
+.apple-preview .stage-readiness-heading h3 {margin:0;font-size:20px;line-height:1.4}
+.apple-preview .stage-state-badge {flex-shrink:0;border-radius:999px;background:#e8e8ed;color:#515154;padding:5px 10px;font-size:12px}
+.apple-preview .stage-readiness[data-state="ready"] .stage-state-badge,.apple-preview .stage-readiness[data-state="complete"] .stage-state-badge {background:#e1f3e5;color:#16733a}
+.apple-preview .stage-readiness[data-state="stale"] .stage-state-badge,.apple-preview .stage-readiness[data-state="missing"] .stage-state-badge {background:#fff0d4;color:#795321}
+.apple-preview .stage-readiness>p {font-size:14px;line-height:1.8;color:#6e6e73;margin:16px 0}
+.apple-preview .stage-readiness-facts {border-top:1px solid #e5e5ea;margin:20px 0;padding-top:12px;font-size:14px}
+.apple-preview .stage-readiness-facts>div {display:flex;justify-content:space-between;gap:16px;padding:7px 0}
+.apple-preview .stage-readiness-facts dt {color:#6e6e73}
+.apple-preview .stage-readiness-facts dd {margin:0;font-weight:500;color:#1d1d1f}
+
+.apple-preview #id-handoff .id-handoff-note {color:#616167;font-size:13px;line-height:1.55;margin:6px 0 0}
+.apple-preview #id-estimate-return:not([hidden]) {
+  display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;margin:12px 0;
+  padding:14px 18px;border-radius:12px;background:#f2f8f6;color:#164b43;font-size:14px;
+}
+.apple-preview #id-estimate-return strong {font-size:21px;font-variant-numeric:tabular-nums}
+.apple-preview #id-estimate-return a {margin-inline-start:auto;color:#0066bf;text-decoration:none}
+.apple-preview #id-estimate-return a:hover {text-decoration:underline}
+.apple-preview .stage-readiness .secondary {display:inline-flex;padding:10px 16px;border-radius:999px;background:#e8e8ed;color:#515154;font-size:13px;text-decoration:none}
+.apple-preview #estimation-action .primary {width:100%;min-height:46px;font-size:15px;margin:8px 0 0}
+.apple-preview #estimation-click-note {font-size:12px}
+.apple-preview #estimation-data-details>summary {font-size:13px;color:#0071e3;padding:10px 0;cursor:pointer}
+.apple-preview #estimation-review-slot:has(>section:not([hidden])) {padding:16px;margin:12px 0;border:1px solid #e5e5ea}
+@media(max-width:760px) {
+ .apple-preview #estimation-section {padding-block-start:18px}
+ .apple-preview .stage-readiness {padding:18px}
+ .apple-preview .stage-readiness-heading {align-items:flex-start;gap:10px}
+ .apple-preview .stage-readiness-heading h3 {font-size:17px}
+ .apple-preview .project-progress {gap:10px}
+ .apple-preview .project-progress b {font-size:11px}
+ .apple-preview .workflow-footer {align-items:stretch;gap:12px}
+ .apple-preview .workflow-footer>a {flex:1;padding-inline:12px}
+}
+@media(max-width:1000px) {
+ .apple-preview .site-workbench .app-sidebar {position:sticky;top:64px;z-index:20;padding-bottom:10px}
+}
+@media(max-width:760px) {
+ .apple-preview .site-workbench .app-sidebar {top:60px}
+}
+
+/* ID processing: one current-stage line; decisions and recovery retain their details. */
+.apple-preview #identification-page .id-run-status[data-category="running"] {
+ padding:14px 18px;border:1px solid #e5e5ea;border-radius:10px;background:#f7f8fa;
+}
+.apple-preview #identification-page .id-run-status[data-category="running"] .id-status-summary {display:none}
+.apple-preview #identification-page .id-run-status[data-category="running"] #progress {
+ display:flex;align-items:center;gap:10px;margin:0;padding:0;border:0;background:transparent;
+ color:#343a40;font-size:14px;line-height:1.5;
+}
+.apple-preview #identification-page .id-run-status[data-category="running"] .spinner {flex:0 0 auto;margin:0}
+
+/* One compact confirmation panel; full evidence and decisions remain available. */
+.apple-preview #identification-page .id-run-status[data-category="decision"]:has(#review[data-review-kind="SCIENCE_REVIEW"]:not([hidden])) {
+ padding:16px 20px;background:#fff;
+}
+.apple-preview #identification-page .id-run-status[data-category="decision"]:has(#review[data-review-kind="SCIENCE_REVIEW"]:not([hidden]))>.id-status-summary:not(:has(details)),
+.apple-preview #identification-page .id-run-status[data-category="decision"]:has(#review[data-review-kind="SCIENCE_REVIEW"]:not([hidden]))>.id-status-progress {display:none}
+.apple-preview #identification-page .id-status-input>#review[data-review-kind="SCIENCE_REVIEW"] {
+ padding:0;margin:0;border:0;background:transparent;
+}
+.apple-preview #identification-page #review[data-review-kind="SCIENCE_REVIEW"] .review-heading {margin:0 0 10px}
+.apple-preview #identification-page #review[data-review-kind="SCIENCE_REVIEW"] .review-heading h3 {margin:0;font-size:20px;line-height:1.4}
+.apple-preview #identification-page #review[data-review-kind="SCIENCE_REVIEW"] .review-heading p {margin:4px 0 0;font-size:13px;line-height:1.5}
+.apple-preview #identification-page .science-study-scope {margin:10px 0 12px;padding:10px 12px;border:1px solid #e5e5ea;border-radius:8px;background:#fafafa}
+.apple-preview #identification-page .science-study-scope>h4 {display:none}
+.apple-preview #identification-page .science-scope-item {display:grid;grid-template-columns:140px minmax(0,1fr);gap:4px 12px;margin:8px 0 0;font-size:14px;line-height:1.5}
+.apple-preview #identification-page .science-scope-item:first-of-type {margin-top:0}
+.apple-preview #identification-page .science-scope-item>b {grid-column:1;font-size:14px;line-height:1.5}
+.apple-preview #identification-page .science-scope-item>p {grid-column:2;margin:0;line-height:1.5;font-size:14px}
+.apple-preview #identification-page .science-scope-item>details {grid-column:2;padding:0;margin:0;border:0}
+.apple-preview #identification-page .science-scope-item>details>summary {padding:0;margin:0;font-size:13px;line-height:1.5}
+.apple-preview #identification-page .science-full-quote {max-height:240px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+.apple-preview #identification-page .science-conditions-heading {margin:12px 0 8px;font-size:15px}
+.apple-preview #identification-page .science-grid {align-items:stretch;gap:8px;margin:0;max-width:none}
+.apple-preview #identification-page .science-card {padding:10px 12px;border-radius:8px}
+.apple-preview #identification-page .science-card h4 {display:inline;font-size:15px;line-height:1.5;margin:0}
+.apple-preview #identification-page .science-card small {display:inline;margin:0 0 0 6px;font-size:12px;line-height:1.5}
+.apple-preview #identification-page .science-card p {font-size:14px;line-height:1.5;margin:6px 0 0}
+.apple-preview #identification-page #review[data-review-kind="SCIENCE_REVIEW"] .review-decision-row {margin:12px 0 4px;gap:8px 18px;align-items:center}
+.apple-preview #identification-page #review[data-review-kind="SCIENCE_REVIEW"] #submit-review {min-height:40px}
+.apple-preview #identification-page #review[data-review-kind="SCIENCE_REVIEW"] #decision-options {margin:0;padding:0}
+.apple-preview #identification-page #review[data-review-kind="SCIENCE_REVIEW"] #decision-options[open] {padding:10px 12px}
+.apple-preview #identification-page #review[data-review-kind="SCIENCE_REVIEW"] .typed-review-sources {margin:8px 0 0;padding:0;border:0}
+.apple-preview #identification-page #review[data-review-kind="SCIENCE_REVIEW"] .typed-review-sources>summary {margin:0;padding:2px 0;font-size:13px;line-height:1.5}
+@media(max-width:760px) {
+ .apple-preview #identification-page .id-run-status[data-category="decision"]:has(#review[data-review-kind="SCIENCE_REVIEW"]:not([hidden])) {padding:14px}
+ .apple-preview #identification-page .science-scope-item {grid-template-columns:minmax(0,1fr);gap:4px}
+ .apple-preview #identification-page .science-scope-item>p,
+ .apple-preview #identification-page .science-scope-item>details {grid-column:1}
+}
+.apple-preview #identification-page .direct-id-verified .direct-id-verdict {font-size:28px!important;font-weight:750!important;line-height:1.25;margin:8px 0 16px;color:#1d624d}
+.apple-preview #identification-page .local-target-verdict {font-size:22px!important;font-weight:700!important}
+.apple-preview #identification-page .local-target-question {font-weight:400;line-height:1.65}
+.apple-preview #identification-page .local-formula-legend {font-size:13px!important;color:#647079}
+.apple-preview #identification-page .local-formula-detail p {max-height:180px;overflow:auto;overflow-wrap:anywhere;font-size:12px}
+
+/* Page navigation and workflow cards already show these stages. */
+.apple-preview #identification-page #steps {display:none}

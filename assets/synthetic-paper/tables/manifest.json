@@ -1,0 +1,190 @@
+{
+  "version": "paper-native-tables-1",
+  "caption_visible": false,
+  "fonts": "Latin Modern; original article 11pt and table size commands",
+  "preamble_sha256": "f11ab2c27c13b742325d274aa36f276e9fdfea5529e1e34a84e7fb01fc814f5f",
+  "tables": [
+    {
+      "id": "paper-named-effects",
+      "svg": "tables/paper-named-effects.svg",
+      "pdf": "tables/paper-named-effects.pdf",
+      "width": 475.8293762207031,
+      "height": 276.6884765625,
+      "notes_visible": true,
+      "source_file": "paper_table.tex",
+      "source_block_sha256": "589a0109e31b2d77956493b4282fbd60a3a0c80783741b9fa58c8e4b13e1353a",
+      "svg_sha256": "1686220351cd2a88daef429dd4a7c2828db7b072ef77aeae15fe99496497ab67",
+      "pdf_sha256": "12579de99b3cbd83439949100beb3a33081d9912bf3b27560808d7fd3d0d7cef",
+      "panels": {
+        "ITE": {
+          "id": "paper-named-effects-ite",
+          "svg": "tables/paper-named-effects-ite.svg",
+          "pdf": "tables/paper-named-effects-ite.pdf",
+          "width": 475.6660461425781,
+          "height": 118.0906982421875,
+          "notes_visible": false,
+          "source_file": "paper_table.tex",
+          "source_block_sha256": "1a39f85da35406a657253d622117f6ffa837942e6caae90cf85dff3ae90deb10",
+          "svg_sha256": "96b994ea69e1d45fa7ed84ac86c0ab2f1a9e25017d520121f0c33cb548f00f58",
+          "pdf_sha256": "1e584cc759a30896dcee127d6997a2227426fa3a753aafac8664f37865c2cad8"
+        },
+        "ATE": {
+          "id": "paper-named-effects-ate",
+          "svg": "tables/paper-named-effects-ate.svg",
+          "pdf": "tables/paper-named-effects-ate.pdf",
+          "width": 475.6659851074219,
+          "height": 141.761962890625,
+          "notes_visible": false,
+          "source_file": "paper_table.tex",
+          "source_block_sha256": "d1bc5c2322b5685cd3caa3d69e336f7f791520a71fa8e1763f7b2eb57f7c1521",
+          "svg_sha256": "e9d2455b1aa77ef161d30658d89800e5d68e87b9b617e82cd04d0fc6bc05eef2",
+          "pdf_sha256": "ba37ec02c7c58dd8caa8900cca9b4b119adc33a911efa58fee4ea671935a2b09"
+        }
+      }
+    },
+    {
+      "id": "paper-external-controls",
+      "svg": "tables/paper-external-controls.svg",
+      "pdf": "tables/paper-external-controls.pdf",
+      "width": 472.0,
+      "height": 54.8890380859375,
+      "notes_visible": true,
+      "source_file": "paper_appendix.tex",
+      "source_block_sha256": "0cc5d38ea51b1ca216d19699ad9c732fad9a90a223f1c0af127f164452a46baa",
+      "svg_sha256": "15ac79912e3656d4710b12cc3203df08bb2a880a63b148fb01358c937fb99cdf",
+      "pdf_sha256": "7d1a7cac3ee962b48514fa39918edf775c21653e3ecaf3f13c838780f5571bbc"
+    },
+    {
+      "id": "paper-outcome-recovery",
+      "svg": "tables/paper-outcome-recovery.svg",
+      "pdf": "tables/paper-outcome-recovery.pdf",
+      "width": 472.0,
+      "height": 161.5291748046875,
+      "notes_visible": true,
+      "source_file": "paper_appendix.tex",
+      "source_block_sha256": "9244f6039e062d3758c86b4b11dd6dca04f47b089a7cde1d6ad79f0819d04c63",
+      "svg_sha256": "f02e8b479b360a8a4938ccbcef62308f61e0155e2f01db592514ba1d084d4973",
+      "pdf_sha256": "0e0d0c892f923132385cd4dac0239fb3d34d45ce5a0af168cec92b5084c2f9f0"
+    },
+    {
+      "id": "paper-ni-summary",
+      "svg": "tables/paper-ni-summary.svg",
+      "pdf": "tables/paper-ni-summary.pdf",
+      "width": 472.87841796875,
+      "height": 67.8006591796875,
+      "notes_visible": true,
+      "source_file": "no_interference/summary.tex",
+      "source_block_sha256": "324dd32ff08803415de81551ee24f623177306a9b4a3b45b6cb7d454698c2f96",
+      "svg_sha256": "99203d7a71e563bd769da19b468cd4adac8a38a357ade967f7c53e92a4d36c34",
+      "pdf_sha256": "4671e24e128cfcca2f272cf33ac36a4e1258231b7cdeb6a79eb3d7295b67e322"
+    },
+    {
+      "id": "paper-ni-id-m100-ite",
+      "svg": "tables/paper-ni-id-m100-ite.svg",
+      "pdf": "tables/paper-ni-id-m100-ite.pdf",
+      "width": 476.0152282714844,
+      "height": 189.119140625,
+      "notes_visible": true,
+      "source_file": "no_interference/id_m100.tex",
+      "source_block_sha256": "86d0e4c2ec2d0facf51f7f4425c98f44fd88b6935bfe3bc791511c0cd92ae8a7",
+      "svg_sha256": "4db7d103a1cfe7586833a931624fe2f287da05f4ffb7d592cb94c48fc7b1ab10",
+      "pdf_sha256": "8baf89bcba1d65978931098f4d9b7efa3adb674295dd45fd6dbb3eb8f5eb9376"
+    },
+    {
+      "id": "paper-ni-id-m100-ate",
+      "svg": "tables/paper-ni-id-m100-ate.svg",
+      "pdf": "tables/paper-ni-id-m100-ate.pdf",
+      "width": 476.0152282714844,
+      "height": 236.37393188476562,
+      "notes_visible": true,
+      "source_file": "no_interference/id_m100.tex",
+      "source_block_sha256": "71fa4d6ca67fc38be5c08665a4a4f528e06e0f4d73f60d4f5f222bb792132818",
+      "svg_sha256": "127c55e16106c829d2dd70dcd94a7c022bb15b2b0ff5676ed4e4aef9879d4a88",
+      "pdf_sha256": "cc93fc07f1059178998d9f2914bbafad1819ea3ef14e7adc52024dda8c99b980"
+    },
+    {
+      "id": "paper-ni-id-m20-ite",
+      "svg": "tables/paper-ni-id-m20-ite.svg",
+      "pdf": "tables/paper-ni-id-m20-ite.pdf",
+      "width": 476.0152282714844,
+      "height": 177.28350830078125,
+      "notes_visible": true,
+      "source_file": "no_interference/id_m20.tex",
+      "source_block_sha256": "4d27be970ee128fb7abf55f1d59412132f5a4e98684d158c9e06b160430cd938",
+      "svg_sha256": "e0568c8c3e3191f9e4246731bcb98c11a6dac381034c9c3f59e791b299960d1e",
+      "pdf_sha256": "994a8c1703c4462394479c3971dc005301caef2ddc020787cb1ffefc9d7c8f3e"
+    },
+    {
+      "id": "paper-ni-id-m20-ate",
+      "svg": "tables/paper-ni-id-m20-ate.svg",
+      "pdf": "tables/paper-ni-id-m20-ate.pdf",
+      "width": 476.0152282714844,
+      "height": 236.37393188476562,
+      "notes_visible": true,
+      "source_file": "no_interference/id_m20.tex",
+      "source_block_sha256": "a184d28cc15563748694f80844f910e51f8dc21715fda6c15d5706bdcd1d37ae",
+      "svg_sha256": "efd7928b95459819cbc9334629d29ee7d454ce43e851593ef2e0bf47b4b4d8b2",
+      "pdf_sha256": "09777628759b99bf0b05d9c1a39370b411eb1ec818c6235428f71f00eb8a054b"
+    },
+    {
+      "id": "paper-ni-id-m50-ite",
+      "svg": "tables/paper-ni-id-m50-ite.svg",
+      "pdf": "tables/paper-ni-id-m50-ite.pdf",
+      "width": 476.0152282714844,
+      "height": 189.119140625,
+      "notes_visible": true,
+      "source_file": "no_interference/id_m50.tex",
+      "source_block_sha256": "5c36ddf4765a7e2b5d5b25e23a6f5ebd70b4d86d45408e8bddf4832f37d3486d",
+      "svg_sha256": "18c969e1da81311ad6acf7c7ba5dd4f4bc90a7307db719f2da0bb40c424ab120",
+      "pdf_sha256": "75110736271d786c975f6929da09e9afd9721bc40c7caf3cfec5e2a3a25c13be"
+    },
+    {
+      "id": "paper-ni-id-m50-ate",
+      "svg": "tables/paper-ni-id-m50-ate.svg",
+      "pdf": "tables/paper-ni-id-m50-ate.pdf",
+      "width": 476.0152282714844,
+      "height": 236.37393188476562,
+      "notes_visible": true,
+      "source_file": "no_interference/id_m50.tex",
+      "source_block_sha256": "1644f7878ffaa6d6f6708d279c8b305629679e9c4c9e60087310905f09fe65ff",
+      "svg_sha256": "e867e89ef41c023c83225d389447e49cd5ee817e142546cb926ee60224a6ce43",
+      "pdf_sha256": "e329b95bc7765694e33b78e65f8dedb679085f75e6bc9190b303c00e5e760813"
+    },
+    {
+      "id": "paper-ni-families-ite",
+      "svg": "tables/paper-ni-families-ite.svg",
+      "pdf": "tables/paper-ni-families-ite.pdf",
+      "width": 476.0152282714844,
+      "height": 161.00592041015625,
+      "notes_visible": true,
+      "source_file": "no_interference/families_ite.tex",
+      "source_block_sha256": "989bf2e34a0dda7dd70ca55f30c8a14f2c7c9f8182706618a1066ba4cf90f563",
+      "svg_sha256": "0c67fb83dbc7a51ea96039f878b4599f66851e57c33c44483415d33855cb3ebe",
+      "pdf_sha256": "5e8bd596095bf6203e199f1c46d24f3aa803964268bd0209abdca5fc5942d4b2"
+    },
+    {
+      "id": "paper-ni-families-ate",
+      "svg": "tables/paper-ni-families-ate.svg",
+      "pdf": "tables/paper-ni-families-ate.pdf",
+      "width": 476.0152282714844,
+      "height": 200.4381103515625,
+      "notes_visible": true,
+      "source_file": "no_interference/families_ate.tex",
+      "source_block_sha256": "b53eaf506c08c3bf85ef81ac73aea63fe161db89d2693993af28de51387af7d7",
+      "svg_sha256": "c5c2081adfbaf69c438bec4ff024a76ad029930b8507697e21f7b430c3d04687",
+      "pdf_sha256": "fabfd9b6d5f02266139da04e806afaf0b7ec2bb00ca9fd2551e4ebdaba493763"
+    },
+    {
+      "id": "paper-ni-training-seeds",
+      "svg": "tables/paper-ni-training-seeds.svg",
+      "pdf": "tables/paper-ni-training-seeds.pdf",
+      "width": 473.5432434082031,
+      "height": 72.5296630859375,
+      "notes_visible": true,
+      "source_file": "no_interference/training_seeds.tex",
+      "source_block_sha256": "99ec9b65ce641ca8600bcad482b7ff8a75582b239ce4f73349af16f3bf457a4d",
+      "svg_sha256": "e51fa9eae80c6d7aa7603ab8cec9ef6a9cccd37e09de09fb2de2ef319285f2ba",
+      "pdf_sha256": "81c19807097ecea5e4446bc6c4997540dca930516565b7b57ea2b83fbc1ca1df"
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+/* Shared simulation environment and Offline result styles. */
+.simulation-environment { --os-blue:#0071e3; --os-ink:#1d1d1f; --os-muted:#6e6e73; }
+.simulation-environment .os-heading, .simulation-environment .os-map-heading, .simulation-environment .os-response-heading { display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; }
+.simulation-environment h3 { font-size:24px; margin:0; }
+.simulation-environment h4 { font-size:17px; margin:0; }
+.simulation-environment .os-heading { margin:12px 0 6px; }
+.simulation-environment .os-environment-intro { margin:0 0 24px; color:var(--os-muted); }
+.os-population-summary, .os-degree { font-size:13px; color:var(--os-muted); }
+.simulation-environment .os-environment { display:grid; grid-template-columns:minmax(0,1.4fr) minmax(290px,1fr); gap:32px; align-items:start; }
+.simulation-environment .os-explore { min-width:0; }
+.simulation-environment .os-map-heading label { display:flex; align-items:center; gap:5px; margin:0; font-size:13px; color:var(--os-muted); }
+.simulation-environment input[type=checkbox] { width:16px; height:16px; margin:0; }
+.os-network { margin:12px 0; background:#f7f8fa; border-radius:12px; min-height:280px; }
+.os-network svg { width:100%; display:block; max-height:360px; }
+.os-network line { stroke:#bec8d4; stroke-width:1; opacity:.45; }
+.os-network line.os-link-active { stroke:var(--os-blue); opacity:.6; stroke-width:1.5; }
+.os-network .os-dot { fill:#b5beca; }
+.os-network .os-neighbor { fill:#648aad; }
+.os-network .os-selected { fill:var(--os-blue); }
+.os-network .os-hit { fill:transparent; }
+.os-network g { cursor:pointer; }
+.os-network g:focus-visible { outline:none; }
+.os-network g:focus-visible .os-hit { stroke:var(--os-blue); stroke-width:2; }
+.simulation-environment .os-node-picker { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+.simulation-environment .os-node-picker label { margin:0; font-size:13px; }
+.os-node { width:130px; min-height:40px; padding:8px 12px; font-size:14px; }
+.simulation-environment .os-features { margin:12px 0 24px; border:0; padding:0; color:var(--os-muted); font-size:13px; }
+.os-feature-list { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; }
+.os-feature-list div { border-bottom:1px solid #e6e6ea; padding:5px 0; }
+.os-feature-list dt { color:var(--os-muted); font-weight:400; font-size:11px; }
+.os-feature-list dd { margin:4px 0; color:var(--os-ink); font-variant-numeric:tabular-nums; }
+.simulation-environment .os-response-heading { margin-top:20px; padding-top:16px; border-top:1px solid #e5e5ea; }
+.simulation-environment .os-mean-preview { margin-top:14px; padding:12px 0 0; border:0; border-top:1px solid #e5e5ea; font-size:13px; }
+.simulation-environment .os-mean-preview p { color:var(--os-muted); margin:8px 0; }
+.os-curves svg { width:100%; display:block; overflow:visible; }
+.os-curves .os-grid { stroke:#e5e8ed; stroke-width:1; }
+.os-curves .os-line { fill:none; stroke-width:2.5; stroke-linejoin:round; }
+.os-curves .os-treated { stroke:var(--os-blue); }
+.os-curves .os-untreated { stroke:#687482; stroke-dasharray:6 4; }
+.os-curves text { font:12px -apple-system,BlinkMacSystemFont,sans-serif; fill:#6e6e73; }
+.simulation-environment .os-legend { display:flex; gap:6px 20px; flex-wrap:wrap; justify-content:center; font-size:12px; color:var(--os-muted); }
+.simulation-environment .os-legend i { display:inline-block; width:18px; border-top:2px solid var(--os-blue); margin:0 5px 3px 0; }
+.simulation-environment .os-legend .os-legend-off { border-top:2px dashed #687482; }
+.os-form { min-width:0; background:#f5f5f7; padding:24px; border-radius:14px; }
+.os-settings { border:0; padding:0; margin:0; min-width:0; }
+.os-settings legend { padding:0; font-weight:600; font-size:17px; }
+.simulation-environment .os-scale-note { color:var(--os-muted); font-size:12px; margin:10px 0 8px; }
+.simulation-environment .os-control { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:15px 0; margin:0; font-size:14px; font-weight:500; border-bottom:1px solid #e3e3e8; }
+.simulation-environment .os-control small { display:block; color:var(--os-muted); font-size:12px; margin-top:3px; font-weight:400; }
+.simulation-environment .os-control input { flex-shrink:0; width:min(35%, 102px); min-width:0; min-height:44px; margin:0; padding:9px 10px; background:#fff; font-size:16px; font-variant-numeric:tabular-nums; border:1px solid #d2d2d7; border-radius:8px; }
+.simulation-environment .os-seed input { width:min(55%, 138px); font-size:14px; }
+.simulation-environment .os-more { padding:16px 0 0; margin:0; border:0; }
+.simulation-environment .os-more summary { font-size:13px; color:#515154; }
+.simulation-environment .os-reset { padding:12px 0; margin-top:4px; min-height:40px; background:transparent; border:0; box-shadow:none; color:#0060bc; font-size:13px; }
+.simulation-environment .os-decision-settings { margin-top:16px; padding-top:24px; border-top:1px solid #d2d2d7; }
+.simulation-environment .os-decision-settings .os-control { border:0; }
+#os-run { width:100%; margin-top:8px; min-height:48px; }
+.simulation-environment .os-status { margin:12px 0 0; font-size:13px; line-height:1.6; color:var(--os-muted); }
+.simulation-environment .os-status:empty { display:none; }
+.simulation-environment .os-status.os-error { color:#b42318; }
+.simulation-environment .os-sample { display:flex; flex-wrap:wrap; gap:12px 28px; padding:24px 0; margin-top:24px; border-top:1px solid #e5e5ea; color:#515154; font-size:13px; }
+.simulation-environment .os-sample b { color:var(--os-ink); font-size:18px; margin-right:5px; font-variant-numeric:tabular-nums; }
+.simulation-environment button:focus-visible, .simulation-environment select:focus-visible, .simulation-environment input:focus-visible { outline:2px solid var(--os-blue); outline-offset:3px; }
+#os-result .pv-compact .pv-deck, #os-result .pv-compact .pv-section-heading p,
+#os-result .pv-compact .pv-comparison > .pv-note, #os-result .pv-compact .pv-explorer > .pv-note,
+#os-result .pv-compact .pv-method-story p, #os-result .pv-compact .pv-store-details > p,
+#os-result .pv-compact .pv-network-map > .pv-note { display:none; }
+@media(max-width:900px) { .simulation-environment .os-environment { grid-template-columns:minmax(0,1fr); gap:24px; } .os-form { padding:20px; } }
+@media(max-width:480px) { .simulation-environment h3 { font-size:21px; } .os-network { min-height:220px; } .simulation-environment .os-response-heading { align-items:flex-start; flex-direction:column; } .os-feature-list { grid-template-columns:repeat(3,minmax(0,1fr)); } .simulation-environment .os-control { font-size:13px; } }
+
+#online-environment { margin-bottom:28px; }
+#store-preset { width:min(65%, 190px); min-height:44px; margin:0; font-size:14px; }
+#seq-dgp-generate { width:100%; min-height:48px; }

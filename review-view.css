@@ -1,0 +1,46 @@
+/* Extend the archived visual language only inside public worksheet controls. */
+.typed-review-item{margin:18px 0;padding:20px;border:1px solid var(--line,#dce5e7);border-radius:12px;background:var(--paper,#fff)}
+.typed-item-selection{font-size:14px;font-weight:650;line-height:1.6}
+.typed-review-item input[type=radio]{width:auto;margin:0 7px 0 0;vertical-align:middle;accent-color:var(--teal,#126654)}
+.typed-answer-fields{display:grid;gap:13px;margin-top:12px}
+.typed-answer-fields textarea{margin-top:6px}
+.typed-answer-fields fieldset{min-width:0;border:1px solid var(--line,#dce5e7);border-radius:8px;padding:12px}
+.typed-answer-fields legend{font-size:12px;font-weight:600;padding:0 5px}
+.typed-reference-list{display:flex;gap:8px 20px;flex-wrap:wrap;max-height:240px;overflow:auto}
+.typed-reference-list label{font-weight:400;overflow-wrap:anywhere}
+.typed-statements{display:grid;gap:12px}
+.typed-statement{border-left:2px solid var(--line,#dce5e7);padding-left:13px;display:grid;gap:10px}
+.typed-review-sources pre,.typed-review-item pre{max-height:360px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+.typed-explicit-consent{margin:18px 0;line-height:1.8}
+#typed-source-statement{margin-top:6px;background:#f7f9fa}
+#review [hidden]{display:none!important}
+.direct-id-comparison{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px;align-items:start}
+.direct-id-comparison>section{min-width:0;padding:20px;border:1px solid var(--line,#dce5e7);border-radius:12px}
+.direct-id-verified{background:#f5faf8}
+.direct-id-comparison h3{margin:0 0 12px}
+.direct-id-verdict{font-size:20px;font-weight:700;color:var(--teal,#126654)}
+.direct-id-comparison .model-formula-text,.direct-id-comparison .formula{overflow-x:auto;max-width:100%}
+.direct-id-comparison .model-math-block{display:block;max-width:100%;overflow-x:auto;padding-block:6px}
+.direct-id-result pre{max-height:360px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+.direct-id-evidence{margin-top:20px}
+.science-summary{padding-left:22px;max-width:1000px}
+.science-summary li{margin:14px 0}
+.science-summary p{margin:5px 0;line-height:1.65}
+.decision-choice{display:grid;grid-template-columns:minmax(0,1fr) minmax(140px,200px);align-items:center;gap:16px;margin:12px 0}
+#decision-options{margin:18px 0}
+.direct-id-verified>.result-card{padding:0;margin:0;border:0;background:transparent}
+.direct-id-verified .result-facts{grid-template-columns:minmax(0,1fr)}
+.direct-id-comparison{overflow-wrap:anywhere}
+#result .direct-id-model{font-size:15px;line-height:1.75;background:#fff}
+#result .direct-id-model .model-answer-status{display:inline-block;margin:0 0 18px;padding:5px 12px;background:#f2f3f5;border-radius:6px;font-size:15px;font-weight:650}
+#result .direct-id-model .model-main-formula{padding:16px 18px;background:#f7f8fa;border:1px solid #e8eaee;border-radius:10px;margin-bottom:20px}
+#result .direct-id-model .model-main-formula h5{margin:0 0 10px;font-size:13px;font-weight:600;color:#616772}
+#result .direct-id-model .model-formula-text{font-size:15px;line-height:1.9;white-space:pre-wrap;padding-block:.4em;overflow-wrap:anywhere}
+#result .direct-id-model .model-formula-text math{font-size:1.05em}
+#result .direct-id-model details{margin:0;padding:13px 0;border-top:1px solid #e8eaee}
+#result .direct-id-model summary{font-size:14px;font-weight:500;color:#525963;padding:0;margin:0;line-height:1.8}
+#result .direct-id-model details p{font-size:14px;line-height:1.8}
+#result .direct-id-model details h5{margin:16px 0 6px;font-size:13px}
+#result .direct-id-verified>.result-card{padding:0;border:0;background:transparent;box-shadow:none}
+#result .direct-id-verified .formula{padding:18px 12px;font-size:18px}
+@media(max-width:900px){.direct-id-comparison{grid-template-columns:minmax(0,1fr)}.direct-id-verified{order:-1}}

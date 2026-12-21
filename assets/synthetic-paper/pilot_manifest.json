@@ -1,0 +1,99 @@
+{
+  "version": "ipfn-paper-reference-1",
+  "scope": "HISTORICAL_PAPER_REFERENCE_NOT_CURRENT_INPUT",
+  "not_current_n100_estimates": true,
+  "not_current_posterior_credible_interval": true,
+  "redraw_does_not_run_estimators_or_remeasure_runtime": true,
+  "accuracy_design": {
+    "n_nodes": 200,
+    "families": 7,
+    "independent_mechanisms": 14,
+    "assignment_noise_repeats_per_mechanism": 2,
+    "observed_outcome_budgets": [20, 50, 100],
+    "contexts": 84,
+    "highlighted_methods": 6,
+    "panels": 6,
+    "uncertainty": "DESCRIPTIVE_PILOT_NO_ACCURACY_CI"
+  },
+  "runtime_design": {
+    "historical_machine": "Apple M4 Max, 36 GiB",
+    "torch_blas_threads": 1,
+    "inputs": ["N200 WS4/m20", "N200 ER4/m50", "N200 SBM4/m100"],
+    "markers": "median",
+    "segments": "IQR_NOT_CONFIDENCE_INTERVAL",
+    "fast_repetitions": 20,
+    "deep_repetitions": 2,
+    "excludes_model_loading_offline_training_startup": true
+  },
+  "origins_relative_to_user_documents": {
+    "original_bundle": "Codex/2026-10-22/na/work/source",
+    "independent_identical_copy": "Codex/2026-10-23/zhe/outputs/network_interference_j_20261024",
+    "overleaf_snapshot": "Codex/2026-10-27/jia/work/overleaf_ipfn_current_20261104",
+    "overleaf_name_change_audit": "Codex/2026-10-27/jia/work/ipfn_unify_name_20261104/verification.json"
+  },
+  "archived_files": {
+    "matched_pilot.csv": {
+      "original_relative_path": "reproduction/matched_pilot.csv",
+      "sha256": "45a987371fd80181f1f41442b2c9577602080a24a77ea3766188587474d2ef4d",
+      "rows_excluding_header": 1512,
+      "byte_identical_to_both_source_copies": true
+    },
+    "runtime_current.csv": {
+      "original_relative_path": "reproduction/runtime_current.csv",
+      "sha256": "53c8ea99524123edf57c4e009c38f08664ebef876a656e3526eb944e3204990b",
+      "rows_excluding_header": 225,
+      "byte_identical_to_both_source_copies": true
+    },
+    "make_figures_original.py": {
+      "original_relative_path": "code/sparse_j/make_figures.py",
+      "sha256": "2685324dacbe1ed95b1700eb21cf97dab6ebc43e9353c3a78c897dde736e8e50",
+      "byte_identical_to_sealed_delivery_and_both_source_copies": true
+    },
+    "overleaf_name_change_verification.json": {
+      "sha256": "a35718f6996a77893a371a4bb713ba94553d842cd776edc5e19016555a35f503",
+      "recorded_overleaf_commit": "479d0f45fa37428cff52db06359966756ef4a544"
+    }
+  },
+  "adapted_renderer": {
+    "path": "make_figures.py",
+    "sha256": "abf85fdafeb17d4ac8be5220a8aa861234ea6a235d149cc3fc4df8a917d16814",
+    "only_changes": ["Read the two CSVs from this directory", "Add SVG export after unchanged PDF and PNG exports"],
+    "keeps_original_ipfn_j_label": true,
+    "ipfn_j_is_current_paper_ipfn_checkpoint": true,
+    "binary_or_pixel_identical_pdf_claimed": false,
+    "renderer_difference_note": "The old PDFs use rounded inch sizes; the archived script specifies 183 mm. Font/render metadata may also differ. All normalized data coordinates are independently verified."
+  },
+  "current_overleaf_figures": {
+    "matched84_accuracy_highlights": {
+      "relative_path": "iPFN/figures/sparse/matched84_accuracy_highlights.pdf",
+      "original_bundle_pdf_sha256": "b393a752a5920f5ce4726263bdc81e83215bd3d18af01bbbe26317752ac4de0b",
+      "current_pdf_sha256": "3f57dd580917cf0c1d09e2d0f0e2dd4ecaa3f0bec86e1e49d670b5c9a7faf8ff",
+      "name_only_changes": 2
+    },
+    "matched_runtime_highlights": {
+      "relative_path": "iPFN/figures/sparse/matched_runtime_highlights.pdf",
+      "original_bundle_pdf_sha256": "490bccc0d552ddf6761cdea3e96f2dac8f2a2c64212187ffaf08286fd48d6333",
+      "current_pdf_sha256": "25e76f57d33a411e6a5a7031c20554de5017f1dbc9e0e8a7ac163b240862c443",
+      "name_only_changes": 1
+    }
+  },
+  "delivery_artifacts": {
+    "highlight_source_data.json": "60d01e1a4eae3204dec994775da7fc9eb5d88c91ca008344157a7881195b0be1",
+    "verify_reference.py": "8bed6fda526e16dff5b9fa64fc4c599bb465a5b5b9d3f69640475b3406238bf7",
+    "verification.json": "e391332c4286d0c74680c9e250bdb37dcfff36f273b52e1d7a1883eb13e2e5f2",
+    "../../demo/assets/paper-reference/matched84_accuracy_highlights.svg": "87ae586bb009a157b343ae5a9c21415e8a99146bc46ec228f5db42fd25f852be",
+    "../../demo/assets/paper-reference/matched_runtime_highlights.svg": "ebb4a0d0cbc03cccb07ea7db5ea29b64597a7ebbfbae7dda7d67b97cccfe5be2"
+  },
+  "verification": {
+    "execution_host": "mup-research-39",
+    "date": "2026-11-04",
+    "report": "verification.json",
+    "independent_accuracy_value_count": 540,
+    "maximum_csv_to_export_error": 2.220446049250313e-16,
+    "accuracy_pdf_coordinate_count": 540,
+    "runtime_pdf_coordinate_count": 54,
+    "accuracy_maximum_axis_normalized_coordinate_error": 4.537454745268121e-09,
+    "runtime_maximum_axis_normalized_coordinate_error": 3.934386150206137e-09,
+    "visual_review": "Both 300-dpi previews reviewed; all six accuracy panels, log axes, method labels, legends and footnotes visible; timing layout matches historical source."
+  }
+}

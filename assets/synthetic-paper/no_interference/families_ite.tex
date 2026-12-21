@@ -1,0 +1,29 @@
+% Generated with the network reference table skeleton and rank palette.
+\begin{table}[tb]
+\centering
+\caption{\textbf{ITE RMSE by ID family at $m=100$.} Each family contains ten independent mechanisms.}
+\label{tab:ni-families-ite}
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}l*{5}{r}@{}}
+\toprule
+Method&Dictionary&Smooth&Interaction&Threshold&Composition\\
+\midrule
+iPFN & \cellcolor{blue!24}\textbf{0.4742} & \cellcolor{blue!24}\textbf{0.4861} & \cellcolor{blue!4}0.4789 & \cellcolor{blue!24}\textbf{0.5073} & \cellcolor{blue!4}0.4331 \\
+OLS & \cellcolor{blue!11}0.6713 & \cellcolor{blue!7}0.5651 & \cellcolor{blue!17}0.4544 & \cellcolor{blue!7}0.5539 & \cellcolor{blue!17}0.4133 \\
+Ridge & \cellcolor{blue!17}0.6698 & \cellcolor{blue!11}0.5635 & \cellcolor{blue!24}\textbf{0.4526} & \cellcolor{blue!11}0.5514 & \cellcolor{blue!24}\textbf{0.4108} \\
+S-learner & \cellcolor{blue!1}0.7946 & \cellcolor{blue!1}0.8542 & \cellcolor{blue!1}0.7399 & \cellcolor{blue!1}0.7280 & \cellcolor{blue!1}0.6672 \\
+T-learner & \cellcolor{blue!1}1.0981 & \cellcolor{blue!1}0.9259 & \cellcolor{blue!1}0.8661 & \cellcolor{blue!1}0.8831 & \cellcolor{blue!1}0.8522 \\
+X-learner & \cellcolor{blue!2}0.7631 & \cellcolor{blue!2}0.6499 & \cellcolor{blue!2}0.5944 & \cellcolor{blue!2}0.6497 & \cellcolor{blue!2}0.5572 \\
+Forest DR & \cellcolor{blue!4}0.7118 & \cellcolor{blue!4}0.5758 & \cellcolor{blue!7}0.4648 & \cellcolor{blue!4}0.5571 & \cellcolor{blue!7}0.4232 \\
+Forest DML & \cellcolor{blue!7}0.6896 & \cellcolor{blue!17}0.5619 & \cellcolor{blue!11}0.4636 & \cellcolor{blue!17}0.5440 & \cellcolor{blue!11}0.4226 \\
+CausalPFN & \cellcolor{blue!1}0.7741 & \cellcolor{blue!1}0.7356 & \cellcolor{blue!1}0.7286 & \cellcolor{blue!1}0.7470 & \cellcolor{blue!1}0.7034 \\
+\bottomrule
+\end{tabular*}
+\endgroup
+\vspace{3pt}
+\begin{minipage}{\linewidth}\scriptsize
+All numeric entries use complete-repeat mechanisms. The same reference blue rank palette and bold-minimum convention apply; dashes denote unsupported targets. OOD shifts remain separate. Methods without ITE estimates in the displayed conditions are omitted.
+\end{minipage}
+\end{table}
