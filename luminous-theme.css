@@ -2581,3 +2581,529 @@ body[data-site-page="workbench"] .research-guide.is-compact .guide-minimize {
     animation: none !important;
   }
 }
+
+
+/* ==========================================================================
+   Dec 22 Round 1 Overhaul · Information Hierarchy, Zero-IP, Sub-Views & Polish
+   ========================================================================== */
+
+/* 1. Completely remove IP mascot from Home and Workbench */
+#research-guide,
+#home-guide-dock {
+  display: none !important;
+}
+
+/* 2. Refined, High-Clarity Landing Hero (zero clutter, generous breathing room) */
+.apple-preview .home-hero {
+  padding: 86px 28px 44px;
+  max-width: 1120px;
+}
+
+.apple-preview .hero-copy h1 {
+  font-size: clamp(40px, 5.4vw, 62px);
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+  margin: 0 0 28px;
+}
+
+.apple-preview .hero-actions {
+  margin-top: 8px;
+  gap: 14px;
+}
+
+.apple-preview .hero-steps {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 44px;
+  padding: 8px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 14px 36px -18px rgba(15, 23, 42, 0.14), 0 1px 3px rgba(15, 23, 42, 0.04);
+}
+
+.apple-preview .hero-steps a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  text-decoration: none;
+  color: var(--lum-ink-1);
+  transition: background 0.18s ease, color 0.18s ease, transform 0.18s ease;
+}
+
+.apple-preview .hero-steps a:hover {
+  background: var(--lum-accent-tint);
+  color: var(--lum-accent);
+  transform: translateY(-1px);
+}
+
+.apple-preview .hero-steps a b {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--lum-accent-tint);
+  color: var(--lum-accent);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.apple-preview .hero-steps a:nth-of-type(2) b {
+  background: var(--lum-emerald-tint);
+  color: var(--lum-emerald);
+}
+
+.apple-preview .hero-steps a:nth-of-type(3) b {
+  background: rgba(59, 130, 246, 0.12);
+  color: #2563EB;
+}
+
+.apple-preview .hero-steps a span {
+  font-size: 13.5px;
+  font-weight: 650;
+}
+
+.apple-preview .hero-steps a small {
+  font-size: 11.5px;
+  color: var(--lum-ink-3);
+  font-weight: 500;
+}
+
+.apple-preview .hero-steps i {
+  font-style: normal;
+  color: var(--lum-ink-3);
+  font-size: 13px;
+  padding: 0 2px;
+}
+
+/* 3. Re-hierarchized Core Workflow Bento Cards (equal height, crisp emphasis) */
+.apple-preview .home-process {
+  padding: 36px max(28px, calc((100% - 1120px) / 2)) 52px;
+}
+
+.apple-preview .home-section-heading {
+  margin-bottom: 24px;
+  align-items: flex-end;
+}
+
+.apple-preview .home-section-heading h2 {
+  font-size: clamp(24px, 2.6vw, 30px);
+  font-weight: 750;
+  margin: 0;
+}
+
+.apple-preview .home-section-heading > p {
+  font-size: 13.5px;
+  color: var(--lum-ink-3);
+  max-width: 360px;
+  text-align: right;
+}
+
+.apple-preview .process-columns {
+  align-items: stretch;
+  gap: 18px;
+}
+
+.apple-preview .process-columns article,
+.apple-preview .process-columns article:first-child,
+.apple-preview .process-columns article:last-child {
+  padding: 26px 24px 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.apple-preview .process-columns h3 {
+  font-size: 18.5px;
+  font-weight: 700;
+  margin: 16px 0 8px;
+  letter-spacing: -0.015em;
+}
+
+.apple-preview .process-columns p {
+  font-size: 13.5px;
+  line-height: 1.7;
+  color: var(--lum-ink-2);
+  margin: 0 0 24px;
+  flex: 1;
+}
+
+.process-card-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(15, 23, 42, 0.06);
+  margin-top: auto;
+}
+
+.apple-preview .process-primary-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: var(--lum-accent-tint);
+  color: var(--lum-accent);
+  font-size: 12.5px;
+  font-weight: 650;
+  text-decoration: none;
+  transition: background 0.18s ease, color 0.18s ease, transform 0.18s ease;
+}
+
+.apple-preview .process-primary-link:hover {
+  background: var(--lum-accent);
+  color: #FFFFFF;
+  transform: translateY(-1px);
+}
+
+.apple-preview .process-columns article:nth-child(2) .process-primary-link {
+  background: var(--lum-emerald-tint);
+  color: var(--lum-emerald-ink);
+}
+
+.apple-preview .process-columns article:nth-child(2) .process-primary-link:hover {
+  background: var(--lum-emerald);
+  color: #FFFFFF;
+}
+
+.apple-preview .process-columns article:nth-child(3) .process-primary-link {
+  background: rgba(59, 130, 246, 0.11);
+  color: #1D4ED8;
+}
+
+.apple-preview .process-columns article:nth-child(3) .process-primary-link:hover {
+  background: #2563EB;
+  color: #FFFFFF;
+}
+
+.apple-preview .process-secondary-btn,
+.apple-preview .process-secondary-link {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 4px;
+  min-height: 30px !important;
+  padding: 4px 10px !important;
+  border-radius: 999px !important;
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  box-shadow: none !important;
+  color: var(--lum-ink-3) !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.16s ease, background 0.16s ease, border-color 0.16s ease;
+}
+
+.apple-preview .process-secondary-btn:hover,
+.apple-preview .process-secondary-link:hover {
+  background: var(--lum-well) !important;
+  border-color: var(--lum-line) !important;
+  color: var(--lum-ink-1) !important;
+  transform: none !important;
+}
+
+/* 4. Streamlined Home Quickstart & Minimal Footer */
+.home-quickstart {
+  max-width: 1120px;
+  padding: 0 28px;
+  margin: 0 auto 52px;
+}
+
+.home-quickstart-card h3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.home-quickstart-card p {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.apple-preview .home-footer {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 22px 28px 32px;
+}
+
+/* 5. Workbench Dedicated Sub-Views (Examples Gallery & Model Connections) */
+.subview-panel[hidden] {
+  display: none !important;
+}
+
+.subview-card {
+  padding: 26px 28px;
+}
+
+.subview-intro {
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--lum-line);
+}
+
+.subview-intro h2 {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--lum-ink-1);
+  margin: 0 0 6px;
+}
+
+.subview-intro p {
+  font-size: 13px;
+  color: var(--lum-ink-2);
+  margin: 0;
+}
+
+.subview-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--lum-line);
+}
+
+.subview-toolbar .example-search-input {
+  max-width: 340px;
+}
+
+.gallery-examples-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.gallery-card {
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid var(--lum-line);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.gallery-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(91, 91, 240, 0.30);
+  box-shadow: var(--lum-shadow-elevated);
+}
+
+.gallery-card h3 {
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--lum-ink-1);
+  margin: 12px 0 8px;
+}
+
+.gallery-card p {
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: var(--lum-ink-2);
+  margin: 0 0 16px;
+  flex: 1;
+}
+
+.gallery-card-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(15, 23, 42, 0.05);
+}
+
+.apple-preview .gallery-load-btn {
+  min-height: 32px !important;
+  padding: 6px 14px !important;
+  font-size: 12px !important;
+}
+
+/* Connections Sub-View Styling for #api-settings */
+#connections-mount #api-settings {
+  margin: 0;
+  padding: 20px 22px;
+  border-radius: 16px;
+  background: var(--lum-well);
+  border: 1px solid var(--lum-well-border);
+}
+
+#connections-mount #api-settings > summary {
+  list-style: none;
+  pointer-events: none;
+  padding: 0 0 14px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--lum-line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--lum-ink-1);
+}
+
+#connections-mount #api-settings > summary::-webkit-details-marker {
+  display: none;
+}
+
+#connections-mount #api-settings input:not([type=file]),
+#connections-mount #api-settings select {
+  background: #FFFFFF;
+  border: 1px solid rgba(15, 23, 42, 0.10);
+}
+
+/* 6. De-cluttered 01 Composer Inline Connection Bar & Progressive Disclosure */
+.composer-conn-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 16px 0 12px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: rgba(241, 244, 250, 0.72);
+  border: 1px solid var(--lum-well-border);
+}
+
+.composer-conn-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--lum-ink-2);
+}
+
+.composer-conn-status .sidebar-status-dot {
+  margin-left: 0;
+}
+
+#study-desc-badge[data-filled="true"] {
+  background: var(--lum-accent-tint);
+  color: var(--lum-accent);
+  border-color: rgba(91, 91, 240, 0.22);
+  font-weight: 600;
+}
+
+/* Quietly de-emphasize advanced directed-study entry & file-check utility */
+.apple-preview #directed-study {
+  background: transparent;
+  border-style: dashed;
+  border-color: rgba(15, 23, 42, 0.12);
+  padding: 10px 16px;
+}
+
+.apple-preview #directed-study > summary {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--lum-ink-3);
+}
+
+.apple-preview #preview-input {
+  min-height: 32px;
+  padding: 5px 14px;
+  font-size: 12px;
+  color: var(--lum-ink-2) !important;
+}
+
+/* 7. Policy Mode Choice Cards: Click-Anywhere Cursor & Crisp Feedback */
+#policy-workspace .policy-mode-choice {
+  cursor: pointer;
+}
+
+#policy-workspace .policy-mode-choice:hover {
+  border-color: rgba(91, 91, 240, 0.24);
+  background: rgba(255, 255, 255, 0.94);
+}
+
+/* Elevated clean viewport cards for Synthetic Paper Exhibits & Simulation Canvas */
+.apple-preview #estimation-synthetic .sp-original-table,
+.apple-preview #estimation-synthetic .sp-original-figure {
+  padding: 20px;
+  border-radius: 16px;
+  background: #FFFFFF;
+  border: 1px solid var(--lum-line);
+  box-shadow: 0 4px 16px -10px rgba(15, 23, 42, 0.08);
+}
+
+.apple-preview #estimation-synthetic .sp-original-table img,
+.apple-preview #estimation-synthetic .sp-original-figure img {
+  border: 0;
+  padding: 0;
+}
+
+/* 8. Floating Frosted Toast */
+.lum-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  z-index: 150;
+  transform: translate(-50%, 10px);
+  opacity: 0;
+  padding: 10px 20px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.88);
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 500;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 14px 36px -10px rgba(15, 23, 42, 0.35);
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.lum-toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+@media (max-width: 1120px) {
+  .gallery-examples-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .apple-preview .home-hero {
+    padding: 56px 20px 32px;
+  }
+  .apple-preview .home-section-heading {
+    display: block;
+  }
+  .apple-preview .home-section-heading > p {
+    text-align: left;
+    margin-top: 8px;
+  }
+  .apple-preview .hero-steps {
+    border-radius: 18px;
+    padding: 10px;
+    margin-top: 28px;
+  }
+  .apple-preview .hero-steps a small,
+  .apple-preview .hero-steps i {
+    display: none;
+  }
+  .gallery-examples-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

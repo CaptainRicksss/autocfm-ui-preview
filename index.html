@@ -24,75 +24,56 @@
   <section class="home-hero" aria-labelledby="home-title">
     <canvas id="hero-canvas" class="hero-canvas" aria-hidden="true"></canvas>
     <div class="hero-copy">
-      <p class="hero-eyebrow-pill">Network Interference · iPFN Causal Workbench</p>
+      <p class="hero-eyebrow-pill">AutoCFM · Network Interference Causal Workbench</p>
       <h1 id="home-title">面向网络干扰的<br><span>因果推断</span></h1>
-      <p class="hero-description"><span class="hero-stage">ID 识别预处理</span> <span class="hero-stage">→ iPFN 效应估计</span> <span class="hero-stage">→ Policy 策略分配。</span><br>先明确目标与识别条件，再估计网络效应，规划预算内的干预方案。</p>
-      <div class="hero-actions"><a class="site-cta" href="?page=workbench" data-site-view="workbench">开始使用 <span aria-hidden="true">→</span></a><a class="site-text-link" href="?page=home#research-flow" data-site-view="home" data-site-anchor="research-flow">了解研究流程 <span aria-hidden="true">↓</span></a></div>
-      <p class="hero-caption">输入研究问题和材料，或载入示例 · 移动或点击画布体验网络干扰溢出动效。</p>
+      <div class="hero-actions"><a class="site-cta" href="?page=workbench" data-site-view="workbench">进入工作台 <span aria-hidden="true">→</span></a><a class="site-text-link" href="?page=home#research-flow" data-site-view="home" data-site-anchor="research-flow">了解核心流程 <span aria-hidden="true">↓</span></a></div>
     </div>
-    <figure class="hero-workflow" aria-label="研究问题通过识别、估计和策略三个环节相互连接的流程示意">
-      <div id="home-guide-dock" class="home-guide-dock"></div>
-      <div class="hero-art" aria-hidden="true">
-        <svg class="hero-network" viewBox="0 0 1120 410" fill="none">
-          <defs>
-            <radialGradient id="hero-aura"><stop stop-color="#bbd6ff" stop-opacity=".75"/><stop offset=".52" stop-color="#e2e8ff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
-            <linearGradient id="hero-link" x1="150" y1="110" x2="970" y2="310" gradientUnits="userSpaceOnUse"><stop stop-color="#d8e3f5"/><stop offset=".48" stop-color="#85ace9"/><stop offset="1" stop-color="#d9d2ef"/></linearGradient>
-            <linearGradient id="hero-pearl" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#edf2fa"/></linearGradient>
-            <linearGradient id="hero-core" x1="520" y1="150" x2="610" y2="245" gradientUnits="userSpaceOnUse"><stop stop-color="#4a9dff"/><stop offset="1" stop-color="#6457cf"/></linearGradient>
-            <filter id="hero-shadow" x="-70%" y="-70%" width="240%" height="260%"><feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#6176a3" flood-opacity=".14"/></filter>
-            <filter id="hero-small-shadow" x="-90%" y="-90%" width="280%" height="300%"><feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="#667c9f" flood-opacity=".13"/></filter>
-          </defs>
-          <ellipse cx="560" cy="222" rx="480" ry="190" fill="url(#hero-aura)"/>
-          <g stroke="url(#hero-link)" stroke-width="1.5">
-            <path d="M133 245 291 130 407 290 560 194 714 95 851 252 988 151M291 130 560 194 851 252M133 245 407 290 740 334 851 252M291 130 391 54 560 194 740 334 988 151"/>
-            <path opacity=".55" d="M133 245 292 356 407 290M391 54 714 95 988 151M851 252 1035 317M133 245 70 120M291 130 116 76"/>
-          </g>
-          <g fill="url(#hero-pearl)" stroke="#d8e2f1" filter="url(#hero-small-shadow)"><circle cx="133" cy="245" r="18"/><circle cx="291" cy="130" r="25"/><circle cx="407" cy="290" r="22"/><circle cx="714" cy="95" r="19"/><circle cx="851" cy="252" r="27"/><circle cx="740" cy="334" r="15"/><circle cx="988" cy="151" r="17"/></g>
-          <g fill="#e6edf8" stroke="#d6e0ef"><circle cx="391" cy="54" r="7"/><circle cx="292" cy="356" r="7"/><circle cx="1035" cy="317" r="6"/><circle cx="70" cy="120" r="5"/><circle cx="116" cy="76" r="4"/></g>
-          <g filter="url(#hero-shadow)"><rect x="470" y="106" width="180" height="180" rx="44" fill="url(#hero-pearl)"/><rect x="470.5" y="106.5" width="179" height="179" rx="43.5" stroke="white" stroke-width="1"/></g>
-          <g stroke="url(#hero-core)" stroke-width="4.5" stroke-linecap="round"><path d="m541 155 44 8M535 171l15 41M586 179l-26 35"/><circle cx="530" cy="154" r="13" fill="#f9fbff"/><circle cx="599" cy="166" r="13" fill="#f9fbff"/><circle cx="553" cy="226" r="13" fill="#f9fbff"/></g>
-        </svg>
-      </div>
-      <div class="hero-steps"><span><b>01</b> Identification</span><i aria-hidden="true">→</i><span><b>02</b> Estimation</span><i aria-hidden="true">→</i><span><b>03</b> Policy</span></div>
-      <figcaption>识别目标，估计效应，制定干预策略。<span>研究流程示意</span></figcaption>
-    </figure>
+    <div id="home-guide-dock" class="home-guide-dock" hidden></div>
+    <nav class="hero-steps" aria-label="三步研究流程快捷入口">
+      <a href="/identification" data-site-view="workbench" data-workbench-route="identification"><b>01</b><span>因果识别</span><small>Identification</small></a>
+      <i aria-hidden="true">→</i>
+      <a href="/estimation" data-site-view="workbench" data-workbench-route="estimation"><b>02</b><span>效应估计</span><small>Estimation</small></a>
+      <i aria-hidden="true">→</i>
+      <a href="/policy" data-site-view="workbench" data-workbench-route="policy"><b>03</b><span>策略决策</span><small>Policy</small></a>
+    </nav>
   </section>
   <section id="research-flow" class="home-process" aria-labelledby="process-title" tabindex="-1">
-    <div class="home-section-heading" data-reveal><div><p class="home-kicker">IDENTIFICATION · ESTIMATION · POLICY</p><h2 id="process-title">因果识别、效应估计<br>与干预决策</h2></div><p>明确目标、估计效应，<br>在预算约束下形成分配方案。</p></div>
+    <div class="home-section-heading" data-reveal><div><p class="home-kicker">CORE WORKFLOW</p><h2 id="process-title">从识别条件到最优干预分配</h2></div><p>三大核心模块首尾衔接，覆盖网络干扰下的完整因果研究闭环。</p></div>
     <div class="process-columns">
-      <article data-reveal><div class="process-label"><span>01</span> Identification</div><h3>判断因果效果能否确定</h3><p>核对研究问题、数据和假设，给出识别公式或上下界。缺少信息时，会请你补充。</p><button type="button" id="open-identification-intro" class="id-intro-open" aria-haspopup="dialog" aria-controls="identification-intro"><span>查看识别流程</span><span aria-hidden="true">↗</span></button><a href="?page=workbench" data-site-view="workbench" class="process-link">描述研究问题 <span aria-hidden="true">↗</span></a></article>
+      <article data-reveal>
+        <div class="process-card-top"><div class="process-label"><span>01</span> Identification</div></div>
+        <h3>判断因果效果能否确定</h3>
+        <p>核对研究问题、网络结构与科学假设，给出可验证的识别公式或上下界，缺少条件时自动引导补充。</p>
+        <div class="process-card-actions">
+          <a href="/identification" data-site-view="workbench" data-workbench-route="identification" class="process-primary-link">进入因果识别 <span aria-hidden="true">→</span></a>
+          <button type="button" id="open-identification-intro" class="process-secondary-btn" aria-haspopup="dialog" aria-controls="identification-intro"><span>原理流程图</span><span aria-hidden="true">↗</span></button>
+        </div>
+      </article>
       <article id="estimation-intro" class="process-estimation" data-reveal aria-labelledby="estimation-intro-title" tabindex="-1">
-        <div class="process-label"><span>02</span> Estimation</div>
+        <div class="process-card-top"><div class="process-label"><span>02</span> Estimation</div></div>
         <h3 id="estimation-intro-title">用 iPFN 估计网络效应</h3>
-        <p>在适用条件下，使用预训练的 iPFN 模型估计直接效应、溢出效应和局部总效应，也可与其他估计方法比较。</p>
-        <figure class="estimation-intro-figure">
-          <a class="estimation-diagram-link" href="assets/estimation/ipfn-workflow.png" target="_blank" rel="noopener" aria-label="放大查看 iPFN 估计流程图（在新标签页打开）">
-            <img src="assets/estimation/ipfn-workflow.png" width="2024" height="886" loading="lazy" decoding="async" alt="iPFN 估计流程：网络与节点特征经图编码器和原始协变量构建响应特征，结合已观测结果进行后验条件化，查询自身干预与同伴暴露的四种状态，得到直接、溢出与局部总效应。">
-          </a>
-          <figcaption><a href="assets/estimation/ipfn-workflow.png" target="_blank" rel="noopener">查看原图 <span aria-hidden="true">↗</span></a></figcaption>
-        </figure>
-        <a href="?page=workbench#estimation-section" data-site-view="workbench" data-site-anchor="estimation-section" class="process-link">进入效应估计 <span aria-hidden="true">↗</span></a>
+        <p>免单数据集重训练，基于预训练 iPFN 模型精准分离直接效应、邻居溢出效应与局部总效应，并支持多基线对照。</p>
+        <div class="process-card-actions">
+          <a href="/estimation" data-site-view="workbench" data-workbench-route="estimation" class="process-primary-link">进入效应估计 <span aria-hidden="true">→</span></a>
+          <a class="process-secondary-link" href="assets/estimation/ipfn-workflow.png" target="_blank" rel="noopener" aria-label="查看 iPFN 估计原理图（新标签页）">原理流程图 <span aria-hidden="true">↗</span></a>
+        </div>
       </article>
       <article id="policy-intro" data-reveal aria-labelledby="policy-intro-title">
-        <div class="process-label"><span>03</span> Policy</div>
-        <h3 id="policy-intro-title">生成干预分配方案</h3>
-        <p>基于网络结构、四种状态预测与预算约束，生成干预对象名单并比较预测评分。Sequential Policy 演示展示逐轮决策与反馈。</p>
-        <figure class="estimation-intro-figure policy-intro-figure">
-          <a class="estimation-diagram-link" href="assets/policy/policy-workflow.svg" target="_blank" rel="noopener" aria-label="放大查看 Policy 静态分配与序贯决策流程图（在新标签页打开）">
-            <img src="assets/policy/policy-workflow.png" width="4000" height="2040" loading="lazy" decoding="async" alt="Policy 流程：静态路线用四臂响应估计构造预算内候选，经预训练 PFN 选择分配并核算预测评分；序贯路线结合状态与历史选择动作，接收执行反馈后更新上下文并进入下一轮。">
-          </a>
-          <figcaption><a href="assets/policy/policy-workflow.svg" target="_blank" rel="noopener">查看原图 <span aria-hidden="true">↗</span></a></figcaption>
-        </figure>
-        <a href="?page=workbench#policy-workspace" data-site-view="workbench" data-site-anchor="policy-workspace" class="process-link">查看 Policy 演示 <span aria-hidden="true">↗</span></a>
+        <div class="process-card-top"><div class="process-label"><span>03</span> Policy</div></div>
+        <h3 id="policy-intro-title">生成预算内干预方案</h3>
+        <p>结合全网溢出结构与预算约束，支持静态单次最优分配（Offline）与多轮动态反馈决策（Online）。</p>
+        <div class="process-card-actions">
+          <a href="/policy" data-site-view="workbench" data-workbench-route="policy" class="process-primary-link">进入策略决策 <span aria-hidden="true">→</span></a>
+          <a class="process-secondary-link" href="assets/policy/policy-workflow.svg" target="_blank" rel="noopener" aria-label="查看 Policy 决策原理图（新标签页）">原理流程图 <span aria-hidden="true">↗</span></a>
+        </div>
       </article>
     </div>
   </section>
   <section id="home-quickstart" class="home-quickstart" aria-labelledby="home-quickstart-title" hidden>
-    <div class="home-quickstart-head"><div><p class="home-kicker">QUICKSTART EXAMPLES</p><h2 id="home-quickstart-title">精选研究场景示例</h2></div><a class="site-text-link" href="?page=workbench#example-library" data-site-view="workbench" data-site-anchor="example-library">查看全部示例 <span aria-hidden="true">→</span></a></div>
+    <div class="home-quickstart-head"><div><p class="home-kicker">QUICKSTART EXAMPLES</p><h2 id="home-quickstart-title">精选研究场景示例</h2></div><a class="site-text-link" href="?page=workbench#example-library" data-site-view="workbench" data-site-anchor="example-library" data-subview-link="examples">查看全部示例 <span aria-hidden="true">→</span></a></div>
     <div id="home-quickstart-grid" class="home-quickstart-grid"></div>
   </section>
-  <section class="home-start" data-reveal aria-labelledby="home-start-title"><div><p class="home-kicker">开始分析</p><h2 id="home-start-title">分析问题，比较干预方案</h2><p>填写研究问题和材料，或选择示例运行。</p></div><div class="home-start-actions"><a class="site-cta" href="?page=workbench" data-site-view="workbench">进入工作台 <span aria-hidden="true">→</span></a><a class="site-text-link" href="?page=workbench#example-library" data-site-view="workbench" data-site-anchor="example-library">浏览研究示例 <span aria-hidden="true">↗</span></a></div></section>
-  <footer class="home-footer"><span><b>Auto Causal Inference</b> 因果推断工作台</span><div class="home-footer-links"><span>Identification · Estimation · Policy</span><button class="intro-replay" type="button" data-intro-replay>重播开场 <span aria-hidden="true">↻</span></button></div></footer>
+  <footer class="home-footer"><span><b>Auto Causal Inference</b> · 面向网络干扰的因果推断工作台</span><div class="home-footer-links"><span>Identification · Estimation · Policy</span><button class="intro-replay" type="button" data-intro-replay>重播开场 <span aria-hidden="true">↻</span></button></div></footer>
   <dialog id="identification-intro" aria-labelledby="identification-intro-title">
     <div class="id-intro-heading"><div><p class="id-intro-kicker">IDENTIFICATION</p><h2 id="identification-intro-title">因果识别如何工作</h2></div><button class="id-intro-close" type="button" data-id-intro-close aria-label="关闭识别流程" autofocus>×</button></div>
     <div class="id-intro-tabs" role="tablist" aria-label="选择流程图">
@@ -112,8 +93,8 @@
 <a href="/estimation" data-site-view="workbench" data-workbench-route="estimation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19h16M7 15V9M12 15V5M17 15v-4"/></svg><span>效应估计</span><small>02</small></a>
 <a href="/policy" data-site-view="workbench" data-workbench-route="policy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h6v5H4zM14 14h6v5h-6zM7 10v7h7M10 7h7v7"/></svg><span>策略决策</span><small>03</small></a>
 <div class="sidebar-divider"></div><p class="sidebar-label">研究资源</p>
-<a href="#example-library" data-site-view="workbench" data-site-anchor="example-library"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h7l2-3h8v15H3z"/></svg><span>示例与历史结果</span><span id="sidebar-example-count" class="sidebar-badge">13</span></a>
-<a href="#api-settings" data-site-view="workbench" data-site-anchor="api-settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2.5" fill="currentColor" stroke="none"/><circle cx="15" cy="17" r="2.5" fill="currentColor" stroke="none"/></svg><span>模型连接</span><span id="sidebar-conn-dot" class="sidebar-status-dot" aria-hidden="true"></span></a>
+<a id="sidebar-link-examples" href="#example-library" data-site-view="workbench" data-site-anchor="example-library" data-subview-link="examples"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h7l2-3h8v15H3z"/></svg><span>示例与历史结果</span><span id="sidebar-example-count" class="sidebar-badge">13</span></a>
+<a id="sidebar-link-connections" href="#api-settings" data-site-view="workbench" data-site-anchor="api-settings" data-subview-link="connections"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2.5" fill="currentColor" stroke="none"/><circle cx="15" cy="17" r="2.5" fill="currentColor" stroke="none"/></svg><span>模型连接</span><span id="sidebar-conn-dot" class="sidebar-status-dot" aria-hidden="true"></span></a>
 </nav><div class="sidebar-footer"><span class="local-mark" aria-hidden="true"></span><div><b>本地工作台</b><small>Auto Causal Inference</small></div></div>
 </aside><div class="app-content">
 <main id="research-workbench"><ol id="project-progress" class="project-progress" aria-label="研究进度"><li data-progress="identification"><b>01 因果识别</b><span>待分析</span></li><li data-progress="estimation"><b>02 效应估计</b><span>待识别</span></li><li data-progress="policy"><b>03 策略决策</b><span>待估计</span></li></ol><div class="intro"><h1 id="page-title" tabindex="-1">因果识别</h1><div class="wb-header-actions"><button id="toggle-examples-rail" class="rail-toggle-btn" type="button" aria-expanded="true">收起示例栏</button></div></div>
@@ -128,7 +109,7 @@
 <label for="question" class="study-field-title">想回答的问题</label><p class="study-field-hint" id="question-hint">说明比较哪两种情况、涉及哪些对象、看哪个指标和时期。</p>
 <textarea id="question" rows="4" aria-describedby="question-hint" placeholder="例如：合作门店中超过一半启用助手时，本店启用相比不启用，试点周的评分平均能提高多少？对全部门店取平均，每家权重相同。"></textarea>
 <a href="#network-input" id="go-to-network-files" class="id-network-link" data-copy-en="Upload a roster and a file of connections">上传对象名单和关系表</a>
-<details id="study-description" class="study-description" open><summary id="study-description-title">研究说明 <span>已有方案中的内容不用重复填写</span></summary>
+<details id="study-description" class="study-description"><summary id="study-description-title">研究说明与假设 <span id="study-desc-badge">按需补充</span></summary>
 <div class="study-field"><label for="study-design">研究怎么开展</label><p id="design-hint">说明研究对象、时期，以及谁接受处理、如何决定。对象之间有相互影响时，请说明关系；名单和关系表可在下方上传。</p><textarea id="study-design" rows="5" aria-describedby="design-hint" placeholder="例如：100家门店参加试点。每家店分别抽签，一半机会启用助手。试点前有固定合作关系。本次同伴状态按启用助手的合作店是否严格超过一半区分。"></textarea></div>
 <div class="study-field"><label for="study-data">数据记录了什么</label><p id="data-hint">说明各列的含义、编码、单位、记录时期和缺失情况。若提供已知的总体比例或均值，也请注明来源。</p><textarea id="study-data" rows="4" aria-describedby="data-hint" placeholder="例如：每行一家门店。启用=1，未启用=0；结果为试点周经营评分，越高越好。现有80家结果，20家尚未上报，原因不清楚。"></textarea></div>
 <div class="study-field"><label for="study-conditions">采用的假设与其他限制</label><p id="conditions-hint">写明采用哪些假设、有哪些限制。尚未决定或明确不采用的条件也请注明；只适用于部分对象或时期时，写清范围。</p><textarea id="study-conditions" rows="4" aria-describedby="conditions-hint" placeholder="例如：门店关系在试点期间保持不变；其他因素的影响尚不能排除。某项假设尚未决定时，直接注明。"></textarea></div>
@@ -197,6 +178,7 @@
 <label>API Key<input id="api-key" type="password" autocomplete="off" placeholder="首次连接或换平台时填写；同平台换模型可沿用已保存密钥"></label>
 <div class="actions"><label class="file-button">从本地 .txt 文件导入<input id="key-file" type="file" accept=".txt"></label><button id="save-key" class="secondary">保存模型设置</button><button id="clear-key" class="text-button">清除密钥</button></div>
 <p class="muted">密钥须属于所选平台；SUFE 与厂商官方密钥不通用。模型列表为常用预设，其他模型可自行填写，能否调用取决于账号权限。保存时不调用模型；密钥仅存本机服务内存，关闭服务即清除。</p></details>
+<div class="composer-conn-bar"><span class="composer-conn-status"><i id="composer-conn-dot" class="sidebar-status-dot" aria-hidden="true"></i><span id="composer-conn-text">模型连接：尚未配置 API Key</span></span><button id="open-connections-subview" type="button" class="text-button">前往配置模型连接 →</button></div>
 <button id="preview-input" type="button" class="secondary">重新检查文件</button><div id="upload-receipt" aria-live="polite"></div><div class="run-options"><div class="research-use"><span id="research-use-note">研究用途：真实研究</span><details><summary>更改用途</summary><label>本次材料用于<select id="research-use-kind"><option value="external">真实研究</option><option value="synthetic">示例或模拟研究</option></select></label><p>内置示例自动按模拟研究处理。换用自己的真实材料时，请改为真实研究；这项选择不会确认任何科学假设。</p></details><input id="synthetic" type="checkbox" hidden></div><label><input id="allow-send" type="checkbox"> 同意将本次问题和材料中提取的文字发送给所选 API 服务</label></div><div class="start-row"><button id="start" class="primary">开始分析 <span>→</span></button><p>读取和核对在后台进行，缺少关键信息时会追问。<br>需要你操作时会在这里提示。</p></div><p id="input-message" class="message" role="status"></p>
 </section>
 <aside><details id="example-library" class="example-library" open><summary>示例与历史结果 <span id="example-count">正在载入示例</span></summary><div class="aside-heading"><p>选择示例可载入问题和附件，也可查看之前保存的结果。100 家门店示例包含估计与策略演示。</p></div><details id="project-history"><summary>本项目的分析记录</summary><div id="project-runs"><p class="muted">尚无运行记录</p></div></details><div id="examples"></div><div class="side-note"><span>结果说明</span><dl><dt>可点识别 · POINT</dt><dd>在所列假设下，可用现有信息唯一确定目标。</dd><dt>可确定上下界 · PARTIAL</dt><dd>只能确定范围；是否为最紧界限会单独说明。</dd><dt>需要补充信息</dt><dd>回答页面列出的问题后继续。</dd><dt>当前方法未覆盖</dt><dd>现有方法尚不能处理，不代表已证明不可识别。</dd></dl></div></details></aside></div>
@@ -414,8 +396,32 @@
 </section>
 </div></section>
 </section>
+<section id="subview-examples" class="subview-panel" aria-label="示例与历史结果库" hidden>
+  <div class="panel subview-card">
+    <div class="subview-toolbar">
+      <input id="gallery-search-input" class="example-search-input" type="search" placeholder="搜索全部研究示例、文献来源或场景关键词..." aria-label="搜索全部研究示例">
+      <div id="gallery-filter-chips" class="example-filter-chips" role="group" aria-label="按类型筛选全部示例">
+        <button type="button" class="example-filter-chip" data-filter="all" aria-pressed="true">全部</button>
+        <button type="button" class="example-filter-chip" data-filter="network" aria-pressed="false">网络干扰</button>
+        <button type="button" class="example-filter-chip" data-filter="literature" aria-pressed="false">文献改编</button>
+        <button type="button" class="example-filter-chip" data-filter="partial" aria-pressed="false">部分识别</button>
+        <button type="button" class="example-filter-chip" data-filter="dag" aria-pressed="false">DAG</button>
+      </div>
+    </div>
+    <div id="gallery-examples-grid" class="gallery-examples-grid"></div>
+  </div>
+</section>
+<section id="subview-connections" class="subview-panel" aria-label="模型连接配置" hidden>
+  <div class="panel subview-card">
+    <div class="subview-intro">
+      <h2>LLM 因果识别模型连接</h2>
+      <p>配置 OpenAI 兼容接口与密钥以启用实时因果识别；iPFN 效应估计与策略仿真使用本地预训练权重，无需配置 API Key。</p>
+    </div>
+    <div id="connections-mount"></div>
+  </div>
+</section>
 <nav class="workflow-footer" aria-label="模块导航"><a id="previous-module" class="secondary" href="/identification" data-site-view="workbench" data-workbench-route="identification" hidden>← 返回因果识别</a><a id="next-module" class="primary" href="/estimation" data-site-view="workbench" data-workbench-route="estimation">下一步：进入效应估计 →</a></nav>
-<footer>Auto Causal Inference · 本地研究演示 &nbsp;｜&nbsp; 识别、有限样本估计与预测策略分别报告；预测评分不等于真实干预收益。</footer></main></div></div><aside id="research-guide" class="research-guide" aria-label="小因研究向导">
+<footer>Auto Causal Inference · 本地研究演示 &nbsp;｜&nbsp; 识别、有限样本估计与预测策略分别报告；预测评分不等于真实干预收益。</footer></main></div></div><aside id="research-guide" class="research-guide" aria-label="研究向导" hidden>
   <section id="guide-panel" class="guide-panel" aria-labelledby="guide-title" hidden>
     <div class="guide-heading"><div><h2 id="guide-title">研究向导</h2><p>选择要使用的功能。</p></div><button id="guide-close" class="guide-close" type="button" aria-label="关闭研究向导">×</button></div>
     <nav class="guide-links" aria-label="研究流程快捷入口">
@@ -439,4 +445,5 @@
     <div id="cmdk-list" class="cmdk-list" role="listbox" aria-label="匹配结果"></div>
   </div>
 </div>
+<div id="lum-toast" class="lum-toast" role="status" aria-live="polite" hidden></div>
 </body></html>

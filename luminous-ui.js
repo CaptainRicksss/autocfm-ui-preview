@@ -1,6 +1,6 @@
 /* ==========================================================================
-   Auto Causal Inference · Luminous UI Enhancements
-   Pure progressive presentation & ergonomics layer.
+   Auto Causal Inference · Luminous UI Enhancements (Dec 22 Overhaul)
+   Pure progressive presentation & interaction ergonomics layer.
    Never alters scientific logic, review contracts, or backend API payloads.
    ========================================================================== */
 (() => {
@@ -8,9 +8,26 @@
 
   const byId = id => document.getElementById(id);
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let activeSubview = null; // null | 'examples' | 'connections'
+  let toastTimer = 0;
+
+  function showToast(text) {
+    const el = byId('lum-toast');
+    if (!el || !text) return;
+    clearTimeout(toastTimer);
+    el.textContent = text;
+    el.hidden = false;
+    el.classList.remove('is-visible');
+    void el.offsetWidth;
+    el.classList.add('is-visible');
+    toastTimer = setTimeout(() => {
+      el.classList.remove('is-visible');
+      setTimeout(() => { el.hidden = true; }, 220);
+    }, 2600);
+  }
 
   /* ------------------------------------------------------------------------
-     1. Interactive Hero Network-Interference Particle Canvas
+     1. Peripheral Hero Network-Interference Canvas (center text clear-zone)
      ------------------------------------------------------------------------ */
   function initHeroCanvas() {
     const canvas = byId('hero-canvas');
@@ -27,6 +44,13 @@
     const ripples = [];
     const nodes = [];
 
+    function centerAttenuation(x, y) {
+      const dx = (x - width * 0.5) / Math.max(240, width * 0.34);
+      const dy = (y - height * 0.44) / Math.max(130, height * 0.38);
+      const dist = Math.hypot(dx, dy);
+      return Math.max(0.06, Math.min(1, (dist - 0.58) / 0.55));
+    }
+
     function resize() {
       const rect = canvas.getBoundingClientRect();
       if (!rect.width || !rect.height) return;
@@ -37,14 +61,18 @@
       canvas.height = Math.round(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       if (!nodes.length) {
-        const count = Math.max(24, Math.min(44, Math.floor((width * height) / 17000)));
+        const count = Math.max(22, Math.min(36, Math.floor((width * height) / 18000)));
         for (let i = 0; i < count; i++) {
+          const leftSide = i % 2 === 0;
+          const x = leftSide
+            ? width * (0.04 + Math.random() * 0.28)
+            : width * (0.68 + Math.random() * 0.28);
           nodes.push({
-            x: Math.random() * width,
-            y: Math.random() * height,
-            vx: (Math.random() - 0.5) * 0.32,
-            vy: (Math.random() - 0.5) * 0.32,
-            r: 2.2 + Math.random() * 2.4,
+            x,
+            y: height * (0.10 + Math.random() * 0.80),
+            vx: (Math.random() - 0.5) * 0.24,
+            vy: (Math.random() - 0.5) * 0.24,
+            r: 2.0 + Math.random() * 2.1,
             spill: 0,
             kind: i % 5 === 0 ? 'accent' : i % 7 === 0 ? 'emerald' : 'slate'
           });
@@ -59,93 +87,82 @@
       }
       ctx.clearRect(0, 0, width, height);
 
-      // Update ripples
       for (let i = ripples.length - 1; i >= 0; i--) {
         const rp = ripples[i];
-        rp.r += 3.6;
-        rp.alpha *= 0.96;
-        if (rp.alpha < 0.02 || rp.r > 260) {
+        rp.r += 3.4;
+        rp.alpha *= 0.955;
+        if (rp.alpha < 0.02 || rp.r > 240) {
           ripples.splice(i, 1);
           continue;
         }
         ctx.beginPath();
         ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
-        ctx.strokeStyle = `rgba(5, 150, 105, ${rp.alpha.toFixed(3)})`;
-        ctx.lineWidth = 1.5;
+        ctx.strokeStyle = `rgba(5, 150, 105, ${(rp.alpha * 0.6).toFixed(3)})`;
+        ctx.lineWidth = 1.4;
         ctx.stroke();
       }
 
-      // Move nodes
       for (const n of nodes) {
         if (step && !reducedMotion.matches) {
           n.x += n.vx;
           n.y += n.vy;
           if (n.x < 12 || n.x > width - 12) n.vx *= -1;
           if (n.y < 12 || n.y > height - 12) n.vy *= -1;
-          n.x = Math.max(8, Math.min(width - 8, n.x));
-          n.y = Math.max(8, Math.min(height - 8, n.y));
         }
-        n.spill *= 0.965;
+        n.spill *= 0.96;
         for (const rp of ripples) {
           const dist = Math.hypot(n.x - rp.x, n.y - rp.y);
-          if (Math.abs(dist - rp.r) < 18) {
-            n.spill = Math.min(1, n.spill + 0.65);
-          }
+          if (Math.abs(dist - rp.r) < 18) n.spill = Math.min(1, n.spill + 0.65);
         }
       }
 
-      // Draw edges
-      const linkDist = 148;
+      const linkDist = 140;
       for (let i = 0; i < nodes.length; i++) {
         const a = nodes[i];
+        const attA = centerAttenuation(a.x, a.y);
         for (let j = i + 1; j < nodes.length; j++) {
           const b = nodes[j];
           const d = Math.hypot(a.x - b.x, a.y - b.y);
           if (d > linkDist) continue;
-          const alpha = (1 - d / linkDist) * 0.22;
+          const att = Math.min(attA, centerAttenuation(b.x, b.y));
+          if (att < 0.12) continue;
+          const alpha = (1 - d / linkDist) * 0.20 * att;
           const spillMix = Math.max(a.spill, b.spill);
           ctx.beginPath();
           ctx.moveTo(a.x, a.y);
           ctx.lineTo(b.x, b.y);
           ctx.strokeStyle = spillMix > 0.2
-            ? `rgba(5, 150, 105, ${(alpha + spillMix * 0.35).toFixed(3)})`
+            ? `rgba(5, 150, 105, ${((alpha + spillMix * 0.28) * att).toFixed(3)})`
             : `rgba(91, 91, 240, ${alpha.toFixed(3)})`;
-          ctx.lineWidth = spillMix > 0.2 ? 1.3 : 1;
+          ctx.lineWidth = 1;
           ctx.stroke();
         }
-        if (pointer.active) {
+        if (pointer.active && attA > 0.15) {
           const dp = Math.hypot(a.x - pointer.x, a.y - pointer.y);
-          if (dp < 155) {
+          if (dp < 145) {
             ctx.beginPath();
             ctx.moveTo(a.x, a.y);
             ctx.lineTo(pointer.x, pointer.y);
-            ctx.strokeStyle = `rgba(91, 91, 240, ${((1 - dp / 155) * 0.34).toFixed(3)})`;
-            ctx.lineWidth = 1.1;
+            ctx.strokeStyle = `rgba(91, 91, 240, ${((1 - dp / 145) * 0.26 * attA).toFixed(3)})`;
+            ctx.lineWidth = 1;
             ctx.stroke();
           }
         }
       }
 
-      // Draw nodes
       for (const n of nodes) {
+        const att = centerAttenuation(n.x, n.y);
+        if (att < 0.12) continue;
         const isSpill = n.spill > 0.15;
-        if (isSpill || n.kind === 'accent') {
-          ctx.beginPath();
-          ctx.arc(n.x, n.y, n.r + (isSpill ? 6 * n.spill : 4), 0, Math.PI * 2);
-          ctx.fillStyle = isSpill
-            ? `rgba(5, 150, 105, ${(0.22 * n.spill).toFixed(3)})`
-            : 'rgba(91, 91, 240, 0.10)';
-          ctx.fill();
-        }
         ctx.beginPath();
-        ctx.arc(n.x, n.y, n.r + (isSpill ? 1.4 * n.spill : 0), 0, Math.PI * 2);
+        ctx.arc(n.x, n.y, n.r + (isSpill ? 1.2 * n.spill : 0), 0, Math.PI * 2);
         ctx.fillStyle = isSpill
-          ? '#059669'
+          ? `rgba(5, 150, 105, ${(0.85 * att).toFixed(3)})`
           : n.kind === 'accent'
-            ? 'rgba(91, 91, 240, 0.72)'
+            ? `rgba(91, 91, 240, ${(0.58 * att).toFixed(3)})`
             : n.kind === 'emerald'
-              ? 'rgba(5, 150, 105, 0.55)'
-              : 'rgba(148, 163, 184, 0.52)';
+              ? `rgba(5, 150, 105, ${(0.45 * att).toFixed(3)})`
+              : `rgba(148, 163, 184, ${(0.42 * att).toFixed(3)})`;
         ctx.fill();
       }
 
@@ -157,11 +174,8 @@
     function start() {
       resize();
       if (!width || !height || home.hidden) return;
-      if (reducedMotion.matches) {
-        drawFrame(false);
-      } else if (!rafId) {
-        rafId = window.requestAnimationFrame(() => drawFrame(true));
-      }
+      if (reducedMotion.matches) drawFrame(false);
+      else if (!rafId) rafId = window.requestAnimationFrame(() => drawFrame(true));
     }
 
     canvas.addEventListener('pointermove', event => {
@@ -170,114 +184,169 @@
       pointer.y = event.clientY - rect.top;
       pointer.active = true;
     });
-
-    canvas.addEventListener('pointerleave', () => {
-      pointer.active = false;
-    });
-
+    canvas.addEventListener('pointerleave', () => { pointer.active = false; });
     canvas.addEventListener('click', event => {
       const rect = canvas.getBoundingClientRect();
-      ripples.push({
-        x: event.clientX - rect.left,
-        y: event.clientY - rect.top,
-        r: 6,
-        alpha: 0.65
-      });
+      ripples.push({ x: event.clientX - rect.left, y: event.clientY - rect.top, r: 6, alpha: 0.65 });
     });
 
     window.addEventListener('resize', resize, { passive: true });
-    document.addEventListener('visibilitychange', () => {
-      if (!document.hidden && !home.hidden) start();
-    });
-    document.addEventListener('workbench-pagechange', () => {
-      if (!home.hidden) start();
-    });
-
+    document.addEventListener('visibilitychange', () => { if (!document.hidden && !home.hidden) start(); });
+    document.addEventListener('workbench-pagechange', () => { if (!home.hidden) start(); });
     start();
   }
 
   /* ------------------------------------------------------------------------
-     2. Clickable Pipeline Ribbon + Live Step State Badges + View Transitions
+     2. Dedicated Workbench Sub-Views (Examples Gallery & Model Connections)
      ------------------------------------------------------------------------ */
-  function initPipelineRibbon() {
+  function setSubview(name) {
+    activeSubview = name || null;
+    const wbPages = document.querySelectorAll('section[data-workbench-page]');
+    const exView = byId('subview-examples');
+    const connView = byId('subview-connections');
     const ribbon = byId('project-progress');
-    if (!ribbon) return;
+    const footerNav = document.querySelector('.workflow-footer');
+    const railToggle = byId('toggle-examples-rail');
+    const pageTitle = byId('page-title');
+    const mobilePill = byId('wb-mobile-step-pill');
+    const wb = byId('site-workbench');
 
-    const items = Array.from(ribbon.querySelectorAll('li[data-progress]'));
-    items.forEach(item => {
-      item.setAttribute('role', 'button');
-      item.tabIndex = 0;
-      const go = () => {
-        const route = item.dataset.progress;
-        if (route && window.WorkbenchRouter) {
-          window.WorkbenchRouter.navigate(route);
-        }
-      };
-      item.addEventListener('click', go);
-      item.addEventListener('keydown', event => {
-        if (event.key === 'Enter' || event.key === ' ') {
-          event.preventDefault();
-          go();
-        }
-      });
-    });
-
-    function syncStates() {
-      items.forEach(item => {
-        const text = (item.querySelector('span')?.textContent || '').trim();
-        if (/已完成/.test(text)) {
-          item.dataset.stepState = 'done';
-        } else if (/修改|重算|重新/.test(text)) {
-          item.dataset.stepState = 'stale';
-        } else {
-          delete item.dataset.stepState;
-        }
-      });
+    if (wb) {
+      wb.classList.remove('mobile-menu-open');
+      byId('wb-mobile-menu-btn')?.setAttribute('aria-expanded', 'false');
     }
 
-    new MutationObserver(syncStates).observe(ribbon, {
-      subtree: true,
-      characterData: true,
-      childList: true
+    // Update sidebar active state
+    document.querySelectorAll('.sidebar-nav a').forEach(link => {
+      const sub = link.dataset.subviewLink;
+      const route = link.dataset.workbenchRoute;
+      if (activeSubview) {
+        if (sub === activeSubview) link.setAttribute('aria-current', 'page');
+        else link.removeAttribute('aria-current');
+      } else {
+        if (route && route === window.WorkbenchRouter?.page) link.setAttribute('aria-current', 'page');
+        else link.removeAttribute('aria-current');
+      }
     });
-    syncStates();
 
-    // Smooth view entrance & mobile bar sync on page change
-    const pageLabels = {
-      identification: '01 因果识别',
-      estimation: '02 效应估计',
-      policy: '03 策略决策'
-    };
+    if (exView) exView.hidden = activeSubview !== 'examples';
+    if (connView) connView.hidden = activeSubview !== 'connections';
 
+    if (activeSubview) {
+      wbPages.forEach(p => { p.hidden = true; });
+      if (ribbon) ribbon.hidden = true;
+      if (footerNav) footerNav.hidden = true;
+      if (railToggle) railToggle.hidden = true;
+      const label = activeSubview === 'examples' ? '示例与历史结果' : '模型连接';
+      if (pageTitle) pageTitle.textContent = label;
+      if (mobilePill) mobilePill.textContent = label;
+      if (activeSubview === 'connections') {
+        const apiSettings = byId('api-settings');
+        if (apiSettings) apiSettings.open = true;
+      }
+      const targetView = activeSubview === 'examples' ? exView : connView;
+      if (targetView && !reducedMotion.matches) {
+        targetView.classList.remove('lum-view-enter');
+        void targetView.offsetWidth;
+        targetView.classList.add('lum-view-enter');
+      }
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    } else {
+      const current = window.WorkbenchRouter?.page || 'identification';
+      wbPages.forEach(p => { p.hidden = p.dataset.workbenchPage !== current; });
+      if (ribbon) ribbon.hidden = false;
+      if (footerNav) footerNav.hidden = false;
+      if (railToggle) railToggle.hidden = current !== 'identification';
+      const labels = { identification: '因果识别', estimation: '效应估计', policy: '策略决策' };
+      const mobileLabels = { identification: '01 因果识别', estimation: '02 效应估计', policy: '03 策略决策' };
+      if (pageTitle && labels[current]) pageTitle.textContent = labels[current];
+      if (mobilePill && mobileLabels[current]) mobilePill.textContent = mobileLabels[current];
+    }
+  }
+
+  function initDedicatedSubviews() {
+    // Move #api-settings cleanly into #connections-mount so 01 composer stays light & focused
+    const apiSettings = byId('api-settings');
+    const mount = byId('connections-mount');
+    if (apiSettings && mount) {
+      apiSettings.open = true;
+      mount.append(apiSettings);
+    }
+
+    // Intercept sidebar / link clicks carrying data-subview-link
+    document.addEventListener('click', event => {
+      const link = event.target.closest('[data-subview-link]');
+      if (!link || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      const target = link.dataset.subviewLink;
+      if (document.body.dataset.sitePage !== 'workbench') {
+        window.WorkbenchRouter?.navigate('identification');
+      }
+      setSubview(target);
+    }, true);
+
+    byId('open-connections-subview')?.addEventListener('click', () => setSubview('connections'));
+
+    // Whenever WorkbenchRouter navigates to a workflow page, exit resource subview
     document.addEventListener('workbench-pagechange', event => {
       const page = event.detail?.page;
-      const mobilePill = byId('wb-mobile-step-pill');
-      const railToggle = byId('toggle-examples-rail');
-      const wb = byId('site-workbench');
-      if (mobilePill && pageLabels[page]) {
-        mobilePill.textContent = pageLabels[page];
+      if (page && page !== 'home') {
+        setSubview(null);
+        const section = document.querySelector(`section[data-workbench-page="${page}"]`);
+        if (section && !reducedMotion.matches) {
+          section.classList.remove('lum-view-enter');
+          void section.offsetWidth;
+          section.classList.add('lum-view-enter');
+        }
       }
-      if (railToggle) {
-        railToggle.hidden = page !== 'identification';
-      }
-      if (wb) {
-        wb.classList.remove('mobile-menu-open');
-        const btn = byId('wb-mobile-menu-btn');
-        if (btn) btn.setAttribute('aria-expanded', 'false');
-      }
-      const section = document.querySelector(`section[data-workbench-page="${page}"]`);
-      if (section && !reducedMotion.matches) {
-        section.classList.remove('lum-view-enter');
-        void section.offsetWidth;
-        section.classList.add('lum-view-enter');
-      }
+    });
+
+    // Save-key toast feedback
+    byId('save-key')?.addEventListener('click', () => {
+      setTimeout(() => {
+        const msg = byId('input-message')?.textContent || '';
+        if (msg) showToast(msg);
+      }, 150);
     });
   }
 
   /* ------------------------------------------------------------------------
-     3. Mobile Workbench Menu Toggle & Collapsible Example Rail
+     3. Pipeline Ribbon + Composer Status & Progressive Disclosure
      ------------------------------------------------------------------------ */
-  function initShellControls() {
+  function initPipelineAndComposer() {
+    const ribbon = byId('project-progress');
+    if (ribbon) {
+      const items = Array.from(ribbon.querySelectorAll('li[data-progress]'));
+      items.forEach(item => {
+        item.setAttribute('role', 'button');
+        item.tabIndex = 0;
+        const go = () => {
+          const route = item.dataset.progress;
+          if (route && window.WorkbenchRouter) window.WorkbenchRouter.navigate(route);
+        };
+        item.addEventListener('click', go);
+        item.addEventListener('keydown', event => {
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            go();
+          }
+        });
+      });
+
+      const syncStates = () => {
+        items.forEach(item => {
+          const text = (item.querySelector('span')?.textContent || '').trim();
+          if (/已完成/.test(text)) item.dataset.stepState = 'done';
+          else if (/修改|重算|重新/.test(text)) item.dataset.stepState = 'stale';
+          else delete item.dataset.stepState;
+        });
+      };
+      new MutationObserver(syncStates).observe(ribbon, { subtree: true, characterData: true, childList: true });
+      syncStates();
+    }
+
+    // Mobile workbench menu toggle
     const mobileBtn = byId('wb-mobile-menu-btn');
     const wb = byId('site-workbench');
     if (mobileBtn && wb) {
@@ -287,6 +356,7 @@
       });
     }
 
+    // Collapsible example rail on 01 Identification
     const railBtn = byId('toggle-examples-rail');
     const layout = document.querySelector('#identification-page .layout');
     if (railBtn && layout) {
@@ -297,41 +367,64 @@
       });
     }
 
-    // Live sidebar connection dot sync
+    // Sync connection status across sidebar dot & composer inline bar
     const keyStatus = byId('key-status');
     const connStatus = byId('connection');
-    const dot = byId('sidebar-conn-dot');
-    function syncConnectionDot() {
-      if (!dot) return;
-      const keyText = keyStatus?.textContent || '';
-      const connText = connStatus?.textContent || '';
-      if (/已保存/.test(keyText)) {
-        dot.dataset.connected = 'true';
-        dot.title = keyText;
-      } else if (/已连接/.test(connText)) {
-        dot.dataset.connected = 'pending';
-        dot.title = '本地服务已连接（尚未配置 LLM API Key）';
-      } else {
-        dot.dataset.connected = 'false';
-        dot.title = connText || '未连接';
+    const sidebarDot = byId('sidebar-conn-dot');
+    const composerDot = byId('composer-conn-dot');
+    const composerText = byId('composer-conn-text');
+
+    function syncConnection() {
+      const keyText = (keyStatus?.textContent || '').trim();
+      const connText = (connStatus?.textContent || '').trim();
+      const configured = /已保存/.test(keyText);
+      const localOk = /已连接/.test(connText);
+      const stateVal = configured ? 'true' : localOk ? 'pending' : 'false';
+      if (sidebarDot) {
+        sidebarDot.dataset.connected = stateVal;
+        sidebarDot.title = configured ? keyText : (localOk ? '本地服务已连接（尚未配置 API Key）' : connText);
+      }
+      if (composerDot) composerDot.dataset.connected = stateVal;
+      if (composerText) {
+        composerText.textContent = configured
+          ? `模型已就绪 · ${keyText.replace(/^已保存\s*/, '')}`
+          : '模型连接：尚未配置 API Key（估计与策略仿真可直接使用）';
       }
     }
-    if (keyStatus) new MutationObserver(syncConnectionDot).observe(keyStatus, { childList: true, characterData: true, subtree: true });
-    if (connStatus) new MutationObserver(syncConnectionDot).observe(connStatus, { childList: true, characterData: true, subtree: true });
-    syncConnectionDot();
+    if (keyStatus) new MutationObserver(syncConnection).observe(keyStatus, { childList: true, characterData: true, subtree: true });
+    if (connStatus) new MutationObserver(syncConnection).observe(connStatus, { childList: true, characterData: true, subtree: true });
+    syncConnection();
+
+    // Update Study Description filled-fields badge dynamically
+    const descBadge = byId('study-desc-badge');
+    const studyInputs = ['study-design', 'study-data', 'study-conditions'].map(byId).filter(Boolean);
+    function syncStudyBadge() {
+      if (!descBadge) return;
+      const filled = studyInputs.filter(el => el.value.trim().length > 0).length;
+      descBadge.textContent = filled ? `已填写 ${filled}/3 项` : '按需补充';
+      descBadge.dataset.filled = filled ? 'true' : 'false';
+    }
+    studyInputs.forEach(el => el.addEventListener('input', syncStudyBadge));
+    byId('clear-input')?.addEventListener('click', () => {
+      setTimeout(() => {
+        syncStudyBadge();
+        showToast('已新建空白研究问题');
+      }, 40);
+    });
+    syncStudyBadge();
+    window.__syncStudyBadge = syncStudyBadge;
   }
 
   /* ------------------------------------------------------------------------
-     4. Real-time Example Search, Category Filter & Home Quickstart Cards
+     4. Example Search, Category Filter, Home Quickstart & Full Gallery Subview
      ------------------------------------------------------------------------ */
-  function classifyExample(card) {
-    const text = (card.textContent || '').toLowerCase();
+  function classifyExample(text) {
+    const t = (text || '').toLowerCase();
     const tags = ['all'];
-    if (/门店|网络|朋友|同事|同伴|接种|培训/.test(text)) tags.push('network');
-    if (/文献|jasa|pnas|aoas|aer|biometrika/.test(text)) tags.push('literature');
-    if (/partial|上下限|范围/.test(text)) tags.push('partial');
-    if (/dag|病情|吸烟|后门|前门/.test(text)) tags.push('dag');
-    if (/追问|澄清|邀请名单/.test(text)) tags.push('clarification');
+    if (/门店|网络|朋友|同事|同伴|接种|培训/.test(t)) tags.push('network');
+    if (/文献|jasa|pnas|aoas|aer|biometrika/.test(t)) tags.push('literature');
+    if (/partial|上下限|范围/.test(t)) tags.push('partial');
+    if (/dag|病情|吸烟|后门|前门/.test(t)) tags.push('dag');
     return tags;
   }
 
@@ -340,11 +433,10 @@
     const library = byId('example-library');
     if (!examplesContainer || !library) return;
 
-    // Create search & category filter bar right before #examples
     const filterBox = document.createElement('div');
     filterBox.className = 'example-filter-box';
     filterBox.innerHTML = `
-      <input id="example-search-input" class="example-search-input" type="search" placeholder="搜索研究示例或关键词..." aria-label="搜索研究示例">
+      <input id="example-search-input" class="example-search-input" type="search" placeholder="搜索研究示例..." aria-label="搜索研究示例">
       <div class="example-filter-chips" role="group" aria-label="按类型筛选示例">
         <button type="button" class="example-filter-chip" data-filter="all" aria-pressed="true">全部</button>
         <button type="button" class="example-filter-chip" data-filter="network" aria-pressed="false">网络干扰</button>
@@ -356,99 +448,195 @@
     examplesContainer.before(filterBox);
 
     const searchInput = byId('example-search-input');
-    let activeFilter = 'all';
+    let railFilter = 'all';
 
-    function applyFilter() {
+    function applyRailFilter() {
       const q = (searchInput.value || '').trim().toLowerCase();
       const cards = examplesContainer.querySelectorAll('article.example');
       let visibleCount = 0;
       cards.forEach(card => {
-        const categories = classifyExample(card);
-        const matchesCat = activeFilter === 'all' || categories.includes(activeFilter);
-        const matchesText = !q || (card.textContent || '').toLowerCase().includes(q);
-        const show = matchesCat && matchesText;
+        const categories = classifyExample(card.textContent);
+        const show = (railFilter === 'all' || categories.includes(railFilter)) &&
+          (!q || (card.textContent || '').toLowerCase().includes(q));
         card.hidden = !show;
         if (show) visibleCount++;
       });
       const extraDetails = examplesContainer.querySelector('.examples-extra');
-      if (extraDetails && (q || activeFilter !== 'all')) {
-        extraDetails.open = true;
-      }
+      if (extraDetails && (q || railFilter !== 'all')) extraDetails.open = true;
       const badge = byId('sidebar-example-count');
-      if (badge && cards.length) {
-        badge.textContent = String(cards.length);
-      }
+      if (badge && cards.length) badge.textContent = String(cards.length);
       const countEl = byId('example-count');
       if (countEl && cards.length) {
-        countEl.textContent = q || activeFilter !== 'all'
-          ? `显示 ${visibleCount} / ${cards.length} 个示例`
-          : `${cards.length} 个示例 · 栏内滚动`;
+        countEl.textContent = q || railFilter !== 'all'
+          ? `显示 ${visibleCount} / ${cards.length}`
+          : `${cards.length} 个示例`;
       }
     }
 
-    searchInput.addEventListener('input', applyFilter);
+    searchInput.addEventListener('input', applyRailFilter);
     filterBox.addEventListener('click', event => {
       const chip = event.target.closest('.example-filter-chip');
       if (!chip) return;
-      activeFilter = chip.dataset.filter || 'all';
+      railFilter = chip.dataset.filter || 'all';
       filterBox.querySelectorAll('.example-filter-chip').forEach(btn => {
         btn.setAttribute('aria-pressed', String(btn === chip));
       });
-      applyFilter();
+      applyRailFilter();
     });
 
-    // Populate Home Quickstart Cards when examples render
-    function syncHomeQuickstart() {
-      const grid = byId('home-quickstart-grid');
-      const section = byId('home-quickstart');
+    // Load toast when clicking rail examples
+    examplesContainer.addEventListener('click', event => {
+      const loadBtn = event.target.closest('button[data-load]');
+      if (loadBtn) {
+        const title = loadBtn.closest('article.example')?.querySelector('h3')?.textContent?.trim();
+        setTimeout(() => {
+          window.__syncStudyBadge?.();
+          if (title) showToast(`已载入「${title}」`);
+        }, 80);
+      }
+    });
+
+    // Gallery subview filtering
+    const galleryGrid = byId('gallery-examples-grid');
+    const gallerySearch = byId('gallery-search-input');
+    const galleryChips = byId('gallery-filter-chips');
+    let galleryFilter = 'all';
+
+    function renderGalleryAndHome() {
       const cards = Array.from(examplesContainer.querySelectorAll('article.example'));
-      if (!grid || !section || !cards.length) return;
+      if (!cards.length) return;
 
-      const picks = cards.slice(0, 3);
-      grid.innerHTML = '';
-      picks.forEach(card => {
-        const badgeText = card.querySelector('.tag')?.textContent || '研究示例';
-        const titleText = card.querySelector('h3')?.textContent || '';
-        const descText = card.querySelector('p')?.textContent || '';
-        const loadBtn = card.querySelector('button[data-load]');
-        const loadIndex = loadBtn?.dataset.load;
+      // 1. Home Quickstart (top 3 featured cards)
+      const homeGrid = byId('home-quickstart-grid');
+      const homeSection = byId('home-quickstart');
+      if (homeGrid && homeSection) {
+        homeGrid.innerHTML = '';
+        cards.slice(0, 3).forEach(card => {
+          const badgeText = card.querySelector('.tag')?.textContent?.trim() || '研究示例';
+          const titleText = card.querySelector('h3')?.textContent?.trim() || '';
+          const descText = card.querySelector('p')?.textContent?.trim() || '';
+          const loadIdx = card.querySelector('button[data-load]')?.dataset.load;
 
-        const article = document.createElement('article');
-        article.className = 'home-quickstart-card';
-        const badge = document.createElement('span');
-        badge.className = 'home-quickstart-badge';
-        badge.textContent = badgeText;
-        const h3 = document.createElement('h3');
-        h3.textContent = titleText;
-        const p = document.createElement('p');
-        p.textContent = descText;
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.textContent = '载入工作台演示 →';
-        btn.addEventListener('click', () => {
-          window.WorkbenchRouter?.navigate('identification');
-          const target = examplesContainer.querySelector(`button[data-load="${loadIndex}"]`);
-          if (target) target.click();
+          const article = document.createElement('article');
+          article.className = 'home-quickstart-card';
+          const badge = document.createElement('span');
+          badge.className = 'home-quickstart-badge';
+          badge.textContent = badgeText;
+          const h3 = document.createElement('h3');
+          h3.textContent = titleText;
+          const p = document.createElement('p');
+          p.textContent = descText;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.textContent = '载入工作台 →';
+          btn.addEventListener('click', () => {
+            window.WorkbenchRouter?.navigate('identification');
+            setSubview(null);
+            examplesContainer.querySelector(`button[data-load="${loadIdx}"]`)?.click();
+          });
+          article.append(badge, h3, p, btn);
+          homeGrid.append(article);
         });
-        article.append(badge, h3, p, btn);
-        grid.append(article);
-      });
-      section.hidden = false;
+        homeSection.hidden = false;
+      }
+
+      // 2. Full 3-Column Gallery Subview
+      if (galleryGrid) {
+        const q = (gallerySearch?.value || '').trim().toLowerCase();
+        galleryGrid.innerHTML = '';
+        cards.forEach(card => {
+          const rawText = card.textContent || '';
+          const categories = classifyExample(rawText);
+          if (galleryFilter !== 'all' && !categories.includes(galleryFilter)) return;
+          if (q && !rawText.toLowerCase().includes(q)) return;
+
+          const badgeText = card.querySelector('.tag')?.textContent?.trim() || '研究示例';
+          const titleText = card.querySelector('h3')?.textContent?.trim() || '';
+          const descText = card.querySelector('p')?.textContent?.trim() || '';
+          const loadIdx = card.querySelector('button[data-load]')?.dataset.load;
+          const viewBtn = card.querySelector('button[data-view]');
+          const viewIdx = viewBtn?.dataset.view;
+          const viewLabel = viewBtn?.textContent?.trim() || '查看详情';
+
+          const el = document.createElement('article');
+          el.className = 'gallery-card';
+
+          const badge = document.createElement('span');
+          badge.className = 'home-quickstart-badge';
+          badge.textContent = badgeText;
+
+          const h3 = document.createElement('h3');
+          h3.textContent = titleText;
+
+          const p = document.createElement('p');
+          p.textContent = descText;
+
+          const actions = document.createElement('div');
+          actions.className = 'gallery-card-actions';
+
+          const loadAction = document.createElement('button');
+          loadAction.type = 'button';
+          loadAction.className = 'gallery-load-btn';
+          loadAction.textContent = '载入工作台 →';
+          loadAction.addEventListener('click', () => {
+            setSubview(null);
+            window.WorkbenchRouter?.navigate('identification');
+            examplesContainer.querySelector(`button[data-load="${loadIdx}"]`)?.click();
+          });
+
+          const viewAction = document.createElement('button');
+          viewAction.type = 'button';
+          viewAction.className = 'text-button';
+          viewAction.textContent = viewLabel;
+          viewAction.addEventListener('click', () => {
+            setSubview(null);
+            window.WorkbenchRouter?.navigate('identification');
+            examplesContainer.querySelector(`button[data-view="${viewIdx}"]`)?.click();
+          });
+
+          actions.append(loadAction, viewAction);
+          el.append(badge, h3, p, actions);
+          galleryGrid.append(el);
+        });
+
+        if (!galleryGrid.children.length) {
+          galleryGrid.innerHTML = '<p class="cmdk-empty">未找到匹配的研究示例</p>';
+        }
+      }
     }
 
+    gallerySearch?.addEventListener('input', renderGalleryAndHome);
+    galleryChips?.addEventListener('click', event => {
+      const chip = event.target.closest('.example-filter-chip');
+      if (!chip) return;
+      galleryFilter = chip.dataset.filter || 'all';
+      galleryChips.querySelectorAll('.example-filter-chip').forEach(btn => {
+        btn.setAttribute('aria-pressed', String(btn === chip));
+      });
+      renderGalleryAndHome();
+    });
+
     new MutationObserver(() => {
-      applyFilter();
-      syncHomeQuickstart();
+      applyRailFilter();
+      renderGalleryAndHome();
     }).observe(examplesContainer, { childList: true });
 
-    applyFilter();
-    syncHomeQuickstart();
+    applyRailFilter();
+    renderGalleryAndHome();
   }
 
   /* ------------------------------------------------------------------------
-     5. Tactile A-B-C Policy Spillover Badge Annotation
+     5. Policy Tactile Simulator Polish + Click-Anywhere Mode Cards
      ------------------------------------------------------------------------ */
-  function initPolicySimulatorPolish() {
+  function initPolicyEnhancements() {
+    // Click anywhere on Offline / Online Policy mode choice cards to activate tab
+    document.querySelectorAll('#policy-workspace .policy-mode-choice').forEach(card => {
+      card.addEventListener('click', event => {
+        if (event.target.closest('button')) return;
+        card.querySelector('button[role="tab"]')?.click();
+      });
+    });
+
     const plansContainer = byId('policy-example-plans');
     const spilloverSwitch = byId('policy-example-spillover');
     if (!plansContainer || !spilloverSwitch) return;
@@ -462,7 +650,6 @@
         items.forEach((li, idx) => {
           li.querySelector('.policy-example-spill-tag')?.remove();
           delete li.dataset.spillRight;
-          delete li.dataset.spillLeft;
           if (!on) return;
           if (treated === 'A' && idx === 0) li.dataset.spillRight = 'true';
           if (treated === 'B' && (idx === 0 || idx === 1)) li.dataset.spillRight = 'true';
@@ -500,16 +687,16 @@
         {
           group: '研究流程',
           title: '产品介绍（首页）',
-          subtitle: '查看 Auto Causal Inference 整体流程与架构图',
+          subtitle: '返回概览页查看核心三步流程与精选示例',
           tag: '首页',
           run: () => window.WorkbenchRouter?.navigate('home')
         },
         {
           group: '研究流程',
           title: '01 因果识别',
-          subtitle: '输入研究问题、上传数据/网络材料并执行识别验证',
+          subtitle: '描述研究问题、补充数据与网络关系并执行识别核验',
           tag: 'ID',
-          run: () => window.WorkbenchRouter?.navigate('identification')
+          run: () => { setSubview(null); window.WorkbenchRouter?.navigate('identification'); }
         },
         {
           group: '研究流程',
@@ -517,6 +704,7 @@
           subtitle: '使用 iPFN 估计直接效应、溢出效应与局部总效应',
           tag: 'Estimation',
           run: () => {
+            setSubview(null);
             window.WorkbenchRouter?.navigate('estimation');
             byId('estimation-real-button')?.click();
           }
@@ -527,27 +715,18 @@
           subtitle: '查看论文合成对比表、耗时帕累托与交互式 3D 视图',
           tag: 'Benchmark',
           run: () => {
+            setSubview(null);
             window.WorkbenchRouter?.navigate('estimation');
             byId('estimation-synthetic-button')?.click();
           }
         },
         {
           group: '研究流程',
-          title: '03 策略决策 · Offline Policy（真实数据）',
-          subtitle: '基于估计结果在预算内生成最优干预名单',
-          tag: 'Offline',
-          run: () => {
-            window.WorkbenchRouter?.navigate('policy');
-            byId('policy-tab-offline')?.click();
-            byId('policy-real-button')?.click();
-          }
-        },
-        {
-          group: '研究流程',
           title: '03 策略决策 · Offline Policy（仿真合成）',
           subtitle: '无需 API Key，调节网络环境与预算运行 64 轮仿真对照',
-          tag: 'Simulation',
+          tag: 'Offline',
           run: () => {
+            setSubview(null);
             window.WorkbenchRouter?.navigate('policy');
             byId('policy-tab-offline')?.click();
             byId('policy-synthetic-button')?.click();
@@ -559,46 +738,45 @@
           subtitle: '逐轮交互决策、实时网络反馈与 RL 策略对照',
           tag: 'Online',
           run: () => {
+            setSubview(null);
             window.WorkbenchRouter?.navigate('policy');
             byId('policy-tab-sequential')?.click();
           }
         },
         {
-          group: '快捷操作',
-          title: '新建研究问题',
-          subtitle: '清空当前表单并开始一项新的因果识别研究',
-          tag: '操作',
+          group: '研究资源与设置',
+          title: '示例与历史结果库（全屏浏览）',
+          subtitle: '按分类检索全部 13 个研究示例并一键载入工作台',
+          tag: '资源',
           run: () => {
-            window.WorkbenchRouter?.navigate('identification');
-            byId('clear-input')?.click();
+            if (document.body.dataset.sitePage !== 'workbench') window.WorkbenchRouter?.navigate('identification');
+            setSubview('examples');
           }
         },
         {
-          group: '快捷操作',
-          title: '模型连接设置（API Key）',
+          group: '研究资源与设置',
+          title: '模型连接配置（API Key）',
           subtitle: '配置或切换 OpenAI 兼容模型与密钥',
           tag: '设置',
           run: () => {
-            window.WorkbenchRouter?.navigate('identification', { anchor: 'api-settings' });
-            const det = byId('api-settings');
-            if (det) det.open = true;
+            if (document.body.dataset.sitePage !== 'workbench') window.WorkbenchRouter?.navigate('identification');
+            setSubview('connections');
           }
         },
         {
-          group: '快捷操作',
-          title: '查看因果识别交互流程图',
-          subtitle: '从提问到识别结果与数学库内部流程',
-          tag: '说明',
+          group: '研究资源与设置',
+          title: '新建空白研究问题',
+          subtitle: '清空当前表单并开始一项新的因果识别研究',
+          tag: '操作',
           run: () => {
-            window.WorkbenchRouter?.navigate('home');
-            setTimeout(() => byId('open-identification-intro')?.click(), 60);
+            setSubview(null);
+            window.WorkbenchRouter?.navigate('identification');
+            byId('clear-input')?.click();
           }
         }
       ];
 
-      // Dynamically append all loaded bundled examples
-      const exampleCards = document.querySelectorAll('#examples article.example');
-      exampleCards.forEach(card => {
+      document.querySelectorAll('#examples article.example').forEach(card => {
         const title = card.querySelector('h3')?.textContent?.trim();
         const badge = card.querySelector('.tag')?.textContent?.trim() || '示例';
         const loadBtn = card.querySelector('button[data-load]');
@@ -609,6 +787,7 @@
           subtitle: card.querySelector('p')?.textContent?.trim() || '点击载入此研究示例',
           tag: badge.slice(0, 14),
           run: () => {
+            setSubview(null);
             window.WorkbenchRouter?.navigate('identification');
             loadBtn.click();
           }
@@ -695,39 +874,24 @@
       input.focus();
     }
 
-    function close() {
-      backdrop.hidden = true;
-    }
+    function close() { backdrop.hidden = true; }
 
-    if (trigger) trigger.addEventListener('click', open);
-    backdrop.addEventListener('click', event => {
-      if (event.target === backdrop) close();
-    });
-
-    input.addEventListener('input', () => {
-      selectedIdx = 0;
-      renderList();
-    });
-
+    trigger?.addEventListener('click', open);
+    backdrop.addEventListener('click', event => { if (event.target === backdrop) close(); });
+    input.addEventListener('input', () => { selectedIdx = 0; renderList(); });
     input.addEventListener('keydown', event => {
-      if (event.key === 'Escape') {
+      if (event.key === 'Escape') { event.preventDefault(); close(); }
+      else if (event.key === 'ArrowDown' && currentItems.length) {
         event.preventDefault();
-        close();
-      } else if (event.key === 'ArrowDown') {
+        selectedIdx = (selectedIdx + 1) % currentItems.length;
+        updateSelection();
+      } else if (event.key === 'ArrowUp' && currentItems.length) {
         event.preventDefault();
-        if (currentItems.length) {
-          selectedIdx = (selectedIdx + 1) % currentItems.length;
-          updateSelection();
-        }
-      } else if (event.key === 'ArrowUp') {
+        selectedIdx = (selectedIdx - 1 + currentItems.length) % currentItems.length;
+        updateSelection();
+      } else if (event.key === 'Enter' && currentItems.length) {
         event.preventDefault();
-        if (currentItems.length) {
-          selectedIdx = (selectedIdx - 1 + currentItems.length) % currentItems.length;
-          updateSelection();
-        }
-      } else if (event.key === 'Enter') {
-        event.preventDefault();
-        if (currentItems.length) execute(selectedIdx);
+        execute(selectedIdx);
       }
     });
 
@@ -743,13 +907,10 @@
     });
   }
 
-  /* ------------------------------------------------------------------------
-     Initialize all enhancements once DOM is ready
-     ------------------------------------------------------------------------ */
   initHeroCanvas();
-  initPipelineRibbon();
-  initShellControls();
+  initDedicatedSubviews();
+  initPipelineAndComposer();
   initExampleEnhancements();
-  initPolicySimulatorPolish();
+  initPolicyEnhancements();
   initCommandPalette();
 })();
