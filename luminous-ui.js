@@ -133,7 +133,7 @@
           ctx.lineTo(b.x, b.y);
           ctx.strokeStyle = spillMix > 0.2
             ? `rgba(5, 150, 105, ${((alpha + spillMix * 0.28) * att).toFixed(3)})`
-            : `rgba(91, 91, 240, ${alpha.toFixed(3)})`;
+            : `rgba(37, 99, 235, ${(alpha * 0.85).toFixed(3)})`;
           ctx.lineWidth = 1;
           ctx.stroke();
         }
@@ -143,7 +143,7 @@
             ctx.beginPath();
             ctx.moveTo(a.x, a.y);
             ctx.lineTo(pointer.x, pointer.y);
-            ctx.strokeStyle = `rgba(91, 91, 240, ${((1 - dp / 145) * 0.26 * attA).toFixed(3)})`;
+            ctx.strokeStyle = `rgba(37, 99, 235, ${((1 - dp / 145) * 0.24 * attA).toFixed(3)})`;
             ctx.lineWidth = 1;
             ctx.stroke();
           }
@@ -159,10 +159,10 @@
         ctx.fillStyle = isSpill
           ? `rgba(5, 150, 105, ${(0.85 * att).toFixed(3)})`
           : n.kind === 'accent'
-            ? `rgba(91, 91, 240, ${(0.58 * att).toFixed(3)})`
+            ? `rgba(37, 99, 235, ${(0.55 * att).toFixed(3)})`
             : n.kind === 'emerald'
               ? `rgba(5, 150, 105, ${(0.45 * att).toFixed(3)})`
-              : `rgba(148, 163, 184, ${(0.42 * att).toFixed(3)})`;
+              : `rgba(156, 163, 175, ${(0.42 * att).toFixed(3)})`;
         ctx.fill();
       }
 
