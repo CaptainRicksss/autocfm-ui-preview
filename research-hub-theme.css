@@ -1003,3 +1003,318 @@ body.apple-preview[data-site-page="home"] {
   background: var(--rh-obsidian);
   border: 1px solid rgba(255, 255, 255, 0.12);
 }
+
+
+/* ==========================================================================
+   10. Layout Rhythm Overhaul:
+       - Section 1 (Core Workflow): Connected 3-Stage Pipeline Frame (01 → 02 → 03)
+       - Section 2 (Quickstart): Asymmetric Featured Spotlight + alphaXiv Feed List
+   ========================================================================== */
+
+/* Fix orphan wrap on section subtitle */
+.apple-preview .home-section-heading > p {
+  max-width: none;
+  white-space: nowrap;
+}
+
+/* Connected Unified 3-Stage Pipeline Container */
+.apple-preview .process-columns {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 !important;
+  border-radius: 14px;
+  background: var(--rh-surface);
+  border: 1px solid var(--rh-border);
+  box-shadow: var(--rh-shadow-sm);
+  overflow: visible;
+}
+
+.apple-preview .process-columns article,
+.apple-preview .process-columns article:first-child,
+.apple-preview .process-columns article:last-child {
+  position: relative;
+  background: transparent !important;
+  border: 0 !important;
+  border-right: 1px solid var(--rh-border) !important;
+  border-top: 3px solid transparent !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 26px 26px 22px !important;
+  transition: background 0.18s ease, border-top-color 0.2s ease;
+}
+
+.apple-preview .process-columns article:first-child {
+  border-radius: 13px 0 0 13px !important;
+  border-top-color: var(--rh-blue) !important;
+}
+
+.apple-preview .process-columns article:nth-child(2) {
+  border-top-color: var(--rh-emerald) !important;
+}
+
+.apple-preview .process-columns article:last-child {
+  border-right: 0 !important;
+  border-radius: 0 13px 13px 0 !important;
+  border-top-color: var(--rh-amber) !important;
+}
+
+.apple-preview .process-columns article:hover {
+  transform: none !important;
+  box-shadow: none !important;
+  background: #FAFBFD !important;
+}
+
+/* Directional Connector Chevrons sitting on the vertical dividers (01 → 02 → 03) */
+.apple-preview .process-columns article:not(:last-child)::after {
+  content: "→";
+  position: absolute;
+  top: 26px;
+  right: -13px;
+  z-index: 3;
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--rh-surface);
+  border: 1px solid var(--rh-border-strong);
+  color: var(--rh-ink-3);
+  font-size: 12px;
+  font-weight: 600;
+  box-shadow: var(--rh-shadow-xs);
+  pointer-events: none;
+}
+
+/* Uniform crisp primary action links across all 3 stages (override nth-child tints) */
+.apple-preview .process-columns article .process-primary-link,
+.apple-preview .process-columns article:nth-child(2) .process-primary-link,
+.apple-preview .process-columns article:nth-child(3) .process-primary-link {
+  background: var(--rh-surface) !important;
+  border: 1px solid var(--rh-border-strong) !important;
+  color: var(--rh-ink-1) !important;
+  border-radius: var(--rh-r-sm) !important;
+  padding: 6px 13px;
+  box-shadow: var(--rh-shadow-xs);
+}
+
+.apple-preview .process-columns article .process-primary-link:hover,
+.apple-preview .process-columns article:nth-child(2) .process-primary-link:hover,
+.apple-preview .process-columns article:nth-child(3) .process-primary-link:hover {
+  background: var(--rh-obsidian) !important;
+  border-color: var(--rh-obsidian) !important;
+  color: #FFFFFF !important;
+  transform: translateY(-1px);
+}
+
+/* Asymmetric Quickstart Section: Featured Spotlight (left) + Research Feed List (right) */
+.home-quickstart-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.48fr);
+  gap: 20px;
+  align-items: stretch;
+}
+
+.home-featured-card {
+  display: flex;
+  flex-direction: column;
+  padding: 26px 26px 22px;
+  border-radius: 14px;
+  background: linear-gradient(165deg, #F5F8FF 0%, #FFFFFF 48%);
+  border: 1px solid var(--rh-blue-border);
+  box-shadow: var(--rh-shadow-sm);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.home-featured-card:hover {
+  border-color: #93C5FD;
+  box-shadow: var(--rh-shadow-md);
+}
+
+.home-featured-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.home-featured-kicker {
+  font-family: var(--type-font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--rh-blue);
+}
+
+.home-featured-card h3 {
+  font-family: var(--type-font-display);
+  font-size: 20px;
+  line-height: 1.35;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--rh-ink-1);
+  margin: 16px 0 10px;
+}
+
+.home-featured-card p {
+  font-size: 13.5px;
+  line-height: 1.68;
+  color: var(--rh-ink-2);
+  margin: 0 0 18px;
+  flex: 1;
+}
+
+.home-featured-specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 20px;
+}
+
+.home-featured-specs span {
+  padding: 3px 9px;
+  border-radius: var(--rh-r-sm);
+  background: var(--rh-surface);
+  border: 1px solid var(--rh-border);
+  font-family: var(--type-font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--rh-ink-2);
+}
+
+.home-featured-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-top: 16px;
+  border-top: 1px solid rgba(37, 99, 235, 0.12);
+}
+
+.apple-preview .home-featured-btn {
+  min-height: 36px !important;
+  padding: 7px 16px !important;
+  font-size: 13px !important;
+}
+
+/* Right Column: alphaXiv / Hugging Face Compact Research Feed List */
+.home-examples-feed {
+  display: flex;
+  flex-direction: column;
+  border-radius: 14px;
+  background: var(--rh-surface);
+  border: 1px solid var(--rh-border);
+  box-shadow: var(--rh-shadow-sm);
+  overflow: hidden;
+}
+
+.home-feed-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--rh-border);
+  cursor: pointer;
+  flex: 1;
+  transition: background 0.16s ease;
+}
+
+.home-feed-row:hover {
+  background: #F9FAFB;
+}
+
+.home-feed-info {
+  min-width: 0;
+  flex: 1;
+}
+
+.home-feed-badge {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: var(--rh-bg);
+  border: 1px solid var(--rh-border);
+  font-family: var(--type-font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--rh-ink-3);
+  margin-bottom: 6px;
+}
+
+.home-feed-row h3 {
+  font-family: var(--type-font-display);
+  font-size: 14.5px;
+  line-height: 1.4;
+  font-weight: 600;
+  color: var(--rh-ink-1);
+  margin: 0 0 3px;
+}
+
+.home-feed-row p {
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--rh-ink-3);
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.apple-preview .home-feed-btn {
+  flex: none;
+  min-height: 32px !important;
+  padding: 5px 12px !important;
+  font-size: 12px !important;
+  background: var(--rh-surface) !important;
+  border: 1px solid var(--rh-border-strong) !important;
+  color: var(--rh-ink-1) !important;
+  box-shadow: var(--rh-shadow-xs) !important;
+}
+
+.home-feed-row:hover .home-feed-btn {
+  background: var(--rh-obsidian) !important;
+  border-color: var(--rh-obsidian) !important;
+  color: #FFFFFF !important;
+}
+
+.home-feed-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 20px;
+  background: var(--rh-bg);
+  font-size: 12px;
+  color: var(--rh-ink-3);
+}
+
+@media (max-width: 960px) {
+  .apple-preview .home-section-heading > p {
+    white-space: normal;
+  }
+  .apple-preview .process-columns {
+    grid-template-columns: minmax(0, 1fr);
+    overflow: hidden;
+  }
+  .apple-preview .process-columns article,
+  .apple-preview .process-columns article:first-child,
+  .apple-preview .process-columns article:last-child {
+    border-right: 0 !important;
+    border-bottom: 1px solid var(--rh-border) !important;
+    border-radius: 0 !important;
+  }
+  .apple-preview .process-columns article:last-child {
+    border-bottom: 0 !important;
+  }
+  .apple-preview .process-columns article:not(:last-child)::after {
+    display: none;
+  }
+  .home-quickstart-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .home-feed-row p {
+    white-space: normal;
+  }
+}

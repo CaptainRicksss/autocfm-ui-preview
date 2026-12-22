@@ -506,37 +506,126 @@
       const cards = Array.from(examplesContainer.querySelectorAll('article.example'));
       if (!cards.length) return;
 
-      // 1. Home Quickstart (top 3 featured cards)
+      // 1. Home Quickstart: Asymmetric Featured Spotlight (left) + Compact Research Feed List (right)
       const homeGrid = byId('home-quickstart-grid');
       const homeSection = byId('home-quickstart');
       if (homeGrid && homeSection) {
         homeGrid.innerHTML = '';
-        cards.slice(0, 3).forEach(card => {
+        const makeAction = idx => () => {
+          window.WorkbenchRouter?.navigate('identification');
+          setSubview(null);
+          examplesContainer.querySelector(`button[data-load="${idx}"]`)?.click();
+        };
+
+        const featuredCard = cards[0];
+        if (featuredCard) {
+          const badgeText = featuredCard.querySelector('.tag')?.textContent?.trim() || '旗舰示例';
+          const titleText = featuredCard.querySelector('h3')?.textContent?.trim() || '';
+          const descText = featuredCard.querySelector('p')?.textContent?.trim() || '';
+          const loadIdx = featuredCard.querySelector('button[data-load]')?.dataset.load;
+          const viewIdx = featuredCard.querySelector('button[data-view]')?.dataset.view;
+
+          const spotlight = document.createElement('article');
+          spotlight.className = 'home-featured-card';
+
+          const meta = document.createElement('div');
+          meta.className = 'home-featured-meta';
+          const eyebrow = document.createElement('span');
+          eyebrow.className = 'home-featured-kicker';
+          eyebrow.textContent = 'FEATURED · END-TO-END';
+          const badge = document.createElement('span');
+          badge.className = 'home-quickstart-badge';
+          badge.textContent = badgeText;
+          meta.append(eyebrow, badge);
+
+          const h3 = document.createElement('h3');
+          h3.textContent = titleText;
+          const p = document.createElement('p');
+          p.textContent = descText;
+
+          const specs = document.createElement('div');
+          specs.className = 'home-featured-specs';
+          ['网络干扰', '直接 / 溢出 / 总效应', '含完整历史核验'].forEach(label => {
+            const chip = document.createElement('span');
+            chip.textContent = label;
+            specs.append(chip);
+          });
+
+          const actions = document.createElement('div');
+          actions.className = 'home-featured-actions';
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'home-featured-btn';
+          btn.textContent = '载入旗舰示例 →';
+          btn.addEventListener('click', makeAction(loadIdx));
+
+          const viewBtn = document.createElement('button');
+          viewBtn.type = 'button';
+          viewBtn.className = 'text-button';
+          viewBtn.textContent = '查看历史核验结果';
+          viewBtn.addEventListener('click', () => {
+            window.WorkbenchRouter?.navigate('identification');
+            setSubview(null);
+            examplesContainer.querySelector(`button[data-view="${viewIdx}"]`)?.click();
+          });
+
+          actions.append(btn, viewBtn);
+          spotlight.append(meta, h3, p, specs, actions);
+          homeGrid.append(spotlight);
+        }
+
+        const feed = document.createElement('div');
+        feed.className = 'home-examples-feed';
+        cards.slice(1, 4).forEach(card => {
           const badgeText = card.querySelector('.tag')?.textContent?.trim() || '研究示例';
           const titleText = card.querySelector('h3')?.textContent?.trim() || '';
           const descText = card.querySelector('p')?.textContent?.trim() || '';
           const loadIdx = card.querySelector('button[data-load]')?.dataset.load;
 
-          const article = document.createElement('article');
-          article.className = 'home-quickstart-card';
+          const row = document.createElement('article');
+          row.className = 'home-feed-row';
+
+          const info = document.createElement('div');
+          info.className = 'home-feed-info';
           const badge = document.createElement('span');
-          badge.className = 'home-quickstart-badge';
+          badge.className = 'home-feed-badge';
           badge.textContent = badgeText;
           const h3 = document.createElement('h3');
           h3.textContent = titleText;
           const p = document.createElement('p');
           p.textContent = descText;
+          info.append(badge, h3, p);
+
           const btn = document.createElement('button');
           btn.type = 'button';
-          btn.textContent = '载入工作台 →';
-          btn.addEventListener('click', () => {
-            window.WorkbenchRouter?.navigate('identification');
-            setSubview(null);
-            examplesContainer.querySelector(`button[data-load="${loadIdx}"]`)?.click();
+          btn.className = 'home-feed-btn';
+          btn.textContent = '载入 →';
+          btn.addEventListener('click', makeAction(loadIdx));
+
+          row.append(info, btn);
+          row.addEventListener('click', event => {
+            if (event.target.closest('button')) return;
+            makeAction(loadIdx)();
           });
-          article.append(badge, h3, p, btn);
-          homeGrid.append(article);
+          feed.append(row);
         });
+
+        const feedFooter = document.createElement('div');
+        feedFooter.className = 'home-feed-footer';
+        const summary = document.createElement('span');
+        summary.textContent = `共 ${cards.length} 个内置场景（涵盖网络干扰、文献改编、部分识别与 DAG）`;
+        const allBtn = document.createElement('button');
+        allBtn.type = 'button';
+        allBtn.className = 'text-button';
+        allBtn.textContent = '浏览全部示例库 →';
+        allBtn.addEventListener('click', () => {
+          if (document.body.dataset.sitePage !== 'workbench') window.WorkbenchRouter?.navigate('identification');
+          setSubview('examples');
+        });
+        feedFooter.append(summary, allBtn);
+        feed.append(feedFooter);
+
+        homeGrid.append(feed);
         homeSection.hidden = false;
       }
 
