@@ -3107,3 +3107,395 @@ body[data-site-page="workbench"] .research-guide.is-compact .guide-minimize {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+
+/* ==========================================================================
+   Layout Rhythm Optimization (Luminous Glass Aesthetic · Connected Pipeline
+   + Asymmetric Featured Spotlight & Compact Research Feed)
+   ========================================================================== */
+
+/* Keep section subtitles crisp on one line on desktop */
+.apple-preview .home-section-heading > p,
+.home-quickstart-sub {
+  margin: 0 0 4px;
+  font-size: 13px;
+  color: var(--lum-ink-3);
+  max-width: none;
+  white-space: nowrap;
+}
+
+/* Section 1: Unified Frosted 3-Stage Connected Pipeline Frame (01 → 02 → 03) */
+.apple-preview .process-columns {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  border-radius: var(--lum-r-xl);
+  background: var(--lum-surface);
+  border: 1px solid var(--lum-surface-border);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  box-shadow: var(--lum-shadow-surface);
+  overflow: visible;
+}
+
+.apple-preview .process-columns article,
+.apple-preview .process-columns article:first-child,
+.apple-preview .process-columns article:last-child {
+  position: relative;
+  background: transparent;
+  border: 0;
+  border-right: 1px solid rgba(15, 23, 42, 0.07);
+  border-radius: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+  padding: 28px 26px 24px;
+  transition: background 0.2s ease;
+}
+
+.apple-preview .process-columns article::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  opacity: 0.72;
+  transition: opacity 0.2s ease;
+}
+
+.apple-preview .process-columns article:first-child {
+  border-radius: var(--lum-r-xl) 0 0 var(--lum-r-xl);
+}
+
+.apple-preview .process-columns article:first-child::before {
+  background: var(--lum-accent-grad);
+  border-radius: var(--lum-r-xl) 0 0 0;
+}
+
+.apple-preview .process-columns article:nth-child(2)::before {
+  background: linear-gradient(90deg, #10B981, #059669);
+}
+
+.apple-preview .process-columns article:last-child {
+  border-right: 0;
+  border-radius: 0 var(--lum-r-xl) var(--lum-r-xl) 0;
+}
+
+.apple-preview .process-columns article:last-child::before {
+  background: linear-gradient(90deg, #4F8CFF, #3B82F6);
+  border-radius: 0 var(--lum-r-xl) 0 0;
+}
+
+.apple-preview .process-columns article:hover {
+  transform: none;
+  box-shadow: none;
+  border-color: rgba(15, 23, 42, 0.07);
+  background: rgba(248, 250, 255, 0.65);
+}
+
+.apple-preview .process-columns article:hover::before {
+  opacity: 1;
+}
+
+/* Elevated Frosted Directional Connector Chevrons (01 → 02 → 03) */
+.apple-preview .process-columns article:not(:last-child)::after {
+  content: "→";
+  position: absolute;
+  top: 29px;
+  right: -14px;
+  z-index: 4;
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #FFFFFF;
+  border: 1px solid rgba(91, 91, 240, 0.16);
+  color: var(--lum-accent);
+  font-size: 12px;
+  font-weight: 700;
+  box-shadow: 0 4px 12px -4px rgba(91, 91, 240, 0.24);
+  pointer-events: none;
+}
+
+/* Harmonized stage primary links */
+.apple-preview .process-columns article .process-primary-link,
+.apple-preview .process-columns article:nth-child(2) .process-primary-link,
+.apple-preview .process-columns article:nth-child(3) .process-primary-link {
+  background: var(--lum-well);
+  border: 1px solid rgba(91, 91, 240, 0.14);
+  color: var(--lum-accent);
+}
+
+.apple-preview .process-columns article:nth-child(2) .process-primary-link {
+  border-color: rgba(5, 150, 105, 0.18);
+  color: var(--lum-emerald-ink);
+}
+
+.apple-preview .process-columns article:nth-child(3) .process-primary-link {
+  border-color: rgba(59, 130, 246, 0.18);
+  color: #1D4ED8;
+}
+
+.apple-preview .process-columns article .process-primary-link:hover {
+  background: var(--lum-accent-grad);
+  border-color: transparent;
+  color: #FFFFFF;
+  box-shadow: var(--lum-shadow-primary);
+}
+
+.apple-preview .process-columns article:nth-child(2) .process-primary-link:hover {
+  background: linear-gradient(135deg, #10B981, #059669);
+  border-color: transparent;
+  color: #FFFFFF;
+  box-shadow: 0 8px 18px -8px rgba(5, 150, 105, 0.55);
+}
+
+.apple-preview .process-columns article:nth-child(3) .process-primary-link:hover {
+  background: linear-gradient(135deg, #4F8CFF, #2563EB);
+  border-color: transparent;
+  color: #FFFFFF;
+  box-shadow: 0 8px 18px -8px rgba(37, 99, 235, 0.50);
+}
+
+/* Section 2: Asymmetric Featured Spotlight (left) + Frosted Research Feed (right) */
+.home-quickstart-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, 1.46fr);
+  gap: 20px;
+  align-items: stretch;
+}
+
+.home-featured-card {
+  display: flex;
+  flex-direction: column;
+  padding: 26px 26px 22px;
+  border-radius: var(--lum-r-xl);
+  background: linear-gradient(155deg, rgba(238, 242, 255, 0.88) 0%, rgba(255, 255, 255, 0.92) 56%, rgba(236, 253, 245, 0.58) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: var(--lum-shadow-surface);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.home-featured-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(91, 91, 240, 0.26);
+  box-shadow: var(--lum-shadow-elevated);
+}
+
+.home-featured-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.home-featured-kicker {
+  font-family: var(--lum-font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--lum-accent);
+}
+
+.home-featured-card h3 {
+  font-size: 20px;
+  line-height: 1.36;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--lum-ink-1);
+  margin: 16px 0 10px;
+}
+
+.home-featured-card p {
+  font-size: 13.5px;
+  line-height: 1.68;
+  color: var(--lum-ink-2);
+  margin: 0 0 18px;
+  flex: 1;
+}
+
+.home-featured-specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 20px;
+}
+
+.home-featured-specs span {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(91, 91, 240, 0.14);
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--lum-ink-2);
+}
+
+.home-featured-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-top: 16px;
+  border-top: 1px solid rgba(91, 91, 240, 0.10);
+}
+
+.home-featured-actions .text-button {
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.home-featured-meta .home-quickstart-badge {
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(91, 91, 240, 0.16);
+}
+
+.apple-preview .home-featured-btn {
+  min-height: 38px !important;
+  padding: 8px 18px !important;
+  font-size: 13px !important;
+}
+
+/* Right Column: Frosted Compact Research Feed List */
+.home-examples-feed {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--lum-r-xl);
+  background: var(--lum-surface);
+  border: 1px solid var(--lum-surface-border);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: var(--lum-shadow-surface);
+  overflow: hidden;
+}
+
+.home-feed-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 22px;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+  cursor: pointer;
+  flex: 1;
+  transition: background 0.18s ease;
+}
+
+.home-feed-row:hover {
+  background: rgba(91, 91, 240, 0.04);
+}
+
+.home-feed-info {
+  min-width: 0;
+  flex: 1;
+}
+
+.home-feed-badge {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--lum-well);
+  color: var(--lum-ink-2);
+  font-size: 11px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.home-feed-row h3 {
+  font-size: 14.5px;
+  line-height: 1.42;
+  font-weight: 600;
+  color: var(--lum-ink-1);
+  margin: 0 0 3px;
+}
+
+.home-feed-row p {
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--lum-ink-3);
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.apple-preview .home-feed-btn {
+  flex: none;
+  min-height: 32px !important;
+  padding: 5px 14px !important;
+  font-size: 12px !important;
+  background: var(--lum-well) !important;
+  border: 1px solid rgba(91, 91, 240, 0.14) !important;
+  color: var(--lum-accent) !important;
+  box-shadow: none !important;
+}
+
+.home-feed-row:hover .home-feed-btn {
+  background: var(--lum-accent-grad) !important;
+  border-color: transparent !important;
+  color: #FFFFFF !important;
+  box-shadow: var(--lum-shadow-primary) !important;
+}
+
+.home-feed-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 22px;
+  background: rgba(241, 244, 250, 0.72);
+  font-size: 12px;
+  color: var(--lum-ink-3);
+}
+
+.home-feed-footer .text-button {
+  flex: none;
+  white-space: nowrap;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+/* Workbench Top Rhythm Polish */
+.apple-preview .project-progress {
+  margin-bottom: 14px;
+}
+
+.apple-preview #research-workbench > .intro {
+  margin-bottom: 14px;
+}
+
+@media (max-width: 960px) {
+  .apple-preview .home-section-heading > p,
+  .home-quickstart-sub {
+    white-space: normal;
+  }
+  .apple-preview .process-columns {
+    grid-template-columns: minmax(0, 1fr);
+    overflow: hidden;
+  }
+  .apple-preview .process-columns article,
+  .apple-preview .process-columns article:first-child,
+  .apple-preview .process-columns article:last-child {
+    border-right: 0;
+    border-bottom: 1px solid rgba(15, 23, 42, 0.07);
+    border-radius: 0;
+  }
+  .apple-preview .process-columns article:last-child {
+    border-bottom: 0;
+  }
+  .apple-preview .process-columns article:not(:last-child)::after {
+    display: none;
+  }
+  .home-quickstart-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .home-feed-row p {
+    white-space: normal;
+  }
+}
