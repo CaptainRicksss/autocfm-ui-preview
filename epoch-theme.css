@@ -979,22 +979,44 @@ body.apple-preview[data-site-page="workbench"] {
 }
 
 /* Example Cards & Filter Chips */
-.example-filter-chip {
-  background: #FFFFFF;
-  border: 1px solid var(--ep-border);
-  border-radius: var(--ep-r-sm);
-  color: var(--ep-ink-2);
+.apple-preview .example-filter-chip,
+.apple-preview .example-filter-chip[aria-pressed="false"] {
+  background: #FFFFFF !important;
+  border: 1px solid var(--ep-border-strong) !important;
+  border-radius: var(--ep-r-sm) !important;
+  color: var(--ep-ink-2) !important;
+  box-shadow: none !important;
+  min-height: 28px !important;
+  padding: 4px 10px !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
 }
 
-.example-filter-chip:hover {
-  border-color: var(--ep-border-strong);
-  color: var(--ep-ink-1);
+.apple-preview .example-filter-chip:hover {
+  background: var(--ep-bg-subtle) !important;
+  border-color: var(--ep-border-ink) !important;
+  color: var(--ep-ink-1) !important;
+  transform: none !important;
 }
 
-.example-filter-chip[aria-pressed="true"] {
-  background: var(--ep-ink-1);
-  border-color: var(--ep-ink-1);
-  color: #FFFFFF;
+.apple-preview .example-filter-chip[aria-pressed="true"] {
+  background: var(--ep-ink-1) !important;
+  border-color: var(--ep-ink-1) !important;
+  color: #FFFFFF !important;
+  font-weight: 600 !important;
+}
+
+.apple-preview .file-button {
+  background: #FFFFFF !important;
+  border: 1px solid var(--ep-border-strong) !important;
+  border-radius: var(--ep-r-md) !important;
+  color: var(--ep-ink-1) !important;
+  box-shadow: var(--ep-shadow-xs) !important;
+}
+
+.apple-preview .file-button:hover {
+  background: var(--ep-bg-subtle) !important;
+  border-color: var(--ep-border-ink) !important;
 }
 
 .apple-preview article.example,
@@ -1579,7 +1601,7 @@ body.apple-preview[data-site-page="workbench"] {
        - Online Policy Centralized Control Deck + 2x2 Chart Matrix
    ========================================================================== */
 
-/* --- A. Widescreen & Laptop Fluid Scaling (Req #5) --- */
+/* --- A. Widescreen & Laptop Fluid Scaling + Overlap-Free Sticky Grid Shell (Req #5) --- */
 .apple-preview .site-header {
   padding: 0 clamp(20px, 3vw, 48px);
 }
@@ -1592,26 +1614,75 @@ body.apple-preview[data-site-page="workbench"] {
 }
 
 .apple-preview .site-workbench {
-  max-width: none;
+  display: grid;
+  grid-template-columns: 248px minmax(0, 1fr);
+  gap: clamp(18px, 1.8vw, 28px);
+  align-items: start;
+  max-width: min(1760px, 96vw);
+  margin: 0 auto;
+  padding: 18px 20px 48px;
+}
+
+.apple-preview .site-workbench[hidden] {
+  display: none !important;
+}
+
+.apple-preview .site-workbench .app-sidebar {
+  position: sticky;
+  top: 76px;
+  left: auto;
+  bottom: auto;
+  width: 100%;
+  max-height: calc(100vh - 94px);
+  margin: 0;
+  z-index: 20;
 }
 
 .apple-preview .site-workbench .app-content {
-  padding: 20px clamp(20px, 2.6vw, 44px) 48px;
+  margin: 0;
+  padding: 0;
+  max-width: none;
+  min-width: 0;
+  width: 100%;
 }
 
 .apple-preview #research-workbench {
-  max-width: min(1560px, 100%);
-  margin: 0 auto;
+  max-width: none;
+  margin: 0;
 }
 
 .apple-preview #identification-page .layout {
-  grid-template-columns: minmax(0, 1fr) clamp(310px, 23vw, 390px);
-  gap: clamp(18px, 2vw, 28px);
+  grid-template-columns: minmax(0, 1fr) clamp(300px, 23vw, 380px);
+  gap: clamp(18px, 1.8vw, 26px);
+}
+
+.apple-preview #identification-page .layout.rail-collapsed {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (max-width: 960px) {
+  .apple-preview #identification-page .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .apple-preview .site-workbench {
+    display: block;
+    max-width: none;
+    padding: 0;
+  }
+  .apple-preview .site-workbench .app-sidebar {
+    position: static;
+    max-height: none;
+    width: auto;
+    margin: 8px 14px 4px;
+  }
+  .apple-preview .site-workbench .app-content {
+    padding: 12px 14px 28px;
+  }
 }
 
 @media (min-width: 1680px) {
-  .apple-preview .site-workbench .app-sidebar {
-    width: 264px;
+  .apple-preview .site-workbench {
+    grid-template-columns: 264px minmax(0, 1fr);
   }
   .apple-preview .home-hero {
     padding: 76px 40px 58px;
@@ -1635,7 +1706,9 @@ body.apple-preview[data-site-page="workbench"] {
   border-left: 3px solid var(--ep-ink-1);
   border-radius: var(--ep-r-md);
   margin: 12px 0;
+  padding: 0;
   box-shadow: var(--ep-shadow-xs);
+  overflow: hidden;
 }
 
 .apple-preview #research-input #api-settings.core-config-card {
@@ -1646,6 +1719,16 @@ body.apple-preview[data-site-page="workbench"] {
   font-weight: 600;
   color: var(--ep-ink-1);
   padding: 13px 16px;
+}
+
+.apple-preview #research-input .core-config-card[open] {
+  padding: 0 16px 16px;
+}
+
+.apple-preview #research-input .core-config-card[open] > summary {
+  margin: 0 -16px 12px;
+  border-bottom: 1px solid var(--ep-border);
+  background: var(--ep-bg-subtle);
 }
 
 .apple-preview .secondary-options-drawer {
