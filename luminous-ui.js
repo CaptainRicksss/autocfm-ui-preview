@@ -74,7 +74,7 @@
             vy: (Math.random() - 0.5) * 0.24,
             r: 2.0 + Math.random() * 2.1,
             spill: 0,
-            kind: i % 5 === 0 ? 'accent' : i % 7 === 0 ? 'emerald' : 'slate'
+            kind: i % 5 === 0 ? 'cobalt' : i % 7 === 0 ? 'teal' : i % 11 === 0 ? 'amber' : 'ink'
           });
         }
       }
@@ -97,8 +97,8 @@
         }
         ctx.beginPath();
         ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
-        ctx.strokeStyle = `rgba(5, 150, 105, ${(rp.alpha * 0.6).toFixed(3)})`;
-        ctx.lineWidth = 1.4;
+        ctx.strokeStyle = `rgba(13, 148, 136, ${(rp.alpha * 0.55).toFixed(3)})`;
+        ctx.lineWidth = 1.25;
         ctx.stroke();
       }
 
@@ -126,15 +126,15 @@
           if (d > linkDist) continue;
           const att = Math.min(attA, centerAttenuation(b.x, b.y));
           if (att < 0.12) continue;
-          const alpha = (1 - d / linkDist) * 0.20 * att;
+          const alpha = (1 - d / linkDist) * 0.16 * att;
           const spillMix = Math.max(a.spill, b.spill);
           ctx.beginPath();
           ctx.moveTo(a.x, a.y);
           ctx.lineTo(b.x, b.y);
           ctx.strokeStyle = spillMix > 0.2
-            ? `rgba(5, 150, 105, ${((alpha + spillMix * 0.28) * att).toFixed(3)})`
-            : `rgba(91, 91, 240, ${alpha.toFixed(3)})`;
-          ctx.lineWidth = 1;
+            ? `rgba(13, 148, 136, ${((alpha + spillMix * 0.30) * att).toFixed(3)})`
+            : `rgba(15, 17, 21, ${alpha.toFixed(3)})`;
+          ctx.lineWidth = 0.9;
           ctx.stroke();
         }
         if (pointer.active && attA > 0.15) {
@@ -143,7 +143,7 @@
             ctx.beginPath();
             ctx.moveTo(a.x, a.y);
             ctx.lineTo(pointer.x, pointer.y);
-            ctx.strokeStyle = `rgba(91, 91, 240, ${((1 - dp / 145) * 0.26 * attA).toFixed(3)})`;
+            ctx.strokeStyle = `rgba(37, 99, 235, ${((1 - dp / 145) * 0.24 * attA).toFixed(3)})`;
             ctx.lineWidth = 1;
             ctx.stroke();
           }
@@ -157,12 +157,14 @@
         ctx.beginPath();
         ctx.arc(n.x, n.y, n.r + (isSpill ? 1.2 * n.spill : 0), 0, Math.PI * 2);
         ctx.fillStyle = isSpill
-          ? `rgba(5, 150, 105, ${(0.85 * att).toFixed(3)})`
-          : n.kind === 'accent'
-            ? `rgba(91, 91, 240, ${(0.58 * att).toFixed(3)})`
-            : n.kind === 'emerald'
-              ? `rgba(5, 150, 105, ${(0.45 * att).toFixed(3)})`
-              : `rgba(148, 163, 184, ${(0.42 * att).toFixed(3)})`;
+          ? `rgba(13, 148, 136, ${(0.88 * att).toFixed(3)})`
+          : n.kind === 'cobalt'
+            ? `rgba(37, 99, 235, ${(0.62 * att).toFixed(3)})`
+            : n.kind === 'teal'
+              ? `rgba(13, 148, 136, ${(0.56 * att).toFixed(3)})`
+              : n.kind === 'amber'
+                ? `rgba(217, 119, 6, ${(0.58 * att).toFixed(3)})`
+                : `rgba(15, 17, 21, ${(0.34 * att).toFixed(3)})`;
         ctx.fill();
       }
 
@@ -819,6 +821,23 @@
             window.WorkbenchRouter?.navigate('policy');
             byId('policy-tab-offline')?.click();
             byId('policy-synthetic-button')?.click();
+          }
+        },
+        {
+          group: '研究流程',
+          title: '03 策略决策 · 查看模拟机制（得分公式与参数表）',
+          subtitle: '展开仿真环境得分公式、符号说明与 6 项核心参数对照表',
+          tag: 'Mechanism',
+          run: () => {
+            setSubview(null);
+            window.WorkbenchRouter?.navigate('policy');
+            byId('policy-tab-offline')?.click();
+            byId('policy-synthetic-button')?.click();
+            const mech = byId('policy-simulation-mechanism');
+            if (mech) {
+              mech.open = true;
+              setTimeout(() => mech.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+            }
           }
         },
         {

@@ -822,7 +822,6 @@
 .seq-dgp>p,.seq-dgp details>p {max-width:80em}
 .seq-dgp details {margin:12px 0}
 .seq-dgp summary {cursor:pointer;min-height:44px;align-content:center}
-.seq-dgp-equation {padding:16px;background:var(--pv-ground);border-radius:8px;overflow:auto;line-height:1.9}
 #policy-sequential .seq-dgp-active {background:var(--pv-ground);padding:14px;border-radius:8px;font-size:14px;line-height:1.7;overflow-wrap:anywhere}
 /* Online policy: fixed source data, factual network playback, progressive settings. */
 #policy-sequential .sw-world{padding:20px 0;margin:0}

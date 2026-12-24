@@ -1,0 +1,1569 @@
+/* ==========================================================================
+   Auto Causal Inference · Epoch AI Monochrome & Scientific Accent Theme
+   Inspired by Epoch AI Benchmarks (GPQA Diamond):
+     - Primary Monochrome Architecture (~90%): Pure White #FFFFFF canvas,
+       Crisp Off-White #F7F8FA wells, Obsidian #0F1115 primary ink & controls,
+       Graphite #3F444E body ink, Slate #6B7280 metadata, precision 1px
+       hairlines (#E5E7EB / #D1D5DB / #111315).
+     - Scientific Auxiliary Accents (~10%):
+       * Teal   #0D9488 — verified/ready states, spillover, Estimation / iPFN
+       * Cobalt #2563EB — Identification stage, primary chart series, links
+       * Amber  #D97706 — Policy stage, budget/constraint & stale alerts
+       * Rose   #DC2626 — error & boundary alerts
+   Strict CSP Compliant · Zero External Fonts · Preserves All DOM/ARIA Contracts
+   ========================================================================== */
+
+:root {
+  /* Core Epoch Monochrome Tokens */
+  --ep-bg: #FFFFFF;
+  --ep-bg-subtle: #F7F8FA;
+  --ep-bg-muted: #F1F3F5;
+  --ep-surface: #FFFFFF;
+  --ep-ink-1: #0F1115;
+  --ep-ink-2: #3F444E;
+  --ep-ink-3: #6B7280;
+  --ep-border: #E5E7EB;
+  --ep-border-strong: #D1D5DB;
+  --ep-border-ink: #111315;
+
+  /* Scientific Data-Viz Auxiliary Accents */
+  --ep-teal: #0D9488;
+  --ep-teal-ink: #0F766E;
+  --ep-teal-tint: rgba(13, 148, 136, 0.09);
+  --ep-teal-border: rgba(13, 148, 136, 0.24);
+
+  --ep-cobalt: #2563EB;
+  --ep-cobalt-ink: #1D4ED8;
+  --ep-cobalt-tint: rgba(37, 99, 235, 0.08);
+  --ep-cobalt-border: rgba(37, 99, 235, 0.22);
+
+  --ep-amber: #D97706;
+  --ep-amber-ink: #B45309;
+  --ep-amber-tint: rgba(217, 119, 6, 0.09);
+  --ep-amber-border: rgba(217, 119, 6, 0.26);
+
+  --ep-rose: #DC2626;
+  --ep-rose-tint: rgba(220, 38, 38, 0.08);
+
+  /* Architectural Geometry & Crisp Elevation */
+  --ep-r-sm: 6px;
+  --ep-r-md: 8px;
+  --ep-r-lg: 12px;
+  --ep-r-xl: 14px;
+  --ep-shadow-xs: 0 1px 2px rgba(15, 17, 21, 0.04);
+  --ep-shadow-sm: 0 2px 8px -2px rgba(15, 17, 21, 0.06), 0 1px 2px rgba(15, 17, 21, 0.04);
+  --ep-shadow-md: 0 12px 28px -12px rgba(15, 17, 21, 0.14), 0 2px 6px -2px rgba(15, 17, 21, 0.05);
+
+  /* Re-map inherited Luminous & Apple tokens to Epoch Monochrome */
+  --lum-bg: var(--ep-bg);
+  --lum-surface: var(--ep-surface);
+  --lum-surface-solid: var(--ep-surface);
+  --lum-surface-border: var(--ep-border);
+  --lum-well: var(--ep-bg-subtle);
+  --lum-well-border: var(--ep-border);
+  --lum-line: var(--ep-border);
+  --lum-line-strong: var(--ep-border-strong);
+
+  --lum-ink-1: var(--ep-ink-1);
+  --lum-ink-2: var(--ep-ink-2);
+  --lum-ink-3: var(--ep-ink-3);
+
+  --lum-accent: var(--ep-ink-1);
+  --lum-accent-soft: var(--ep-cobalt);
+  --lum-accent-grad: linear-gradient(180deg, #1F232B 0%, #0F1115 100%);
+  --lum-accent-grad-hover: linear-gradient(180deg, #2B303A 0%, #171A21 100%);
+  --lum-accent-tint: var(--ep-bg-muted);
+  --lum-accent-ring: rgba(13, 148, 136, 0.18);
+
+  --lum-emerald: var(--ep-teal);
+  --lum-emerald-ink: var(--ep-teal-ink);
+  --lum-emerald-tint: var(--ep-teal-tint);
+  --lum-amber: var(--ep-amber);
+  --lum-amber-tint: var(--ep-amber-tint);
+  --lum-rose: var(--ep-rose);
+  --lum-rose-tint: var(--ep-rose-tint);
+
+  --lum-r-sm: var(--ep-r-sm);
+  --lum-r-md: var(--ep-r-md);
+  --lum-r-lg: var(--ep-r-lg);
+  --lum-r-xl: var(--ep-r-xl);
+  --lum-shadow-surface: var(--ep-shadow-xs);
+  --lum-shadow-elevated: var(--ep-shadow-md);
+  --lum-shadow-primary: 0 1px 2px rgba(15, 17, 21, 0.18);
+
+  --type-ink-1: var(--ep-ink-1);
+  --type-ink-2: var(--ep-ink-2);
+  --type-ink-3: var(--ep-ink-3);
+  --type-ink-4: #9CA3AF;
+
+  --apple-bg: var(--ep-bg);
+  --apple-surface: var(--ep-bg-subtle);
+  --apple-ink: var(--ep-ink-1);
+  --apple-muted: var(--ep-ink-2);
+  --apple-blue: var(--ep-teal-ink);
+  --apple-blue-hover: var(--ep-ink-1);
+  --apple-border: var(--ep-border);
+}
+
+/* ==========================================================================
+   1. Base Canvas & Removal of Ambient Pastel Blobs
+   ========================================================================== */
+html,
+body.apple-preview {
+  background: var(--ep-bg) !important;
+  color: var(--ep-ink-1);
+}
+
+body.apple-preview[data-site-page="workbench"] {
+  background: var(--ep-bg-subtle) !important;
+}
+
+.ambient-aurora,
+.aurora-orb {
+  display: none !important;
+}
+
+/* Editorial Selection Highlight */
+::selection {
+  background: rgba(13, 148, 136, 0.18);
+  color: var(--ep-ink-1);
+}
+
+/* ==========================================================================
+   2. Top Navigation Bar (Epoch AI Precision Header)
+   ========================================================================== */
+.apple-preview .site-header {
+  height: 58px;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--ep-border);
+  box-shadow: none;
+}
+
+.apple-preview .site-brand {
+  color: var(--ep-ink-1);
+  gap: 10px;
+}
+
+.apple-preview .site-brand svg {
+  width: 24px;
+  height: 24px;
+  padding: 4px;
+  border-radius: 6px;
+  background: var(--ep-ink-1);
+  color: #FFFFFF;
+  box-shadow: none;
+}
+
+.apple-preview .site-brand span {
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  color: var(--ep-ink-1);
+}
+
+.apple-preview .site-navigation {
+  padding: 0;
+  gap: 4px;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.apple-preview .site-navigation a {
+  position: relative;
+  height: 34px;
+  padding: 0 14px;
+  border-radius: var(--ep-r-sm);
+  color: var(--ep-ink-3);
+  font-weight: 500;
+  transition: color 0.16s ease, background 0.16s ease;
+}
+
+.apple-preview .site-navigation a:hover {
+  color: var(--ep-ink-1);
+  background: var(--ep-bg-subtle);
+}
+
+.apple-preview .site-navigation a[aria-current="page"] {
+  background: var(--ep-bg-muted);
+  color: var(--ep-ink-1);
+  font-weight: 600;
+  box-shadow: none;
+}
+
+.apple-preview .site-navigation a[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: -12px;
+  height: 2px;
+  background: var(--ep-ink-1);
+}
+
+.cmdk-trigger {
+  height: 32px;
+  padding: 0 10px 0 12px;
+  border-radius: var(--ep-r-sm);
+  background: var(--ep-bg-subtle);
+  border: 1px solid var(--ep-border);
+  color: var(--ep-ink-2);
+  font-size: 12.5px;
+  box-shadow: none;
+}
+
+.cmdk-trigger:hover {
+  background: #FFFFFF;
+  border-color: var(--ep-border-ink);
+  color: var(--ep-ink-1);
+}
+
+.cmdk-trigger kbd {
+  background: #FFFFFF;
+  border: 1px solid var(--ep-border-strong);
+  border-radius: 4px;
+  color: var(--ep-ink-2);
+  padding: 1px 5px;
+  font-size: 10.5px;
+}
+
+.apple-preview .site-repository {
+  height: 32px;
+  padding: 0 12px;
+  border-radius: var(--ep-r-sm);
+  background: #FFFFFF;
+  border: 1px solid var(--ep-border);
+  color: var(--ep-ink-2);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+.apple-preview .site-repository:hover {
+  background: var(--ep-bg-subtle);
+  border-color: var(--ep-border-ink);
+  color: var(--ep-ink-1);
+}
+
+/* ==========================================================================
+   3. Global Buttons, Controls & Focus Rings (Obsidian Primary + Hairline)
+   ========================================================================== */
+.apple-preview button:not(.secondary):not(.text-button):not(.guide-trigger):not(.guide-close):not(.guide-minimize):not(.id-intro-close):not(.intro-skip):not(.intro-replay):not(.cmdk-trigger):not(.cmdk-item):not(.example-filter-chip):not(.rail-toggle-btn):not(.process-secondary-btn):not(.home-feed-btn):not(.os-reset):not([role="tab"]):not([aria-pressed]),
+.apple-preview button.primary,
+.apple-preview a.primary,
+.apple-preview .site-cta,
+.apple-preview #policy-sequential button.primary,
+.apple-preview #policy-controls button.primary,
+.apple-preview #seq-dgp-generate,
+.apple-preview #os-run {
+  background: var(--ep-ink-1) !important;
+  color: #FFFFFF !important;
+  border: 1px solid var(--ep-ink-1) !important;
+  border-radius: var(--ep-r-md) !important;
+  box-shadow: var(--ep-shadow-xs) !important;
+  font-weight: 600 !important;
+  transition: background 0.16s ease, border-color 0.16s ease, transform 0.14s ease, box-shadow 0.16s ease !important;
+}
+
+.apple-preview button:not(.secondary):not(.text-button):not(.guide-trigger):not(.guide-close):not(.guide-minimize):not(.id-intro-close):not(.intro-skip):not(.intro-replay):not(.cmdk-trigger):not(.cmdk-item):not(.example-filter-chip):not(.rail-toggle-btn):not(.process-secondary-btn):not(.home-feed-btn):not(.os-reset):not([role="tab"]):not([aria-pressed]):hover:not(:disabled),
+.apple-preview button.primary:hover:not(:disabled),
+.apple-preview a.primary:hover,
+.apple-preview .site-cta:hover,
+.apple-preview #policy-sequential button.primary:hover:not(:disabled),
+.apple-preview #policy-controls button.primary:hover:not(:disabled),
+.apple-preview #seq-dgp-generate:hover:not(:disabled),
+.apple-preview #os-run:hover:not(:disabled) {
+  background: #232730 !important;
+  border-color: #232730 !important;
+  box-shadow: 0 6px 16px -6px rgba(15, 17, 21, 0.34) !important;
+  transform: translateY(-1px);
+}
+
+.apple-preview button.secondary,
+.apple-preview a.secondary,
+.apple-preview .site-text-link {
+  background: #FFFFFF !important;
+  color: var(--ep-ink-1) !important;
+  border: 1px solid var(--ep-border-strong) !important;
+  border-radius: var(--ep-r-md) !important;
+  box-shadow: var(--ep-shadow-xs) !important;
+  font-weight: 500 !important;
+}
+
+.apple-preview button.secondary:hover:not(:disabled),
+.apple-preview a.secondary:hover,
+.apple-preview .site-text-link:hover {
+  background: var(--ep-bg-subtle) !important;
+  border-color: var(--ep-border-ink) !important;
+  color: var(--ep-ink-1) !important;
+  transform: translateY(-1px);
+}
+
+.apple-preview .text-button {
+  color: var(--ep-teal-ink);
+  font-weight: 600;
+  border-radius: var(--ep-r-sm);
+}
+
+.apple-preview .text-button:hover {
+  color: var(--ep-ink-1);
+  background: var(--ep-teal-tint);
+}
+
+/* Inputs, Selects & Textareas */
+.apple-preview input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+.apple-preview textarea,
+.apple-preview select {
+  background: #FFFFFF;
+  border: 1px solid var(--ep-border-strong);
+  border-radius: var(--ep-r-md);
+  color: var(--ep-ink-1);
+  box-shadow: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.apple-preview input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):hover,
+.apple-preview textarea:hover,
+.apple-preview select:hover {
+  border-color: #9CA3AF;
+}
+
+.apple-preview input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):focus,
+.apple-preview textarea:focus,
+.apple-preview select:focus {
+  border-color: var(--ep-ink-1);
+  box-shadow: 0 0 0 3px var(--ep-teal-tint);
+  outline: none;
+}
+
+/* ==========================================================================
+   4. Home Landing Page · Epoch Coordinate Grid Hero + Pipeline + Spotlight/Feed
+   ========================================================================== */
+.apple-preview .home-hero {
+  position: relative;
+  max-width: 100%;
+  padding: 68px 28px 52px;
+  border-bottom: 1px solid var(--ep-border);
+  background-color: #FFFFFF;
+  background-image:
+    linear-gradient(to right, rgba(15, 17, 21, 0.036) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 17, 21, 0.036) 1px, transparent 1px);
+  background-size: 36px 36px;
+  background-position: center top;
+}
+
+.apple-preview .home-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse 72% 78% at 50% 42%, rgba(255, 255, 255, 0.86) 0%, rgba(255, 255, 255, 0.18) 65%, rgba(255, 255, 255, 0.94) 100%);
+  z-index: 0;
+}
+
+.apple-preview .home-hero > .hero-canvas {
+  z-index: 1;
+}
+
+.apple-preview .home-hero > .hero-copy,
+.apple-preview .home-hero > .hero-steps {
+  position: relative;
+  z-index: 2;
+}
+
+.apple-preview .hero-eyebrow-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #FFFFFF;
+  border: 1px solid var(--ep-border-strong);
+  color: var(--ep-ink-2);
+  font-family: var(--type-font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  box-shadow: var(--ep-shadow-xs);
+}
+
+.apple-preview .hero-eyebrow-pill::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ep-teal);
+  box-shadow: 0 0 0 3px var(--ep-teal-tint);
+}
+
+.apple-preview .home-hero h1 {
+  color: var(--ep-ink-1);
+  letter-spacing: -0.035em;
+}
+
+.apple-preview .home-hero h1 span {
+  background: none !important;
+  -webkit-background-clip: initial !important;
+  background-clip: initial !important;
+  color: var(--ep-ink-1) !important;
+  position: relative;
+  display: inline-block;
+  padding-bottom: 4px;
+}
+
+.apple-preview .home-hero h1 span::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 2px;
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--ep-cobalt) 0%, var(--ep-teal) 60%, var(--ep-amber) 100%);
+  opacity: 0.85;
+}
+
+.apple-preview .hero-actions {
+  gap: 12px;
+}
+
+.apple-preview .hero-actions .site-cta,
+.apple-preview .hero-actions .site-text-link {
+  min-height: 44px;
+  padding: 0 22px;
+  font-size: 14.5px;
+}
+
+/* Segmented 3-Step Strip inside Hero */
+.apple-preview .hero-steps {
+  max-width: 740px;
+  margin-top: 38px;
+  padding: 6px;
+  border-radius: var(--ep-r-lg);
+  background: #FFFFFF;
+  border: 1px solid var(--ep-border);
+  box-shadow: var(--ep-shadow-sm);
+  backdrop-filter: none;
+}
+
+.apple-preview .hero-steps a {
+  border-radius: var(--ep-r-md);
+  padding: 9px 14px;
+  color: var(--ep-ink-1);
+  transition: background 0.16s ease, color 0.16s ease;
+}
+
+.apple-preview .hero-steps a:hover {
+  background: var(--ep-bg-subtle);
+  transform: none;
+}
+
+.apple-preview .hero-steps a b {
+  font-family: var(--type-font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 4px;
+  background: var(--ep-cobalt-tint);
+  color: var(--ep-cobalt-ink);
+}
+
+.apple-preview .hero-steps a:nth-of-type(2) b {
+  background: var(--ep-teal-tint);
+  color: var(--ep-teal-ink);
+}
+
+.apple-preview .hero-steps a:nth-of-type(3) b {
+  background: var(--ep-amber-tint);
+  color: var(--ep-amber-ink);
+}
+
+.apple-preview .hero-steps a small {
+  color: var(--ep-ink-3);
+  font-family: var(--type-font-mono);
+  font-size: 11px;
+}
+
+.apple-preview .hero-steps i {
+  color: var(--ep-border-strong);
+}
+
+/* Section Headers */
+.apple-preview .home-process {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 48px 28px 36px;
+}
+
+.apple-preview .home-kicker {
+  font-family: var(--type-font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.10em;
+  color: var(--ep-teal-ink);
+}
+
+.apple-preview .home-section-heading h2,
+.apple-preview .home-quickstart-head h2 {
+  color: var(--ep-ink-1);
+  letter-spacing: -0.025em;
+}
+
+.apple-preview .home-section-heading > p,
+.home-quickstart-sub {
+  color: var(--ep-ink-3);
+}
+
+/* Section 1: Epoch Precision Connected 3-Stage Pipeline (01 → 02 → 03) */
+.apple-preview .process-columns {
+  border-radius: var(--ep-r-lg);
+  background: #FFFFFF;
+  border: 1px solid var(--ep-border);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: var(--ep-shadow-xs);
+}
+
+.apple-preview .process-columns article,
+.apple-preview .process-columns article:first-child,
+.apple-preview .process-columns article:last-child {
+  background: #FFFFFF;
+  border-right: 1px solid var(--ep-border);
+  padding: 26px 26px 22px;
+}
+
+.apple-preview .process-columns article:first-child {
+  border-radius: var(--ep-r-lg) 0 0 var(--ep-r-lg);
+}
+
+.apple-preview .process-columns article:last-child {
+  border-right: 0;
+  border-radius: 0 var(--ep-r-lg) var(--ep-r-lg) 0;
+}
+
+.apple-preview .process-columns article::before {
+  height: 2.5px;
+  opacity: 0.92;
+}
+
+.apple-preview .process-columns article:first-child::before {
+  background: var(--ep-cobalt);
+  border-radius: var(--ep-r-lg) 0 0 0;
+}
+
+.apple-preview .process-columns article:nth-child(2)::before {
+  background: var(--ep-teal);
+}
+
+.apple-preview .process-columns article:last-child::before {
+  background: var(--ep-amber);
+  border-radius: 0 var(--ep-r-lg) 0 0;
+}
+
+.apple-preview .process-columns article:hover {
+  background: var(--ep-bg-subtle);
+  border-color: var(--ep-border);
+}
+
+.apple-preview .process-columns article:not(:last-child)::after {
+  top: 28px;
+  right: -13px;
+  width: 24px;
+  height: 24px;
+  background: #FFFFFF;
+  border: 1px solid var(--ep-border-strong);
+  color: var(--ep-ink-2);
+  font-size: 11px;
+  box-shadow: var(--ep-shadow-xs);
+}
+
+.apple-preview .process-label {
+  background: var(--ep-bg-subtle);
+  border: 1px solid var(--ep-border);
+  border-radius: 6px;
+  color: var(--ep-ink-2);
+  font-family: var(--type-font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 3px 10px 3px 4px;
+}
+
+.apple-preview .process-label span {
+  border-radius: 4px;
+  font-family: var(--type-font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 1px 6px;
+  background: var(--ep-cobalt-tint);
+  color: var(--ep-cobalt-ink);
+}
+
+.apple-preview .process-columns article:nth-child(2) .process-label span {
+  background: var(--ep-teal-tint);
+  color: var(--ep-teal-ink);
+}
+
+.apple-preview .process-columns article:nth-child(3) .process-label span {
+  background: var(--ep-amber-tint);
+  color: var(--ep-amber-ink);
+}
+
+.apple-preview .process-columns h3 {
+  color: var(--ep-ink-1);
+  font-size: 18px;
+}
+
+.apple-preview .process-columns p {
+  color: var(--ep-ink-2);
+}
+
+.apple-preview .process-columns article .process-primary-link,
+.apple-preview .process-columns article:nth-child(2) .process-primary-link,
+.apple-preview .process-columns article:nth-child(3) .process-primary-link {
+  background: #FFFFFF;
+  border: 1px solid var(--ep-border-strong);
+  border-radius: var(--ep-r-sm);
+  color: var(--ep-ink-1);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 7px 14px;
+}
+
+.apple-preview .process-columns article .process-primary-link:hover,
+.apple-preview .process-columns article:nth-child(2) .process-primary-link:hover,
+.apple-preview .process-columns article:nth-child(3) .process-primary-link:hover {
+  background: var(--ep-ink-1);
+  border-color: var(--ep-ink-1);
+  color: #FFFFFF;
+  box-shadow: var(--ep-shadow-xs);
+}
+
+.apple-preview .process-secondary-btn,
+.apple-preview .process-secondary-link {
+  color: var(--ep-ink-3);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+.apple-preview .process-secondary-btn:hover,
+.apple-preview .process-secondary-link:hover {
+  color: var(--ep-teal-ink);
+}
+
+/* Section 2: Asymmetric Featured Spotlight (left) + Precision Research Feed (right) */
+.apple-preview .home-quickstart {
+  padding: 8px 28px 24px;
+  margin-bottom: 32px;
+}
+
+.home-featured-card {
+  border-radius: var(--ep-r-lg);
+  background: var(--ep-bg-subtle);
+  border: 1px solid var(--ep-border);
+  border-left: 3px solid var(--ep-teal);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: var(--ep-shadow-xs);
+  padding: 26px 26px 22px;
+}
+
+.home-featured-card:hover {
+  transform: translateY(-1px);
+  border-color: var(--ep-border-strong);
+  border-left-color: var(--ep-teal);
+  box-shadow: var(--ep-shadow-sm);
+}
+
+.home-featured-kicker {
+  color: var(--ep-teal-ink);
+  font-family: var(--type-font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.home-featured-meta .home-quickstart-badge,
+.home-quickstart-badge {
+  background: #FFFFFF;
+  border: 1px solid var(--ep-border);
+  border-radius: 6px;
+  color: var(--ep-ink-2);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.home-featured-card h3 {
+  color: var(--ep-ink-1);
+}
+
+.home-featured-card p {
+  color: var(--ep-ink-2);
+}
+
+.home-featured-specs span {
+  background: #FFFFFF;
+  border: 1px solid var(--ep-border);
+  border-radius: 6px;
+  color: var(--ep-ink-2);
+  font-size: 11.5px;
+}
+
+.home-featured-actions {
+  border-top: 1px solid var(--ep-border);
+}
+
+.home-examples-feed {
+  border-radius: var(--ep-r-lg);
+  background: #FFFFFF;
+  border: 1px solid var(--ep-border);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: var(--ep-shadow-xs);
+}
+
+.home-feed-row {
+  border-bottom: 1px solid var(--ep-border);
+  padding: 16px 20px;
+}
+
+.home-feed-row:hover {
+  background: var(--ep-bg-subtle);
+}
+
+.home-feed-badge {
+  background: var(--ep-bg-muted);
+  border: 1px solid var(--ep-border);
+  border-radius: 4px;
+  color: var(--ep-ink-2);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+}
+
+.home-feed-row:nth-child(1) .home-feed-badge {
+  background: var(--ep-cobalt-tint);
+  border-color: var(--ep-cobalt-border);
+  color: var(--ep-cobalt-ink);
+}
+
+.home-feed-row:nth-child(2) .home-feed-badge {
+  background: var(--ep-teal-tint);
+  border-color: var(--ep-teal-border);
+  color: var(--ep-teal-ink);
+}
+
+.home-feed-row:nth-child(3) .home-feed-badge {
+  background: var(--ep-amber-tint);
+  border-color: var(--ep-amber-border);
+  color: var(--ep-amber-ink);
+}
+
+.home-feed-row h3 {
+  color: var(--ep-ink-1);
+}
+
+.home-feed-row p {
+  color: var(--ep-ink-3);
+}
+
+.apple-preview .home-feed-btn {
+  border-radius: var(--ep-r-sm) !important;
+  background: #FFFFFF !important;
+  border: 1px solid var(--ep-border-strong) !important;
+  color: var(--ep-ink-1) !important;
+  font-weight: 600 !important;
+}
+
+.home-feed-row:hover .home-feed-btn {
+  background: var(--ep-ink-1) !important;
+  border-color: var(--ep-ink-1) !important;
+  color: #FFFFFF !important;
+  box-shadow: none !important;
+}
+
+.home-feed-footer {
+  background: var(--ep-bg-subtle);
+  color: var(--ep-ink-3);
+  border-top: 0;
+}
+
+.apple-preview .home-footer {
+  border-top: 1px solid var(--ep-border);
+  color: var(--ep-ink-3);
+}
+
+/* ==========================================================================
+   5. Workbench Shell · Epoch Directory Sidebar + Precision Pipeline Ribbon
+   ========================================================================== */
+.apple-preview .site-workbench .app-sidebar {
+  background: #FFFFFF;
+  border: 1px solid var(--ep-border);
+  border-radius: var(--ep-r-lg);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  box-shadow: var(--ep-shadow-xs);
+}
+
+.apple-preview .site-workbench .sidebar-project {
+  background: var(--ep-bg-subtle);
+  border: 1px solid var(--ep-border);
+  border-radius: var(--ep-r-md);
+}
+
+.apple-preview .site-workbench .project-avatar {
+  background: var(--ep-ink-1);
+  color: #FFFFFF;
+  border-radius: var(--ep-r-sm);
+  box-shadow: none;
+}
+
+.apple-preview .site-workbench .sidebar-nav a {
+  border-radius: var(--ep-r-md);
+  color: var(--ep-ink-2);
+  border: 1px solid transparent;
+}
+
+.apple-preview .site-workbench .sidebar-nav a:hover {
+  background: var(--ep-bg-subtle);
+  color: var(--ep-ink-1);
+}
+
+.apple-preview .site-workbench .sidebar-nav a[aria-current="page"],
+.apple-preview .site-workbench .sidebar-nav a.is-active {
+  background: var(--ep-bg-subtle);
+  border-color: var(--ep-border-strong);
+  color: var(--ep-ink-1);
+  font-weight: 600;
+  box-shadow: inset 3px 0 0 var(--ep-ink-1);
+}
+
+.apple-preview .site-workbench .sidebar-nav a[aria-current="page"] svg,
+.apple-preview .site-workbench .sidebar-nav a.is-active svg {
+  color: var(--ep-teal-ink);
+}
+
+.apple-preview .site-workbench .sidebar-nav a small,
+.sidebar-badge {
+  background: var(--ep-bg-muted);
+  color: var(--ep-ink-2);
+  border-radius: 4px;
+  font-family: var(--type-font-mono);
+}
+
+.apple-preview .site-workbench .sidebar-nav a[aria-current="page"] small,
+.apple-preview .site-workbench .sidebar-nav a.is-active small {
+  background: var(--ep-ink-1);
+  color: #FFFFFF;
+}
+
+.sidebar-status-dot[data-connected="true"] {
+  background: var(--ep-teal);
+  box-shadow: 0 0 0 3px var(--ep-teal-tint);
+}
+
+.sidebar-status-dot[data-connected="pending"] {
+  background: var(--ep-amber);
+  box-shadow: 0 0 0 3px var(--ep-amber-tint);
+}
+
+.apple-preview .site-workbench .sidebar-footer {
+  background: var(--ep-bg-subtle);
+  border: 1px solid var(--ep-border);
+  border-radius: var(--ep-r-md);
+}
+
+.apple-preview .local-mark {
+  background: var(--ep-teal);
+  box-shadow: 0 0 0 3px var(--ep-teal-tint);
+}
+
+/* Workbench Pipeline Ribbon */
+.apple-preview .project-progress {
+  background: #FFFFFF;
+  border: 1px solid var(--ep-border);
+  border-radius: var(--ep-r-lg);
+  padding: 6px;
+  box-shadow: var(--ep-shadow-xs);
+  backdrop-filter: none;
+}
+
+.apple-preview .project-progress li {
+  border-radius: var(--ep-r-md);
+  border: 1px solid transparent;
+  background: transparent;
+}
+
+.apple-preview .project-progress li:hover {
+  background: var(--ep-bg-subtle);
+}
+
+.apple-preview .project-progress li[aria-current="step"] {
+  background: var(--ep-bg-subtle);
+  border-color: var(--ep-border-ink);
+  box-shadow: none;
+}
+
+.apple-preview .project-progress li[aria-current="step"] b {
+  color: var(--ep-ink-1);
+}
+
+.apple-preview .project-progress li[aria-current="step"] span {
+  background: var(--ep-ink-1);
+  color: #FFFFFF;
+}
+
+.apple-preview .project-progress li[data-step-state="done"] span {
+  background: var(--ep-teal-tint);
+  color: var(--ep-teal-ink);
+}
+
+.apple-preview .project-progress li[data-step-state="stale"] span {
+  background: var(--ep-amber-tint);
+  color: var(--ep-amber-ink);
+}
+
+/* Workbench Panels & Cards */
+.apple-preview .panel,
+.apple-preview #estimation-section,
+.apple-preview .layout > aside > .example-library,
+.apple-preview .stage-readiness {
+  background: #FFFFFF;
+  border: 1px solid var(--ep-border);
+  border-radius: var(--ep-r-lg);
+  box-shadow: var(--ep-shadow-xs);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.rail-toggle-btn {
+  border-radius: var(--ep-r-sm);
+  background: #FFFFFF;
+  border: 1px solid var(--ep-border-strong);
+  color: var(--ep-ink-2);
+}
+
+.rail-toggle-btn:hover {
+  border-color: var(--ep-border-ink);
+  color: var(--ep-ink-1);
+  background: var(--ep-bg-subtle);
+}
+
+/* Disclosures & Optional Sections */
+.apple-preview details.optional,
+.apple-preview details.study-description,
+.apple-preview details.identification-purpose,
+.apple-preview #directed-study {
+  background: var(--ep-bg-subtle);
+  border: 1px solid var(--ep-border);
+  border-radius: var(--ep-r-md);
+}
+
+.apple-preview details[open].optional,
+.apple-preview details[open].study-description {
+  background: #FFFFFF;
+  border-color: var(--ep-border-strong);
+}
+
+.apple-preview #study-desc-badge {
+  background: #FFFFFF;
+  border: 1px solid var(--ep-border);
+  color: var(--ep-ink-2);
+  border-radius: 4px;
+}
+
+.apple-preview #study-desc-badge[data-filled="true"] {
+  background: var(--ep-teal-tint);
+  border-color: var(--ep-teal-border);
+  color: var(--ep-teal-ink);
+}
+
+/* Example Cards & Filter Chips */
+.example-filter-chip {
+  background: #FFFFFF;
+  border: 1px solid var(--ep-border);
+  border-radius: var(--ep-r-sm);
+  color: var(--ep-ink-2);
+}
+
+.example-filter-chip:hover {
+  border-color: var(--ep-border-strong);
+  color: var(--ep-ink-1);
+}
+
+.example-filter-chip[aria-pressed="true"] {
+  background: var(--ep-ink-1);
+  border-color: var(--ep-ink-1);
+  color: #FFFFFF;
+}
+
+.apple-preview article.example,
+.gallery-example-card {
+  background: #FFFFFF;
+  border: 1px solid var(--ep-border);
+  border-radius: var(--ep-r-md);
+  box-shadow: none;
+}
+
+.apple-preview article.example:hover,
+.gallery-example-card:hover {
+  border-color: var(--ep-border-ink);
+  box-shadow: var(--ep-shadow-sm);
+  transform: translateY(-1px);
+}
+
+.apple-preview article.example .tag,
+.gallery-example-card .tag {
+  background: var(--ep-bg-muted);
+  color: var(--ep-ink-2);
+  border: 1px solid var(--ep-border);
+  border-radius: 4px;
+}
+
+/* ==========================================================================
+   6. Epoch AI Segmented Controls (Graph / Table · Real / Synthetic Style)
+   ========================================================================== */
+.apple-preview .estimation-view-switch,
+.apple-preview .policy-data-views,
+.apple-preview .id-intro-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px;
+  border-radius: var(--ep-r-md);
+  background: var(--ep-bg-muted);
+  border: 1px solid var(--ep-border);
+}
+
+.apple-preview .estimation-view-switch button,
+.apple-preview .policy-data-views button,
+.apple-preview .id-intro-tabs button {
+  min-height: 32px;
+  padding: 5px 14px;
+  border: 1px solid transparent;
+  border-radius: var(--ep-r-sm);
+  background: transparent;
+  color: var(--ep-ink-2);
+  font-size: 13px;
+  font-weight: 500;
+  box-shadow: none;
+}
+
+.apple-preview .estimation-view-switch button:hover,
+.apple-preview .policy-data-views button:hover,
+.apple-preview .id-intro-tabs button:hover {
+  color: var(--ep-ink-1);
+}
+
+.apple-preview .estimation-view-switch button[aria-pressed="true"],
+.apple-preview .policy-data-views button[aria-pressed="true"],
+.apple-preview .id-intro-tabs button[aria-selected="true"] {
+  background: #FFFFFF;
+  border-color: var(--ep-border-strong);
+  color: var(--ep-ink-1);
+  font-weight: 600;
+  box-shadow: var(--ep-shadow-xs);
+}
+
+/* ==========================================================================
+   7. Page 02: Estimation · Scientific Three-Line Benchmark Tables & Cards
+   ========================================================================== */
+.apple-preview .paper-effect-card {
+  background: var(--ep-bg-subtle);
+  border: 1px solid var(--ep-border);
+  border-radius: var(--ep-r-md);
+}
+
+.apple-preview .paper-effect-value {
+  color: var(--ep-ink-1);
+  font-variant-numeric: tabular-nums;
+}
+
+.apple-preview .estimate-table {
+  border-top: 1.5px solid var(--ep-border-ink);
+  border-bottom: 1.5px solid var(--ep-border-ink);
+}
+
+.apple-preview .estimate-table thead th {
+  color: var(--ep-ink-2);
+  border-bottom: 1px solid var(--ep-border-strong);
+}
+
+.apple-preview .estimate-table tbody tr:first-child {
+  background: var(--ep-teal-tint);
+}
+
+.apple-preview .estimate-table tbody tr:first-child th[scope="row"],
+.apple-preview .estimate-table tbody tr:first-child td {
+  color: var(--ep-teal-ink);
+  font-weight: 600;
+}
+
+.apple-preview #estimation-synthetic .sp-metric-guide {
+  background: var(--ep-bg-subtle);
+  border: 1px solid var(--ep-border);
+  border-radius: var(--ep-r-md);
+}
+
+.apple-preview #estimation-synthetic .sp-metric-guide > summary {
+  color: var(--ep-ink-1);
+}
+
+#estimation-section .estimation-technical-document,
+#policy-workspace .policy-technical-document {
+  background: var(--ep-bg-subtle);
+  border: 1px solid var(--ep-border);
+  border-radius: var(--ep-r-md);
+}
+
+#estimation-section .estimation-technical-document a,
+#policy-workspace .policy-technical-document a {
+  border-radius: var(--ep-r-sm);
+  background: #FFFFFF;
+  border: 1px solid var(--ep-border-strong);
+  color: var(--ep-ink-1);
+  box-shadow: var(--ep-shadow-xs);
+}
+
+#estimation-section .estimation-technical-document a:hover,
+#policy-workspace .policy-technical-document a:hover {
+  background: var(--ep-ink-1);
+  border-color: var(--ep-ink-1);
+  color: #FFFFFF;
+}
+
+/* ==========================================================================
+   8. Page 03: Policy · A-B-C Simulator, Mode Cards, & NEW 「查看模拟机制」
+   ========================================================================== */
+.policy-example {
+  --policy-example-accent: var(--ep-ink-1);
+}
+
+.policy-example-toolbar,
+.policy-example-rule {
+  background: var(--ep-bg-subtle);
+  border: 1px solid var(--ep-border);
+  border-radius: var(--ep-r-md);
+}
+
+#policy-example-spillover:checked {
+  background: var(--ep-teal);
+}
+
+.policy-example-plan {
+  background: #FFFFFF;
+  border: 1px solid var(--ep-border);
+  border-radius: var(--ep-r-lg);
+}
+
+.policy-example-plan[data-leading="true"] {
+  border: 1.5px solid var(--ep-border-ink);
+  background: #FFFFFF;
+  box-shadow: var(--ep-shadow-sm);
+}
+
+.policy-example-verdict:not(:empty) {
+  background: var(--ep-teal-tint);
+  border: 1px solid var(--ep-teal-border);
+  color: var(--ep-teal-ink);
+}
+
+.policy-example-graph {
+  background: var(--ep-bg-subtle);
+  border: 1px solid var(--ep-border);
+  border-radius: var(--ep-r-md);
+}
+
+.policy-example-graph .policy-example-treated,
+.policy-example-legend .policy-example-treated {
+  background: var(--ep-ink-1);
+  border-color: var(--ep-ink-1);
+  color: #FFFFFF;
+  box-shadow: 0 4px 12px -4px rgba(15, 17, 21, 0.45);
+}
+
+.policy-example-plan[data-spillover-active="true"] .policy-example-graph li[data-spill-right="true"]::after,
+.policy-example-plan[data-spillover-active="true"] .policy-example-graph li[data-spill-left="true"]::after {
+  border-top: 2px dashed var(--ep-teal);
+}
+
+.policy-example-graph li:has(.policy-example-spillover-source) .policy-example-dot {
+  border-color: var(--ep-teal);
+  color: var(--ep-teal-ink);
+  box-shadow: 0 0 0 4px var(--ep-teal-tint);
+}
+
+.policy-example-spillover-source,
+.policy-example-spill-tag {
+  color: var(--ep-teal-ink);
+}
+
+.policy-example-spill-tag {
+  background: #FFFFFF;
+  border-color: var(--ep-teal-border);
+}
+
+/* Policy Mode Choice Cards (Offline / Online) */
+#policy-workspace .policy-mode-choice {
+  background: var(--ep-bg-subtle);
+  border: 1px solid var(--ep-border);
+  border-radius: var(--ep-r-lg);
+}
+
+#policy-workspace .policy-mode-choice:has(button[aria-selected="true"]) {
+  background: #FFFFFF;
+  border: 1.5px solid var(--ep-border-ink);
+  box-shadow: var(--ep-shadow-sm);
+}
+
+#policy-workspace .policy-tabs button {
+  border-radius: var(--ep-r-sm);
+  background: #FFFFFF;
+  border: 1px solid var(--ep-border-strong);
+  color: var(--ep-ink-2);
+}
+
+#policy-workspace .policy-tabs button[aria-selected="true"] {
+  background: var(--ep-ink-1);
+  border-color: var(--ep-ink-1);
+  color: #FFFFFF;
+}
+
+#policy-workspace .policy-tabs button[aria-selected="true"]::before {
+  border-color: var(--ep-teal);
+  background: var(--ep-teal);
+}
+
+/* ==========================================================================
+   NEW Upstream Feature (#68): 「查看模拟机制」 Scientific Disclosure Panel
+   ========================================================================== */
+.apple-preview .simulation-environment .os-environment-intro {
+  margin: 0 0 10px;
+  color: var(--ep-ink-2);
+  font-size: 13.5px;
+}
+
+.apple-preview .simulation-environment .os-mechanism {
+  margin: 0 0 20px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  scroll-margin-top: 84px;
+}
+
+.apple-preview .simulation-environment .os-mechanism > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  min-height: 34px;
+  padding: 6px 14px;
+  border-radius: var(--ep-r-sm);
+  background: var(--ep-bg-subtle);
+  border: 1px solid var(--ep-border-strong);
+  color: var(--ep-ink-1);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+  transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+.apple-preview .simulation-environment .os-mechanism > summary::-webkit-details-marker {
+  display: none;
+}
+
+.apple-preview .simulation-environment .os-mechanism > summary::before {
+  content: "fx";
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  background: var(--ep-teal-tint);
+  color: var(--ep-teal-ink);
+  font-family: var(--type-font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  font-style: italic;
+}
+
+.apple-preview .simulation-environment .os-mechanism > summary::after {
+  content: "▾";
+  font-size: 11px;
+  color: var(--ep-ink-3);
+  margin-left: 2px;
+  transition: transform 0.18s ease, color 0.18s ease;
+}
+
+.apple-preview .simulation-environment .os-mechanism > summary:hover {
+  background: #FFFFFF;
+  border-color: var(--ep-border-ink);
+}
+
+.apple-preview .simulation-environment .os-mechanism[open] > summary {
+  background: var(--ep-ink-1);
+  border-color: var(--ep-ink-1);
+  color: #FFFFFF;
+}
+
+.apple-preview .simulation-environment .os-mechanism[open] > summary::before {
+  background: rgba(13, 148, 136, 0.25);
+  color: #5EEAD4;
+}
+
+.apple-preview .simulation-environment .os-mechanism[open] > summary::after {
+  transform: rotate(180deg);
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.apple-preview .simulation-environment .os-mechanism-body {
+  max-width: 100%;
+  margin: 12px 0 4px;
+  padding: 20px 22px;
+  border-radius: var(--ep-r-lg);
+  background: #FFFFFF;
+  border: 1px solid var(--ep-border);
+  box-shadow: var(--ep-shadow-xs);
+}
+
+.apple-preview .os-mechanism-formula {
+  padding: 14px 18px;
+  margin-bottom: 14px;
+  border-radius: var(--ep-r-md);
+  background: var(--ep-bg-subtle);
+  border: 1px solid var(--ep-border);
+  border-left: 3px solid var(--ep-teal);
+  overflow-x: auto;
+}
+
+.apple-preview .os-mechanism .model-math-block {
+  font-size: clamp(14.5px, 1.8vw, 17.5px);
+  color: var(--ep-ink-1);
+}
+
+.apple-preview .simulation-environment .os-symbols {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 8px;
+  margin: 0 0 16px;
+}
+
+.apple-preview .simulation-environment .os-symbols > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--ep-r-sm);
+  background: var(--ep-bg-subtle);
+  border: 1px solid var(--ep-border);
+  color: var(--ep-ink-2);
+  font-size: 12.5px;
+}
+
+.apple-preview .os-mechanism table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0;
+  border-top: 1.5px solid var(--ep-border-ink);
+  border-bottom: 1.5px solid var(--ep-border-ink);
+  font-size: 13.5px;
+}
+
+.apple-preview .os-mechanism thead th {
+  padding: 8px 10px;
+  background: var(--ep-bg-subtle);
+  border-bottom: 1px solid var(--ep-border-strong);
+  color: var(--ep-ink-2);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.apple-preview .os-mechanism tbody th,
+.apple-preview .os-mechanism tbody td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--ep-border);
+  color: var(--ep-ink-1);
+}
+
+.apple-preview .os-mechanism tbody tr:last-child th,
+.apple-preview .os-mechanism tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.apple-preview .os-mechanism tbody tr:hover {
+  background: var(--ep-bg-subtle);
+}
+
+.apple-preview .os-mechanism th:first-child {
+  width: 24%;
+}
+
+.apple-preview .os-mechanism th[scope="row"] {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--ep-teal-ink);
+}
+
+/* Simulation Environment Network, Controls & PolicyView */
+.apple-preview .pv-root,
+.apple-preview #policy-controls,
+.apple-preview #policy-sequential {
+  --pv-ground: var(--ep-bg-subtle);
+  --pv-raised: var(--ep-bg-muted);
+  --pv-border: var(--ep-border);
+  --pv-ink: var(--ep-ink-1);
+  --pv-muted: var(--ep-ink-2);
+  --pv-blue: var(--ep-cobalt);
+  --pv-positive: var(--ep-teal);
+}
+
+.simulation-environment {
+  --os-blue: var(--ep-cobalt);
+  --os-ink: var(--ep-ink-1);
+  --os-muted: var(--ep-ink-2);
+}
+
+.simulation-environment .os-network,
+.simulation-environment .os-form {
+  background: var(--ep-bg-subtle);
+  border: 1px solid var(--ep-border);
+  border-radius: var(--ep-r-lg);
+}
+
+.simulation-environment .os-network .os-neighbor {
+  fill: var(--ep-teal);
+}
+
+.apple-preview .simulation-environment .os-reset {
+  color: var(--ep-ink-2) !important;
+  border: 1px solid transparent !important;
+}
+
+.apple-preview .simulation-environment .os-reset:hover {
+  background: var(--ep-bg-muted) !important;
+  color: var(--ep-ink-1) !important;
+}
+
+#policy-sequential .store-demo {
+  --store-surface: var(--ep-bg-subtle);
+  --store-ink: var(--ep-ink-1);
+  --store-muted: var(--ep-ink-2);
+  --store-accent: var(--ep-cobalt);
+}
+
+#policy-sequential .store-demo .sw-network .sw-exposure-edge {
+  stroke: var(--ep-cobalt);
+}
+
+#policy-sequential .store-demo .sw-selected-node {
+  fill: var(--ep-ink-1);
+}
+
+#policy-sequential .store-demo .sw-exposed-node {
+  fill: var(--ep-teal);
+}
+
+.apple-preview .seq-view-controls [aria-pressed="true"],
+.apple-preview .pv-method-tabs button[aria-pressed="true"] {
+  background: var(--ep-ink-1);
+  border-color: var(--ep-ink-1);
+  color: #FFFFFF;
+}
+
+.apple-preview .pv-rank-pfn .pv-bar {
+  background: linear-gradient(90deg, var(--ep-ink-1), var(--ep-teal));
+  border-radius: 4px;
+}
+
+.apple-preview .pv-bar {
+  border-radius: 4px;
+}
+
+/* ==========================================================================
+   9. Command Palette (⌘K), Modals & Toast Notifications
+   ========================================================================== */
+.cmdk-backdrop {
+  background: rgba(15, 17, 21, 0.42);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.cmdk-dialog {
+  border-radius: var(--ep-r-lg);
+  background: #FFFFFF;
+  border: 1px solid var(--ep-border-strong);
+  box-shadow: 0 24px 60px -16px rgba(15, 17, 21, 0.32);
+}
+
+.cmdk-search-row svg {
+  color: var(--ep-ink-2);
+}
+
+.cmdk-item {
+  border-radius: var(--ep-r-md);
+}
+
+.cmdk-item:hover,
+.cmdk-item[aria-selected="true"] {
+  background: var(--ep-bg-subtle);
+  color: var(--ep-ink-1);
+}
+
+.cmdk-item[aria-selected="true"] .cmdk-item-tag {
+  background: var(--ep-ink-1);
+  color: #FFFFFF;
+}
+
+.cmdk-item-tag {
+  border-radius: 4px;
+  background: var(--ep-bg-muted);
+  color: var(--ep-ink-2);
+  font-family: var(--type-font-mono);
+}
+
+.lum-toast {
+  background: var(--ep-ink-1);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--ep-r-md);
+  box-shadow: var(--ep-shadow-md);
+}
+
+/* Identification Intro Dialog */
+#identification-intro {
+  background: #FFFFFF;
+  border: 1px solid var(--ep-border-strong);
+  border-radius: var(--ep-r-lg);
+  box-shadow: 0 24px 60px -16px rgba(15, 17, 21, 0.28);
+}
+
+.id-intro-kicker {
+  color: var(--ep-teal-ink);
+  font-family: var(--type-font-mono);
+}
+
+/* Responsive Adjustments */
+@media (max-width: 960px) {
+  .apple-preview .home-hero {
+    padding: 48px 18px 36px;
+  }
+  .apple-preview .site-navigation a[aria-current="page"]::after {
+    display: none;
+  }
+  .apple-preview .process-columns article,
+  .apple-preview .process-columns article:first-child,
+  .apple-preview .process-columns article:last-child {
+    border-right: 0;
+    border-bottom: 1px solid var(--ep-border);
+    border-radius: 0;
+  }
+  .apple-preview .process-columns article:last-child {
+    border-bottom: 0;
+  }
+  .apple-preview .os-mechanism-body {
+    padding: 16px;
+  }
+}

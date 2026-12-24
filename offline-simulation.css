@@ -4,7 +4,21 @@
 .simulation-environment h3 { font-size:24px; margin:0; }
 .simulation-environment h4 { font-size:17px; margin:0; }
 .simulation-environment .os-heading { margin:12px 0 6px; }
-.simulation-environment .os-environment-intro { margin:0 0 24px; color:var(--os-muted); }
+.simulation-environment .os-environment-intro { margin:0; color:var(--os-muted); }
+.simulation-environment .os-mechanism { margin:0 0 16px; padding:0; border:0; scroll-margin-top:88px; }
+@media(max-width:1000px) { .simulation-environment .os-mechanism { scroll-margin-top:150px; } }
+.simulation-environment .os-mechanism > summary { width:fit-content; cursor:pointer; padding:10px 0; font-size:14px; font-weight:600; color:#0060bc; }
+.simulation-environment .os-mechanism > summary:focus-visible { outline:2px solid var(--os-blue); outline-offset:3px; }
+.simulation-environment .os-mechanism-body { max-width:560px; margin:0 auto 24px; }
+.simulation-environment .os-symbols { display:flex; flex-wrap:wrap; justify-content:center; gap:4px 20px; margin:0; color:#515154; font-size:13px; line-height:1.6; }
+.os-mechanism .model-math { font-size:1.1em; }
+.os-mechanism .model-math-block { display:block; width:max-content; margin:auto; font-size:clamp(16px,2.2vw,20px); }
+.os-mechanism-formula { overflow-x:auto; padding:6px 0 14px; }
+.os-mechanism-formula mtd { padding-block:.22em; text-align:left; }
+.os-mechanism table { width:100%; border-collapse:collapse; margin:12px 0 0; color:var(--os-ink); font-size:14px; }
+.os-mechanism th, .os-mechanism td { padding:7px 0; text-align:left; border-bottom:1px solid #e5e5ea; }
+.os-mechanism th:first-child { width:34%; }
+.os-mechanism th[scope="row"] { font-size:16px; font-weight:400; }
 .os-population-summary, .os-degree { font-size:13px; color:var(--os-muted); }
 .simulation-environment .os-environment { display:grid; grid-template-columns:minmax(0,1.4fr) minmax(290px,1fr); gap:32px; align-items:start; }
 .simulation-environment .os-explore { min-width:0; }

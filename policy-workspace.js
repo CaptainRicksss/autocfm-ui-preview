@@ -6,6 +6,7 @@
   const modes = ['offline', 'sequential'];
   const tabs = modes.map(mode => document.getElementById('policy-tab-' + mode));
   const controls = document.getElementById('policy-controls');
+  const mechanism = document.getElementById('policy-simulation-mechanism');
 
   const exampleSwitch = document.getElementById('policy-example-spillover');
   const examplePlans = document.getElementById('policy-example-plans');
@@ -83,12 +84,19 @@
     if (persist) {
       const url = new URL(location.href);
       url.searchParams.set('policy', mode);
-      if (['#policy-sequential', '#policy-controls', '#policy-result'].includes(url.hash)) url.hash = 'policy-workspace';
+      if (['#policy-sequential', '#policy-controls', '#policy-result', '#' + mechanism.id].includes(url.hash)) url.hash = 'policy-workspace';
       history.replaceState(history.state, '', url);
     }
   }
   function fromLocation() {
     const anchor = location.hash.slice(1);
+    if (anchor === mechanism.id) {
+      select('offline', {persist: false});
+      selectData('synthetic');
+      mechanism.open = true;
+      mechanism.scrollIntoView({block: 'start'});
+      return;
+    }
     select(anchor === 'policy-sequential' ? 'sequential' :
       ['policy-controls', 'policy-result'].includes(anchor) ? 'offline' :
       new URL(location.href).searchParams.get('policy'), {persist: false});
@@ -116,6 +124,7 @@
   new MutationObserver(availability).observe(controls, {attributes: true, attributeFilter: ['hidden']});
   window.addEventListener('popstate', fromLocation);
   window.addEventListener('hashchange', fromLocation);
-  fromLocation();
+  // Wait for the simulation preview listeners in the deferred scripts.
+  document.addEventListener('DOMContentLoaded', fromLocation, {once: true});
   availability();
 })();

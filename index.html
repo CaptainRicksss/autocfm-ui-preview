@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Auto Causal Inference · 因果推断工作台</title><meta name="autocfm-api-base-url" content=""><meta name="description" content="Auto Causal Inference 是面向网络干扰的因果推断工作台，连接 ID 识别预处理、iPFN 效应估计与 Policy 策略分配。"><link rel="icon" href="favicon.svg"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="review-view.css"><link rel="stylesheet" href="estimation-view.css"><link rel="stylesheet" href="policy-view.css"><script src="site-shell.js" defer></script><script src="policy-view.js" defer></script><script src="api-client.js" defer></script>
-  <script src="static-preview-api.js" defer></script><script src="review-model.js" defer></script><script src="review-view.js" defer></script><script src="vendor/katex/katex.min.js" defer></script><script src="model-math.js" defer></script><script src="symbolic-bounds.js" defer></script><script src="answer-difference.js" defer></script><script src="direct-id-view.js" defer></script><script src="synthetic-paper.js" defer></script><link rel="stylesheet" href="condition-comparison.css"><script src="condition-catalog.js" defer></script><script src="condition-values.js" defer></script><script src="condition-comparison.js" defer></script><link rel="stylesheet" href="run-status.css"><script src="run-status.js" defer></script><script src="id-handoff.js" defer></script><script src="app.js" defer></script><script src="study-input.js" defer></script><script src="input-files.js" defer></script><script src="ate-uncertainty.js" defer></script><script src="estimation-view.js" defer></script><link rel="stylesheet" href="sequential.css"><script src="simulation-preview.js" defer></script><script src="sequential-world.js" defer></script><script src="sequential.js" defer></script><script src="policy-workspace.js" defer></script><script src="offline-simulation.js" defer></script><link rel="stylesheet" href="apple-theme.css"><link rel="stylesheet" href="research-guide.css"><link rel="stylesheet" href="study-input.css"><link rel="stylesheet" href="synthetic-paper.css"><script src="research-guide.js" defer></script><link rel="stylesheet" href="identification-intro.css"><script defer src="identification-intro.js"></script><link rel="stylesheet" href="policy-workspace.css"><link rel="stylesheet" href="offline-simulation.css"><link rel="stylesheet" href="directed-study.css"><script src="directed-mean-plot.js" defer></script><script src="directed-study.js" defer></script><link rel="stylesheet" href="paired-summary.css"><script src="paired-summary-plot.js" defer></script><script src="paired-summary.js" defer></script><link rel="stylesheet" href="workbench-pages.css"><link rel="stylesheet" href="luminous-theme.css"><link rel="stylesheet" href="typography.css"><script src="research-project.js" defer></script><script src="luminous-ui.js" defer></script></head>
+  <script src="static-preview-api.js" defer></script><script src="review-model.js" defer></script><script src="review-view.js" defer></script><script src="vendor/katex/katex.min.js" defer></script><script src="model-math.js" defer></script><script src="symbolic-bounds.js" defer></script><script src="answer-difference.js" defer></script><script src="direct-id-view.js" defer></script><script src="synthetic-paper.js" defer></script><link rel="stylesheet" href="condition-comparison.css"><script src="condition-catalog.js" defer></script><script src="condition-values.js" defer></script><script src="condition-comparison.js" defer></script><link rel="stylesheet" href="run-status.css"><script src="run-status.js" defer></script><script src="id-handoff.js" defer></script><script src="app.js" defer></script><script src="study-input.js" defer></script><script src="input-files.js" defer></script><script src="ate-uncertainty.js" defer></script><script src="estimation-view.js" defer></script><link rel="stylesheet" href="sequential.css"><script src="simulation-preview.js" defer></script><script src="sequential-world.js" defer></script><script src="sequential.js" defer></script><script src="policy-workspace.js" defer></script><script src="offline-simulation.js" defer></script><link rel="stylesheet" href="apple-theme.css"><link rel="stylesheet" href="research-guide.css"><link rel="stylesheet" href="study-input.css"><link rel="stylesheet" href="synthetic-paper.css"><script src="research-guide.js" defer></script><link rel="stylesheet" href="identification-intro.css"><script defer src="identification-intro.js"></script><link rel="stylesheet" href="policy-workspace.css"><link rel="stylesheet" href="offline-simulation.css"><link rel="stylesheet" href="directed-study.css"><script src="directed-mean-plot.js" defer></script><script src="directed-study.js" defer></script><link rel="stylesheet" href="paired-summary.css"><script src="paired-summary-plot.js" defer></script><script src="paired-summary.js" defer></script><link rel="stylesheet" href="workbench-pages.css"><link rel="stylesheet" href="luminous-theme.css"><link rel="stylesheet" href="typography.css"><link rel="stylesheet" href="epoch-theme.css"><script src="research-project.js" defer></script><script src="luminous-ui.js" defer></script></head>
 <body class="catalyst-preview apple-preview" data-site-page="home"><div class="ambient-aurora" aria-hidden="true"><span class="aurora-orb aurora-orb-1"></span><span class="aurora-orb aurora-orb-2"></span><span class="aurora-orb aurora-orb-3"></span></div><div id="brand-intro" class="brand-intro" role="dialog" aria-modal="true" aria-label="Auto Causal Inference 开场动画" hidden>
   <div class="brand-intro-glow" aria-hidden="true"></div>
   <div class="brand-intro-center">
@@ -56,7 +56,7 @@
         <p>免单数据集重训练，基于预训练 iPFN 模型精准分离直接效应、邻居溢出效应与局部总效应，并支持多基线对照。</p>
         <div class="process-card-actions">
           <a href="/estimation" data-site-view="workbench" data-workbench-route="estimation" class="process-primary-link">进入效应估计 <span aria-hidden="true">→</span></a>
-          <a class="process-secondary-link" href="assets/estimation/ipfn-workflow.png" target="_blank" rel="noopener" aria-label="查看 iPFN 估计原理图（新标签页）">原理流程图 <span aria-hidden="true">↗</span></a>
+          <a class="process-secondary-link" href="assets/estimation/ipfn-workflow.svg" target="_blank" rel="noopener" aria-label="放大查看 iPFN 预训练与推断流程图（在新标签页打开）">原理流程图 <span aria-hidden="true">↗</span></a>
         </div>
       </article>
       <article id="policy-intro" data-reveal aria-labelledby="policy-intro-title">
@@ -252,6 +252,29 @@
     </div>
   </div>
 </div>
+<template id="policy-mechanism">
+  <div class="os-mechanism-formula" data-math>
+    \[\begin{aligned}
+      Y_i &amp;= a_1 \cdot 0.2 \tanh(b_i)\\
+          &amp;\quad + a_2 [0.5 + \tanh(d_i)] Z_i\\
+          &amp;\quad + a_3 [0.5 + \tanh(s_i)] G_i\\
+          &amp;\quad + a_4 \tanh(h_i) Z_i G_i\\
+          &amp;\quad + a_5 \tanh(c_i) G_i^2 + \varepsilon_i
+    \end{aligned}\]
+  </div>
+  <p class="os-symbols"><span data-math>\(Y_i\) 模拟得分</span><span data-math>\(Z_i\) 本人是否接受干预</span><span data-math>\(G_i\) 邻居干预比例</span></p>
+  <table aria-label="模拟参数及含义">
+    <thead><tr><th scope="col">参数</th><th scope="col">含义</th></tr></thead>
+    <tbody>
+      <tr><th scope="row" data-math>\(a_1\)</th><td>个体基础得分</td></tr>
+      <tr><th scope="row" data-math>\(a_2\)</th><td>自身干预效应</td></tr>
+      <tr><th scope="row" data-math>\(a_3\)</th><td>邻居溢出效应</td></tr>
+      <tr><th scope="row" data-math>\(a_4\)</th><td>自身与邻居干预的交互效应</td></tr>
+      <tr><th scope="row" data-math>\(a_5\)</th><td>邻居干预的非线性效应</td></tr>
+      <tr><th scope="row" data-math>\(\sigma\)</th><td data-math>随机噪声 \(\varepsilon_i\) 的标准差</td></tr>
+    </tbody>
+  </table>
+</template>
 <div id="policy-panel-offline" role="tabpanel" aria-labelledby="policy-tab-offline">
 <div class="policy-data-views" role="group" aria-label="选择 Offline Policy 数据视图">
 <button id="policy-real-button" type="button" aria-pressed="true" aria-controls="policy-real">真实数据</button>
@@ -265,7 +288,11 @@
 </section>
 <section id="policy-synthetic" class="simulation-environment" aria-labelledby="policy-synthetic-button" hidden>
 <div class="os-heading"><h3>仿真环境</h3><span id="os-population-summary" class="os-population-summary"></span></div>
-<p class="os-environment-intro">一次分配的收益，是全网个体得分的平均值。调整环境，看看每个人的得分怎样变化。</p>
+<p class="os-environment-intro">方案收益为全网平均预期得分。</p>
+<details id="policy-simulation-mechanism" class="os-mechanism">
+  <summary>查看模拟机制</summary>
+  <div class="os-mechanism-body"></div>
+</details>
 <div class="os-environment">
   <div class="os-explore">
     <div class="os-map-heading"><h4>关系网络</h4><label><input type="checkbox" id="os-all-links" class="os-all-links"> 全部关系</label></div>
@@ -307,7 +334,11 @@
 <section id="sequential-demo" class="panel seq-panel store-demo" aria-labelledby="policy-tab-sequential">
 <section id="online-environment" class="simulation-environment" aria-labelledby="online-environment-title">
 <div class="os-heading"><h3 id="online-environment-title">仿真环境</h3><span id="online-preview-population-summary" class="os-population-summary"></span></div>
-<p class="os-environment-intro">一次分配的收益，是全网个体得分的平均值。调整环境，看看每个人的得分怎样变化。</p>
+<p class="os-environment-intro">每轮收益为全网平均观测得分。</p>
+<details class="os-mechanism">
+  <summary>查看模拟机制</summary>
+  <div class="os-mechanism-body"></div>
+</details>
 <div class="os-environment">
   <div class="os-explore">
     <div class="os-map-heading"><h4>关系网络</h4><label><input type="checkbox" id="online-preview-all-links" class="os-all-links"> 全部关系</label></div>
@@ -366,9 +397,6 @@
 <details class="seq-round-story"><summary>查看本轮完整分配记录</summary><h3 id="seq-round-title">本轮怎样分配？</h3><div id="seq-round-details"></div></details>
 <details class="sw-technical"><summary>模型、环境与评价口径</summary>
 <p>模型读取个体特征、关系网络及本次模拟中已经收到的反馈。收益由模拟环境生成，模型使用固定的预训练权重，结合已收到的反馈生成后续决策。</p>
-<p>五项强度分别对应个体基础得分、本人干预、邻居干预、两者叠加和邻居干预的非线性变化。</p>
-<div class="seq-dgp-equation" tabindex="0" aria-label="模拟预期得分公式">μᵢ = λ₀ · 0.2 tanh(bᵢ) + λd · (0.5 + tanh(dᵢ)) zᵢ<br>　 + λs · (0.5 + tanh(sᵢ)) gᵢ + λh · tanh(hᵢ) zᵢgᵢ + λc · tanh(cᵢ) gᵢ²</div>
-<p>zᵢ 表示该个体是否干预，gᵢ 为相邻个体中干预的比例。五组线性函数由原始特征和固定隐藏系数计算。模拟得分在 μᵢ 上加入独立的高斯噪声。得分波动设置的是噪声的标准差。</p>
 <p>每轮收益取全网平均得分，累计收益是各轮收益之和。当前模拟的疲劳成本设为 0。各方法使用同一得分机制和配对噪声。</p>
 <p>差距图参照同一轮、各方法自己可行候选集中的最高模拟预期得分。</p><pre id="sw-active-parameters">运行后显示当前环境设置。</pre>
 <details class="seq-model"><summary>冻结模型详情</summary><p id="seq-model-info">序贯簇模型 feature20_cluster_v3；开始时核验权重与实际加载配置。</p></details></details>

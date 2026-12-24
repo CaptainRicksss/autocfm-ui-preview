@@ -1,6 +1,17 @@
 /* Reusable network and response-curve preview with independent state per panel. */
 (() => {
   'use strict';
+  // Render the shared explanation once. Each panel owns its disclosure state.
+  const guide = document.getElementById('policy-mechanism');
+  if (guide && window.ModelMath) {
+    for (const item of guide.content.querySelectorAll('[data-math]')) {
+      item.innerHTML = window.ModelMath.render(item.textContent.trim());
+    }
+    for (const body of document.querySelectorAll('.os-mechanism-body')) {
+      body.prepend(guide.content.cloneNode(true));
+    }
+  }
+
   function create(prefix, endpoint, parameters) {
     const $ = id => document.getElementById(prefix + id);
     const esc = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
