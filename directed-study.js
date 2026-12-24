@@ -18,16 +18,27 @@
   const statuses = {READING:'正在读取研究说明并核对文件',NEEDS_INPUT:'需要补充信息',READING_ERROR:'读取尚未通过核对',READY:'读取已完成',PREPARING:'正在核对研究文件',NEEDS_CONFIRMATION:'等待确认研究条件',RUNNING:'正在核验证书并计算估计值',
     POINT:'识别与估计已完成',BLOCKED:'本次不采用所需条件，分析已停止',FAILED:'未完成',INTERRUPTED:'计算已中断',UNSUPPORTED:'当前方法不适用'};
   function error(e) { content.querySelector('.directed-message').textContent = e.message || String(e); }
+  function syncChooser() {
+    const select = content.querySelector('#directed-preset');
+    const loadBtn = content.querySelector('#directed-load');
+    if (!select || !loadBtn) return;
+    loadBtn.disabled = !select.value || Boolean(current?.busy);
+  }
   function shell() {
     content.innerHTML = `<p>从完整研究文件运行有向提名网络分析。这里直接核验明确的研究规格，无需调用大模型。</p>
-      <div class="directed-chooser"><label>本地研究<select id="directed-preset"><option value="">选择研究</option></select></label>
-      <button id="directed-load" class="secondary" type="button">载入研究</button>
+      <div class="directed-chooser"><label>本地研究<select id="directed-preset"><option value="">正在载入本地研究…</option></select></label>
+      <button id="directed-load" class="secondary" type="button" disabled>载入研究</button>
       <label class="directed-upload">或上传研究文件<input id="directed-upload" type="file" accept=".json"></label></div>
       <p class="muted">文件需包含问题、来源、研究规格和样本记录；普通 CSV 数据仍使用上方的数据与关系文件入口。文件只在本机处理。</p>
       <p class="directed-message" role="status"></p><div id="directed-run" aria-live="polite"></div>`;
+    const select = content.querySelector('#directed-preset');
+    select.onchange = () => {
+      content.querySelector('.directed-message').textContent = '';
+      syncChooser();
+    };
     content.querySelector('#directed-load').onclick = () => {
-      const preset = content.querySelector('#directed-preset').value;
-      if (!preset) return error(new Error('请先选择研究。'));
+      const preset = select.value;
+      if (!preset) return error(new Error('请先从左侧列表选择一项研究，或在右侧上传 JSON 研究规格文件。'));
       start({preset});
     };
     content.querySelector('#directed-upload').onchange = async e => {
@@ -55,6 +66,7 @@
     try {
       current = await api.request('/api/directed/run?id=' + encodeURIComponent(id));
       document.dispatchEvent(new CustomEvent('directed-busy',{detail:current.busy}));
+      syncChooser();
       render(current);
       if (current.busy) timer = setTimeout(() => poll(id), 1500);
     } catch (e) { error(e); }
@@ -220,10 +232,25 @@
     if (loaded) return;
     loaded = true;
     shell();
+    const select = content.querySelector('#directed-preset');
     try {
       const list = await api.request('/api/directed/studies');
-      content.querySelector('#directed-preset').innerHTML += list.map(s => `<option value="${esc(s.id)}">${esc(s.title)}</option>`).join('');
-    } catch (e) { error(e); }
+      if (Array.isArray(list) && list.length) {
+        select.disabled = false;
+        select.innerHTML = `<option value="">选择研究（共 ${list.length} 项）</option>` +
+          list.map(s => `<option value="${esc(s.id)}">${esc(s.title)}</option>`).join('');
+        if (list.length === 1) select.value = list[0].id;
+      } else {
+        select.innerHTML = '<option value="">暂无本地预设研究（请在右侧上传 JSON 规格文件）</option>';
+        select.disabled = true;
+      }
+      syncChooser();
+    } catch (e) {
+      select.innerHTML = '<option value="">未能读取本地研究列表</option>';
+      select.disabled = true;
+      syncChooser();
+      error(e);
+    }
   }
   root.addEventListener('toggle', async () => {
     if (!root.open || loaded) return;

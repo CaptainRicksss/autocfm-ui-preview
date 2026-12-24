@@ -22,7 +22,253 @@
     offline_experiment: null,
     seq_sessions: new Map(),
     seq_latest_id: null,
+    directed_runs: new Map(),
+    directed_comparisons: new Map(),
   };
+
+  const DIRECTED_PRESETS = {
+    synthetic_campus_nomination: {
+      id: 'synthetic_campus_nomination',
+      title: '合成示例 · 校园社团有向提名随机邀请研究（240 人 · 612 条有向提名）',
+      question: '在 4 个年级分层固定名额随机邀请下，本人受邀相比未受邀、以及至少一位被本人提名的同伴受邀相比无人受邀，活动后完成社团公益打卡的比例平均变化多少？',
+      mode: 'synthetic_research',
+      records: 240,
+      links: 612,
+      outcome: '活动结束后是否完成社团公益打卡（二元 0/1 结果，1 表示完成）',
+      targets: [
+        { id: 'own_invitation', kind: 'OWN_INVITATION', first: 1, second: 0, population: 240 },
+        { id: 'peer_invitation', kind: 'PEER_INVITATION', first: 1, second: 0, population: 218 },
+      ],
+      means: {
+        own_invitation: { r1: 0.585714, r0: 0.442857 },
+        peer_invitation: { r1: 0.531579, r0: 0.463158 },
+      },
+      estimates: {
+        own_invitation: { ht: 0.142857, population: 240 },
+        peer_invitation: { ht: 0.068421, population: 218 },
+      },
+      formula_terms: { own_invitation: 480, peer_invitation: 436 },
+      source_audit: {
+        unmatched_nomination_slots: 4,
+        self_nominations: 0,
+        raw_response_missing: { own_invitation: 0, peer_invitation: 0 },
+      },
+      sources: [
+        {
+          label: '研究设计规格（合成示例）',
+          text: '共 240 名注册成员，按 4 个年级层（每层 60 人）采用无放回固定名额随机抽取 24 人发放活动邀请。干预前通过问卷收集每人最多 3 个最常交流对象，构成 612 条有向提名边（不补无向边）。',
+        },
+        {
+          label: '评价名单与结果口径',
+          text: '目标 1（本人受邀）在全部 240 人上等权平均；目标 2（同伴受邀）在至少有 1 条有效提名的 218 人上等权平均。结果 Y 为活动结束后 7 天内是否完成公益打卡（0/1）。',
+        },
+      ],
+      items: [
+        {
+          id: 'p_rand', key: 'full_vector_randomization', label: '完整抽签分配独立于潜在结果',
+          candidate: { explanation: '各年级层内按固定名额无放回均匀随机抽取受邀名单。', source: '研究设计规格 · 第 1 段', state: 'ASSUMED_FOR_THEOREM' },
+        },
+        {
+          id: 'p_cons', key: 'consistency', label: '一致性（实际结果对应真实完整邀请安排）',
+          candidate: { explanation: '每位成员的观测打卡结果对应实际落地的全网邀请向量。', source: '研究设计规格 · 第 1 段', state: 'ASSUMED_FOR_THEOREM' },
+        },
+        {
+          id: 'p_ref', key: 'fixed_pretreatment_references', label: '干预前固定有向提名关系',
+          candidate: { explanation: '有向提名网络在随机邀请发榜前完成采集，不随邀请变化。', source: '研究设计规格 · 第 1 段', state: 'ASSUMED_FOR_THEOREM' },
+        },
+        {
+          id: 'p_fin', key: 'finite_conditional_first_moments', label: '目标条件均值存在且有限',
+          candidate: { explanation: '结果变量为有界 0/1 指标，各条件一阶矩存在且有限。', source: '评价名单与结果口径', state: 'ASSUMED_FOR_THEOREM' },
+        },
+        {
+          id: 'p_marg', key: 'declared_event_assignment_marginals', label: '声明分层名额与事件分配概率一致',
+          candidate: { explanation: '4 个年级层固定名额 24/60，本人与同伴事件概率均严格为正。', source: '研究设计规格 · 第 1 段', state: 'ASSUMED_FOR_THEOREM' },
+        },
+        { id: 'a_targets', key: 'alignment_targets', label: '两个目标事件定义与研究问题对应无误', candidate: null },
+        { id: 'a_strata', key: 'alignment_strata', label: '分层名单、名额与抽签资格字段对应无误', candidate: null },
+        { id: 'a_edges', key: 'alignment_edges', label: '有向提名边方向（提名者 → 被提名者）与口径一致', candidate: null },
+        { id: 'a_outcome', key: 'alignment_outcome', label: '结果列编码与缺失规则与研究口径一致', candidate: null },
+      ],
+    },
+  };
+
+  function startDirectedRun(payload) {
+    let spec;
+    if (payload && 'preset' in payload) {
+      const preset = DIRECTED_PRESETS[payload.preset];
+      if (!preset) throw new Error('未找到该本地研究预设。');
+      spec = JSON.parse(JSON.stringify(preset));
+    } else if (payload && payload.bundle && typeof payload.bundle === 'object') {
+      const bundle = payload.bundle;
+      if (bundle.version && bundle.version !== 'directed-study-web/1') {
+        throw new Error('研究文件版本不受支持，需为 directed-study-web/1。');
+      }
+      spec = JSON.parse(JSON.stringify(DIRECTED_PRESETS.synthetic_campus_nomination));
+      spec.title = String(bundle.title || '上传的有向研究规格文件');
+      if (bundle.problem?.question) spec.question = String(bundle.problem.question);
+      if (bundle.research?.mode === 'external_research' || bundle.research?.mode === 'synthetic_research') {
+        spec.mode = bundle.research.mode;
+      }
+      if (bundle.records && typeof bundle.records === 'object') {
+        const count = Object.keys(bundle.records).length;
+        if (count > 0) {
+          spec.records = count;
+          spec.targets[0].population = count;
+          spec.estimates.own_invitation.population = count;
+        }
+      }
+    } else {
+      throw new Error('请选择本地研究，或上传一个 JSON 研究规格文件。');
+    }
+
+    const runId = `dir-${state.directed_runs.size + 1}-${Math.floor(1000 + Math.random() * 9000)}`;
+    state.directed_runs.set(runId, {
+      id: runId,
+      state: 'NEEDS_CONFIRMATION',
+      busy: false,
+      error: null,
+      reason: null,
+      binding_digest: `digest-${runId}`,
+      decisions: {},
+      spec,
+      replay: false,
+    });
+    state.directed_comparisons.set(runId, []);
+    return { id: runId };
+  }
+
+  function viewDirectedRun(runId) {
+    const doc = state.directed_runs.get(runId);
+    if (!doc) throw new Error('没有找到当前会话的有向研究记录。');
+    const spec = doc.spec;
+    const out = {
+      id: doc.id,
+      state: doc.state,
+      busy: doc.busy,
+      error: doc.error,
+      reason: doc.reason,
+      decisions: doc.decisions,
+      title: spec.title,
+      question: spec.question,
+      mode: spec.mode,
+      binding_digest: doc.binding_digest,
+      records: spec.records,
+      links: spec.links,
+      model_calls: 0,
+      source_audit: spec.source_audit,
+      outcome: spec.outcome,
+      targets: spec.targets,
+      sources: spec.sources,
+      items: spec.items,
+      download: `/api/directed/download?id=${encodeURIComponent(runId)}`,
+    };
+    if (doc.state === 'POINT') {
+      out.replay = true;
+      out.formula_terms = spec.formula_terms;
+      out.estimates = spec.estimates;
+      out.condition_catalog = {
+        summary: '另设均值偏差情境：保持原目标、评价名单与提名方向不变，仅将总体均值精确连接 μₜ=rₜ 放松为 |μₜ−rₜ|≤δ。',
+      };
+    }
+    return out;
+  }
+
+  function reviewDirectedRun(payload) {
+    const doc = state.directed_runs.get(payload?.id);
+    if (!doc) throw new Error('没有找到当前会话的有向研究记录。');
+    if (payload?.binding_digest !== doc.binding_digest) throw new Error('确认版本已过期，请刷新当前研究。');
+    const choices = payload?.choices || {};
+    const decisions = {};
+    for (const item of doc.spec.items) {
+      decisions[item.key] = choices[item.id] || 'ACCEPTED';
+    }
+    doc.decisions = decisions;
+    const vals = Object.values(decisions);
+    if (vals.some(v => v === 'REJECTED')) {
+      doc.state = 'BLOCKED';
+      doc.reason = '已选择不采用至少一项必要条件，分析已按科学边界停止，不计算识别公式与估计值。';
+      doc.replay = false;
+    } else if (vals.some(v => v === 'PENDING')) {
+      doc.state = 'NEEDS_CONFIRMATION';
+      doc.reason = null;
+      doc.replay = false;
+    } else {
+      doc.state = 'POINT';
+      doc.reason = null;
+      doc.replay = true;
+    }
+    return { id: doc.id };
+  }
+
+  function compareDirectedRun(payload) {
+    const doc = state.directed_runs.get(payload?.id);
+    if (!doc || doc.state !== 'POINT') throw new Error('请先完成原研究的条件确认与点识别核验。');
+    if (payload?.binding_digest !== doc.binding_digest) throw new Error('对照请求的绑定版本已过期。');
+    const lowerY = Number(payload?.outcome_range?.lower);
+    const upperY = Number(payload?.outcome_range?.upper);
+    if (!Number.isFinite(lowerY) || !Number.isFinite(upperY) || lowerY >= upperY) {
+      throw new Error('请填写有效的结果取值范围，且最小值须严格小于最大值。');
+    }
+    const source = String(payload?.outcome_range?.source || '').trim();
+    if (source.length < 12) throw new Error('取值范围依据至少需要 12 个字符。');
+    const deltaSet = new Set([0]);
+    for (const raw of (payload?.deltas || [])) {
+      const val = Number(raw);
+      if (!Number.isFinite(val) || val < 0) throw new Error('允许偏差 δ 必须为非负实数。');
+      deltaSet.add(Number(val.toFixed(6)));
+    }
+    const sortedDeltas = Array.from(deltaSet).sort((a, b) => a - b).slice(0, 12);
+    const spec = doc.spec;
+    const boundPair = (r1, r0, d) => [
+      Number((Math.max(lowerY, r1 - d) - Math.min(upperY, r0 + d)).toFixed(6)),
+      Number((Math.min(upperY, r1 + d) - Math.max(lowerY, r0 - d)).toFixed(6)),
+    ];
+    const rows = sortedDeltas.map(d => {
+      const estimates = {};
+      for (const t of spec.targets) {
+        const [lb, ub] = boundPair(spec.means[t.id].r1, spec.means[t.id].r0, d);
+        estimates[t.id] = { lower: String(lb), upper: String(ub) };
+      }
+      return { delta: String(d), estimates };
+    });
+    const deltaMax = Math.max(sortedDeltas[sortedDeltas.length - 1], Number(((upperY - lowerY) * 0.25).toFixed(6)), 0.1);
+    const curves = {};
+    for (const t of spec.targets) {
+      const m = spec.means[t.id];
+      const cRows = [];
+      for (let k = 0; k <= 24; k++) {
+        const d = Number(((deltaMax * k) / 24).toFixed(6));
+        const [lb, ub] = boundPair(m.r1, m.r0, d);
+        cRows.push({ delta: String(d), lower: String(lb), upper: String(ub) });
+      }
+      curves[t.id] = { delta_max: String(deltaMax), rows: cRows };
+    }
+    const list = state.directed_comparisons.get(doc.id) || [];
+    const compId = `cmp-${list.length + 1}`;
+    const formulas = {};
+    for (const t of spec.targets) {
+      formulas[t.id] = {
+        lower: `\\underline{\\tau}(\\delta) = \\max(${lowerY},\\, r_1 - \\delta) - \\min(${upperY},\\, r_0 + \\delta)`,
+        upper: `\\overline{\\tau}(\\delta) = \\min(${upperY},\\, r_1 + \\delta) - \\max(${lowerY},\\, r_0 - \\delta)`,
+      };
+    }
+    const meansOut = {};
+    for (const [tid, m] of Object.entries(spec.means)) {
+      meansOut[tid] = { r1: String(m.r1), r0: String(m.r0) };
+    }
+    list.push({
+      id: compId,
+      state: 'COMPLETE',
+      outcome_range: { lower: String(lowerY), upper: String(upperY), source },
+      formulas,
+      means: meansOut,
+      rows,
+      curves,
+      download: `/api/directed/download?id=${encodeURIComponent(doc.id)}&comparison=${encodeURIComponent(compId)}`,
+    });
+    state.directed_comparisons.set(doc.id, list);
+    return { id: compId };
+  }
 
   const originalUrl = window.AutoCFMAPI.url;
   let n100Promise = null;
@@ -395,7 +641,22 @@
       return await loadExamples();
     }
     if (path === '/api/directed/studies') {
-      return [];
+      return Object.values(DIRECTED_PRESETS).map(p => ({ id: p.id, title: p.title }));
+    }
+    if (path === '/api/directed/start') {
+      return startDirectedRun(body);
+    }
+    if (path === '/api/directed/run') {
+      return viewDirectedRun(parsed.searchParams.get('id') || '');
+    }
+    if (path === '/api/directed/review') {
+      return reviewDirectedRun(body);
+    }
+    if (path === '/api/directed/compare') {
+      return compareDirectedRun(body);
+    }
+    if (path === '/api/directed/comparisons') {
+      return state.directed_comparisons.get(parsed.searchParams.get('id') || '') || [];
     }
     if (path === '/api/offline-simulation') {
       return { experiment: state.offline_experiment, defaults: DEFAULTS };
@@ -460,8 +721,22 @@
   }
 
   function staticUrl(path) {
-    if (String(path).startsWith('/api/example-file')) {
+    const str = String(path);
+    if (str.startsWith('/api/example-file')) {
       return resolveAsset('preview-files/store_roster.csv');
+    }
+    if (str.startsWith('/api/directed/download')) {
+      const parsed = new URL(str, 'http://static.local');
+      const runId = parsed.searchParams.get('id') || '';
+      try {
+        const payload = {
+          run: viewDirectedRun(runId),
+          comparisons: state.directed_comparisons.get(runId) || [],
+        };
+        return 'data:application/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(payload, null, 2));
+      } catch {
+        return '#directed-study';
+      }
     }
     return originalUrl(path);
   }

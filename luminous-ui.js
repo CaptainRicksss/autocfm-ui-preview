@@ -299,6 +299,44 @@
       secondaryDrawer.addEventListener('toggle', syncDrawerCta);
       syncDrawerCta();
     }
+
+    // Sync expandable secondary chart cue labels in Online Policy
+    document.querySelectorAll('.online-secondary-charts > details.online-expand-card').forEach(card => {
+      const cue = card.querySelector('.online-expand-cue');
+      if (!cue) return;
+      const closedLabel = cue.textContent.trim();
+      const openLabel = closedLabel.replace(/^展开/, '收起');
+      const syncCue = () => {
+        cue.textContent = card.open ? openLabel : closedLabel;
+      };
+      card.addEventListener('toggle', syncCue);
+      syncCue();
+    });
+
+    // Surface primary Online Policy quick-start action before a session begins
+    const quickStartBar = byId('online-quick-start-bar');
+    const quickStartBtn = byId('online-quick-start');
+    const dgpForm = byId('seq-dgp-form');
+    const dgpSubmit = byId('seq-dgp-generate');
+    const seqResetBtn = byId('seq-reset');
+    if (quickStartBar && quickStartBtn && dgpForm) {
+      quickStartBtn.addEventListener('click', () => {
+        if (typeof dgpForm.requestSubmit === 'function') dgpForm.requestSubmit();
+        else dgpSubmit?.click();
+      });
+      const syncQuickStart = () => {
+        const hasSession = Boolean(seqResetBtn && !seqResetBtn.hidden);
+        quickStartBar.hidden = hasSession;
+        if (dgpSubmit) {
+          quickStartBtn.disabled = dgpSubmit.disabled;
+          quickStartBtn.textContent = dgpSubmit.disabled ? '正在启动仿真实验…' : '开始仿真实验 →';
+        }
+      };
+      const obs = new MutationObserver(syncQuickStart);
+      if (seqResetBtn) obs.observe(seqResetBtn, { attributes: true, attributeFilter: ['hidden'] });
+      if (dgpSubmit) obs.observe(dgpSubmit, { attributes: true, attributeFilter: ['disabled'] });
+      syncQuickStart();
+    }
     byId('go-to-network-files')?.addEventListener('click', () => {
       const drawer = byId('secondary-study-options');
       const net = byId('network-input');

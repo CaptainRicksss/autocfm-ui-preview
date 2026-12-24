@@ -91,6 +91,14 @@
   --lum-shadow-elevated: var(--ep-shadow-md);
   --lum-shadow-primary: 0 1px 2px rgba(15, 17, 21, 0.18);
 
+  --type-font-sans: var(--type-font-text);
+  --lum-font-mono: var(--type-font-mono);
+
+  --type-ink-primary: var(--ep-ink-1);
+  --type-ink-secondary: var(--ep-ink-2);
+  --type-ink-tertiary: var(--ep-ink-3);
+  --type-ink-placeholder: #9CA3AF;
+
   --type-ink-1: var(--ep-ink-1);
   --type-ink-2: var(--ep-ink-2);
   --type-ink-3: var(--ep-ink-3);
@@ -253,7 +261,17 @@ body.apple-preview[data-site-page="workbench"] {
 /* ==========================================================================
    3. Global Buttons, Controls & Focus Rings (Obsidian Primary + Hairline)
    ========================================================================== */
-.apple-preview button:not(.secondary):not(.text-button):not(.guide-trigger):not(.guide-close):not(.guide-minimize):not(.id-intro-close):not(.intro-skip):not(.intro-replay):not(.cmdk-trigger):not(.cmdk-item):not(.example-filter-chip):not(.rail-toggle-btn):not(.process-secondary-btn):not(.home-feed-btn):not(.os-reset):not([role="tab"]):not([aria-pressed]),
+.apple-preview :is(a, button, summary, input, select, textarea):focus-visible {
+  outline: 2px solid var(--ep-teal);
+  outline-offset: 2px;
+}
+
+.apple-preview details > summary:focus-visible {
+  outline: 2px solid var(--ep-teal);
+  outline-offset: -2px;
+}
+
+.apple-preview button:not(:where(.secondary, .text-button, .guide-trigger, .guide-close, .guide-minimize, .id-intro-close, .intro-skip, .intro-replay, .cmdk-trigger, .cmdk-item, .example-filter-chip, .rail-toggle-btn, .process-secondary-btn, .home-feed-btn, .os-reset, .pv-secondary, .baseline-like, .seq-prob-row, [role="tab"], [aria-pressed], .seq-timeline button, .seq-grid button, .seq-allocation-list button, .seq-view-controls button, .pv-method-tabs button, .policy-tabs button, .policy-data-views button, .estimation-views button, .sp-tabs button, .cc-pending-item button, #identification-intro .back, #identification-intro .id-flow-retry)),
 .apple-preview button.primary,
 .apple-preview a.primary,
 .apple-preview .site-cta,
@@ -270,7 +288,7 @@ body.apple-preview[data-site-page="workbench"] {
   transition: background 0.16s ease, border-color 0.16s ease, transform 0.14s ease, box-shadow 0.16s ease !important;
 }
 
-.apple-preview button:not(.secondary):not(.text-button):not(.guide-trigger):not(.guide-close):not(.guide-minimize):not(.id-intro-close):not(.intro-skip):not(.intro-replay):not(.cmdk-trigger):not(.cmdk-item):not(.example-filter-chip):not(.rail-toggle-btn):not(.process-secondary-btn):not(.home-feed-btn):not(.os-reset):not([role="tab"]):not([aria-pressed]):hover:not(:disabled),
+.apple-preview button:not(:where(.secondary, .text-button, .guide-trigger, .guide-close, .guide-minimize, .id-intro-close, .intro-skip, .intro-replay, .cmdk-trigger, .cmdk-item, .example-filter-chip, .rail-toggle-btn, .process-secondary-btn, .home-feed-btn, .os-reset, .pv-secondary, .baseline-like, .seq-prob-row, [role="tab"], [aria-pressed], .seq-timeline button, .seq-grid button, .seq-allocation-list button, .seq-view-controls button, .pv-method-tabs button, .policy-tabs button, .policy-data-views button, .estimation-views button, .sp-tabs button, .cc-pending-item button, #identification-intro .back, #identification-intro .id-flow-retry)):hover:not(:disabled),
 .apple-preview button.primary:hover:not(:disabled),
 .apple-preview a.primary:hover,
 .apple-preview .site-cta:hover,
@@ -316,7 +334,7 @@ body.apple-preview[data-site-page="workbench"] {
 }
 
 /* Inputs, Selects & Textareas */
-.apple-preview input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+.apple-preview input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]),
 .apple-preview textarea,
 .apple-preview select {
   background: #FFFFFF;
@@ -327,13 +345,13 @@ body.apple-preview[data-site-page="workbench"] {
   transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
-.apple-preview input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):hover,
+.apple-preview input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]):hover,
 .apple-preview textarea:hover,
 .apple-preview select:hover {
   border-color: #9CA3AF;
 }
 
-.apple-preview input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):focus,
+.apple-preview input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]):focus,
 .apple-preview textarea:focus,
 .apple-preview select:focus {
   border-color: var(--ep-ink-1);
@@ -422,10 +440,10 @@ body.apple-preview[data-site-page="workbench"] {
   left: 0;
   right: 0;
   bottom: 2px;
-  height: 4px;
+  height: 3px;
   border-radius: 2px;
-  background: linear-gradient(90deg, var(--ep-cobalt) 0%, var(--ep-teal) 60%, var(--ep-amber) 100%);
-  opacity: 0.85;
+  background: var(--ep-teal);
+  opacity: 0.9;
 }
 
 .apple-preview .hero-actions {
@@ -810,12 +828,43 @@ body.apple-preview[data-site-page="workbench"] {
 }
 
 .apple-preview .site-workbench .sidebar-project {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 16px;
+  padding: 10px 12px;
   background: var(--ep-bg-subtle);
   border: 1px solid var(--ep-border);
   border-radius: var(--ep-r-md);
 }
 
+.apple-preview .site-workbench .sidebar-project > span:last-child {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  min-width: 0;
+}
+
+.apple-preview .site-workbench .sidebar-project b,
+.apple-preview .site-workbench .sidebar-project small {
+  margin: 0;
+  line-height: 1.3;
+}
+
+.apple-preview .site-workbench .sidebar-project small {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 .apple-preview .site-workbench .project-avatar {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex: none;
+  line-height: 1;
   background: var(--ep-ink-1);
   color: #FFFFFF;
   border-radius: var(--ep-r-sm);
@@ -1328,19 +1377,20 @@ body.apple-preview[data-site-page="workbench"] {
 }
 
 .apple-preview .simulation-environment .os-mechanism[open] > summary {
-  background: var(--ep-ink-1);
-  border-color: var(--ep-ink-1);
-  color: #FFFFFF;
+  background: #FFFFFF;
+  border-color: var(--ep-border-ink);
+  color: var(--ep-ink-1);
+  box-shadow: var(--ep-shadow-xs);
 }
 
 .apple-preview .simulation-environment .os-mechanism[open] > summary::before {
-  background: rgba(13, 148, 136, 0.25);
-  color: #5EEAD4;
+  background: var(--ep-teal-tint);
+  color: var(--ep-teal-ink);
 }
 
 .apple-preview .simulation-environment .os-mechanism[open] > summary::after {
   transform: rotate(180deg);
-  color: rgba(255, 255, 255, 0.78);
+  color: var(--ep-ink-1);
 }
 
 .apple-preview .simulation-environment .os-mechanism-body {
@@ -1485,11 +1535,47 @@ body.apple-preview[data-site-page="workbench"] {
 }
 
 #policy-sequential .store-demo .sw-selected-node {
-  fill: var(--ep-ink-1);
+  fill: var(--ep-cobalt);
+  stroke: #FFFFFF;
+  stroke-width: 1.6;
+}
+
+#policy-sequential .store-demo .sw-selected-ring {
+  stroke: var(--ep-cobalt);
+  opacity: 0.32;
 }
 
 #policy-sequential .store-demo .sw-exposed-node {
   fill: var(--ep-teal);
+  stroke: #FFFFFF;
+  stroke-width: 1.5;
+}
+
+#policy-sequential .store-demo .sw-neutral-node {
+  fill: #CBD5E1;
+  stroke: #FFFFFF;
+  stroke-width: 1.4;
+}
+
+#policy-sequential .store-demo .sw-focus-ring {
+  stroke: var(--ep-ink-1);
+  stroke-width: 2;
+}
+
+#policy-sequential .store-demo .sw-dot {
+  width: 9px;
+  height: 9px;
+  background: #CBD5E1;
+  border: 0;
+}
+
+#policy-sequential .store-demo .sw-dot.sw-direct {
+  background: var(--ep-cobalt);
+}
+
+#policy-sequential .store-demo .sw-dot.sw-neighbor {
+  background: var(--ep-teal);
+  border: 0;
 }
 
 .apple-preview .seq-view-controls [aria-pressed="true"],
@@ -1499,13 +1585,20 @@ body.apple-preview[data-site-page="workbench"] {
   color: #FFFFFF;
 }
 
-.apple-preview .pv-rank-pfn .pv-bar {
-  background: linear-gradient(90deg, var(--ep-ink-1), var(--ep-teal));
+.apple-preview .pv-bar {
+  background: #94A3B8;
   border-radius: 4px;
 }
 
-.apple-preview .pv-bar {
+.apple-preview .pv-rank-pfn .pv-bar {
+  background: var(--ep-teal);
   border-radius: 4px;
+}
+
+.apple-preview .pv-rank-pfn > span,
+.apple-preview .pv-rank-pfn > b {
+  color: var(--ep-teal-ink);
+  font-weight: 650;
 }
 
 /* ==========================================================================
@@ -2537,27 +2630,121 @@ body.apple-preview[data-site-page="workbench"] {
   flex: 1;
   min-width: 260px;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(74px, 1fr));
-  gap: 6px;
+  grid-template-columns: repeat(auto-fit, minmax(84px, 1fr));
+  gap: 8px;
+  border-bottom: 0;
+  margin: 0;
 }
 
 #policy-sequential .online-timeline-row .seq-timeline button {
-  min-height: 44px;
-  padding: 5px 8px;
-  border-radius: var(--ep-r-sm);
-  background: #FFFFFF;
-  border: 1px solid var(--ep-border);
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 22px auto auto;
+  gap: 4px;
+  min-height: 70px;
+  padding: 7px 6px 8px;
+  border-radius: var(--ep-r-md) !important;
+  background: #FFFFFF !important;
+  border: 1px solid var(--ep-border-strong) !important;
+  color: var(--ep-ink-1) !important;
+  box-shadow: var(--ep-shadow-xs) !important;
+  font-weight: 500;
+  opacity: 1 !important;
+  transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, transform 0.14s ease !important;
+}
+
+#policy-sequential .online-timeline-row .seq-timeline button .seq-event-field {
+  border-bottom: 1px solid var(--ep-border);
+  padding-bottom: 4px;
+  grid-template-columns: repeat(4, 6px);
+  grid-auto-rows: 6px;
+  gap: 3px;
+}
+
+#policy-sequential .online-timeline-row .seq-timeline button .seq-event-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--ep-cobalt);
+}
+
+#policy-sequential .online-timeline-row .seq-timeline button .seq-round-label {
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ep-ink-1);
+}
+
+#policy-sequential .online-timeline-row .seq-timeline button .seq-round-count {
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--ep-teal-ink);
+}
+
+#policy-sequential .online-timeline-row .seq-timeline button:not(:disabled):hover {
+  background: #F8FAFC !important;
+  border-color: var(--ep-cobalt) !important;
+  box-shadow: 0 2px 6px -2px rgba(37, 99, 235, 0.16) !important;
+  transform: translateY(-1px);
 }
 
 #policy-sequential .online-timeline-row .seq-timeline button[aria-current="step"] {
-  border-color: var(--ep-border-ink);
-  background: var(--ep-ink-1);
-  color: #FFFFFF;
+  background: #EFF6FF !important;
+  border: 1.5px solid var(--ep-cobalt) !important;
+  color: var(--ep-cobalt-ink) !important;
+  box-shadow: 0 2px 10px -4px rgba(37, 99, 235, 0.28) !important;
 }
 
-#policy-sequential .online-timeline-row .seq-timeline button[aria-current="step"] .seq-round-label,
+#policy-sequential .online-timeline-row .seq-timeline button[aria-current="step"] .seq-event-field {
+  border-bottom-color: rgba(37, 99, 235, 0.22);
+}
+
+#policy-sequential .online-timeline-row .seq-timeline button[aria-current="step"] .seq-round-label {
+  color: var(--ep-cobalt-ink) !important;
+  font-weight: 700;
+}
+
 #policy-sequential .online-timeline-row .seq-timeline button[aria-current="step"] .seq-round-count {
-  color: #FFFFFF;
+  color: var(--ep-cobalt-ink) !important;
+  font-weight: 600;
+}
+
+#policy-sequential .online-timeline-row .seq-timeline button[data-status="待运行"] {
+  background: #FFFFFF !important;
+  border: 1px dashed #94A3B8 !important;
+  box-shadow: none !important;
+}
+
+#policy-sequential .online-timeline-row .seq-timeline button[data-status="待运行"] .seq-round-label {
+  color: var(--ep-ink-2) !important;
+}
+
+#policy-sequential .online-timeline-row .seq-timeline button[data-status="待运行"] .seq-round-count {
+  color: var(--ep-teal-ink) !important;
+  font-weight: 600;
+}
+
+#policy-sequential .online-timeline-row .seq-timeline button:disabled {
+  background: #F7F8FA !important;
+  border: 1px solid #E5E7EB !important;
+  color: var(--ep-ink-3) !important;
+  box-shadow: none !important;
+  opacity: 1 !important;
+}
+
+#policy-sequential .online-timeline-row .seq-timeline button:disabled .seq-event-field {
+  border-bottom-color: #EAEDF1;
+}
+
+#policy-sequential .online-timeline-row .seq-timeline button:disabled .seq-round-label {
+  color: #6B7280 !important;
+  font-weight: 500;
+}
+
+#policy-sequential .online-timeline-row .seq-timeline button:disabled .seq-round-count {
+  color: #9CA3AF !important;
 }
 
 .online-deck-drawers {
@@ -2589,6 +2776,14 @@ body.apple-preview[data-site-page="workbench"] {
   font-weight: 600;
   cursor: pointer;
   list-style: none;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.online-params-drawer > summary::after {
+  content: "▾";
+  font-size: 11px;
+  color: var(--ep-ink-3);
+  transition: transform 0.18s ease;
 }
 
 .online-params-drawer > summary::-webkit-details-marker {
@@ -2601,9 +2796,15 @@ body.apple-preview[data-site-page="workbench"] {
 }
 
 .online-params-drawer[open] > summary {
-  background: var(--ep-ink-1);
-  border-color: var(--ep-ink-1);
-  color: #FFFFFF;
+  background: #FFFFFF;
+  border-color: var(--ep-border-ink);
+  color: var(--ep-ink-1);
+  box-shadow: var(--ep-shadow-xs);
+}
+
+.online-params-drawer[open] > summary::after {
+  transform: rotate(180deg);
+  color: var(--ep-ink-1);
 }
 
 .online-params-form {
@@ -2617,8 +2818,45 @@ body.apple-preview[data-site-page="workbench"] {
 .online-params-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px 18px;
+  gap: 12px 14px;
   margin-bottom: 12px;
+}
+
+#policy-sequential .online-params-grid .os-control {
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 14px;
+  border: 1px solid var(--ep-border);
+  border-radius: var(--ep-r-md);
+  background: #FFFFFF;
+}
+
+#policy-sequential .online-params-grid .os-control > span {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ep-ink-1);
+  line-height: 1.4;
+}
+
+#policy-sequential .online-params-grid .os-control small {
+  margin-top: 2px;
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: var(--ep-ink-3);
+}
+
+#policy-sequential .online-params-grid .os-control input,
+#policy-sequential .online-params-grid .os-control select,
+#policy-sequential .online-params-grid #store-preset {
+  width: 100%;
+  max-width: none;
+  min-height: 38px;
+  padding: 7px 10px;
+  font-size: 13.5px;
+  text-align: left;
 }
 
 .online-form-footer {
@@ -2626,8 +2864,40 @@ body.apple-preview[data-site-page="workbench"] {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding-top: 12px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+  padding-top: 14px;
   border-top: 1px solid var(--ep-border);
+}
+
+.online-form-footer .os-decision-settings {
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+}
+
+.online-form-footer #seq-dgp-defaults {
+  margin: 0 !important;
+  padding: 8px 14px !important;
+  min-height: 38px;
+  border-radius: var(--ep-r-md) !important;
+  border: 1px solid var(--ep-border-strong) !important;
+  background: #FFFFFF !important;
+  color: var(--ep-ink-2) !important;
+  font-weight: 500;
+}
+
+.online-form-footer #seq-dgp-defaults:hover {
+  border-color: var(--ep-border-ink) !important;
+  color: var(--ep-ink-1) !important;
+  background: var(--ep-bg-subtle) !important;
+}
+
+.online-form-footer #seq-dgp-generate {
+  width: auto !important;
+  min-height: 38px !important;
+  padding: 8px 18px !important;
+  margin: 0 !important;
 }
 
 /* 2x2 Chart Matrix Grid */
@@ -2755,17 +3025,161 @@ body.apple-preview[data-site-page="workbench"] {
   font-size: 12.5px;
 }
 
-.online-preview-graph-drawer {
+.online-response-explore {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.online-response-hint {
   margin-top: 12px;
   padding-top: 10px;
   border-top: 1px solid var(--ep-border);
+  line-height: 1.55;
 }
 
-.online-preview-graph-drawer > summary {
-  font-size: 12.5px;
-  font-weight: 600;
-  color: var(--ep-ink-2);
+#online-environment {
+  margin-bottom: 0 !important;
+}
+
+/* Adaptive Secondary Diagnostic Charts Strip (Zero Left-Side Vacuum) */
+.online-secondary-charts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  align-items: start;
+}
+
+.online-secondary-charts:has(> details:first-child[open]):has(> details:last-child[open]) {
+  align-items: stretch;
+}
+
+.online-secondary-charts:has(> details[open]):not(:has(> details:first-child[open]):has(> details:last-child[open])) > details[open] {
+  grid-column: 1 / -1;
+}
+
+.online-secondary-charts .online-expand-card {
+  margin: 0 !important;
+  padding: 0 !important;
+  border-radius: var(--ep-r-lg) !important;
+  background: #FFFFFF !important;
+  border: 1px solid var(--ep-border) !important;
+  box-shadow: var(--ep-shadow-xs);
+  min-width: 0;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.online-secondary-charts .online-expand-card:hover {
+  border-color: var(--ep-border-strong) !important;
+}
+
+.online-secondary-charts .online-expand-card[open] {
+  border-color: var(--ep-border-strong) !important;
+  box-shadow: var(--ep-shadow-sm);
+}
+
+.online-secondary-charts .online-expand-card > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 18px !important;
+  margin: 0 !important;
   cursor: pointer;
+  list-style: none;
+  user-select: none;
+  border-radius: var(--ep-r-lg);
+  transition: background 0.15s ease;
+}
+
+.online-secondary-charts .online-expand-card > summary::-webkit-details-marker {
+  display: none;
+}
+
+.online-secondary-charts .online-expand-card > summary:hover {
+  background: var(--ep-bg-subtle);
+}
+
+.online-secondary-charts .online-expand-card[open] > summary {
+  background: var(--ep-bg-subtle);
+  border-bottom: 1px solid var(--ep-border);
+  border-radius: var(--ep-r-lg) var(--ep-r-lg) 0 0;
+}
+
+.online-expand-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  margin-left: 0 !important;
+}
+
+.online-expand-meta .online-card-index {
+  margin: 0 !important;
+  font-size: 10px !important;
+}
+
+.online-expand-title {
+  font-size: 14px !important;
+  font-weight: 650 !important;
+  color: var(--ep-ink-1) !important;
+  margin-left: 0 !important;
+}
+
+.online-expand-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: var(--ep-r-sm);
+  background: var(--ep-bg-subtle);
+  border: 1px solid var(--ep-border-strong);
+  color: var(--ep-ink-2) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  white-space: nowrap;
+  margin-left: auto !important;
+}
+
+.online-expand-cue::after {
+  content: "▾";
+  font-size: 11px;
+  transition: transform 0.18s ease;
+}
+
+.online-expand-card[open] .online-expand-cue {
+  background: #FFFFFF;
+  border-color: var(--ep-border-ink);
+  color: var(--ep-ink-1) !important;
+}
+
+.online-expand-card[open] .online-expand-cue::after {
+  transform: rotate(180deg);
+}
+
+.online-expand-body {
+  padding: 16px 20px 20px;
+}
+
+.online-secondary-charts:has(> details[open]):not(:has(> details:first-child[open]):has(> details:last-child[open])) > details[open] .online-expand-body {
+  max-width: 780px;
+  margin-inline: auto;
+}
+
+.online-expand-desc {
+  margin: 0 0 12px !important;
+  font-size: 12.5px !important;
+  color: var(--ep-ink-3) !important;
+}
+
+.online-secondary-charts .os-network {
+  margin: 10px 0 0;
+  min-height: 260px;
+}
+
+.online-secondary-charts .os-network svg {
+  max-height: 310px;
 }
 
 .online-matrix-bottom {
@@ -2800,6 +3214,11 @@ body.apple-preview[data-site-page="workbench"] {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px;
+  align-items: start;
+}
+
+.online-bottom-drawers:has(> details[open]):not(:has(> details:first-child[open]):has(> details:last-child[open])) > details[open] {
+  grid-column: 1 / -1;
 }
 
 #policy-sequential .online-bottom-drawers > details {
@@ -2812,6 +3231,7 @@ body.apple-preview[data-site-page="workbench"] {
 
 @media (max-width: 1040px) {
   .online-matrix-grid,
+  .online-secondary-charts,
   .dgp-spec-grid,
   .os-dgp-methodology,
   .online-bottom-drawers,
@@ -2850,9 +3270,21 @@ body.apple-preview,
 .apple-preview table,
 .apple-preview figcaption,
 .apple-preview svg text {
-  font-family: var(--type-font-sans) !important;
+  font-family: var(--type-font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+.apple-preview h1,
+.apple-preview h2,
+.apple-preview h3,
+.apple-preview .site-brand,
+.apple-preview .paper-effect-value,
+.apple-preview .policy-example-mean strong,
+.apple-preview .pv-score > div,
+.apple-preview .sw-feedback-number strong,
+.apple-preview .store-trial-result dd {
+  font-family: var(--type-font-display);
 }
 
 .apple-preview code,
@@ -3110,22 +3542,26 @@ body.apple-preview,
 }
 
 /* Uniform Polished Architecture for EVERY Nested <details> inside Identification */
-.apple-preview .secondary-options-body > details {
+.apple-preview .secondary-options-body > details,
+.apple-preview .secondary-options-body > #directed-study {
   margin: 0 !important;
   padding: 0 !important;
   border-radius: var(--ep-r-md) !important;
   background: #FFFFFF !important;
   border: 1px solid var(--ep-border) !important;
+  border-style: solid !important;
   box-shadow: var(--ep-shadow-xs);
-  overflow: hidden;
+  overflow: visible;
 }
 
-.apple-preview .secondary-options-body > details[open] {
+.apple-preview .secondary-options-body > details[open],
+.apple-preview .secondary-options-body > #directed-study[open] {
   border-color: var(--ep-border-strong) !important;
   padding: 0 18px 18px !important;
 }
 
-.apple-preview .secondary-options-body > details > summary {
+.apple-preview .secondary-options-body > details > summary,
+.apple-preview .secondary-options-body > #directed-study > summary {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -3136,16 +3572,19 @@ body.apple-preview,
   font-weight: 600;
   color: var(--ep-ink-1);
   background: #FFFFFF;
+  border-radius: var(--ep-r-md);
   list-style: none;
   cursor: pointer;
   transition: background 0.15s ease;
 }
 
-.apple-preview .secondary-options-body > details > summary::-webkit-details-marker {
+.apple-preview .secondary-options-body > details > summary::-webkit-details-marker,
+.apple-preview .secondary-options-body > #directed-study > summary::-webkit-details-marker {
   display: none;
 }
 
-.apple-preview .secondary-options-body > details > summary::after {
+.apple-preview .secondary-options-body > details > summary::after,
+.apple-preview .secondary-options-body > #directed-study > summary::after {
   content: "▾";
   font-size: 12px;
   color: var(--ep-ink-3);
@@ -3153,18 +3592,22 @@ body.apple-preview,
   transition: transform 0.18s ease;
 }
 
-.apple-preview .secondary-options-body > details > summary:hover {
+.apple-preview .secondary-options-body > details > summary:hover,
+.apple-preview .secondary-options-body > #directed-study > summary:hover {
   background: var(--ep-bg-subtle);
 }
 
-.apple-preview .secondary-options-body > details[open] > summary {
+.apple-preview .secondary-options-body > details[open] > summary,
+.apple-preview .secondary-options-body > #directed-study[open] > summary {
   margin: 0 -18px 16px !important;
   padding: 13px 18px !important;
   background: var(--ep-bg-subtle);
   border-bottom: 1px solid var(--ep-border);
+  border-radius: var(--ep-r-md) var(--ep-r-md) 0 0;
 }
 
-.apple-preview .secondary-options-body > details[open] > summary::after {
+.apple-preview .secondary-options-body > details[open] > summary::after,
+.apple-preview .secondary-options-body > #directed-study[open] > summary::after {
   transform: rotate(180deg);
   color: var(--ep-ink-1);
 }
@@ -3196,7 +3639,12 @@ body.apple-preview,
   font-size: 13px;
   font-weight: 600;
   color: var(--ep-ink-1);
-  margin-bottom: 10px;
+  margin-bottom: 12px;
+}
+
+.apple-preview .secondary-options-body details .paired > label,
+.apple-preview .secondary-options-body details .directed-chooser > label {
+  margin-bottom: 0;
 }
 
 .apple-preview .secondary-options-body .paired {
@@ -3297,16 +3745,68 @@ body.apple-preview,
 /* Study Assumptions Checkboxes inside #study-description */
 .apple-preview #id-assumptions {
   margin-top: 14px;
-  padding: 0 14px 14px;
+  padding: 0;
   border-radius: var(--ep-r-md);
   background: var(--ep-bg-subtle);
   border: 1px solid var(--ep-border);
 }
 
+.apple-preview #id-assumptions[open] {
+  padding: 0 14px 12px;
+}
+
+.apple-preview #id-assumptions > summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ep-ink-1);
+  border-radius: var(--ep-r-md);
+  list-style: none;
+  cursor: pointer;
+}
+
+.apple-preview #id-assumptions > summary::-webkit-details-marker {
+  display: none;
+}
+
+.apple-preview #id-assumptions > summary::after {
+  content: "▾";
+  margin-left: auto;
+  font-size: 11px;
+  color: var(--ep-ink-3);
+  transition: transform 0.16s ease;
+}
+
+.apple-preview #id-assumptions[open] > summary {
+  margin: 0 -14px 10px;
+  border-bottom: 1px solid var(--ep-border);
+  border-radius: var(--ep-r-md) var(--ep-r-md) 0 0;
+}
+
+.apple-preview #id-assumptions[open] > summary::after {
+  transform: rotate(180deg);
+  color: var(--ep-ink-1);
+}
+
+.apple-preview #id-assumptions > summary span {
+  display: inline-block;
+  margin: 0;
+  padding: 1px 7px;
+  border-radius: 4px;
+  background: #FFFFFF;
+  border: 1px solid var(--ep-border);
+  font-size: 11px;
+  color: var(--ep-ink-3);
+}
+
 .apple-preview #id-assumptions > label {
   display: flex;
   align-items: flex-start;
-  gap: 8px;
+  gap: 9px;
   padding: 10px 12px;
   margin: 8px 0;
   border-radius: var(--ep-r-sm);
@@ -3395,10 +3895,18 @@ body.apple-preview,
   font-size: 14px;
   font-weight: 500;
   color: var(--ep-ink-3);
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  box-shadow: none;
 }
 
 #estimation-synthetic .sp-tabs button:hover {
   color: var(--ep-ink-1);
+  background: transparent;
+  box-shadow: none;
+  transform: none;
 }
 
 #estimation-synthetic .sp-tabs button[aria-pressed="true"] {
@@ -3714,5 +4222,1576 @@ body.apple-preview,
   }
   .apple-preview .seq-round-phases {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ==========================================================================
+   12. Deep Interactive Component Layout & Alignment Normalization (All Depths)
+       Fixes nested forms, directed-study chooser, core config disclosures,
+       paired fields, review/condition-comparison/paired-summary panels,
+       range sliders, sticky offline controls, and component-internal buttons.
+   ========================================================================== */
+
+/* --- 12.1 Unified Core Config Cards (#data-input, #api-settings) & Subview --- */
+.apple-preview #research-input .core-config-card {
+  overflow: visible;
+}
+
+.apple-preview #research-input .core-config-card > summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  list-style: none;
+  cursor: pointer;
+  border-radius: var(--ep-r-md);
+  transition: background 0.15s ease;
+}
+
+.apple-preview #research-input .core-config-card > summary::-webkit-details-marker {
+  display: none;
+}
+
+.apple-preview #research-input .core-config-card > summary::after {
+  content: "▾";
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--ep-ink-3);
+  transition: transform 0.18s ease;
+}
+
+.apple-preview #research-input .core-config-card > summary:hover {
+  background: var(--ep-bg-subtle);
+}
+
+.apple-preview #research-input .core-config-card[open] > summary {
+  border-radius: var(--ep-r-md) var(--ep-r-md) 0 0;
+}
+
+.apple-preview #research-input .core-config-card[open] > summary::after {
+  transform: rotate(180deg);
+  color: var(--ep-ink-1);
+}
+
+.apple-preview #research-input .core-config-card > summary > span {
+  display: inline-flex;
+  align-items: center;
+  margin: 0;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: var(--ep-bg-muted);
+  border: 1px solid var(--ep-border);
+  color: var(--ep-ink-2);
+  font-size: 11.5px;
+  font-weight: 500;
+}
+
+.apple-preview #connections-mount #api-settings.core-config-card {
+  border-left: 1px solid var(--ep-border);
+  border-radius: var(--ep-r-lg);
+  padding: 20px 22px;
+  background: var(--ep-bg-subtle);
+}
+
+.apple-preview #connections-mount #api-settings.core-config-card > summary {
+  margin: 0 0 16px;
+  padding: 0 0 12px;
+  background: transparent;
+  border-radius: 0;
+  border-bottom: 1px solid var(--ep-border);
+}
+
+.apple-preview #connections-mount #api-settings.core-config-card > summary::after {
+  display: none;
+}
+
+/* --- 12.2 Global Paired Field & Form Control Baseline Alignment --- */
+.apple-preview .paired {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 16px;
+  align-items: end;
+  margin: 14px 0;
+}
+
+.apple-preview .paired > label {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 6px;
+  margin: 0 !important;
+  min-width: 0;
+}
+
+.apple-preview .paired > label > :is(input, select, textarea) {
+  margin-top: 0 !important;
+}
+
+.apple-preview #research-input input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]),
+.apple-preview #research-input select,
+.apple-preview #connections-mount input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]),
+.apple-preview #connections-mount select {
+  min-height: 40px;
+  padding: 8px 12px;
+  font-size: 13.5px;
+  line-height: 1.4;
+}
+
+.apple-preview #research-input select[multiple] {
+  min-height: 120px;
+  padding: 6px 8px;
+}
+
+.apple-preview input[type="file"]:not(.upload input):not(.file-button input) {
+  min-height: 40px;
+  padding: 5px 10px;
+  margin-top: 6px;
+  line-height: 1.4;
+  box-sizing: border-box;
+}
+
+.apple-preview input[type="file"]::file-selector-button {
+  margin-right: 10px;
+  padding: 5px 11px;
+  line-height: 1.25;
+}
+
+.apple-preview #api-settings .actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 16px 0 12px;
+}
+
+.apple-preview #api-settings .actions .file-button,
+.apple-preview #api-settings .actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: 7px 14px;
+  margin: 0 !important;
+  font-size: 13px;
+}
+
+.apple-preview #preview-input {
+  margin: 6px 0 10px;
+  min-height: 36px;
+  padding: 6px 14px;
+}
+
+.apple-preview .composer .research-use {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  margin-bottom: 10px;
+}
+
+.apple-preview .composer .research-use > details {
+  margin: 0;
+}
+
+.apple-preview .composer .research-use > details[open] {
+  flex: 1 1 100%;
+  margin: 6px 0 2px;
+  padding: 12px 14px;
+  background: #FFFFFF;
+  border: 1px solid var(--ep-border);
+  border-radius: var(--ep-r-md);
+}
+
+.apple-preview .composer .research-use > details > summary {
+  color: var(--ep-teal-ink);
+  font-weight: 600;
+}
+
+.apple-preview .composer .data-replacement,
+.apple-preview .composer .data-dictionary {
+  background: var(--ep-bg-subtle);
+  border: 1px solid var(--ep-border);
+  border-radius: var(--ep-r-md);
+  padding: 16px 18px;
+}
+
+.apple-preview .composer .data-format-label {
+  max-width: 360px;
+  margin-bottom: 12px;
+}
+
+.apple-preview #table-refresh,
+.apple-preview #dictionary-refresh {
+  margin: 4px 0 12px;
+  min-height: 36px;
+  padding: 6px 14px;
+}
+
+/* --- 12.3 Directed Study (#directed-study & #alternative-estimation) Deep Craft --- */
+.apple-preview :is(#directed-study, #alternative-estimation) .directed-body {
+  padding: 0 0 6px;
+  font-size: 13.5px;
+  line-height: 1.68;
+  color: var(--ep-ink-2);
+}
+
+.apple-preview :is(#directed-study, #alternative-estimation) .directed-chooser {
+  display: grid !important;
+  grid-template-columns: minmax(210px, 1.35fr) auto minmax(240px, 1fr);
+  gap: 12px 14px;
+  align-items: end;
+  margin: 14px 0;
+}
+
+.apple-preview :is(#directed-study, #alternative-estimation) .directed-chooser > label {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 6px;
+  margin: 0 !important;
+  min-width: 0;
+  max-width: none !important;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ep-ink-1);
+}
+
+.apple-preview :is(#directed-study, #alternative-estimation) .directed-chooser > label > :is(select, input) {
+  margin: 0 !important;
+  height: 42px;
+  min-height: 42px;
+  box-sizing: border-box;
+}
+
+.apple-preview :is(#directed-study, #alternative-estimation) .directed-chooser > button {
+  height: 42px;
+  min-height: 42px;
+  padding: 0 18px;
+  margin: 0 !important;
+  white-space: nowrap;
+  align-self: end;
+}
+
+.apple-preview :is(#directed-study, #alternative-estimation) .directed-heading {
+  border-top: 1px solid var(--ep-border);
+  margin-top: 20px;
+  padding-top: 18px;
+}
+
+.apple-preview :is(#directed-study, #alternative-estimation) .directed-targets {
+  gap: 14px;
+  margin: 16px 0;
+}
+
+.apple-preview :is(#directed-study, #alternative-estimation) article {
+  background: var(--ep-bg-subtle);
+  border: 1px solid var(--ep-border);
+  border-radius: var(--ep-r-md);
+  padding: 16px 18px;
+}
+
+.apple-preview :is(#directed-study, #alternative-estimation) .directed-number {
+  color: var(--ep-ink-1);
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.apple-preview :is(#directed-study, #alternative-estimation) .directed-formula {
+  background: var(--ep-bg-subtle);
+  border: 1px solid var(--ep-border);
+  border-left: 3px solid var(--ep-teal);
+  border-radius: var(--ep-r-md);
+  padding: 14px 16px;
+}
+
+.apple-preview :is(#directed-study, #alternative-estimation) .directed-choice {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(170px, 210px);
+  gap: 12px 18px;
+  align-items: start;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--ep-border);
+}
+
+.apple-preview :is(#directed-study, #alternative-estimation) .directed-choice:not(:has(> label)) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.apple-preview :is(#directed-study, #alternative-estimation) .directed-choice > label {
+  margin: 0 !important;
+}
+
+.apple-preview :is(#directed-study, #alternative-estimation) .directed-comparison fieldset {
+  background: var(--ep-bg-subtle);
+  border: 1px solid var(--ep-border);
+  border-radius: var(--ep-r-md);
+  padding: 16px 18px;
+}
+
+.apple-preview :is(#directed-study, #alternative-estimation) .directed-comparison fieldset legend {
+  font-size: 13.5px;
+  font-weight: 650;
+  color: var(--ep-ink-1);
+  padding: 0 6px;
+}
+
+.apple-preview :is(#directed-study, #alternative-estimation) .directed-range {
+  align-items: end;
+  gap: 14px;
+}
+
+.apple-preview :is(#directed-study, #alternative-estimation) .directed-range > label {
+  margin: 0 !important;
+}
+
+.apple-preview :is(#directed-study, #alternative-estimation) .directed-clarification {
+  background: #FFFFFF;
+  border: 1px solid var(--ep-amber-border);
+  border-left: 3px solid var(--ep-amber);
+  border-radius: var(--ep-r-md);
+  padding: 16px 18px;
+}
+
+.apple-preview :is(#directed-study, #alternative-estimation) .directed-uncertainty {
+  background: var(--ep-bg-subtle);
+  border: 1px solid var(--ep-border);
+  border-radius: var(--ep-r-md);
+}
+
+.apple-preview :is(#directed-study, #alternative-estimation) .directed-table-wrap {
+  border: 1px solid var(--ep-border);
+  border-radius: var(--ep-r-md);
+  background: #FFFFFF;
+}
+
+.apple-preview :is(#directed-study, #alternative-estimation) .directed-table-wrap thead th {
+  background: var(--ep-bg-subtle);
+  color: var(--ep-ink-2);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.apple-preview :is(#directed-study, #alternative-estimation) .directed-original-row {
+  background: var(--ep-teal-tint);
+}
+
+@media (max-width: 860px) {
+  .apple-preview :is(#directed-study, #alternative-estimation) .directed-chooser {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .apple-preview :is(#directed-study, #alternative-estimation) .directed-chooser > .directed-upload {
+    grid-column: 1 / -1;
+  }
+  .apple-preview :is(#directed-study, #alternative-estimation) .directed-choice {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .apple-preview :is(#directed-study, #alternative-estimation) .directed-chooser {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .apple-preview .paired {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* --- 12.4 Deep Identification Workspace: Run Status, Review, Condition Comparison & Paired Summary --- */
+.apple-preview .id-run-status {
+  background: #FFFFFF;
+  border: 1px solid var(--ep-border);
+  border-left: 3px solid var(--ep-ink-1);
+  border-radius: var(--ep-r-lg);
+  box-shadow: var(--ep-shadow-xs);
+  color: var(--ep-ink-1);
+}
+
+.apple-preview .id-run-status[data-category="point"],
+.apple-preview .id-run-status[data-category="partial"],
+.apple-preview .id-run-status[data-category="bundle"] {
+  border-left-color: var(--ep-teal);
+  background: #FFFFFF;
+}
+
+.apple-preview .id-run-status[data-category="missing"],
+.apple-preview .id-run-status[data-category="decision"] {
+  border-left-color: var(--ep-amber);
+  background: #FFFFFF;
+}
+
+.apple-preview .id-run-status[data-category="system"],
+.apple-preview .id-run-status[data-category="auth"],
+.apple-preview .id-run-status[data-category="timeout"] {
+  border-left-color: var(--ep-rose);
+  background: #FFFFFF;
+}
+
+.apple-preview .typed-answer-fields fieldset {
+  background: var(--ep-bg-subtle);
+  border: 1px solid var(--ep-border);
+  border-radius: var(--ep-r-md);
+  padding: 14px 16px;
+}
+
+.apple-preview .typed-statement {
+  border-left: 2px solid var(--ep-border-strong);
+  padding: 10px 14px;
+  background: var(--ep-bg-subtle);
+  border-radius: 0 var(--ep-r-sm) var(--ep-r-sm) 0;
+}
+
+.apple-preview .decision-choice {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--ep-border);
+}
+
+.apple-preview .decision-choice:last-child {
+  border-bottom: 0;
+}
+
+.apple-preview .condition-comparison {
+  border: 1px solid var(--ep-border-strong);
+  border-radius: var(--ep-r-lg);
+  background: #FFFFFF;
+  box-shadow: var(--ep-shadow-xs);
+  color: var(--ep-ink-1);
+}
+
+.apple-preview .condition-comparison > summary {
+  background: var(--ep-bg-subtle);
+  border-bottom: 1px solid var(--ep-border);
+  color: var(--ep-ink-1);
+}
+
+.apple-preview .condition-comparison:not([open]) > summary {
+  background: #FFFFFF;
+  border-bottom: 0;
+}
+
+.apple-preview .condition-comparison .cc-range,
+.apple-preview .condition-comparison .ccnum-fields {
+  align-items: end;
+}
+
+.apple-preview .condition-comparison .cc-condition-card,
+.apple-preview .condition-comparison .cc-results > div,
+.apple-preview .condition-comparison .cc-overview > div {
+  background: var(--ep-bg-subtle);
+  border: 1px solid var(--ep-border);
+  border-radius: var(--ep-r-md);
+}
+
+.apple-preview .condition-comparison .cc-results > div + div,
+.apple-preview .condition-comparison .cc-overview > div:not(.cc-baseline) {
+  background: var(--ep-teal-tint);
+  border-color: var(--ep-teal-border);
+}
+
+.apple-preview .condition-comparison .cc-pending-item {
+  background: var(--ep-bg-subtle);
+  border: 1px solid var(--ep-border);
+  border-radius: var(--ep-r-sm);
+}
+
+.apple-preview .condition-comparison .cc-pending-item button {
+  min-height: 30px;
+  padding: 4px 10px;
+  border-radius: var(--ep-r-sm);
+  background: #FFFFFF;
+  border: 1px solid var(--ep-border-strong);
+  color: var(--ep-ink-2);
+  font-size: 12px;
+  font-weight: 500;
+  box-shadow: none;
+}
+
+.apple-preview .condition-comparison .cc-pending-item button:hover {
+  border-color: var(--ep-rose);
+  color: var(--ep-rose);
+  background: var(--ep-rose-tint);
+  box-shadow: none;
+  transform: none;
+}
+
+.apple-preview .paired-summary-result {
+  background: #FFFFFF;
+  border: 1px solid var(--ep-border);
+  border-radius: var(--ep-r-lg);
+  box-shadow: var(--ep-shadow-xs);
+}
+
+.apple-preview .paired-answer-grid article,
+.apple-preview .paired-summary-result .paired-comparison,
+.apple-preview .paired-stat {
+  background: var(--ep-bg-subtle);
+  border: 1px solid var(--ep-border);
+  border-radius: var(--ep-r-md);
+}
+
+/* --- 12.5 Component-Internal Interactive Controls across Estimation, Policy & Modals --- */
+.apple-preview #baseline-results .baseline-like {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  min-height: 36px;
+  padding: 0;
+  border-radius: 50%;
+  background: #FFFFFF;
+  border: 1px solid var(--ep-border-strong);
+  color: var(--ep-ink-2);
+  box-shadow: none;
+}
+
+.apple-preview #baseline-results .baseline-like:not(:disabled):hover {
+  background: var(--ep-bg-subtle);
+  border-color: var(--ep-cobalt);
+  color: var(--ep-cobalt-ink);
+}
+
+.apple-preview #baseline-results .baseline-like[aria-pressed="true"] {
+  background: var(--ep-cobalt-tint);
+  border-color: var(--ep-cobalt-border);
+  color: var(--ep-cobalt-ink);
+}
+
+.apple-preview #estimation-synthetic .sp-budget-control {
+  align-items: center;
+}
+
+.apple-preview #estimation-synthetic .sp-budget-control label,
+.apple-preview #estimation-synthetic .sp-model-heading label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 !important;
+}
+
+.apple-preview #policy-controls .policy-budget-row {
+  align-items: end;
+  gap: 12px 14px;
+}
+
+.apple-preview #policy-controls .policy-budget-row label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+}
+
+.apple-preview #policy-controls .policy-budget-row input,
+.apple-preview #policy-controls .policy-budget-row button {
+  height: 42px;
+  min-height: 42px;
+  margin: 0 !important;
+  box-sizing: border-box;
+}
+
+/* Sticky Parameter Panel on Desktop in Offline Policy (Prevents Blank Right Column) */
+@media (min-width: 901px) {
+  .apple-preview #policy-synthetic .os-form {
+    position: sticky;
+    top: 76px;
+  }
+}
+
+/* Online Policy Deep Controls: Allocation Node Pills, Grid & Prob Rows */
+.apple-preview #policy-sequential .seq-allocation-list {
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.apple-preview #policy-sequential .seq-allocation-list button {
+  min-height: 32px;
+  min-width: 38px;
+  padding: 4px 10px;
+  border-radius: var(--ep-r-sm);
+  background: #FFFFFF;
+  border: 1px solid var(--ep-border-strong);
+  color: var(--ep-ink-1);
+  font-family: var(--type-font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  box-shadow: none;
+}
+
+.apple-preview #policy-sequential .seq-allocation-list button:hover {
+  background: var(--ep-bg-subtle);
+  border-color: var(--ep-cobalt);
+  color: var(--ep-cobalt-ink);
+  box-shadow: none;
+  transform: none;
+}
+
+.apple-preview #policy-sequential .seq-allocation-list button[aria-pressed="true"] {
+  background: var(--ep-cobalt-tint);
+  border-color: var(--ep-cobalt);
+  color: var(--ep-cobalt-ink);
+}
+
+.apple-preview #policy-sequential .seq-grid button {
+  background: var(--ep-bg-subtle);
+  border: 1px solid var(--ep-border);
+  color: var(--ep-ink-1);
+  box-shadow: none;
+}
+
+.apple-preview #policy-sequential .seq-grid .seq-executed {
+  background: var(--ep-teal);
+  border-color: var(--ep-teal);
+  color: #FFFFFF;
+}
+
+.apple-preview #policy-sequential .seq-prob-row {
+  background: #FFFFFF;
+  color: var(--ep-ink-1);
+  border: 0;
+  border-bottom: 1px solid var(--ep-border);
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.apple-preview #policy-sequential .seq-prob-row:hover {
+  background: var(--ep-bg-subtle);
+  box-shadow: none;
+  transform: none;
+}
+
+.apple-preview #policy-sequential .seq-prob-row[aria-pressed="true"] {
+  background: var(--ep-cobalt-tint);
+}
+
+/* PolicyView Secondary & Modal Diagram Buttons */
+.apple-preview .pv-secondary,
+.apple-preview #identification-intro .back,
+.apple-preview #identification-intro .id-flow-retry {
+  background: #FFFFFF;
+  color: var(--ep-ink-1);
+  border: 1px solid var(--ep-border-strong);
+  border-radius: var(--ep-r-md);
+  box-shadow: var(--ep-shadow-xs);
+  font-weight: 500;
+  min-height: 36px;
+  padding: 6px 14px;
+}
+
+.apple-preview .pv-secondary:hover,
+.apple-preview #identification-intro .back:hover,
+.apple-preview #identification-intro .id-flow-retry:hover {
+  background: var(--ep-bg-subtle);
+  border-color: var(--ep-border-ink);
+  color: var(--ep-ink-1);
+  box-shadow: var(--ep-shadow-xs);
+  transform: none;
+}
+
+/* ==========================================================================
+   13. Design Director Polish · De-Boxing, Zero-Purple Purge, Sticky Rail,
+       Online Policy Quick-Start Flow & Precision Chrome Compression
+   ========================================================================== */
+
+/* --- 13.1 Tighter Workbench Top Chrome & Understated Sidebar ⌘K Trigger --- */
+.apple-preview .project-progress {
+  padding: 5px;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.apple-preview .project-progress li {
+  padding: 7px 11px;
+  border-bottom: 0;
+  border-radius: var(--ep-r-sm);
+}
+
+.apple-preview .project-progress li[aria-current="step"] {
+  background: var(--ep-bg-subtle);
+  border: 1px solid var(--ep-border-ink);
+}
+
+.apple-preview .project-progress li[data-step-state="done"] {
+  border-color: var(--ep-teal-border);
+}
+
+.apple-preview #research-workbench > .intro {
+  margin-bottom: 12px;
+}
+
+.apple-preview .identification-purpose {
+  padding: 0;
+  margin-bottom: 14px;
+  background: #FFFFFF;
+  border: 1px solid var(--ep-border);
+  border-left: 3px solid var(--ep-cobalt);
+  border-radius: var(--ep-r-md);
+}
+
+.apple-preview .identification-purpose > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ep-ink-1);
+  list-style: none;
+  cursor: pointer;
+}
+
+.apple-preview .identification-purpose > summary::-webkit-details-marker {
+  display: none;
+}
+
+.apple-preview .identification-purpose > summary::after {
+  content: "▾";
+  font-size: 11px;
+  color: var(--ep-ink-3);
+  transition: transform 0.16s ease;
+}
+
+.apple-preview .identification-purpose[open] > summary {
+  border-bottom: 1px solid var(--ep-border);
+  background: var(--ep-bg-subtle);
+}
+
+.apple-preview .identification-purpose[open] > summary::after {
+  transform: rotate(180deg);
+  color: var(--ep-ink-1);
+}
+
+.apple-preview .identification-purpose p {
+  margin: 0;
+  padding: 10px 14px 0;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--ep-ink-2);
+}
+
+.apple-preview .identification-purpose p:last-child {
+  padding-bottom: 12px;
+}
+
+.apple-preview .site-workbench .sidebar-footer {
+  gap: 8px;
+  padding: 10px 10px;
+}
+
+.apple-preview .site-workbench .sidebar-footer > div {
+  min-width: 0;
+  flex: 1;
+}
+
+.apple-preview .site-workbench .sidebar-footer small {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.apple-preview .sidebar-cmdk-btn {
+  flex: none;
+  height: 26px;
+  min-height: 26px;
+  padding: 0 7px;
+  border-radius: 5px;
+  background: #FFFFFF;
+  border: 1px solid var(--ep-border-strong);
+  color: var(--ep-ink-2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.apple-preview .sidebar-cmdk-btn:hover {
+  border-color: var(--ep-border-ink);
+  color: var(--ep-ink-1);
+  background: #FFFFFF;
+}
+
+.apple-preview .sidebar-cmdk-btn kbd {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: inherit;
+}
+
+/* --- 13.2 Sticky Zero-Vacuum Example Rail & Complete Legacy Purple Purge --- */
+.apple-preview #identification-page .layout {
+  align-items: start;
+}
+
+.apple-preview #identification-page .layout > aside {
+  align-self: start;
+  position: sticky;
+  top: 76px;
+  min-width: 0;
+}
+
+.apple-preview #identification-page .layout > aside > .example-library {
+  position: static;
+  inset: auto;
+  max-height: calc(100vh - 96px);
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  scrollbar-gutter: stable;
+  padding: 0;
+  background: #FFFFFF;
+  border: 1px solid var(--ep-border);
+  border-radius: var(--ep-r-lg);
+  box-shadow: var(--ep-shadow-xs);
+}
+
+.apple-preview #identification-page .layout > aside > .example-library[open] {
+  padding: 0 16px 16px;
+}
+
+.apple-preview #identification-page .example-library > summary {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 16px;
+  margin: 0;
+  background: #FFFFFF;
+  border-bottom: 0;
+  font-size: 14.5px;
+  font-weight: 650;
+  color: var(--ep-ink-1);
+  list-style: none;
+  cursor: pointer;
+}
+
+.apple-preview #identification-page .example-library[open] > summary {
+  margin: 0 -16px 0;
+  border-bottom: 1px solid var(--ep-border);
+}
+
+.apple-preview #identification-page .example-library > summary::-webkit-details-marker {
+  display: none;
+}
+
+.apple-preview #identification-page .example-library > summary::after {
+  content: "▾";
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--ep-ink-3);
+  transition: transform 0.16s ease;
+}
+
+.apple-preview #identification-page .example-library[open] > summary::after {
+  transform: rotate(180deg);
+  color: var(--ep-ink-1);
+}
+
+.apple-preview #identification-page .example-library > summary span {
+  display: inline-flex;
+  align-items: center;
+  margin: 0;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: var(--ep-bg-muted);
+  border: 1px solid var(--ep-border);
+  color: var(--ep-ink-2);
+  font-family: var(--type-font-mono);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* Purge every residual Luminous purple glow / pastel gradient across all views */
+.apple-preview .example:hover,
+.apple-preview article.example:hover {
+  border-color: var(--ep-border-ink) !important;
+  box-shadow: var(--ep-shadow-sm) !important;
+  transform: translateY(-1px);
+}
+
+.gallery-card {
+  border-radius: var(--ep-r-lg);
+  background: #FFFFFF;
+  border: 1px solid var(--ep-border);
+  box-shadow: var(--ep-shadow-xs);
+}
+
+.gallery-card:hover {
+  transform: translateY(-1px);
+  border-color: var(--ep-border-ink);
+  box-shadow: var(--ep-shadow-sm);
+}
+
+.apple-preview .selected {
+  background: var(--ep-teal-tint);
+  border: 1px solid var(--ep-teal-border);
+  border-left: 3px solid var(--ep-teal);
+  color: var(--ep-ink-1);
+  border-radius: var(--ep-r-md);
+}
+
+.apple-preview #result .direct-id-verified {
+  background: #FFFFFF;
+  border: 1px solid var(--ep-border);
+  border-left: 3px solid var(--ep-teal);
+}
+
+.apple-preview #id-estimate-return:not([hidden]) {
+  background: var(--ep-teal-tint);
+  border: 1px solid var(--ep-teal-border);
+  color: var(--ep-teal-ink);
+}
+
+.apple-preview .formula {
+  background: var(--ep-bg-subtle);
+  border: 1px solid var(--ep-border);
+  box-shadow: none;
+}
+
+.apple-preview .rail-toggle-btn {
+  border-radius: var(--ep-r-sm);
+  background: #FFFFFF;
+  border: 1px solid var(--ep-border-strong);
+  color: var(--ep-ink-2);
+}
+
+.apple-preview .rail-toggle-btn:hover {
+  background: var(--ep-bg-subtle);
+  border-color: var(--ep-border-ink);
+  color: var(--ep-ink-1);
+}
+
+.apple-preview .policy-example-plan[data-leading="true"] {
+  background: #FFFFFF;
+  border: 1.5px solid var(--ep-border-ink);
+  box-shadow: var(--ep-shadow-sm);
+}
+
+#policy-workspace .policy-mode-choice {
+  background: #FFFFFF;
+  border: 1px solid var(--ep-border);
+  box-shadow: var(--ep-shadow-xs);
+}
+
+#policy-workspace .policy-mode-choice:hover {
+  background: #FFFFFF;
+  border-color: var(--ep-border-strong);
+  box-shadow: var(--ep-shadow-sm);
+}
+
+#policy-workspace .policy-mode-choice:has(button[aria-selected="true"]) {
+  background: #FFFFFF;
+  border: 1.5px solid var(--ep-border-ink);
+  box-shadow: var(--ep-shadow-sm);
+}
+
+#policy-workspace .policy-tabs button {
+  border-radius: var(--ep-r-sm);
+  background: var(--ep-bg-subtle);
+  border: 1px solid var(--ep-border-strong);
+  color: var(--ep-ink-2);
+  min-height: 38px;
+  padding: 7px 14px;
+  font-size: 14px;
+}
+
+#policy-workspace .policy-tabs button:hover {
+  background: #FFFFFF;
+  border-color: var(--ep-border-ink);
+  color: var(--ep-ink-1);
+}
+
+#policy-workspace .policy-tabs button[aria-selected="true"] {
+  background: var(--ep-ink-1);
+  border-color: var(--ep-ink-1);
+  color: #FFFFFF;
+}
+
+#policy-workspace .policy-tabs button[aria-selected="true"]:hover {
+  background: #232730;
+  border-color: #232730;
+  color: #FFFFFF;
+}
+
+/* --- 13.3 Identification Composer Ergonomics & Action Row Hierarchy --- */
+.apple-preview .composer > .section-head {
+  padding-bottom: 10px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--ep-border);
+}
+
+.apple-preview #clear-input {
+  padding: 5px 11px !important;
+  border: 1px solid var(--ep-border-strong) !important;
+  border-radius: var(--ep-r-sm) !important;
+  background: #FFFFFF !important;
+  color: var(--ep-ink-2) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  min-height: 30px !important;
+}
+
+.apple-preview #clear-input:hover {
+  border-color: var(--ep-border-ink) !important;
+  color: var(--ep-ink-1) !important;
+  background: var(--ep-bg-subtle) !important;
+}
+
+.apple-preview #study-files-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.apple-preview #study-files-title span {
+  display: inline-flex;
+  align-items: center;
+  margin: 0;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: var(--ep-teal-tint);
+  border: 1px solid var(--ep-teal-border);
+  color: var(--ep-teal-ink);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.apple-preview .primary span {
+  margin-left: 6px;
+}
+
+.apple-preview .composer .start-row {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  padding-top: 16px;
+  margin-top: 6px;
+  border-top: 1px solid var(--ep-border);
+}
+
+.apple-preview .composer .start-row p {
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--ep-ink-3);
+}
+
+/* --- 13.4 De-Box Page 02 Estimation & Page 03 Policy (Zero Box-in-Box) --- */
+.apple-preview #estimation-section,
+.apple-preview #policy-workspace {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  margin-top: 0;
+  box-shadow: none;
+}
+
+.apple-preview #estimation-section > #estimation-real.panel {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  box-shadow: none;
+}
+
+.apple-preview #estimation-section > #estimation-synthetic.panel {
+  background: #FFFFFF;
+  border: 1px solid var(--ep-border);
+  border-radius: var(--ep-r-lg);
+  box-shadow: var(--ep-shadow-xs);
+}
+
+.apple-preview .stage-readiness {
+  background: #FFFFFF;
+  border: 1px solid var(--ep-border);
+  border-radius: var(--ep-r-lg);
+  padding: 22px 24px;
+  margin: 0 0 16px;
+  box-shadow: var(--ep-shadow-xs);
+}
+
+.apple-preview .stage-readiness-facts > div {
+  background: var(--ep-bg-subtle);
+  border: 1px solid var(--ep-border);
+  border-radius: var(--ep-r-md);
+}
+
+.apple-preview #estimation-result:not(:empty),
+.apple-preview #baseline-controls:not([hidden]) {
+  background: #FFFFFF;
+  border: 1px solid var(--ep-border);
+  border-radius: var(--ep-r-lg);
+  padding: 22px 24px;
+  margin-top: 16px;
+  box-shadow: var(--ep-shadow-xs);
+}
+
+.apple-preview #policy-synthetic.simulation-environment {
+  background: #FFFFFF;
+  border: 1px solid var(--ep-border);
+  border-radius: var(--ep-r-lg);
+  padding: 24px 26px;
+  box-shadow: var(--ep-shadow-xs);
+}
+
+.apple-preview #policy-controls {
+  background: #FFFFFF;
+  border: 1px solid var(--ep-border);
+  border-radius: var(--ep-r-lg);
+  padding: 22px 24px;
+  box-shadow: var(--ep-shadow-xs);
+}
+
+/* Fix specificity bug so Offline Policy switcher matches Estimation switcher pixel-for-pixel */
+.apple-preview #policy-workspace .policy-data-views {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  width: auto;
+  padding: 3px;
+  margin: 0 0 18px;
+  border: 1px solid var(--ep-border);
+  border-radius: var(--ep-r-md);
+  background: var(--ep-bg-muted);
+}
+
+.apple-preview #policy-workspace .policy-data-views button {
+  flex: none;
+  min-height: 34px;
+  padding: 6px 18px;
+  border: 1px solid transparent;
+  border-radius: var(--ep-r-sm);
+  background: transparent;
+  color: var(--ep-ink-2);
+  font-size: 13.5px;
+  font-weight: 500;
+  box-shadow: none;
+}
+
+.apple-preview #policy-workspace .policy-data-views button:hover {
+  background: rgba(255, 255, 255, 0.65);
+  color: var(--ep-ink-1);
+}
+
+.apple-preview #policy-workspace .policy-data-views button[aria-pressed="true"] {
+  background: #FFFFFF;
+  border-color: var(--ep-border-strong);
+  color: var(--ep-ink-1);
+  font-weight: 600;
+  box-shadow: var(--ep-shadow-xs);
+}
+
+#estimation-section .estimation-technical-document,
+#policy-workspace .policy-technical-document {
+  background: #FFFFFF;
+  border: 1px solid var(--ep-border);
+  border-radius: var(--ep-r-lg);
+  padding: 18px 22px;
+  margin-top: 20px;
+  box-shadow: var(--ep-shadow-xs);
+}
+
+/* --- 13.5 Online Policy Primary Quick-Start Bar & Ghost-Row Prevention --- */
+.online-quick-start-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  width: 100%;
+}
+
+.online-quick-start-bar[hidden] {
+  display: none !important;
+}
+
+.apple-preview #online-quick-start {
+  min-height: 38px;
+  padding: 8px 18px;
+  font-size: 13.5px;
+}
+
+.online-quick-start-hint {
+  font-size: 12.5px;
+  color: var(--ep-ink-3);
+  line-height: 1.5;
+}
+
+.online-command-primary:not(:has(> :not([hidden]):not(#seq-controls))):not(:has(#seq-controls > button:not([hidden]))) {
+  display: none;
+}
+
+.online-command-bar:has(> .online-command-primary:not(:has(> :not([hidden]):not(#seq-controls))):not(:has(#seq-controls > button:not([hidden])))) .online-timeline-row {
+  padding-top: 0;
+  border-top: 0;
+}
+
+/* --- 13.6 Data-Viz Precision & Responsive Craft --- */
+#estimation-synthetic .sp-dot-axis {
+  margin: 8px 68px 0 calc((100% - 78px) * 0.545 + 10px);
+}
+
+@media (max-width: 960px) {
+  .apple-preview .site-header {
+    display: flex;
+    padding: 0 16px;
+  }
+  .apple-preview .home-section-heading > p {
+    text-align: left;
+    max-width: none;
+  }
+  .apple-preview #identification-page .layout > aside {
+    position: static;
+  }
+  .apple-preview #identification-page .layout > aside > .example-library {
+    max-height: 520px;
+  }
+  .wb-mobile-bar {
+    border-radius: var(--ep-r-md);
+    background: #FFFFFF;
+    border: 1px solid var(--ep-border);
+    box-shadow: var(--ep-shadow-xs);
+  }
+  .wb-mobile-step-pill {
+    border-radius: var(--ep-r-sm);
+    background: var(--ep-bg-muted);
+    border: 1px solid var(--ep-border);
+    color: var(--ep-ink-1);
+    font-family: var(--type-font-mono);
+    font-size: 11.5px;
+  }
+}
+
+/* ==========================================================================
+   14. End-to-End Real-User Journey Polish · Modals, Saved Results,
+       Directed Alerts, Row-2 Strategy Charts, Offline Stats & Micro-Details
+   ========================================================================== */
+
+/* --- 14.1 Home Identification Intro Modal (Specificity & Scientific Tokens) --- */
+#identification-intro {
+  --viz-series-1: var(--ep-teal);
+  --viz-series-2: var(--ep-amber);
+  --ring: var(--ep-teal);
+}
+
+#identification-intro .id-intro-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px;
+  margin: 0 30px 20px;
+  border-radius: var(--ep-r-md);
+  background: var(--ep-bg-muted);
+  border: 1px solid var(--ep-border);
+}
+
+#identification-intro .id-intro-tabs button {
+  flex: none;
+  min-height: 34px;
+  padding: 6px 16px;
+  border-radius: var(--ep-r-sm);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ep-ink-2);
+  font-size: 13px;
+  font-weight: 500;
+  box-shadow: none;
+}
+
+#identification-intro .id-intro-tabs button:hover {
+  color: var(--ep-ink-1);
+  background: rgba(255, 255, 255, 0.55);
+}
+
+#identification-intro .id-intro-tabs button[aria-selected="true"] {
+  background: #FFFFFF;
+  border-color: var(--ep-border-strong);
+  color: var(--ep-ink-1);
+  font-weight: 600;
+  box-shadow: var(--ep-shadow-xs);
+}
+
+#identification-intro .readout {
+  background: var(--ep-bg-subtle);
+  border: 1px solid var(--ep-border);
+  border-radius: var(--ep-r-md);
+}
+
+/* --- 14.2 Directed Study Inline Alerts & Compact API Settings --- */
+.apple-preview :is(#directed-study, #alternative-estimation) .directed-message:empty,
+.apple-preview :is(#directed-study, #alternative-estimation) .directed-comparison-message:empty {
+  display: none;
+}
+
+.apple-preview :is(#directed-study, #alternative-estimation) .directed-message,
+.apple-preview :is(#directed-study, #alternative-estimation) .directed-comparison-message {
+  padding: 10px 14px;
+  margin: 10px 0 6px;
+  border-radius: var(--ep-r-sm);
+  background: var(--ep-rose-tint);
+  border: 1px solid rgba(220, 38, 38, 0.24);
+  color: #B91C1C;
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1.55;
+}
+
+.apple-preview :is(#directed-study, #alternative-estimation) .directed-chooser > select:disabled,
+.apple-preview :is(#directed-study, #alternative-estimation) .directed-chooser > label > select:disabled {
+  background: var(--ep-bg-subtle);
+  color: var(--ep-ink-3);
+  border-color: var(--ep-border);
+  cursor: not-allowed;
+}
+
+.apple-preview #api-settings > p:first-of-type {
+  margin: 0 0 10px;
+}
+
+.apple-preview #api-settings p.muted:has(> #provider-verification:empty):has(> #provider-docs[hidden]),
+.apple-preview #api-settings #provider-note:empty {
+  display: none;
+}
+
+.apple-preview #api-settings > label {
+  margin-bottom: 10px;
+}
+
+/* --- 14.3 Example Rail Nested Disclosures & Saved Historical Results (#saved) --- */
+.apple-preview .examples-extra {
+  margin: 12px 0 4px;
+  border: 1px solid var(--ep-border);
+  border-radius: var(--ep-r-md);
+  background: var(--ep-bg-subtle);
+  padding: 0;
+}
+
+.apple-preview .examples-extra[open] {
+  padding: 0 10px 10px;
+}
+
+.apple-preview .examples-extra > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ep-ink-2);
+  list-style: none;
+  cursor: pointer;
+}
+
+.apple-preview .examples-extra > summary::-webkit-details-marker {
+  display: none;
+}
+
+.apple-preview .examples-extra > summary::after {
+  content: "▾";
+  font-size: 11px;
+  color: var(--ep-ink-3);
+  transition: transform 0.16s ease;
+}
+
+.apple-preview .examples-extra[open] > summary {
+  margin: 0 -10px 8px;
+  border-bottom: 1px solid var(--ep-border);
+  color: var(--ep-ink-1);
+}
+
+.apple-preview .examples-extra[open] > summary::after {
+  transform: rotate(180deg);
+}
+
+.apple-preview .example-source {
+  margin: 6px 0 8px;
+  padding: 0;
+  border: 0;
+}
+
+.apple-preview .example-source > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 0;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ep-ink-3);
+}
+
+.apple-preview .example-source > summary:hover {
+  color: var(--ep-ink-1);
+}
+
+.apple-preview .example-source p {
+  margin: 4px 0 0;
+  font-size: 11.5px;
+  line-height: 1.55;
+}
+
+.apple-preview #saved {
+  margin-top: 22px;
+}
+
+.apple-preview #saved .optional,
+.apple-preview #saved .literature-comparison {
+  margin: 12px 0;
+  padding: 0 16px;
+  border: 1px solid var(--ep-border);
+  border-radius: var(--ep-r-md);
+  background: var(--ep-bg-subtle);
+}
+
+.apple-preview #saved .optional[open],
+.apple-preview #saved .literature-comparison[open] {
+  padding-bottom: 14px;
+  background: #FFFFFF;
+}
+
+.apple-preview #saved [data-saved-analysis] > h3 {
+  margin: 20px 0 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--ep-border);
+  font-size: 16px;
+  font-weight: 650;
+  color: var(--ep-ink-1);
+}
+
+.apple-preview .condition-chips li {
+  background: var(--ep-bg-muted);
+  border: 1px solid var(--ep-border);
+  color: var(--ep-ink-2);
+  border-radius: 4px;
+  font-size: 11.5px;
+  font-weight: 500;
+}
+
+.apple-preview .condition-term {
+  color: var(--ep-teal-ink);
+  font-family: var(--type-font-mono);
+  font-size: 11px;
+}
+
+.apple-preview .formula-symbols dt {
+  color: var(--ep-ink-1);
+}
+
+/* --- 14.4 Estimation DGP Drawer Chevron & Offline Sample Metrics Strip --- */
+.dgp-spec-drawer > summary::after {
+  content: "▾";
+  margin-left: 8px;
+  font-size: 12px;
+  color: var(--ep-ink-3);
+  transition: transform 0.16s ease;
+}
+
+.dgp-spec-drawer[open] > summary::after {
+  transform: rotate(180deg);
+  color: var(--ep-ink-1);
+}
+
+.dgp-spec-drawer > summary > .dgp-spec-tag {
+  margin-left: auto;
+}
+
+.apple-preview .simulation-environment .os-sample {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  padding: 0;
+  margin: 20px 0 16px;
+  border-top: 0;
+}
+
+.apple-preview .simulation-environment .os-sample > span {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 12px 16px;
+  border-radius: var(--ep-r-md);
+  background: var(--ep-bg-subtle);
+  border: 1px solid var(--ep-border);
+  font-size: 12.5px;
+  color: var(--ep-ink-2);
+}
+
+.apple-preview .simulation-environment .os-sample b {
+  font-family: var(--type-font-display);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--ep-ink-1);
+}
+
+/* --- 14.5 Online Policy Row-2 Strategy Comparison Matrix Harmonization --- */
+.online-matrix-bottom:has(> #seq-baseline-charts[hidden]) .online-baseline-head {
+  padding: 16px 20px;
+  margin-bottom: 0;
+  border-radius: var(--ep-r-lg);
+  background: #FFFFFF;
+  border: 1px dashed var(--ep-border-strong);
+  align-items: center;
+}
+
+#policy-sequential #seq-regret-plot,
+#policy-sequential #seq-evaluation-plot {
+  margin-top: 8px;
+  padding: 14px 16px;
+  border-radius: var(--ep-r-md);
+  background: var(--ep-bg-subtle);
+  border: 1px solid var(--ep-border);
+}
+
+#policy-sequential .seq-regret svg,
+#policy-sequential .seq-evaluation svg {
+  max-height: 210px;
+  font-size: 11.5px;
+  fill: var(--ep-ink-2);
+}
+
+#policy-sequential .seq-chart-axis {
+  stroke: var(--ep-border-strong);
+}
+
+#policy-sequential .seq-chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  margin: 12px 0 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--ep-border);
+  font-size: 12px;
+  color: var(--ep-ink-2);
+}
+
+#policy-sequential .seq-chart-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: #FFFFFF;
+  border: 1px solid var(--ep-border);
+}
+
+#policy-sequential #seq-baseline-protocol {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--ep-border);
+}
+
+#policy-sequential #seq-baseline-protocol > summary {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ep-ink-2);
+  padding: 2px 0;
+  min-height: 0;
+}
+
+@media (max-width: 640px) {
+  .apple-preview .simulation-environment .os-sample {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  #identification-intro .id-intro-tabs {
+    margin: 0 16px 16px;
   }
 }
