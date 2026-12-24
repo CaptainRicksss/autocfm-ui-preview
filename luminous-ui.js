@@ -289,7 +289,16 @@
       apiSettings.before(apiSettingsHome);
     }
 
-    // Auto-open secondary drawer when clicking network shortcut link
+    // Auto-open secondary drawer when clicking network shortcut link & sync CTA text
+    const secondaryDrawer = byId('secondary-study-options');
+    if (secondaryDrawer) {
+      const cta = secondaryDrawer.querySelector('.secondary-drawer-cta');
+      const syncDrawerCta = () => {
+        if (cta) cta.textContent = secondaryDrawer.open ? '收起配置' : '展开配置';
+      };
+      secondaryDrawer.addEventListener('toggle', syncDrawerCta);
+      syncDrawerCta();
+    }
     byId('go-to-network-files')?.addEventListener('click', () => {
       const drawer = byId('secondary-study-options');
       const net = byId('network-input');

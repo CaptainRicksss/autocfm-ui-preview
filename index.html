@@ -18,8 +18,7 @@
 </div>
 <header class="site-header">
   <a class="site-brand" href="?page=home" data-site-view="home" aria-label="Auto Network Causal Inference 首页"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="8" r="2.5"/><circle cx="10" cy="18" r="2.5"/><path d="m8.5 6.5 7 1M7 8.5l2 7M16.5 10l-5 6"/></svg><span>Auto Network Causal Inference</span></a>
-  <nav class="site-navigation" aria-label="网站导航"><a href="?page=home" data-site-view="home" aria-current="page">产品介绍</a><a href="?page=workbench" data-site-view="workbench">使用工作台</a></nav>
-  <div class="site-header-actions"><button id="cmdk-trigger" class="cmdk-trigger" type="button" aria-label="打开快速跳转菜单"><span>快速跳转</span><kbd>⌘K</kbd></button><a class="site-repository" href="https://github.com/autoCFM/autoCFM_Research" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></div>
+  <div class="site-header-actions"><a class="site-repository" href="https://github.com/autoCFM/autoCFM_Research" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></div>
 </header>
 <main id="site-home" class="site-home" tabindex="-1">
   <section class="home-hero" aria-labelledby="home-title">
@@ -155,9 +154,16 @@
 <div class="actions"><label class="file-button">从本地 .txt 文件导入<input id="key-file" type="file" accept=".txt"></label><button id="save-key" class="secondary">保存模型设置</button><button id="clear-key" class="text-button">清除密钥</button></div>
 <p class="muted">密钥须属于所选平台；SUFE 与厂商官方密钥不通用。模型列表为常用预设，其他模型可自行填写，能否调用取决于账号权限。保存时不调用模型；密钥仅存本机服务内存，关闭服务即清除。</p></details>
 <details id="secondary-study-options" class="secondary-options-drawer">
-  <summary><span>更多研究附件与次要配置</span><span class="secondary-drawer-hint">研究说明与假设 · 方案文档 · 对象关系表 · 高级规格</span></summary>
+  <summary>
+    <span class="secondary-drawer-left">
+      <span class="secondary-drawer-icon" aria-hidden="true">＋</span>
+      <span class="secondary-drawer-title">更多研究附件与次要配置</span>
+    </span>
+    <span class="secondary-drawer-tags" aria-hidden="true"><i>研究说明</i><i>方案文档</i><i>对象关系</i><i>高级规格</i></span>
+    <span class="secondary-drawer-cta" aria-hidden="true">展开配置</span>
+  </summary>
   <div class="secondary-options-body">
-    <a href="#network-input" id="go-to-network-files" class="id-network-link" data-copy-en="Upload a roster and a file of connections">快速定位：上传对象名单和关系表</a>
+    <div class="secondary-quick-bar"><span>按需补充以下研究背景、文档或网络关系文件（非必填）</span><a href="#network-input" id="go-to-network-files" class="id-network-link" data-copy-en="Upload a roster and a file of connections">定位到对象与关系表 ↓</a></div>
     <details id="study-description" class="study-description"><summary id="study-description-title">研究说明与假设 <span id="study-desc-badge">按需补充</span></summary>
     <div class="study-field"><label for="study-design">研究怎么开展</label><p id="design-hint">说明研究对象、时期，以及谁接受处理、如何决定。对象之间有相互影响时，请说明关系；名单和关系表可在下方上传。</p><textarea id="study-design" rows="5" aria-describedby="design-hint" placeholder="例如：100家门店参加试点。每家店分别抽签，一半机会启用助手。试点前有固定合作关系。本次同伴状态按启用助手的合作店是否严格超过一半区分。"></textarea></div>
     <div class="study-field"><label for="study-data">数据记录了什么</label><p id="data-hint">说明各列的含义、编码、单位、记录时期和缺失情况。若提供已知的总体比例或均值，也请注明来源。</p><textarea id="study-data" rows="4" aria-describedby="data-hint" placeholder="例如：每行一家门店。启用=1，未启用=0；结果为试点周经营评分，越高越好。现有80家结果，20家尚未上报，原因不清楚。"></textarea></div>
@@ -377,8 +383,8 @@
 <div id="policy-panel-sequential" role="tabpanel" aria-labelledby="policy-tab-sequential" hidden>
 <details id="policy-sequential" class="optional" open><summary>Sequential Policy</summary>
 <section id="sequential-demo" class="panel seq-panel store-demo online-dashboard" aria-labelledby="policy-tab-sequential">
-  <!-- Centralized Control Deck -->
-  <header class="online-control-deck" aria-label="Online Policy 集中控制区">
+  <!-- Centralized Control Deck (uses <section> to avoid global style.css header{height:88px}) -->
+  <section class="online-control-deck" aria-label="Online Policy 集中控制区">
     <div class="online-deck-top">
       <div class="online-deck-title-group">
         <div class="os-heading"><h3 id="online-environment-title">Online Policy 序贯决策工作台</h3><span id="online-preview-population-summary" class="os-population-summary"></span></div>
@@ -450,7 +456,7 @@
         <div class="os-mechanism-body"></div>
       </details>
     </div>
-  </header>
+  </section>
 
   <!-- 2x2 Chart Matrix: Row 1 (Network State + Expected Response Curves) -->
   <div class="online-matrix-grid online-matrix-top">
