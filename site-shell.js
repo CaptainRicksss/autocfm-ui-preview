@@ -47,7 +47,7 @@
     document.body.dataset.sitePage = isHome ? 'home' : 'workbench';
     document.body.dataset.workbenchPage = isHome ? '' : page;
     document.querySelectorAll('section[data-workbench-page]').forEach(panel => {panel.hidden = panel.dataset.workbenchPage !== page;});
-    document.title = (isHome ? 'Auto Causal Inference' : pages[page]) + ' · 因果推断工作台';
+    document.title = (isHome ? 'Auto Network Causal Inference' : pages[page]) + ' · 网络因果推断工作台';
     document.querySelectorAll('.site-navigation [data-site-view], .sidebar-nav [data-workbench-route]').forEach(link => {
       const active = link.dataset.workbenchRoute ? link.dataset.workbenchRoute === page : link.dataset.siteView === (isHome ? 'home' : 'workbench');
       if (active) link.setAttribute('aria-current', 'page'); else link.removeAttribute('aria-current');
