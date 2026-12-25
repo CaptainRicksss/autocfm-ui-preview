@@ -1,87 +1,91 @@
 /* ==========================================================================
-   Auto Network Causal Inference · Flat Multi-Accent Scientific Color System
-   Zero Gradients · Zero Colored Glow Pollution · Multi-Accent Functional Rhythm:
-     - Neutral Calm Foundation: Pure White #FFFFFF surfaces, Cool Neutral
-       #F7F8FA canvas, #F1F3F6 tracks, #E5E7EB hairlines, whisper neutral
-       shadows (rgba(15, 23, 42, 0.04)), Charcoal #1F2329 / #4A5060 / #7A8194 ink.
-     - Primary Brand (Indigo #5B57E6): Primary CTAs, active nav, 01 Identification.
-     - Auxiliary 1 (Sky Cyan #0284C7): 02 Estimation, data upload cues, metric cards.
-     - Auxiliary 2 (Emerald Teal #0D9488): Connected/verified status, spillover, PFN bars.
-     - Auxiliary 3 (Warm Amber/Coral #D97706 / #EA580C): 03 Policy cues, guide tags, alerts.
-   Strict CSP Compliant · Zero External Fonts · Preserves All DOM/ARIA Contracts
+   Auto Network Causal Inference · Epoch AI Publications Low-Saturation Theme
+   Directly modeled after https://epoch.ai/publications?type=paper&type=report:
+     - Primary + Deep Dual Anchor (Calm, Scholarly — Neither Glaring Nor Gloomy):
+       * Deep Forest-Teal (--ep-dark: #033841 / #044C56) — grounded structural
+         anchors (active nav, active step bar, brand emblem, scientific rules)
+       * Muted Academic Teal (--ep-primary: #04777E / #0E9394 / outline #5BC8C1)
+         — primary interactive CTAs, focus borders, crisp outline badges
+     - Epoch Cool Fog Neutrals (--fog-50 #F1F3F4 -> --fog-950 #2C3335) on pure
+       #FFFFFF editorial surfaces, with restrained sage-teal (#4E9694),
+       muted slate-blue (#3E6B89) & earthy ochre (#A87128) data accents.
+     - Zero Gradients · Zero Colored Glow Pollution · Strict CSP Compliant
    ========================================================================== */
 
 :root {
-  /* Primary Brand — Matte Flat Indigo (Zero Gradient, Zero Neon Shadow) */
-  --tw-brand: #5B57E6;
-  --tw-brand-hover: #4B46D6;
-  --tw-brand-active: #3F3AC2;
-  --tw-brand-ink: #4641C9;
-  --tw-brand-tint: #F2F2FD;
-  --tw-brand-tint-strong: #E7E6FB;
-  --tw-brand-border: #D9D8FA;
-  --tw-brand-grad: #5B57E6;
-  --tw-brand-grad-hover: #4B46D6;
-  --tw-brand-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+  /* Epoch Deep Structural Dark + Muted Primary Teal Dual-Tone System */
+  --ep-dark: #033841;
+  --ep-dark-hover: #044C56;
+  --ep-mint-on-dark: #74F0E0;
 
-  /* Auxiliary 1 — Flat Sky Ocean Cyan (02 Estimation / Data / Metrics) */
-  --tw-cyan: #0284C7;
-  --tw-cyan-hover: #0369A1;
-  --tw-cyan-ink: #0369A1;
-  --tw-cyan-tint: #F0F9FF;
-  --tw-cyan-border: #BAE6FD;
+  --tw-brand: #04777E;
+  --tw-brand-hover: #045E66;
+  --tw-brand-active: #044C56;
+  --tw-brand-ink: #044C56;
+  --tw-brand-tint: #F2FAF9;
+  --tw-brand-tint-strong: #E4F3F1;
+  --tw-brand-border: #5BC8C1;
+  --tw-brand-grad: #04777E;
+  --tw-brand-grad-hover: #044C56;
+  --tw-brand-shadow: 0 1px 2px rgba(3, 56, 65, 0.10);
 
-  /* Auxiliary 3b — Flat Warm Coral-Apricot (Featured & Guide Accents) */
-  --tw-coral: #EA580C;
-  --tw-coral-ink: #C2410C;
-  --tw-coral-tint: #FFF7ED;
-  --tw-coral-border: #FED7AA;
+  /* Low-Saturation Companion Accents (Muted Slate-Blue & Earthy Ochre) */
+  --tw-cyan: #3E6B89;
+  --tw-cyan-hover: #2F5670;
+  --tw-cyan-ink: #2F5670;
+  --tw-cyan-tint: #F2F6F9;
+  --tw-cyan-border: #C5D7E3;
 
-  /* Calm Neutral Surfaces & Charcoal Ink (Zero Lavender Wash Pollution) */
+  --tw-coral: #A87128;
+  --tw-coral-ink: #8A5B1D;
+  --tw-coral-tint: #FAF6EF;
+  --tw-coral-border: #E5D4BA;
+
+  /* Epoch Cool Fog Neutral Ramp (--fog-50 -> --fog-950) */
   --ep-bg: #FFFFFF;
-  --ep-bg-canvas: #F7F8FA;
-  --ep-bg-subtle: #F8F9FB;
-  --ep-bg-muted: #F1F3F6;
+  --ep-bg-canvas: #F6F9F9;
+  --ep-bg-subtle: #F1F3F4;
+  --ep-bg-muted: #E9EFF0;
   --ep-surface: #FFFFFF;
-  --ep-ink-1: #1F2329;
-  --ep-ink-2: #4A5060;
-  --ep-ink-3: #7A8194;
-  --ep-border: #E5E7EB;
-  --ep-border-strong: #D1D5DB;
-  --ep-border-ink: #5B57E6;
+  --ep-ink-1: #1A2224;
+  --ep-ink-2: #2C3335;
+  --ep-ink-3: #5D6A6D;
+  --ep-border: #E1E9EA;
+  --ep-border-strong: #BDC5C7;
+  --ep-border-ink: #044C56;
 
-  /* Auxiliary 2 — Flat Emerald Teal (Ready / Spillover / PFN Winner) */
-  --ep-teal: #0D9488;
-  --ep-teal-ink: #0F766E;
-  --ep-teal-tint: #F0FDFA;
-  --ep-teal-border: #99F6E4;
+  /* Epoch Muted Sage-Teal (Charts, Ready States, Spillover & Winning PFN) */
+  --ep-teal: #4E9694;
+  --ep-teal-ink: #044C56;
+  --ep-teal-tint: #F2FAF9;
+  --ep-teal-border: #5BC8C1;
 
-  /* Auxiliary Blue Series (Charts & Links) */
-  --ep-cobalt: #2563EB;
-  --ep-cobalt-ink: #1D4ED8;
-  --ep-cobalt-tint: #EFF6FF;
-  --ep-cobalt-border: #BFDBFE;
+  /* Muted Research Blue (Chart Series & Links) */
+  --ep-cobalt: #3E6B89;
+  --ep-cobalt-ink: #2F5670;
+  --ep-cobalt-tint: #F2F6F9;
+  --ep-cobalt-border: #C5D7E3;
 
-  /* Auxiliary 3a — Flat Warm Amber (03 Policy / Stale / Attention) */
-  --ep-amber: #D97706;
-  --ep-amber-ink: #B45309;
-  --ep-amber-tint: #FFFBEB;
-  --ep-amber-border: #FDE68A;
+  /* Muted Earthy Ochre (Pending & Stale Notices) */
+  --ep-amber: #A87128;
+  --ep-amber-ink: #8A5B1D;
+  --ep-amber-tint: #FAF6EF;
+  --ep-amber-border: #E5D4BA;
 
-  /* Error Rose */
-  --ep-rose: #DC2626;
-  --ep-rose-tint: #FEF2F2;
+  /* Muted Berry-Rose (Errors & Boundary Alerts) */
+  --ep-rose: #B94A6C;
+  --ep-rose-tint: #FDF3F6;
 
-  /* Architectural Geometry & Clean Neutral Shadows (Zero Colored Glow) */
+  /* Architectural Geometry & Crisp Neutral Shadows */
   --ep-r-sm: 6px;
   --ep-r-md: 8px;
   --ep-r-lg: 12px;
   --ep-r-xl: 14px;
-  --ep-shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
-  --ep-shadow-sm: 0 2px 6px -1px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03);
-  --ep-shadow-md: 0 10px 24px -10px rgba(15, 23, 42, 0.10), 0 2px 6px -2px rgba(15, 23, 42, 0.04);
+  --ep-shadow-xs: 0 1px 2px rgba(3, 56, 65, 0.05);
+  --ep-shadow-sm: 0 2px 6px -1px rgba(3, 56, 65, 0.06), 0 1px 2px rgba(3, 56, 65, 0.03);
+  --ep-shadow-md: 0 10px 24px -10px rgba(3, 56, 65, 0.12), 0 2px 6px -2px rgba(3, 56, 65, 0.04);
 
-  /* Neutralize inherited Luminous & Apple gradients into flat matte tokens */
+  /* Neutralize inherited Luminous & Apple tokens into flat Epoch tokens */
   --lum-bg: var(--ep-bg);
   --lum-surface: var(--ep-surface);
   --lum-surface-solid: var(--ep-surface);
@@ -96,11 +100,11 @@
   --lum-ink-3: var(--ep-ink-3);
 
   --lum-accent: var(--tw-brand);
-  --lum-accent-soft: var(--tw-cyan);
-  --lum-accent-grad: #5B57E6;
-  --lum-accent-grad-hover: #4B46D6;
+  --lum-accent-soft: var(--ep-teal);
+  --lum-accent-grad: #04777E;
+  --lum-accent-grad-hover: #044C56;
   --lum-accent-tint: var(--tw-brand-tint);
-  --lum-accent-ring: rgba(91, 87, 230, 0.12);
+  --lum-accent-ring: rgba(4, 119, 126, 0.12);
 
   --lum-emerald: var(--ep-teal);
   --lum-emerald-ink: var(--ep-teal-ink);
@@ -124,24 +128,24 @@
   --type-ink-primary: var(--ep-ink-1);
   --type-ink-secondary: var(--ep-ink-2);
   --type-ink-tertiary: var(--ep-ink-3);
-  --type-ink-placeholder: #9BA2B4;
+  --type-ink-placeholder: #859498;
 
   --type-ink-1: var(--ep-ink-1);
   --type-ink-2: var(--ep-ink-2);
   --type-ink-3: var(--ep-ink-3);
-  --type-ink-4: #9BA2B4;
+  --type-ink-4: #859498;
 
   --apple-bg: var(--ep-bg);
   --apple-surface: var(--ep-bg-subtle);
   --apple-ink: var(--ep-ink-1);
   --apple-muted: var(--ep-ink-2);
   --apple-blue: var(--tw-brand);
-  --apple-blue-hover: var(--tw-brand-hover);
+  --apple-blue-hover: var(--ep-dark-hover);
   --apple-border: var(--ep-border);
 }
 
 /* ==========================================================================
-   1. Base Canvas & Airy Lavender Atmosphere
+   1. Base Canvas & Editorial Clarity
    ========================================================================== */
 html,
 body.apple-preview {
@@ -160,8 +164,8 @@ body.apple-preview[data-site-page="workbench"] {
 
 /* Editorial Selection Highlight */
 ::selection {
-  background: rgba(97, 92, 237, 0.16);
-  color: var(--ep-ink-1);
+  background: rgba(48, 218, 207, 0.22);
+  color: var(--ep-dark);
 }
 
 /* ==========================================================================
@@ -7258,14 +7262,15 @@ dialog.study-desc-dialog::backdrop {
 }
 
 /* ==========================================================================
-   16. Flat Zero-Gradient Multi-Accent Color System
-       - Zero Gradients & Zero Colored Neon Drop-Shadows (Zero Light Pollution)
-       - Calm Neutral Canvas (#FFFFFF / #F7F8FA / #F3F4F8)
-       - Balanced 4-Color Functional Interleaving:
-         * Indigo  (#5B57E6) — Primary Actions, Brand & 01 Identification
-         * Cyan    (#0284C7) — 02 Estimation, Data Upload, Guides & Metrics
-         * Teal    (#0D9488) — Connected/Ready Status, Spillover & Winning PFN
-         * Amber   (#D97706 / #EA580C) — 03 Policy Cues, Featured & Guide Tags
+   16. Epoch Publications Dual-Tone System (Primary Teal #04777E + Deep #033841)
+       Directly modeled after epoch.ai/publications?type=paper&type=report:
+       - Structural Active States & Anchors: Deep Forest-Teal (#033841 / #044C56)
+         paired with crisp mint accents (#74F0E0 / #5BC8C1)
+       - Primary Interactive CTAs & Highlights: Muted Academic Teal (#04777E)
+       - Badges & Tags: Epoch's Outline-First Aesthetic (#FFFFFF + 1px #5BC8C1)
+       - Restrained Companion Tones: Sage-Teal (#4E9694), Slate-Blue (#3E6B89),
+         and Earthy Ochre (#A87128) on Epoch Cool Fog Neutrals (#F1F3F4 / #E1E9EA)
+       - Zero Gradients · Zero Colored Neon Glows
    ========================================================================== */
 
 /* --- 16.1 Kill All Inherited Gradients & Neon Halos --- */
@@ -7286,9 +7291,11 @@ dialog.study-desc-dialog::backdrop {
   background-image: none !important;
 }
 
+/* Brand Mark & Workspace Emblem: Deep Forest-Teal + Epoch Mint Mark */
 .apple-preview .site-brand svg,
 .apple-preview .site-workbench .project-avatar {
-  background-color: var(--tw-brand) !important;
+  background-color: var(--ep-dark) !important;
+  color: var(--ep-mint-on-dark) !important;
   box-shadow: none !important;
 }
 
@@ -7306,7 +7313,7 @@ dialog.study-desc-dialog::backdrop {
 .apple-preview textarea:focus,
 .apple-preview select:focus {
   border-color: var(--tw-brand);
-  box-shadow: 0 0 0 2px rgba(91, 87, 230, 0.10);
+  box-shadow: 0 0 0 2px rgba(4, 119, 126, 0.12);
 }
 
 .apple-preview input[type="checkbox"] {
@@ -7314,15 +7321,15 @@ dialog.study-desc-dialog::backdrop {
 }
 
 .apple-preview .text-button {
-  color: var(--tw-brand-ink);
+  color: var(--tw-brand);
 }
 
 .apple-preview .text-button:hover {
-  color: var(--tw-brand-active);
+  color: var(--ep-dark);
   background: var(--tw-brand-tint);
 }
 
-/* --- 16.2 Home Page: Flat Clean Canvas + 4-Color Stage Interleaving --- */
+/* --- 16.2 Home Page: High-Key White + Deep Forest-Teal & Muted Teal --- */
 .apple-preview .home-hero {
   background: #FFFFFF !important;
   border-bottom: 1px solid var(--ep-border);
@@ -7336,54 +7343,48 @@ dialog.study-desc-dialog::backdrop {
 }
 
 .apple-preview .hero-eyebrow-pill::before {
-  background: var(--ep-teal);
+  background: var(--tw-brand);
   box-shadow: none;
 }
 
 .apple-preview .home-hero h1 span {
-  color: var(--tw-brand) !important;
+  color: var(--ep-dark-hover) !important;
 }
 
 .apple-preview .home-hero h1 span::after {
-  background: var(--tw-cyan) !important;
+  background: #30DACF !important;
   height: 3px;
-  opacity: 0.85;
+  opacity: 0.9;
 }
 
-/* Hero 3-Step Strip: Distinct Stage Accents (Indigo -> Sky Cyan -> Emerald Teal) */
+/* Hero 3-Step Strip: Deep Forest-Teal -> Muted Teal -> Slate-Blue */
 .apple-preview .hero-steps {
   border-color: var(--ep-border);
   box-shadow: var(--ep-shadow-xs);
 }
 
 .apple-preview .hero-steps a:first-of-type b {
-  background: var(--tw-brand-tint);
-  color: var(--tw-brand-ink);
-}
-
-.apple-preview .hero-steps a:first-of-type:hover {
-  background: var(--tw-brand-tint);
+  background: var(--ep-dark);
+  color: var(--ep-mint-on-dark);
 }
 
 .apple-preview .hero-steps a:nth-of-type(2) b {
-  background: var(--tw-cyan-tint);
-  color: var(--tw-cyan-ink);
-}
-
-.apple-preview .hero-steps a:nth-of-type(2):hover {
-  background: var(--tw-cyan-tint);
+  background: var(--tw-brand-tint);
+  border: 1px solid var(--tw-brand-border);
+  color: var(--ep-dark-hover);
 }
 
 .apple-preview .hero-steps a:nth-of-type(3) b {
-  background: var(--ep-teal-tint);
-  color: var(--ep-teal-ink);
+  background: var(--tw-cyan-tint);
+  border: 1px solid var(--tw-cyan-border);
+  color: var(--tw-cyan-ink);
 }
 
-.apple-preview .hero-steps a:nth-of-type(3):hover {
-  background: var(--ep-teal-tint);
+.apple-preview .hero-steps a:hover {
+  background: var(--ep-bg-subtle);
 }
 
-/* 3 Core Workflow Cards: Pure Flat White Surface + 3 Distinct Flat Accent Top Bars */
+/* 3 Core Workflow Cards: Pure Flat White + Deep / Teal / Slate-Blue Top Bars */
 .apple-preview .process-columns {
   border-color: var(--ep-border);
   box-shadow: var(--ep-shadow-xs);
@@ -7397,82 +7398,82 @@ dialog.study-desc-dialog::backdrop {
 }
 
 .apple-preview .process-columns article:hover {
-  background: var(--ep-bg-subtle) !important;
+  background: #FAFCFC !important;
 }
 
 .apple-preview .process-columns article:first-child::before {
-  background: var(--tw-brand);
+  background: var(--ep-dark);
 }
 
 .apple-preview .process-columns article:first-child .process-label > span {
-  background: var(--tw-brand-tint);
-  color: var(--tw-brand-ink);
-  border-color: var(--tw-brand-border);
+  background: var(--ep-dark);
+  color: var(--ep-mint-on-dark);
+  border-color: var(--ep-dark);
 }
 
 .apple-preview .process-columns article:nth-child(2)::before {
-  background: var(--tw-cyan);
+  background: var(--tw-brand);
 }
 
 .apple-preview .process-columns article:nth-child(2) .process-label > span {
-  background: var(--tw-cyan-tint);
-  color: var(--tw-cyan-ink);
-  border-color: var(--tw-cyan-border);
+  background: #FFFFFF;
+  color: var(--ep-dark-hover);
+  border: 1px solid var(--tw-brand-border);
 }
 
 .apple-preview .process-columns article:nth-child(2) .process-primary-link:hover {
-  background: var(--tw-cyan);
-  border-color: var(--tw-cyan);
+  background: var(--tw-brand);
+  border-color: var(--tw-brand);
   color: #FFFFFF;
 }
 
 .apple-preview .process-columns article:last-child::before {
-  background: var(--ep-teal);
+  background: var(--tw-cyan);
 }
 
 .apple-preview .process-columns article:last-child .process-label > span {
-  background: var(--ep-teal-tint);
-  color: var(--ep-teal-ink);
-  border-color: var(--ep-teal-border);
+  background: #FFFFFF;
+  color: var(--tw-cyan-ink);
+  border: 1px solid var(--tw-cyan-border);
 }
 
 .apple-preview .process-columns article:last-child .process-primary-link:hover {
-  background: var(--ep-teal);
-  border-color: var(--ep-teal);
+  background: var(--ep-dark);
+  border-color: var(--ep-dark);
   color: #FFFFFF;
 }
 
-/* Home Quickstart Spotlight: Flat White + Warm Coral Kicker + Teal Spec Chips */
+/* Home Quickstart Spotlight: Epoch Outline-First Badges + Deep Dark Top Bar */
 .apple-preview .home-featured-card {
   background: #FFFFFF !important;
   border: 1px solid var(--ep-border-strong) !important;
-  border-top: 3px solid var(--tw-brand) !important;
+  border-top: 3px solid var(--ep-dark) !important;
   box-shadow: var(--ep-shadow-xs) !important;
 }
 
 .apple-preview .home-featured-kicker {
-  color: var(--tw-coral-ink) !important;
-  background: var(--tw-coral-tint) !important;
-  border: 1px solid var(--tw-coral-border) !important;
+  color: var(--ep-dark-hover) !important;
+  background: #FFFFFF !important;
+  border: 1px solid var(--tw-brand-border) !important;
   padding: 2px 8px;
   border-radius: 4px;
 }
 
 .apple-preview .home-featured-specs span {
-  background: var(--ep-teal-tint) !important;
-  border: 1px solid var(--ep-teal-border) !important;
-  color: var(--ep-teal-ink) !important;
+  background: var(--ep-bg-subtle) !important;
+  border: 1px solid var(--ep-border) !important;
+  color: var(--ep-ink-2) !important;
 }
 
 .apple-preview .home-feed-badge {
-  background: var(--tw-cyan-tint) !important;
-  border: 1px solid var(--tw-cyan-border) !important;
-  color: var(--tw-cyan-ink) !important;
+  background: #FFFFFF !important;
+  border: 1px solid var(--tw-brand-border) !important;
+  color: var(--ep-ink-2) !important;
 }
 
-/* --- 16.3 Flat Neutral-Cool Sidebar + Stage-Aware Active Navigation --- */
+/* --- 16.3 Cool Fog Sidebar + Deep Forest-Teal (#033841) Active Nav Pill --- */
 .apple-preview .site-workbench .app-sidebar {
-  background: #F4F5F9 !important;
+  background: #F4F7F7 !important;
   border: 1px solid var(--ep-border);
   box-shadow: none;
 }
@@ -7486,58 +7487,42 @@ dialog.study-desc-dialog::backdrop {
 .apple-preview .site-workbench .sidebar-nav a {
   color: var(--ep-ink-2);
   font-weight: 500;
-  border-radius: 9px;
+  border-radius: 8px;
 }
 
 .apple-preview .site-workbench .sidebar-nav a svg {
-  color: #6E758A;
+  color: var(--ep-ink-3);
 }
 
 .apple-preview .site-workbench .sidebar-nav a:hover {
   background: #FFFFFF;
   border-color: var(--ep-border);
-  color: var(--ep-ink-1);
+  color: var(--ep-dark);
 }
 
-/* Distinct Icon Hints on Sidebar Workflow Links when Inactive */
-.apple-preview .site-workbench .sidebar-nav a[data-workbench-route="identification"]:not([aria-current="page"]) svg {
+.apple-preview .site-workbench .sidebar-nav a:hover svg {
   color: var(--tw-brand);
 }
 
-.apple-preview .site-workbench .sidebar-nav a[data-workbench-route="estimation"]:not([aria-current="page"]) svg {
-  color: var(--tw-cyan);
-}
-
-.apple-preview .site-workbench .sidebar-nav a[data-workbench-route="policy"]:not([aria-current="page"]) svg {
-  color: var(--ep-teal);
-}
-
-.apple-preview .site-workbench .sidebar-nav a[data-subview-link="examples"]:not(.is-active) svg {
-  color: var(--ep-amber);
-}
-
+/* Active Sidebar Navigation: Deep Forest-Teal Anchor + Mint Icon Accent */
 .apple-preview .site-workbench .sidebar-nav a[aria-current="page"],
 .apple-preview .site-workbench .sidebar-nav a.is-active {
-  background: var(--tw-brand) !important;
-  border-color: var(--tw-brand) !important;
-  color: #FFFFFF;
+  background: var(--ep-dark) !important;
+  border-color: var(--ep-dark) !important;
+  color: #FFFFFF !important;
   font-weight: 600;
   box-shadow: none !important;
 }
 
-.apple-preview .site-workbench .sidebar-nav a[data-workbench-route="estimation"][aria-current="page"] {
-  background: var(--tw-cyan) !important;
-  border-color: var(--tw-cyan) !important;
-}
-
-.apple-preview .site-workbench .sidebar-nav a[data-workbench-route="policy"][aria-current="page"] {
-  background: var(--ep-teal) !important;
-  border-color: var(--ep-teal) !important;
+.apple-preview .site-workbench .sidebar-nav a[aria-current="page"]:hover,
+.apple-preview .site-workbench .sidebar-nav a.is-active:hover {
+  background: var(--ep-dark-hover) !important;
+  border-color: var(--ep-dark-hover) !important;
 }
 
 .apple-preview .site-workbench .sidebar-nav a[aria-current="page"] svg,
 .apple-preview .site-workbench .sidebar-nav a.is-active svg {
-  color: #FFFFFF !important;
+  color: var(--ep-mint-on-dark) !important;
 }
 
 .apple-preview .site-workbench .sidebar-nav a small,
@@ -7550,15 +7535,15 @@ dialog.study-desc-dialog::backdrop {
 .apple-preview .site-workbench .sidebar-nav a[aria-current="page"] small,
 .apple-preview .site-workbench .sidebar-nav a.is-active small,
 .apple-preview .site-workbench .sidebar-nav a.is-active .sidebar-badge {
-  background: rgba(255, 255, 255, 0.22);
-  border-color: rgba(255, 255, 255, 0.28);
-  color: #FFFFFF;
+  background: rgba(116, 240, 224, 0.14);
+  border-color: rgba(116, 240, 224, 0.30);
+  color: var(--ep-mint-on-dark);
 }
 
 .apple-preview .local-mark,
 .sidebar-status-dot[data-connected="true"],
 .agent-pill-dot[data-state="ready"] {
-  background: var(--ep-teal);
+  background: var(--tw-brand);
   box-shadow: none !important;
 }
 
@@ -7568,41 +7553,38 @@ dialog.study-desc-dialog::backdrop {
   box-shadow: none !important;
 }
 
-/* --- 16.4 Stage-Colored Flat 3-Step Pipeline Ribbon (#project-progress) --- */
+/* --- 16.4 Deep Forest-Teal Filled 3-Step Pipeline Ribbon (#project-progress) --- */
 .apple-preview .project-progress {
-  background: #F1F3F6;
+  background: var(--ep-bg-subtle);
   border-color: var(--ep-border);
 }
 
 .apple-preview .project-progress li[aria-current="step"] {
-  background: var(--tw-brand) !important;
-  border-color: var(--tw-brand) !important;
+  background: var(--ep-dark) !important;
+  border-color: var(--ep-dark) !important;
   box-shadow: none !important;
 }
 
-.apple-preview .project-progress li[data-progress="estimation"][aria-current="step"] {
-  background: var(--tw-cyan) !important;
-  border-color: var(--tw-cyan) !important;
+.apple-preview .project-progress li[aria-current="step"]:hover {
+  background: var(--ep-dark-hover) !important;
+  border-color: var(--ep-dark-hover) !important;
 }
 
-.apple-preview .project-progress li[data-progress="policy"][aria-current="step"] {
-  background: var(--ep-teal) !important;
-  border-color: var(--ep-teal) !important;
+.apple-preview .project-progress li[aria-current="step"] b {
+  color: #FFFFFF;
 }
 
-.apple-preview .project-progress li[data-progress="identification"]:not([aria-current="step"]):hover b {
-  color: var(--tw-brand-ink);
+.apple-preview .project-progress li[aria-current="step"] span {
+  background: rgba(116, 240, 224, 0.15);
+  border-color: rgba(116, 240, 224, 0.32);
+  color: #B6F7EE;
 }
 
-.apple-preview .project-progress li[data-progress="estimation"]:not([aria-current="step"]):hover b {
-  color: var(--tw-cyan-ink);
+.apple-preview .project-progress li:not([aria-current="step"]):hover b {
+  color: var(--ep-dark);
 }
 
-.apple-preview .project-progress li[data-progress="policy"]:not([aria-current="step"]):hover b {
-  color: var(--ep-teal-ink);
-}
-
-/* --- 16.5 Flat Matte Buttons (Zero Glow) + Multi-Accent Identification UI --- */
+/* --- 16.5 Primary Buttons (Muted Academic Teal #04777E -> Hover Deep #044C56) --- */
 .apple-preview button.primary,
 .apple-preview a.primary,
 .apple-preview .site-cta,
@@ -7627,103 +7609,116 @@ dialog.study-desc-dialog::backdrop {
 .apple-preview #online-quick-start:hover:not(:disabled),
 .apple-preview button.agent-send-btn:hover:not(:disabled),
 .apple-preview #api-settings #save-key:hover:not(:disabled) {
-  background: var(--tw-brand-hover) !important;
-  border-color: var(--tw-brand-hover) !important;
+  background: var(--ep-dark-hover) !important;
+  border-color: var(--ep-dark-hover) !important;
   color: #FFFFFF !important;
   box-shadow: var(--ep-shadow-sm) !important;
   transform: none !important;
+}
+
+/* Epoch .button-neutral Outlined Secondary Controls */
+.apple-preview button.secondary,
+.apple-preview a.secondary,
+.apple-preview .site-text-link,
+.apple-preview .file-button {
+  background: #FFFFFF !important;
+  border-color: var(--ep-border-strong) !important;
+  color: var(--ep-ink-2) !important;
 }
 
 .apple-preview button.secondary:hover:not(:disabled),
 .apple-preview a.secondary:hover,
 .apple-preview .site-text-link:hover,
 .apple-preview .file-button:hover {
-  background: var(--ep-bg-subtle) !important;
-  border-color: var(--ep-border-strong) !important;
-  color: var(--ep-ink-1) !important;
+  background: var(--tw-brand-tint) !important;
+  border-color: var(--ep-dark-hover) !important;
+  color: var(--ep-dark) !important;
   transform: none !important;
 }
 
-/* Top Read-Only Guide Strip: Sky Cyan Knowledge Cue */
+/* --- 16.6 Identification Page: Calm Teal + Deep Forest + Fog Neutrals --- */
 .study-desc-launcher-icon {
-  background: var(--tw-cyan-tint);
-  border-color: var(--tw-cyan-border);
-  color: var(--tw-cyan);
-}
-
-.study-desc-launcher:hover {
-  border-color: var(--tw-cyan-border);
-  background: #FAFDFE;
-}
-
-.study-desc-launcher:hover .study-desc-launcher-arrow {
-  background: var(--tw-cyan-tint);
-  color: var(--tw-cyan-ink);
-}
-
-/* 3-Pillar Read-Only Modal: Distinct Indigo / Sky Cyan / Emerald Teal Pillars + Warm Amber Assumptions */
-.study-desc-dialog-kicker {
-  color: var(--tw-cyan-ink);
-}
-
-.id-pillar-card:nth-child(1) .id-pillar-num {
-  background: var(--tw-brand);
-}
-
-.id-pillar-card:nth-child(1) .id-pillar-role {
-  color: var(--tw-brand-ink);
-}
-
-.id-pillar-card:nth-child(2) .id-pillar-num {
-  background: var(--tw-cyan);
-}
-
-.id-pillar-card:nth-child(2) .id-pillar-role {
-  color: var(--tw-cyan-ink);
-}
-
-.id-pillar-card:nth-child(3) .id-pillar-num {
-  background: var(--ep-teal);
-}
-
-.id-pillar-card:nth-child(3) .id-pillar-role {
-  color: var(--ep-teal-ink);
-}
-
-.id-assumptions-preview {
-  background: var(--tw-coral-tint);
-  border-color: var(--tw-coral-border);
-}
-
-.id-assumptions-preview-head h4 {
-  color: var(--tw-coral-ink);
-}
-
-/* AI Agent Composer: Clean Neutral Card + Multi-Colored Semantic Tool Icons */
-.agent-composer-shell {
-  border-color: var(--ep-border-strong);
-  box-shadow: var(--ep-shadow-sm);
-}
-
-.agent-composer-shell:hover {
-  border-color: #B9C0D0;
-}
-
-.agent-composer-shell:focus-within {
-  border-color: var(--tw-brand);
-  box-shadow: 0 0 0 2px rgba(91, 87, 230, 0.10), var(--ep-shadow-sm);
-}
-
-.agent-emblem {
   background: var(--tw-brand-tint);
   border-color: var(--tw-brand-border);
   color: var(--tw-brand);
 }
 
+.study-desc-launcher:hover {
+  border-color: var(--ep-dark-hover);
+  background: #FAFCFC;
+}
+
+.study-desc-launcher:hover .study-desc-launcher-arrow {
+  background: var(--tw-brand-tint);
+  color: var(--ep-dark);
+}
+
+/* 3-Pillar Read-Only Modal: Deep Forest / Academic Teal / Muted Slate-Blue */
+.study-desc-dialog-kicker {
+  color: var(--tw-brand);
+}
+
+.id-pillar-card:nth-child(1) .id-pillar-num {
+  background: var(--ep-dark);
+  color: var(--ep-mint-on-dark);
+}
+
+.id-pillar-card:nth-child(1) .id-pillar-role {
+  color: var(--ep-dark-hover);
+}
+
+.id-pillar-card:nth-child(2) .id-pillar-num {
+  background: var(--tw-brand);
+  color: #FFFFFF;
+}
+
+.id-pillar-card:nth-child(2) .id-pillar-role {
+  color: var(--tw-brand);
+}
+
+.id-pillar-card:nth-child(3) .id-pillar-num {
+  background: var(--tw-cyan);
+  color: #FFFFFF;
+}
+
+.id-pillar-card:nth-child(3) .id-pillar-role {
+  color: var(--tw-cyan-ink);
+}
+
+.id-assumptions-preview {
+  background: var(--tw-brand-tint);
+  border-color: #C9E3E0;
+}
+
+.id-assumptions-preview-head h4 {
+  color: var(--ep-dark);
+}
+
+/* AI Agent Composer: Crisp White + Epoch Fog Dock Pills */
+.agent-composer-shell {
+  border-color: var(--ep-border-strong);
+  box-shadow: var(--ep-shadow-xs);
+}
+
+.agent-composer-shell:hover {
+  border-color: #9AA8AB;
+}
+
+.agent-composer-shell:focus-within {
+  border-color: var(--tw-brand);
+  box-shadow: 0 0 0 2px rgba(4, 119, 126, 0.12);
+}
+
+.agent-emblem {
+  background: var(--ep-dark);
+  border-color: var(--ep-dark);
+  color: var(--ep-mint-on-dark);
+}
+
 .agent-composer-shell .selected {
-  background: var(--ep-teal-tint);
-  border-color: var(--ep-teal-border);
-  color: var(--ep-teal-ink);
+  background: var(--tw-brand-tint);
+  border-color: var(--tw-brand-border);
+  color: var(--ep-dark-hover);
 }
 
 .apple-preview button.agent-tool-pill {
@@ -7732,90 +7727,67 @@ dialog.study-desc-dialog::backdrop {
   color: var(--ep-ink-2) !important;
 }
 
-/* Tool 1: Upload Data -> Sky Cyan Accent */
 .apple-preview button.agent-tool-pill[data-agent-action="open-upload-data"] svg {
+  color: var(--tw-brand);
+}
+
+.apple-preview button.agent-tool-pill[data-agent-action="open-api-settings"] svg {
   color: var(--tw-cyan);
 }
 
-.apple-preview button.agent-tool-pill[data-agent-action="open-upload-data"]:hover:not(:disabled) {
-  background: var(--tw-cyan-tint) !important;
-  border-color: var(--tw-cyan-border) !important;
-  color: var(--tw-cyan-ink) !important;
-}
-
-.apple-preview button.agent-tool-pill[data-agent-action="open-upload-data"]:hover:not(:disabled) svg {
-  color: var(--tw-cyan-ink);
-}
-
-/* Tool 2: Model Connection -> Emerald Teal Accent */
-.apple-preview button.agent-tool-pill[data-agent-action="open-api-settings"] svg {
-  color: var(--ep-teal);
-}
-
-.apple-preview button.agent-tool-pill[data-agent-action="open-api-settings"]:hover:not(:disabled) {
-  background: var(--ep-teal-tint) !important;
-  border-color: var(--ep-teal-border) !important;
-  color: var(--ep-teal-ink) !important;
-}
-
-.apple-preview button.agent-tool-pill[data-agent-action="open-api-settings"]:hover:not(:disabled) svg {
-  color: var(--ep-teal-ink);
-}
-
-/* Tool 3: Study Guide -> Warm Amber Accent */
 .apple-preview button.agent-tool-pill[data-agent-action="open-study-desc"] svg {
   color: var(--ep-amber);
 }
 
-.apple-preview button.agent-tool-pill[data-agent-action="open-study-desc"]:hover:not(:disabled) {
-  background: var(--ep-amber-tint) !important;
-  border-color: var(--ep-amber-border) !important;
-  color: var(--ep-amber-ink) !important;
+.apple-preview button.agent-tool-pill:hover:not(:disabled) {
+  background: var(--tw-brand-tint) !important;
+  border-color: var(--ep-dark-hover) !important;
+  color: var(--ep-dark) !important;
 }
 
-.apple-preview button.agent-tool-pill[data-agent-action="open-study-desc"]:hover:not(:disabled) svg {
-  color: var(--ep-amber-ink);
+.apple-preview button.agent-tool-pill:active:not(:disabled) {
+  background: var(--tw-brand-tint-strong) !important;
+  border-color: var(--ep-dark) !important;
+  color: var(--ep-dark) !important;
 }
 
-/* Upload Direct-to-Estimation Bar: Emerald Teal Stage Handoff Cue */
+.apple-preview button.agent-tool-pill:hover:not(:disabled) svg {
+  color: var(--ep-dark);
+}
+
+/* Upload Direct-to-Estimation Bar */
 .data-direct-estimation-bar {
-  border-left-color: var(--ep-teal);
-  background: var(--ep-bg-subtle);
-}
-
-.apple-preview .data-direct-estimation-bar .skip-id-btn:hover:not(:disabled) {
-  background: var(--ep-teal-tint) !important;
-  border-color: var(--ep-teal-border) !important;
-  color: var(--ep-teal-ink) !important;
-}
-
-/* Example Rail Category Badges & Verdict Legend Multi-Color Differentiation */
-.apple-preview #examples > article.example:nth-of-type(3n+1) .tag {
+  border-left-color: var(--tw-brand);
   background: var(--tw-brand-tint);
-  border-color: var(--tw-brand-border);
-  color: var(--tw-brand-ink);
+  border-color: #D2E8E6;
+  border-left-width: 3px;
 }
 
-.apple-preview #examples > article.example:nth-of-type(3n+2) .tag {
-  background: var(--tw-cyan-tint);
-  border-color: var(--tw-cyan-border);
-  color: var(--tw-cyan-ink);
-}
-
+/* Epoch Outline-First Example Tags (Directly matching Epoch's "Report" pill!) */
+.apple-preview #examples > article.example .tag,
+.apple-preview #examples > article.example:nth-of-type(3n+1) .tag,
+.apple-preview #examples > article.example:nth-of-type(3n+2) .tag,
 .apple-preview #examples > article.example:nth-of-type(3n) .tag {
-  background: var(--ep-teal-tint);
-  border-color: var(--ep-teal-border);
-  color: var(--ep-teal-ink);
+  background: #FFFFFF;
+  border: 1px solid var(--tw-brand-border);
+  color: #3B4547;
+  font-weight: 550;
 }
 
 .apple-preview .examples-extra article.example .tag {
-  background: var(--ep-amber-tint);
-  border-color: var(--ep-amber-border);
-  color: var(--ep-amber-ink);
+  background: #FFFFFF;
+  border: 1px dashed var(--ep-border-strong);
+  color: var(--ep-ink-3);
+}
+
+.apple-preview .example-filter-chip[aria-pressed="true"] {
+  background: var(--ep-dark) !important;
+  border-color: var(--ep-dark) !important;
+  color: #FFFFFF !important;
 }
 
 .apple-preview .side-note dt:nth-of-type(1) {
-  color: var(--ep-teal-ink);
+  color: var(--ep-dark-hover);
 }
 
 .apple-preview .side-note dt:nth-of-type(2) {
@@ -7826,90 +7798,112 @@ dialog.study-desc-dialog::backdrop {
   color: var(--ep-amber-ink);
 }
 
-/* --- 16.6 Estimation (Sky Cyan + Teal) & Policy (Teal + Warm Coral + Cyan) --- */
+/* --- 16.7 Estimation & Policy: Epoch Muted Scientific Data-Viz Harmony --- */
 #estimation-section .estimation-views,
 .apple-preview .policy-data-views,
 .apple-preview .id-intro-tabs {
-  background: var(--ep-bg-muted);
+  background: var(--ep-bg-subtle);
   border-color: var(--ep-border);
 }
 
-#estimation-section .estimation-views button[aria-pressed="true"] {
-  color: var(--tw-cyan-ink);
-  border-color: var(--tw-cyan-border);
+#estimation-section .estimation-views button[aria-pressed="true"],
+.apple-preview .policy-data-views button[aria-pressed="true"],
+.apple-preview .id-intro-tabs button[aria-selected="true"] {
+  background: #FFFFFF;
+  color: var(--ep-dark);
+  border-color: var(--ep-border-strong);
+}
+
+#estimation-synthetic .sp-paper-table thead,
+.catalyst-preview .estimate-table {
+  border-top-color: var(--ep-dark);
+}
+
+#estimation-synthetic .sp-paper-table tbody tr:last-child,
+.catalyst-preview .estimate-table {
+  border-bottom-color: var(--ep-dark);
 }
 
 .apple-preview .synthetic-metric-guide-slot .sp-metric-guide {
-  border-left-color: var(--tw-cyan);
+  border-left-color: var(--tw-brand);
 }
 
 .apple-preview .synthetic-metric-guide-slot .sp-metric-guide > summary::after {
-  background: var(--tw-cyan-tint);
-  border-color: var(--tw-cyan-border);
-  color: var(--tw-cyan-ink);
+  background: #FFFFFF;
+  border-color: var(--tw-brand-border);
+  color: var(--ep-dark-hover);
 }
 
+#estimation-section .estimation-technical-document a,
 #estimation-section .estimation-technical-document a.tech-doc-arxiv {
-  background: var(--tw-cyan-tint);
-  border-color: var(--tw-cyan-border);
-  color: var(--tw-cyan-ink);
+  background: #FFFFFF;
+  border-color: var(--ep-dark-hover);
+  color: var(--ep-dark-hover);
 }
 
+#estimation-section .estimation-technical-document a:hover,
 #estimation-section .estimation-technical-document a.tech-doc-arxiv:hover {
-  background: var(--tw-cyan);
-  border-color: var(--tw-cyan);
+  background: var(--ep-dark);
+  border-color: var(--ep-dark);
   color: #FFFFFF;
 }
 
-/* Policy Guide Badge in Warm Coral-Apricot; Offline Indigo vs Online Teal */
+/* Policy Guide Badge: Epoch Crisp Outline Pill */
 .policy-guide-pill {
-  background: var(--tw-coral-tint);
-  border: 1px solid var(--tw-coral-border);
-  color: var(--tw-coral-ink);
+  background: #FFFFFF;
+  border: 1px solid var(--tw-brand-border);
+  color: var(--ep-dark-hover);
 }
 
-#policy-workspace .policy-mode-choice:has(#policy-tab-offline[aria-selected="true"]) {
-  border-color: var(--tw-brand);
+#policy-workspace .policy-mode-choice:has(button[aria-selected="true"]) {
+  border-color: var(--ep-dark-hover);
   box-shadow: var(--ep-shadow-xs);
 }
 
-#policy-workspace .policy-mode-choice:has(#policy-tab-sequential[aria-selected="true"]) {
-  border-color: var(--ep-teal);
-  box-shadow: var(--ep-shadow-xs);
+#policy-workspace #policy-tab-offline[aria-selected="true"] {
+  background: var(--ep-dark);
+  border-color: var(--ep-dark);
+  color: #FFFFFF;
+}
+
+#policy-workspace #policy-tab-offline[aria-selected="true"]:hover {
+  background: var(--ep-dark-hover);
+  border-color: var(--ep-dark-hover);
 }
 
 #policy-workspace #policy-tab-sequential[aria-selected="true"] {
-  background: var(--ep-teal);
-  border-color: var(--ep-teal);
+  background: var(--tw-brand);
+  border-color: var(--tw-brand);
+  color: #FFFFFF;
 }
 
 #policy-workspace #policy-tab-sequential[aria-selected="true"]:hover {
-  background: #0F766E;
-  border-color: #0F766E;
+  background: var(--ep-dark-hover);
+  border-color: var(--ep-dark-hover);
 }
 
 #policy-workspace .policy-tabs button[aria-selected="true"]::before {
-  background: #FFFFFF;
-  border-color: #FFFFFF;
+  background: var(--ep-mint-on-dark);
+  border-color: var(--ep-mint-on-dark);
 }
 
-/* Online Policy Timeline & Nodes: Sky Cyan Direct + Emerald Teal Spillover */
+/* Online Policy Timeline & Network Nodes (Epoch Muted Teal + Deep Forest) */
 #policy-sequential .online-timeline-row .seq-timeline button[aria-current="step"] {
-  background: var(--tw-cyan-tint) !important;
-  border-color: var(--tw-cyan) !important;
-  color: var(--tw-cyan-ink) !important;
+  background: var(--tw-brand-tint) !important;
+  border-color: var(--tw-brand) !important;
+  color: var(--ep-dark) !important;
   box-shadow: none !important;
 }
 
 #policy-sequential .store-demo .sw-selected-node,
 #policy-sequential .store-demo .sw-dot.sw-direct {
-  fill: var(--tw-cyan);
-  background: var(--tw-cyan);
+  fill: var(--ep-dark-hover);
+  background: var(--ep-dark-hover);
 }
 
 #policy-sequential .store-demo .sw-selected-ring,
 #policy-sequential .store-demo .sw-exposure-edge {
-  stroke: var(--tw-cyan);
+  stroke: var(--tw-brand);
 }
 
 #policy-sequential .store-demo .sw-exposed-node,
@@ -7918,9 +7912,9 @@ dialog.study-desc-dialog::backdrop {
   background: var(--ep-teal);
 }
 
-/* PolicyView Benchmark Bars: Flat Emerald Teal PFN Winner vs Cool Slate Baselines */
+/* PolicyView Benchmark Bars: Epoch Screenshot's Exact Sage-Teal (#4E9694) vs Cool Fog (#BDC5C7) */
 .apple-preview .pv-bar {
-  background: #94A3B8;
+  background: #BDC5C7;
 }
 
 .apple-preview .pv-rank-pfn .pv-bar {
@@ -7929,11 +7923,13 @@ dialog.study-desc-dialog::backdrop {
 
 .apple-preview .pv-rank-pfn > span,
 .apple-preview .pv-rank-pfn > b {
-  color: var(--ep-teal-ink);
+  color: var(--ep-dark-hover);
 }
 
+/* Deep Forest-Teal Toast (matching Epoch's #033841 footer) */
 .lum-toast {
-  background: #1F2329;
-  border-color: rgba(255, 255, 255, 0.14);
+  background: var(--ep-dark);
+  border-color: rgba(116, 240, 224, 0.28);
+  color: #FFFFFF;
   box-shadow: var(--ep-shadow-md);
 }
