@@ -379,6 +379,24 @@
     const agentSendBtn = byId('agent-send-trigger');
     const triggerAgentSubmit = () => {
       if (!startBtn || startBtn.disabled) return;
+      const hasQuestion = Boolean(questionInput?.value.trim());
+      const hasFiles = Boolean(
+        byId('table-file')?.files?.length ||
+        byId('data-file')?.files?.length ||
+        byId('documents')?.files?.length
+      );
+      if (!hasQuestion && !hasFiles) {
+        questionInput?.focus();
+        const shell = byId('agent-composer-shell');
+        if (shell) {
+          shell.classList.remove('needs-question');
+          void shell.offsetWidth;
+          shell.classList.add('needs-question');
+          setTimeout(() => shell.classList.remove('needs-question'), 1400);
+        }
+        showToast('请先输入想回答的问题，或从右侧载入一个研究示例');
+        return;
+      }
       const allowSend = byId('allow-send');
       if (allowSend && !allowSend.checked) {
         const submitCard = byId('composer-submit-card');
@@ -397,23 +415,33 @@
       }
       startBtn.click();
     };
+    const pulseCard = el => {
+      if (!el) return;
+      el.classList.remove('card-spotlight');
+      void el.offsetWidth;
+      el.classList.add('card-spotlight');
+      setTimeout(() => el.classList.remove('card-spotlight'), 1200);
+    };
     document.querySelectorAll('[data-agent-action]').forEach(btn => {
       btn.addEventListener('click', () => {
         const action = btn.dataset.agentAction;
         if (action === 'open-study-desc') {
-          const drawer = byId('secondary-study-options');
-          const desc = byId('study-description');
-          if (drawer) drawer.open = true;
-          if (desc) {
-            desc.open = true;
-            desc.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-          }
+          openStudyModal();
         } else if (action === 'open-upload-data') {
           const d = byId('data-input');
-          if (d) { d.open = true; d.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
+          if (d) {
+            d.open = true;
+            d.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            pulseCard(d);
+          }
         } else if (action === 'open-api-settings') {
           const a = byId('api-settings');
-          if (a) { a.open = true; a.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
+          if (a) {
+            a.open = true;
+            a.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            pulseCard(a);
+            setTimeout(() => byId('api-key')?.focus({ preventScroll: true }), 260);
+          }
         }
       });
     });

@@ -103,99 +103,91 @@
 
 <div class="study-desc-launcher id-guide-launcher" id="study-desc-launcher" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="study-desc-modal">
   <div class="study-desc-launcher-copy">
-    <span class="study-desc-launcher-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></span>
+    <span class="study-desc-launcher-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></span>
     <div class="study-desc-launcher-text">
-      <div class="study-desc-launcher-head">
-        <strong>研究说明与假设 · 因果识别指南</strong>
-        <span class="id-guide-readonly-pill">只读预览</span>
-      </div>
-      <p>了解因果识别是什么、能帮你完成哪些核验与推导，以及典型网络干扰案例说明。</p>
+      <strong>研究说明与假设</strong>
+      <span class="study-desc-launcher-sep" aria-hidden="true">·</span>
+      <p>点击了解因果识别如何审查研究开展、数据记录与核心假设</p>
     </div>
   </div>
-  <button id="open-study-desc-modal" type="button" class="secondary study-desc-open-btn" aria-haspopup="dialog" aria-controls="study-desc-modal">查看说明与案例 <span aria-hidden="true">↗</span></button>
+  <span class="study-desc-launcher-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5 10.5 8 6 12.5"/></svg></span>
 </div>
 <dialog id="study-desc-modal" class="study-desc-dialog id-guide-dialog" aria-labelledby="id-guide-modal-title">
   <div class="study-desc-dialog-header">
     <div>
-      <span class="study-desc-dialog-kicker">CAUSAL IDENTIFICATION · READ-ONLY GUIDE</span>
-      <h3 id="id-guide-modal-title">因果识别是什么、能做什么与案例说明</h3>
-      <p class="id-guide-modal-subtitle">在进入数值估计之前，先从研究设计与科学假设出发判断因果效应是否可确定。</p>
+      <span class="study-desc-dialog-kicker">CAUSAL IDENTIFICATION · THREE CORE CHECKS</span>
+      <h3 id="id-guide-modal-title">研究说明与假设</h3>
+      <p class="id-guide-modal-subtitle">因果识别围绕以下三项核心功能审查你的研究，用来判断目标因果效应能否从观测数据中唯一确定（点识别）或给出严格上下界（部分识别）。</p>
     </div>
-    <button id="close-study-desc-modal" class="id-intro-close" type="button" aria-label="关闭因果识别说明弹窗">×</button>
+    <button id="close-study-desc-modal" class="id-intro-close" type="button" aria-label="关闭研究说明与假设弹窗">×</button>
   </div>
   <div class="study-desc-dialog-body id-guide-body">
-    <section class="id-guide-section">
-      <div class="id-guide-sec-head"><span class="id-guide-num">01</span><h4>因果识别是什么？</h4></div>
-      <p>在真实社交、商业或组织网络中，对一个对象施加干预不仅会影响它自身，还会通过合作或交流关系溢出给相邻对象。因此，直接拿观测数据求分组均值差，往往会把<strong>自身效应、邻居溢出与选择偏差</strong>混在一起。</p>
-      <p><strong>因果识别（Causal Identification）</strong>位于效应估计之前，用于严格回答：<em>在当前的研究设计、网络结构与科学假设下，你想知道的因果效应能否仅凭观测数据唯一确定，或确定可靠的数学上下界？</em></p>
-      <div class="id-guide-verdict-grid">
-        <div class="id-guide-verdict id-verdict-point">
-          <span>POINT · 可点识别</span>
-          <p>在给定假设下可唯一推导出识别公式，并可直接交接至下一步 iPFN 效应估计。</p>
-        </div>
-        <div class="id-guide-verdict id-verdict-partial">
-          <span>PARTIAL · 部分识别</span>
-          <p>条件不足以唯一锁定点值时，推导严谨的数学上下界并标明是否为最紧界限。</p>
-        </div>
-        <div class="id-guide-verdict id-verdict-ask">
-          <span>NEED INFO · 缺条件追问</span>
-          <p>发现关键假设缺失或材料存在冲突时，主动发起追问，避免在错误前提下盲目估计。</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="id-guide-section">
-      <div class="id-guide-sec-head"><span class="id-guide-num">02</span><h4>这个模块能为你做什么？</h4></div>
-      <div class="id-guide-cap-grid">
-        <article class="id-guide-cap-card">
-          <h5>结构化拆解研究问题</h5>
-          <p>从自然语言描述、上传方案和数据字段中提取目标对比、对象范围、暴露定义与时间窗口。</p>
-        </article>
-        <article class="id-guide-cap-card">
-          <h5>假设核验与缺口追问</h5>
-          <p>核对随机分配机制、网络固定性、一致性与结果缺失原因；缺少必要前提时给出精准追问清单。</p>
-        </article>
-        <article class="id-guide-cap-card">
-          <h5>本地数学库独立验算</h5>
-          <p>不仅依赖大模型推理，还会调用本地符号与定理库独立推导识别公式或上下界，并交叉比对差异。</p>
-        </article>
-        <article class="id-guide-cap-card">
-          <h5>可审计交接至估计与策略</h5>
-          <p>将核验通过的识别结论与数据口径打包交接，无缝衔接「02 效应估计」与「03 策略决策」。</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="id-guide-section">
-      <div class="id-guide-sec-head"><span class="id-guide-num">03</span><h4>举例说明</h4></div>
-      <div class="id-guide-example-grid">
-        <article class="id-guide-example-card">
-          <div class="id-guide-example-head">
-            <strong>案例 A · 100 家合作门店试点经营助手</strong>
-            <span class="id-guide-tag-point">可点识别 · POINT</span>
+    <div class="id-pillar-list">
+      <article class="id-pillar-card">
+        <div class="id-pillar-head">
+          <span class="id-pillar-num">01</span>
+          <div>
+            <h4>研究怎么开展</h4>
+            <p class="id-pillar-role">核查实验设计、处理分配机制与网络干扰结构</p>
           </div>
-          <dl class="id-guide-example-dl">
-            <div><dt>研究问题</dt><dd>当合作门店中超过一半启用经营助手时，本店启用相比不启用，试点周经营评分平均提高多少？</dd></div>
-            <div><dt>研究设定</dt><dd>每家门店以 1/2 概率独立抽签启用；试点前合作网络固定；完整记录 100 家门店评分。</dd></div>
-            <div><dt>识别结论</dt><dd>满足网络干扰下的完整分配识别条件，系统推导出可验证的识别公式，并一键交接至 iPFN 估计直接效应、溢出效应与局部总效应。</dd></div>
-          </dl>
-        </article>
-        <article class="id-guide-example-card">
-          <div class="id-guide-example-head">
-            <strong>案例 B · 存在 20% 门店结果缺失且原因不明</strong>
-            <span class="id-guide-tag-partial">追问 / 部分识别</span>
+        </div>
+        <p class="id-pillar-desc">识别研究对象、时间时期，以及谁接受处理、如何决定分配；当对象之间存在合作或社交等相互影响时，界定网络关系与同伴暴露状态（名单和关系表可按需在下方附件上传）。</p>
+        <div class="id-pillar-example">
+          <span>示例参考</span>
+          <p>100 家门店参加试点。每家店分别抽签，一半机会启用助手。试点前有固定合作关系。本次同伴状态按启用助手的合作店是否严格超过一半区分。</p>
+        </div>
+      </article>
+
+      <article class="id-pillar-card">
+        <div class="id-pillar-head">
+          <span class="id-pillar-num">02</span>
+          <div>
+            <h4>数据记录了什么</h4>
+            <p class="id-pillar-role">核对字段口径、变量编码、时间范围与结果缺失</p>
           </div>
-          <dl class="id-guide-example-dl">
-            <div><dt>研究问题</dt><dd>同案例 A，但试点结束仅收回 80 家门店评分，其余 20 家未上报且缺失机制未知。</dd></div>
-            <div><dt>潜在风险</dt><dd>若未上报门店普遍经营较差，直接用 80 家样本估计会引入严重的选择偏差。</dd></div>
-            <div><dt>识别结论</dt><dd>系统拒绝输出误导性点估计，先追问缺失机制；若缺失仍无法排除选择性，则给出严格的部分识别上下界。</dd></div>
-          </dl>
-        </article>
+        </div>
+        <p class="id-pillar-desc">核验观测数据中各列的含义、编码、单位、记录时期与缺失情况，排查未上报或抽样缺失是否引入选择偏差；若提供已知的总体比例或均值，同时核对数据来源。</p>
+        <div class="id-pillar-example">
+          <span>示例参考</span>
+          <p>每行一家门店。启用 = 1，未启用 = 0；结果为试点周经营评分，越高越好。现有 80 家结果，20 家尚未上报，原因不清楚。</p>
+        </div>
+      </article>
+
+      <article class="id-pillar-card">
+        <div class="id-pillar-head">
+          <span class="id-pillar-num">03</span>
+          <div>
+            <h4>采用的假设与其他限制</h4>
+            <p class="id-pillar-role">界定科学前提边界，区分点识别、部分识别与缺条件追问</p>
+          </div>
+        </div>
+        <p class="id-pillar-desc">明确研究采用的识别假设与现实限制；对尚未决定或明确不采用的条件如实标记，仅适用于部分对象或时期的前提须写清适用范围，避免在不成立的假设下输出失真结论。</p>
+        <div class="id-pillar-example">
+          <span>示例参考</span>
+          <p>门店关系在试点期间保持不变；其他因素的影响尚不能排除。某项假设尚未决定时，直接注明。</p>
+        </div>
+      </article>
+    </div>
+
+    <section class="id-assumptions-preview" aria-labelledby="id-assumptions-preview-title">
+      <div class="id-assumptions-preview-head">
+        <h4 id="id-assumptions-preview-title">常用研究假设参考</h4>
+        <span>仅在适用于全部研究对象、时期与安排时成立</span>
+      </div>
+      <div class="id-assumptions-preview-grid">
+        <div class="id-assumption-item">
+          <strong>一致性（Consistency）</strong>
+          <p>实际处理与研究说明一致。每条观测结果对应当时的实际安排，包括会影响本人的其他人的安排。</p>
+        </div>
+        <div class="id-assumption-item">
+          <strong>均值有限（Finite Means）</strong>
+          <p>本次因果比较所涉及的条件平均值均存在，且为有限数值。</p>
+        </div>
       </div>
     </section>
   </div>
   <div class="study-desc-dialog-footer">
-    <span class="study-desc-dialog-note">此弹窗为只读说明预览；如需补充你的研究方案与假设，可在下方「更多研究附件与次要配置 → 研究说明」中填写。</span>
+    <span class="study-desc-dialog-note">提问时可直接将上述背景写入问题对话框，或通过「更多研究附件」上传已有方案文档。</span>
     <button id="save-study-desc-modal" type="button" class="primary">我知道了</button>
   </div>
 </dialog>
@@ -203,43 +195,43 @@
 <div class="agent-composer-shell" id="agent-composer-shell">
   <div class="agent-composer-top">
     <div class="agent-identity">
-      <span class="agent-emblem" aria-hidden="true"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.2"/><circle cx="18" cy="8" r="2.2"/><circle cx="10" cy="18" r="2.2"/><path d="m8.2 6.5 7.5 1.1M7 8.2l2.3 7.5M16.4 9.8l-4.9 6.4"/></svg></span>
+      <span class="id-step-badge">01</span>
+      <span class="agent-emblem" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.2"/><circle cx="18" cy="8" r="2.2"/><circle cx="10" cy="18" r="2.2"/><path d="m8.2 6.5 7.5 1.1M7 8.2l2.3 7.5M16.4 9.8l-4.9 6.4"/></svg></span>
       <label for="question" class="agent-prompt-label">想回答的问题</label>
       <span class="agent-mode-pill">Causal Agent</span>
     </div>
-    <button class="text-button agent-new-btn" id="clear-input" type="button"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M8 3.2v9.6M3.2 8h9.6"/></svg><span>新建问题</span></button>
+    <button class="text-button agent-new-btn" id="clear-input" type="button"><svg viewBox="0 0 16 16" width="12.5" height="12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M8 3.2v9.6M3.2 8h9.6"/></svg><span>新建问题</span></button>
   </div>
   <div id="selected-example" hidden></div>
   <div class="agent-prompt-body">
-    <p class="agent-prompt-hint" id="question-hint">说明比较哪两种情况、涉及哪些对象、看哪个指标和时期；已有方案可直接粘贴。</p>
+    <p class="agent-prompt-hint" id="question-hint">说明比较哪两种情况、涉及哪些对象、看哪个指标和时期；已有方案可直接粘贴，或从右侧一键载入示例。</p>
     <p id="input-guidance" class="input-guidance sr-only">先写想回答的问题。已有方案可以直接粘贴或上传；其他框只补充尚未说明的内容。</p>
     <textarea id="question" rows="4" aria-describedby="question-hint" placeholder="例如：合作门店中超过一半启用助手时，本店启用相比不启用，试点周的评分平均能提高多少？对全部门店取平均，每家权重相同。"></textarea>
   </div>
   <div class="agent-composer-dock">
-    <div class="agent-dock-tools" role="group" aria-label="快捷配置入口">
+    <div class="agent-dock-tools" role="group" aria-label="快捷入口">
       <button type="button" class="agent-tool-pill" data-agent-action="open-upload-data"><span id="agent-data-dot" class="agent-pill-dot" aria-hidden="true"></span><svg viewBox="0 0 16 16" width="13.5" height="13.5" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 10.5V3m0 0L5.2 5.8M8 3l2.8 2.8M3 11.5v1a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-1"/></svg><span>上传数据</span></button>
       <button type="button" class="agent-tool-pill" data-agent-action="open-api-settings"><span id="agent-conn-dot" class="agent-pill-dot" aria-hidden="true"></span><svg viewBox="0 0 16 16" width="13.5" height="13.5" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 5h11M2.5 11h11"/><circle cx="6" cy="5" r="1.6" fill="currentColor" stroke="none"/><circle cx="10.5" cy="11" r="1.6" fill="currentColor" stroke="none"/></svg><span>模型连接</span></button>
-      <button type="button" class="agent-tool-pill" data-agent-action="open-study-desc"><svg viewBox="0 0 16 16" width="13.5" height="13.5" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 3h9a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1h-9a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M5.5 6.2h5M5.5 8.8h5M5.5 11.2h3"/></svg><span>补充研究说明</span></button>
+      <button type="button" class="agent-tool-pill" data-agent-action="open-study-desc"><svg viewBox="0 0 16 16" width="13.5" height="13.5" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 3h9a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1h-9a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M5.5 6.2h5M5.5 8.8h5M5.5 11.2h3"/></svg><span>研究说明</span></button>
     </div>
     <div class="agent-dock-submit">
       <span class="agent-shortcut-hint" aria-hidden="true"><kbd>⌘</kbd><kbd>↩</kbd></span>
-      <button type="button" id="agent-send-trigger" class="agent-send-btn" aria-label="开始分析">
-        <span>开始分析</span>
+      <button type="button" id="agent-send-trigger" class="agent-send-btn" aria-label="快捷提交开始分析">
+        <span>发送</span>
         <span class="agent-send-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 12.5V3.5M4.2 7.2 8 3.5l3.8 3.7"/></svg></span>
       </button>
     </div>
   </div>
 </div>
-<section id="study-files" class="study-files" aria-labelledby="study-files-title"><h3 id="study-files-title">核心配置：上传数据与模型连接 <span>核心项</span></h3></section>
+<section id="study-files" class="study-files" aria-labelledby="study-files-title"><h3 id="study-files-title"><span class="id-step-badge">02</span>核心配置：上传数据与模型连接 <span class="core-tag">必填配置</span></h3></section>
 <div id="example-practice" hidden></div>
-<details id="data-input" class="optional core-config-card"><summary>上传数据 <span id="data-file-status">未选择文件</span></summary><div id="selected-data-files" hidden></div>
+<details id="data-input" class="optional core-config-card"><summary><strong class="core-summary-title">上传数据</strong> <span id="data-file-status">未选择文件</span></summary><div id="selected-data-files" hidden></div>
 <div id="data-file-actions" class="data-file-actions"><button id="replace-data" type="button" class="secondary" aria-controls="data-replacement" aria-expanded="false" hidden>替换数据</button><button id="remove-data" type="button" class="text-button" hidden>移除</button><button id="restore-example-data" type="button" class="text-button" hidden>恢复示例文件</button></div>
 <div id="data-replacement" class="data-replacement">
 <p id="data-replacement-hint" class="muted" hidden>选中新文件后，将替换当前数据。</p>
 <label class="data-format-label">文件格式<select id="data-format"><option value="table">CSV／Excel</option><option value="npz">NPZ ＋ JSON（已有该格式时使用）</option></select></label>
 <div id="table-upload">
 <label>数据文件<input id="table-file" type="file" accept=".csv,.tsv,.xlsx"></label>
-<p class="muted">选择表格后，说明每行是一个对象还是一组配对实验。关系文件按需在下方展开上传。</p>
 <div id="table-mapping" hidden>
 <div class="paired"><label>工作表<select id="table-sheet"></select></label><label>表头在第几行<input id="table-header" type="number" min="1" value="1"></label></div><button id="table-refresh" type="button" class="secondary">更新预览</button><div id="table-preview"></div>
 <label>每行代表什么？<select id="table-layout"><option value="INDIVIDUAL">一个对象及其处理、结果</option><option value="PAIRED_SUMMARIES">一组配对实验，两种方案各有一列结果</option><option value="PAIRED_SUMMARIES_LONG">一张网络，同一配对的两种方案分成两行</option></select></label>
@@ -267,16 +259,14 @@
 <label>字段说明文件<input id="dictionary-file" type="file" accept=".csv,.tsv,.xlsx"></label>
 <div id="dictionary-settings" hidden><div class="paired"><label>工作表<select id="dictionary-sheet"></select></label><label>表头在第几行<input id="dictionary-header" type="number" min="1" value="1"></label></div><button id="dictionary-refresh" class="secondary" type="button">更新预览</button><div id="dictionary-preview"></div></div></div>
 </details>
-<details id="api-settings" class="optional core-config-card"><summary>模型连接 <span id="key-status">尚未配置 API Key</span></summary>
-<p><span id="connection" class="tag">正在连接本地服务</span></p>
+<details id="api-settings" class="optional core-config-card"><summary><strong class="core-summary-title">模型连接</strong> <span id="key-status">尚未配置 API Key</span> <span id="connection" class="tag">正在连接本地服务</span></summary>
 <div class="paired"><label>厂商／服务平台<select id="provider"><option value="longcat">LongCat 官方</option><option value="deepseek">上海财经大学 SUFE · 中转接口</option><option value="openai">GPT（OpenAI 官方）</option></select></label><label>模型<select id="model-id"><option value="LongCat-2.5">LongCat-2.5</option></select></label></div>
 <label id="custom-model-field" hidden>其他模型 ID<input id="custom-model-id" autocomplete="off" placeholder="填写该平台实际可用的模型 ID"></label>
-<label>服务地址（Base URL）<input id="model-base-url" type="url" autocomplete="off" placeholder="https://服务地址/v1"></label>
+<div class="paired api-endpoint-pair"><label>服务地址（Base URL）<input id="model-base-url" type="url" autocomplete="off" placeholder="https://服务地址/v1"></label><label>API Key<input id="api-key" type="password" autocomplete="off" placeholder="首次连接或换平台时填写；同平台换模型可沿用"></label></div>
 <p id="provider-note" class="muted"></p><p class="muted"><span id="provider-verification"></span> <a id="provider-docs" target="_blank" rel="noopener noreferrer" hidden>查看厂商接入说明 ↗</a></p>
 <label id="workspace-field" hidden>Claude 工作空间 ID（仅在平台要求时填写）<input id="model-workspace" autocomplete="off" placeholder="工作空间限定的密钥可留空"></label>
 <div id="custom-protocol" class="paired" hidden><label>输出长度参数<select id="output-token-parameter"><option value="max_tokens">max_tokens（常见兼容服务）</option><option value="max_completion_tokens">max_completion_tokens（OpenAI 推理模型）</option></select></label><label>JSON 输出选项<select id="model-json-mode"><option value="true">服务支持 JSON mode</option><option value="false">仅要求模型返回 JSON，由本地严格检查</option></select></label></div>
-<label>API Key<input id="api-key" type="password" autocomplete="off" placeholder="首次连接或换平台时填写；同平台换模型可沿用已保存密钥"></label>
-<div class="actions"><label class="file-button">从本地 .txt 文件导入<input id="key-file" type="file" accept=".txt"></label><button id="save-key" class="secondary">保存模型设置</button><button id="clear-key" class="text-button">清除密钥</button></div>
+<div class="actions"><button id="save-key" class="secondary">保存模型设置</button><label class="file-button">从本地 .txt 文件导入<input id="key-file" type="file" accept=".txt"></label><button id="clear-key" class="text-button">清除密钥</button></div>
 </details>
 <details id="secondary-study-options" class="secondary-options-drawer">
   <summary>
@@ -284,24 +274,11 @@
       <span class="secondary-drawer-icon" aria-hidden="true">＋</span>
       <span class="secondary-drawer-title">更多研究附件与次要配置</span>
     </span>
-    <span class="secondary-drawer-tags" aria-hidden="true"><i>研究说明</i><i>方案文档</i><i>对象关系</i><i>高级规格</i></span>
+    <span class="secondary-drawer-tags" aria-hidden="true"><i>方案文档</i><i>对象关系</i><i>高级规格</i></span>
     <span class="secondary-drawer-cta" aria-hidden="true">展开配置</span>
   </summary>
   <div class="secondary-options-body">
-    <div class="secondary-quick-bar"><span>按需补充研究说明、方案文档、网络关系或完整研究规格（非必填）</span><a href="#network-input" id="go-to-network-files" class="id-network-link" data-copy-en="Upload a roster and a file of connections">定位到对象与关系表 ↓</a></div>
-    <details id="study-description" class="optional study-description">
-      <summary id="study-description-title">研究说明 <span id="study-desc-badge">已有方案中的内容不用重复填写</span></summary>
-      <div class="study-field"><label for="study-design">研究怎么开展</label><p id="design-hint">说明研究对象、时期，以及谁接受处理、如何决定。对象之间有相互影响时，请说明关系；名单和关系表可在下方上传。</p><textarea id="study-design" rows="5" aria-describedby="design-hint" placeholder="例如：100家门店参加试点。每家店分别抽签，一半机会启用助手。试点前有固定合作关系。本次同伴状态按启用助手的合作店是否严格超过一半区分。"></textarea></div>
-      <div class="study-field"><label for="study-data">数据记录了什么</label><p id="data-hint">说明各列的含义、编码、单位、记录时期和缺失情况。若提供已知的总体比例或均值，也请注明来源。</p><textarea id="study-data" rows="4" aria-describedby="data-hint" placeholder="例如：每行一家门店。启用=1，未启用=0；结果为试点周经营评分，越高越好。现有80家结果，20家尚未上报，原因不清楚。"></textarea></div>
-      <div class="study-field"><label for="study-conditions">采用的假设与其他限制</label><p id="conditions-hint">写明采用哪些假设、有哪些限制。尚未决定或明确不采用的条件也请注明；只适用于部分对象或时期时，写清范围。</p><textarea id="study-conditions" rows="4" aria-describedby="conditions-hint" placeholder="例如：门店关系在试点期间保持不变；其他因素的影响尚不能排除。某项假设尚未决定时，直接注明。"></textarea></div>
-      <details class="optional common-assumptions" id="id-assumptions">
-      <summary><b data-copy-en="Study assumptions">常用研究假设</b> <span id="assumptions-status">可选</span></summary>
-      <p data-copy-en="Select only what applies throughout this study. Leave a box blank if unsure. Describe any exceptions in the study notes.">只勾选适用于本次全部研究对象、时期和安排的前提。未勾选表示尚未表态。有例外请写在研究说明里。</p>
-      <label><input type="checkbox" id="assume-consistency"> <span data-copy-en="The treatment matches the study description. Each result corresponds to the actual assignments, including those of others when relevant.">实际处理与研究说明一致。每条结果对应当时的实际安排，包括会影响本人的其他人的安排。</span></label>
-      <label><input type="checkbox" id="assume-finite-means"> <span data-copy-en="The averages I want to compare exist and are finite.">这次比较涉及的平均值都存在，且是有限数值。</span></label>
-      <p data-copy-en="If your notes already say this, you can leave it unchecked.">材料中已经写明的前提不用再勾选。</p>
-      </details>
-    </details>
+    <div class="secondary-quick-bar"><span>按需补充方案文档、网络关系文件或完整研究规格（非必填）</span><a href="#network-input" id="go-to-network-files" class="id-network-link" data-copy-en="Upload a roster and a file of connections">定位到对象与关系表 ↓</a></div>
     <details id="documents-input" class="optional"><summary>方案或其他说明文件 <span>可选</span></summary><div class="upload-grid"><label class="upload"><span class="upload-icon">＋</span><strong>上传方案或其他说明</strong><span>文字方案、报告等</span><small>TXT / MD / JSON / PDF / DOCX / CSV / TSV / XLSX</small><input id="documents" type="file" multiple accept=".txt,.md,.json,.pdf,.docx,.csv,.tsv,.xlsx"></label><div class="upload-info"><b>方案与数据说明</b><p>上传研究说明、因果关系表或已知概率表。这里上传的表格会完整提取文字，供模型读取和复核。用于估计的逐条数值记录请放在上方“上传数据”中。</p><p>单文件 ≤ 8 MB，总计 ≤ 20 MB。</p></div></div><div id="file-list"></div></details>
     <details id="network-input" class="optional"><summary>对象与关系文件 <span id="network-file-status">未选择文件</span></summary><div id="selected-network-files" hidden></div>
     <p>上传对象名单及对象之间的关系，如门店合作或人员交流。无向关系最多2000个对象；有向关系最多10000个对象。关系表最多50000行。有向入口目前接分层固定名额随机研究的本人及同伴事件比较，使用通用HT估计器，非PFN。</p>
@@ -313,14 +290,26 @@
     <details id="directed-study"><summary>高级入口 · 已有完整研究规格文件</summary><div class="directed-body"></div></details>
   </div>
 </details>
+<details id="study-description" class="study-description-compat" hidden aria-hidden="true">
+  <summary id="study-description-title">研究说明 <span id="study-desc-badge">已有方案中的内容不用重复填写</span></summary>
+  <textarea id="study-design" rows="1"></textarea>
+  <textarea id="study-data" rows="1"></textarea>
+  <textarea id="study-conditions" rows="1"></textarea>
+  <details id="id-assumptions">
+    <summary>常用研究假设 <span id="assumptions-status">可选</span></summary>
+    <input type="checkbox" id="assume-consistency">
+    <input type="checkbox" id="assume-finite-means">
+  </details>
+</details>
 <div class="composer-submit-card" id="composer-submit-card">
+  <div class="submit-card-step"><span class="id-step-badge">03</span><strong>确认并开始识别</strong></div>
   <div class="run-options"><div class="research-use" hidden><span id="research-use-note">研究用途：真实研究</span><details><summary>更改用途</summary><label>本次材料用于<select id="research-use-kind"><option value="external">真实研究</option><option value="synthetic">示例或模拟研究</option></select></label><p>内置示例自动按模拟研究处理。换用自己的真实材料时，请改为真实研究；这项选择不会确认任何科学假设。</p></details><input id="synthetic" type="checkbox" hidden></div><label class="allow-send-label"><input id="allow-send" type="checkbox"><span>同意将本次问题和材料中提取的文字发送给所选 API 服务</span></label></div>
   <div class="start-row">
     <div class="start-row-actions">
       <button id="start" class="primary">开始分析 <span>→</span></button>
       <button id="preview-input" type="button" class="secondary">重新检查文件</button>
     </div>
-    <p>读取和核对在后台进行；若需直接进入效应估计，可在上方「上传数据」中跳转。</p>
+    <p>读取与核对在后台进行；无需识别时可在「上传数据」中直达效应估计。</p>
   </div>
   <div id="upload-receipt" aria-live="polite"></div>
   <p id="input-message" class="message" role="status"></p>
