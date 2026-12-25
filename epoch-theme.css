@@ -7971,3 +7971,454 @@ dialog.study-desc-dialog::backdrop {
 .apple-preview .id-run-status[data-category="auth"] {
   border-color: #E7B8C5 !important;
 }
+
+/* ==========================================================================
+   17. Holistic UI/UX Architectural Polish Across Home & All Workbench Modules
+       - Generous Editorial Home Breathing Room (post .hero-steps removal)
+       - Unified 12px Card Geometry & Zero Hover Jitter Across All Views
+       - Right Example Rail Hierarchy (#project-history vs Search Input)
+       - Dedicated Subviews (#subview-examples / #subview-connections) & Footer
+       - Harmonized Estimation Readiness, Policy Mode Cards & 4-Chart Matrix
+   ========================================================================== */
+
+/* --- 17.1 Home Page Generous Editorial Spacing & Zero Top-Stripe Clutter --- */
+.apple-preview .home-hero {
+  padding: clamp(76px, 8.5vw, 114px) 28px clamp(72px, 7.5vw, 104px) !important;
+}
+
+.apple-preview .hero-eyebrow-pill {
+  margin-bottom: 22px;
+}
+
+.apple-preview .home-hero h1 {
+  margin: 0 0 32px !important;
+  line-height: 1.22 !important;
+}
+
+.apple-preview .hero-actions {
+  margin-top: 0 !important;
+  gap: 14px !important;
+}
+
+.apple-preview .home-process {
+  padding: 72px clamp(24px, 3vw, 44px) 56px !important;
+}
+
+.apple-preview .home-section-heading {
+  margin-bottom: 26px !important;
+}
+
+.apple-preview .process-columns article,
+.apple-preview .process-columns article:first-child,
+.apple-preview .process-columns article:last-child {
+  padding: 32px 30px 28px !important;
+}
+
+.apple-preview .process-columns h3 {
+  margin: 18px 0 12px !important;
+}
+
+.apple-preview .process-columns p {
+  margin-bottom: 26px !important;
+  line-height: 1.72 !important;
+}
+
+.apple-preview .home-quickstart {
+  padding: 12px clamp(24px, 3vw, 44px) 84px !important;
+}
+
+.apple-preview .home-quickstart-head {
+  margin-bottom: 22px !important;
+}
+
+.apple-preview .home-quickstart-grid {
+  gap: 24px !important;
+}
+
+.apple-preview .home-featured-card {
+  border-top-width: 1px !important;
+  border-color: var(--ep-border-strong) !important;
+  padding: 28px 28px 26px !important;
+  border-radius: 12px !important;
+}
+
+.apple-preview .home-featured-btn,
+.apple-preview .gallery-load-btn {
+  background: var(--tw-brand) !important;
+  border: 1px solid var(--tw-brand) !important;
+  color: #FFFFFF !important;
+  border-radius: 8px !important;
+  box-shadow: var(--ep-shadow-xs) !important;
+  transform: none !important;
+}
+
+.apple-preview .home-featured-btn:hover,
+.apple-preview .gallery-load-btn:hover {
+  background: var(--ep-dark-hover) !important;
+  border-color: var(--ep-dark-hover) !important;
+  color: #FFFFFF !important;
+  transform: none !important;
+}
+
+.apple-preview .home-footer {
+  padding: 30px clamp(24px, 3vw, 44px) !important;
+}
+
+/* --- 17.2 Sidebar Brand Logo Alignment & Calm Top Workbench Rhythm --- */
+.apple-preview .site-workbench .project-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+}
+
+.apple-preview .site-workbench .project-avatar svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+  color: var(--ep-mint-on-dark);
+}
+
+.apple-preview .site-workbench .sidebar-footer {
+  padding: 10px 12px;
+  gap: 10px;
+}
+
+.apple-preview #research-workbench > .intro {
+  min-height: 38px;
+  margin: 0 0 16px !important;
+  padding: 0 2px;
+}
+
+.apple-preview #research-workbench > .intro h1 {
+  font-size: 24px !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.025em !important;
+  line-height: 1.25 !important;
+  color: var(--ep-ink-1);
+}
+
+/* --- 17.3 Unified 12px Card Geometry & Zero Hover Jitter --- */
+.apple-preview .study-desc-launcher,
+.apple-preview .agent-composer-shell,
+.apple-preview #research-input .core-config-card,
+.apple-preview #secondary-study-options.secondary-options-drawer,
+.apple-preview .composer-submit-card,
+.apple-preview #identification-page .layout > aside > .example-library,
+.apple-preview .stage-readiness,
+.apple-preview #estimation-section > #estimation-synthetic.panel,
+.apple-preview .synthetic-metric-guide-slot .sp-metric-guide,
+.apple-preview .estimation-technical-document,
+.apple-preview .policy-guide-drawer,
+.apple-preview #policy-workspace .policy-mode-choice,
+.apple-preview .online-control-deck,
+.apple-preview #policy-sequential .online-matrix-card,
+.apple-preview .online-secondary-charts .online-expand-card,
+.apple-preview .policy-technical-document,
+.apple-preview .subview-card,
+.apple-preview .gallery-card {
+  border-radius: 12px !important;
+}
+
+.apple-preview #research-input .core-config-card[open] > summary,
+.apple-preview .online-secondary-charts .online-expand-card[open] > summary {
+  border-radius: 11px 11px 0 0 !important;
+}
+
+dialog.study-desc-dialog,
+#identification-intro,
+.cmdk-dialog {
+  border-radius: 14px !important;
+}
+
+/* Calm, Rock-Solid Hover Transitions (No Subpixel translateY Jitter) */
+.apple-preview button:hover,
+.apple-preview a:hover,
+.apple-preview article.example:hover,
+.apple-preview .gallery-card:hover,
+.apple-preview .home-feed-row:hover {
+  transform: none !important;
+}
+
+/* --- 17.4 Identification Surface Cohesion (Composer, Upload & Right Rail) --- */
+.agent-prompt-hint {
+  margin: 0 0 10px !important;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed var(--ep-border);
+  color: var(--ep-ink-3);
+}
+
+.apple-preview .agent-composer-shell #question::placeholder {
+  color: #93A2A6;
+}
+
+.agent-dock-tools {
+  gap: 8px !important;
+}
+
+.apple-preview button.agent-tool-pill {
+  border-radius: 999px !important;
+  padding: 5px 13px !important;
+}
+
+/* Harmonized Inner Surfaces inside Upload Data Card */
+.apple-preview #research-input .data-replacement {
+  background: #FAFBFB !important;
+  border: 1px solid var(--ep-border) !important;
+}
+
+.apple-preview .data-direct-estimation-bar {
+  background: #F5FAFA !important;
+  border: 1px solid #D7E9E7 !important;
+  padding: 12px 16px !important;
+}
+
+/* Right Example Rail: Clear Distinction Between #project-history & Search Input */
+.apple-preview #identification-page .example-library > summary #example-count {
+  margin-left: auto !important;
+}
+
+.apple-preview #identification-page .example-library > summary::after {
+  margin-left: 4px !important;
+}
+
+.apple-preview #project-history {
+  margin: 8px 0 12px !important;
+  padding: 0 !important;
+  border-radius: 8px !important;
+  background: #FFFFFF !important;
+  border: 1px solid var(--ep-border) !important;
+}
+
+.apple-preview #project-history > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 12px !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  color: var(--ep-ink-2) !important;
+  list-style: none;
+  cursor: pointer;
+}
+
+.apple-preview #project-history > summary::-webkit-details-marker {
+  display: none;
+}
+
+.apple-preview #project-history > summary::after {
+  content: "▾";
+  font-size: 11px;
+  color: var(--ep-ink-3);
+  transition: transform 0.16s ease;
+}
+
+.apple-preview #project-history[open] > summary {
+  border-bottom: 1px solid var(--ep-border);
+  background: #FAFBFB;
+  border-radius: 7px 7px 0 0;
+}
+
+.apple-preview #project-history[open] > summary::after {
+  transform: rotate(180deg);
+}
+
+.apple-preview #project-history #project-runs {
+  padding: 10px 12px;
+  font-size: 12px;
+}
+
+.apple-preview .example-filter-box {
+  margin: 0 0 12px;
+  display: grid;
+  gap: 8px;
+}
+
+.apple-preview .example-search-input {
+  width: 100%;
+  min-height: 36px !important;
+  padding: 6px 12px !important;
+  border-radius: 8px !important;
+  background: #FFFFFF !important;
+  border: 1px solid var(--ep-border-strong) !important;
+  color: var(--ep-ink-1) !important;
+  font-size: 12.5px !important;
+  box-shadow: none !important;
+}
+
+.apple-preview .example-search-input:focus {
+  border-color: var(--tw-brand) !important;
+  box-shadow: 0 0 0 2px rgba(4, 119, 126, 0.12) !important;
+}
+
+/* --- 17.5 Estimation Readiness, Policy Mode Cards & Seamless 4-Chart Matrix --- */
+.apple-preview .stage-readiness {
+  padding: 22px 24px !important;
+}
+
+.apple-preview .stage-readiness-facts {
+  gap: 12px !important;
+  margin: 16px 0 18px !important;
+}
+
+.apple-preview .stage-readiness-facts > div {
+  padding: 12px 14px !important;
+  border-radius: 8px !important;
+  background: #FAFBFB !important;
+  border: 1px solid var(--ep-border) !important;
+}
+
+.apple-preview .stage-readiness-facts dt {
+  font-size: 11.5px !important;
+  color: var(--ep-ink-3) !important;
+  margin-bottom: 4px;
+}
+
+.apple-preview .stage-readiness-facts dd {
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  color: var(--ep-ink-1) !important;
+  margin: 0;
+}
+
+.apple-preview #estimation-section .estimation-technical-document,
+.apple-preview #policy-workspace .policy-technical-document {
+  padding: 16px 20px !important;
+  margin-top: 20px !important;
+  background: #FFFFFF !important;
+  border: 1px solid var(--ep-border) !important;
+  box-shadow: var(--ep-shadow-xs);
+}
+
+/* Policy Mode Choice Cards: Both Clean White, Active Highlighted Crisp */
+.apple-preview #policy-workspace .policy-mode-choice {
+  background: #FFFFFF !important;
+  border: 1px solid var(--ep-border) !important;
+  padding: 18px 20px !important;
+  transition: border-color 0.16s ease, background 0.16s ease;
+}
+
+.apple-preview #policy-workspace .policy-mode-choice:hover {
+  border-color: var(--ep-border-strong) !important;
+}
+
+.apple-preview #policy-workspace .policy-mode-choice:has(button[aria-selected="true"]) {
+  background: #FAFDFD !important;
+  border: 1.5px solid var(--ep-dark-hover) !important;
+}
+
+/* Online Policy Secondary Chart Cards: Clean White Header Matching Row 1 Matrix */
+.apple-preview .online-secondary-charts .online-expand-card[open] > summary {
+  background: #FFFFFF !important;
+  border-bottom: 1px solid var(--ep-border) !important;
+}
+
+.apple-preview .online-secondary-charts .online-expand-card > summary:hover {
+  background: #FAFBFB !important;
+}
+
+/* --- 17.6 Dedicated Subviews (#subview-examples / #subview-connections) & Workflow Footer --- */
+.apple-preview .subview-card {
+  padding: 22px 24px !important;
+  background: #FFFFFF !important;
+  border: 1px solid var(--ep-border) !important;
+  box-shadow: var(--ep-shadow-xs) !important;
+}
+
+.apple-preview .subview-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+  flex-wrap: wrap;
+  padding-bottom: 16px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--ep-border);
+}
+
+.apple-preview .subview-toolbar .example-search-input {
+  max-width: 360px;
+}
+
+.apple-preview .subview-intro {
+  padding-bottom: 16px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--ep-border);
+}
+
+.apple-preview .subview-intro h2 {
+  margin: 0 0 6px;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ep-ink-1);
+}
+
+.apple-preview .subview-intro p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--ep-ink-3);
+}
+
+.apple-preview .gallery-card {
+  padding: 18px 20px !important;
+  border: 1px solid var(--ep-border) !important;
+  background: #FFFFFF !important;
+  box-shadow: none !important;
+}
+
+.apple-preview .gallery-card:hover {
+  border-color: var(--ep-dark-hover) !important;
+  box-shadow: var(--ep-shadow-xs) !important;
+}
+
+.apple-preview .gallery-card .home-quickstart-badge {
+  background: #FFFFFF !important;
+  border: 1px solid var(--tw-brand-border) !important;
+  color: var(--ep-ink-2) !important;
+  border-radius: 4px !important;
+}
+
+.apple-preview .workflow-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 24px !important;
+  padding: 16px 20px !important;
+  border-radius: 12px !important;
+  background: #FFFFFF !important;
+  border: 1px solid var(--ep-border) !important;
+  box-shadow: var(--ep-shadow-xs) !important;
+}
+
+.apple-preview .workflow-footer a {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-height: 38px !important;
+  padding: 0 18px !important;
+  border-radius: 8px !important;
+  font-size: 13.5px !important;
+  text-decoration: none !important;
+}
+
+.apple-preview .workflow-footer .secondary {
+  background: #FFFFFF !important;
+  border: 1px solid var(--ep-border-strong) !important;
+  color: var(--ep-ink-2) !important;
+  box-shadow: none !important;
+}
+
+.apple-preview .workflow-footer .secondary:hover {
+  background: var(--tw-brand-tint) !important;
+  border-color: var(--ep-dark-hover) !important;
+  color: var(--ep-dark) !important;
+}
+
+.apple-preview #research-workbench > footer {
+  margin-top: 20px;
+  padding: 18px 4px 8px;
+  border-top: 1px solid var(--ep-border);
+  color: var(--ep-ink-3);
+  font-size: 12px;
+}
