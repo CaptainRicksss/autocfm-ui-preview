@@ -270,7 +270,7 @@
       }
       const current = window.WorkbenchRouter?.page || 'identification';
       wbPages.forEach(p => { p.hidden = p.dataset.workbenchPage !== current; });
-      if (ribbon) ribbon.hidden = false;
+      if (ribbon) ribbon.hidden = true;
       if (footerNav) footerNav.hidden = false;
       if (railToggle) railToggle.hidden = current !== 'identification';
       const labels = { identification: '因果识别', estimation: '效应估计', policy: '策略决策' };

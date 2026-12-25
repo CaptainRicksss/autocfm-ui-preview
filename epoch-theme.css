@@ -7553,35 +7553,13 @@ dialog.study-desc-dialog::backdrop {
   box-shadow: none !important;
 }
 
-/* --- 16.4 Deep Forest-Teal Filled 3-Step Pipeline Ribbon (#project-progress) --- */
-.apple-preview .project-progress {
-  background: var(--ep-bg-subtle);
-  border-color: var(--ep-border);
+/* --- 16.4 Hide Top Pipeline Ribbon (#project-progress) & Clean H1 Focus --- */
+.apple-preview #project-progress.project-progress {
+  display: none !important;
 }
 
-.apple-preview .project-progress li[aria-current="step"] {
-  background: var(--ep-dark) !important;
-  border-color: var(--ep-dark) !important;
-  box-shadow: none !important;
-}
-
-.apple-preview .project-progress li[aria-current="step"]:hover {
-  background: var(--ep-dark-hover) !important;
-  border-color: var(--ep-dark-hover) !important;
-}
-
-.apple-preview .project-progress li[aria-current="step"] b {
-  color: #FFFFFF;
-}
-
-.apple-preview .project-progress li[aria-current="step"] span {
-  background: rgba(116, 240, 224, 0.15);
-  border-color: rgba(116, 240, 224, 0.32);
-  color: #B6F7EE;
-}
-
-.apple-preview .project-progress li:not([aria-current="step"]):hover b {
-  color: var(--ep-dark);
+.apple-preview #page-title:focus {
+  outline: none;
 }
 
 /* --- 16.5 Primary Buttons (Muted Academic Teal #04777E -> Hover Deep #044C56) --- */
