@@ -333,7 +333,7 @@
       syncToggleAllBtn();
     }
 
-    // Study Description Modal (#study-desc-modal) replacing old inline disclosure
+    // Read-Only Causal Identification Guide Modal (#study-desc-modal)
     const studyModal = byId('study-desc-modal');
     const studyLauncher = byId('study-desc-launcher');
     const openStudyModal = () => {
@@ -351,7 +351,6 @@
       } else {
         studyModal.removeAttribute('open');
       }
-      window.__syncStudyBadge?.();
     };
     byId('open-study-desc-modal')?.addEventListener('click', event => {
       event.stopPropagation();
@@ -361,24 +360,54 @@
       if (event.target.closest('button')) return;
       openStudyModal();
     });
-    byId('close-study-desc-modal')?.addEventListener('click', closeStudyModal);
-    byId('save-study-desc-modal')?.addEventListener('click', () => {
-      closeStudyModal();
-      showToast('研究说明与假设已保留');
+    studyLauncher?.addEventListener('keydown', event => {
+      if (event.target.closest('button')) return;
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        openStudyModal();
+      }
     });
+    byId('close-study-desc-modal')?.addEventListener('click', closeStudyModal);
+    byId('save-study-desc-modal')?.addEventListener('click', closeStudyModal);
     studyModal?.addEventListener('click', event => {
       if (event.target === studyModal) closeStudyModal();
     });
 
-    // AI Agent Composer Quick Actions & ⌘+Enter Submit
+    // AI Agent Composer Quick Actions & Smooth ⌘+Enter Submit
     const questionInput = byId('question');
     const startBtn = byId('start');
     const agentSendBtn = byId('agent-send-trigger');
+    const triggerAgentSubmit = () => {
+      if (!startBtn || startBtn.disabled) return;
+      const allowSend = byId('allow-send');
+      if (allowSend && !allowSend.checked) {
+        const submitCard = byId('composer-submit-card');
+        const runOpts = submitCard?.querySelector('.run-options');
+        startBtn.click();
+        if (submitCard) submitCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        if (runOpts) {
+          runOpts.classList.remove('needs-consent');
+          void runOpts.offsetWidth;
+          runOpts.classList.add('needs-consent');
+          setTimeout(() => runOpts.classList.remove('needs-consent'), 1800);
+        }
+        allowSend.focus({ preventScroll: true });
+        showToast('请先勾选下方数据发送确认后再开始分析');
+        return;
+      }
+      startBtn.click();
+    };
     document.querySelectorAll('[data-agent-action]').forEach(btn => {
       btn.addEventListener('click', () => {
         const action = btn.dataset.agentAction;
         if (action === 'open-study-desc') {
-          openStudyModal();
+          const drawer = byId('secondary-study-options');
+          const desc = byId('study-description');
+          if (drawer) drawer.open = true;
+          if (desc) {
+            desc.open = true;
+            desc.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }
         } else if (action === 'open-upload-data') {
           const d = byId('data-input');
           if (d) { d.open = true; d.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
@@ -389,7 +418,7 @@
       });
     });
     if (agentSendBtn && startBtn) {
-      agentSendBtn.addEventListener('click', () => startBtn.click());
+      agentSendBtn.addEventListener('click', triggerAgentSubmit);
       const syncAgentSend = () => { agentSendBtn.disabled = startBtn.disabled; };
       new MutationObserver(syncAgentSend).observe(startBtn, { attributes: true, attributeFilter: ['disabled'] });
       syncAgentSend();
@@ -397,7 +426,7 @@
     questionInput?.addEventListener('keydown', event => {
       if ((event.metaKey || event.ctrlKey) && event.key === 'Enter' && startBtn && !startBtn.disabled) {
         event.preventDefault();
-        startBtn.click();
+        triggerAgentSubmit();
       }
     });
 
@@ -526,10 +555,13 @@
       });
     }
 
-    // Sync connection status across sidebar dot & composer inline bar
+    // Sync connection & data status across sidebar dot & Agent composer dock pills
     const keyStatus = byId('key-status');
     const connStatus = byId('connection');
+    const dataStatus = byId('data-file-status');
     const sidebarDot = byId('sidebar-conn-dot');
+    const agentConnDot = byId('agent-conn-dot');
+    const agentDataDot = byId('agent-data-dot');
     const composerDot = byId('composer-conn-dot');
     const composerText = byId('composer-conn-text');
 
@@ -543,6 +575,7 @@
         sidebarDot.dataset.connected = stateVal;
         sidebarDot.title = configured ? keyText : (localOk ? '本地服务已连接（尚未配置 API Key）' : connText);
       }
+      if (agentConnDot) agentConnDot.dataset.state = configured ? 'ready' : 'pending';
       if (composerDot) composerDot.dataset.connected = stateVal;
       if (composerText) {
         composerText.textContent = configured
@@ -550,9 +583,17 @@
           : '模型连接：尚未配置 API Key（估计与策略仿真可直接使用）';
       }
     }
+    function syncDataDot() {
+      if (!agentDataDot || !dataStatus) return;
+      const txt = (dataStatus.textContent || '').trim();
+      const hasData = Boolean(txt) && !/未选择|未添加/.test(txt);
+      agentDataDot.dataset.state = hasData ? 'ready' : 'idle';
+    }
     if (keyStatus) new MutationObserver(syncConnection).observe(keyStatus, { childList: true, characterData: true, subtree: true });
     if (connStatus) new MutationObserver(syncConnection).observe(connStatus, { childList: true, characterData: true, subtree: true });
+    if (dataStatus) new MutationObserver(syncDataDot).observe(dataStatus, { childList: true, characterData: true, subtree: true });
     syncConnection();
+    syncDataDot();
 
     // Update Study Description filled-fields & assumptions badge dynamically
     const descBadge = byId('study-desc-badge');

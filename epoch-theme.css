@@ -5797,12 +5797,11 @@ body.apple-preview,
 }
 
 /* ==========================================================================
-   15. Round 4 Product Overhaul · Study Description Modal, Top-Tier AI Agent
-       Prompt Composer, Upload Direct Jump, Detached Metric Guide, arXiv Link
-       & Online Policy 4-Chart One-Click Toggle
+   15. Round 4 & Round 5 Identification Overhaul · Read-Only Guide Modal,
+       Refined AI Agent Composer, De-Boxed Core Configs & Full Page Alignment
    ========================================================================== */
 
-/* --- 15.1 Study Description Top Launcher & Modal Dialog (#study-desc-modal) --- */
+/* --- 15.1 Read-Only Causal Identification Guide Launcher & Modal (#study-desc-modal) --- */
 .study-desc-launcher {
   display: flex;
   align-items: center;
@@ -5810,14 +5809,14 @@ body.apple-preview,
   gap: 16px;
   flex-wrap: wrap;
   padding: 13px 18px;
-  margin: 0 0 16px;
+  margin: 0 0 18px;
   border-radius: var(--ep-r-lg);
   background: #FFFFFF;
   border: 1px solid var(--ep-border);
   border-left: 3px solid var(--ep-cobalt);
   box-shadow: var(--ep-shadow-xs);
   cursor: pointer;
-  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.14s ease;
 }
 
 .study-desc-launcher:hover {
@@ -5826,10 +5825,15 @@ body.apple-preview,
   box-shadow: var(--ep-shadow-sm);
 }
 
+.study-desc-launcher:focus-visible {
+  outline: 2px solid var(--ep-cobalt);
+  outline-offset: 2px;
+}
+
 .study-desc-launcher-copy {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 13px;
   min-width: 0;
   flex: 1;
 }
@@ -5837,15 +5841,13 @@ body.apple-preview,
 .study-desc-launcher-icon {
   display: inline-grid;
   place-items: center;
-  width: 34px;
-  height: 34px;
+  width: 36px;
+  height: 36px;
   flex: none;
-  border-radius: var(--ep-r-md);
+  border-radius: 10px;
   background: var(--ep-cobalt-tint);
   border: 1px solid var(--ep-cobalt-border);
   color: var(--ep-cobalt-ink);
-  font-size: 15px;
-  font-weight: 700;
 }
 
 .study-desc-launcher-text {
@@ -5863,15 +5865,20 @@ body.apple-preview,
   font-size: 14px;
   font-weight: 650;
   color: var(--ep-ink-1);
+  line-height: 1.35;
 }
 
-.study-desc-launcher-head #study-desc-badge {
+.id-guide-readonly-pill {
   display: inline-flex;
   align-items: center;
   padding: 2px 8px;
   border-radius: 4px;
+  background: var(--ep-bg-subtle);
+  border: 1px solid var(--ep-border);
+  color: var(--ep-ink-2);
   font-size: 11px;
   font-weight: 600;
+  line-height: 1.4;
 }
 
 .study-desc-launcher-text p {
@@ -5882,25 +5889,30 @@ body.apple-preview,
 }
 
 .apple-preview .study-desc-open-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
   flex: none;
   min-height: 36px;
   padding: 6px 14px !important;
   font-size: 13px !important;
+  font-weight: 600 !important;
   white-space: nowrap;
 }
 
-/* Modal Dialog */
+/* Read-Only Guide Modal Dialog */
 dialog.study-desc-dialog {
-  width: min(760px, calc(100% - 32px));
+  width: min(820px, calc(100% - 32px));
   max-width: none;
   max-height: 88dvh;
   margin: auto;
   padding: 0;
   border: 1px solid var(--ep-border-strong);
-  border-radius: 16px;
+  border-radius: 18px;
   background: #FFFFFF;
   color: var(--ep-ink-1);
-  box-shadow: 0 28px 72px -18px rgba(15, 17, 21, 0.34);
+  box-shadow: 0 32px 80px -20px rgba(15, 17, 21, 0.34);
   overflow: hidden;
 }
 
@@ -5910,7 +5922,7 @@ dialog.study-desc-dialog[open] {
 }
 
 dialog.study-desc-dialog::backdrop {
-  background: rgba(15, 17, 21, 0.44);
+  background: rgba(15, 17, 21, 0.45);
   backdrop-filter: blur(5px);
   -webkit-backdrop-filter: blur(5px);
 }
@@ -5920,7 +5932,7 @@ dialog.study-desc-dialog::backdrop {
   align-items: flex-start;
   justify-content: space-between;
   gap: 16px;
-  padding: 20px 24px 16px;
+  padding: 20px 26px 16px;
   background: var(--ep-bg-subtle);
   border-bottom: 1px solid var(--ep-border);
   flex: none;
@@ -5939,61 +5951,237 @@ dialog.study-desc-dialog::backdrop {
 .study-desc-dialog-header h3 {
   margin: 0;
   font-family: var(--type-font-display);
-  font-size: 18px;
+  font-size: 19px;
   font-weight: 700;
   color: var(--ep-ink-1);
   line-height: 1.35;
 }
 
-.study-desc-dialog-header h3 span {
-  display: block;
-  margin: 4px 0 0;
-  font-family: var(--type-font-text);
-  font-size: 12.5px;
-  font-weight: 400;
+.id-guide-modal-subtitle {
+  margin: 5px 0 0;
+  font-size: 13px;
+  line-height: 1.55;
   color: var(--ep-ink-3);
 }
 
-.study-desc-dialog-body {
+.study-desc-dialog-body.id-guide-body {
   flex: 1;
   overflow-y: auto;
-  padding: 18px 24px 20px !important;
+  padding: 22px 26px 24px !important;
   margin: 0 !important;
   background: #FFFFFF !important;
   border: 0 !important;
-  border-radius: 0 !important;
+  display: grid;
+  gap: 24px;
 }
 
-.study-desc-dialog-body .study-field {
-  margin: 0 0 16px;
+.id-guide-section {
+  display: grid;
+  gap: 10px;
 }
 
-.study-desc-dialog-body .study-field:last-of-type {
-  margin-bottom: 14px;
+.id-guide-sec-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
-.study-desc-dialog-body .study-field > label {
-  display: block;
+.id-guide-num {
+  display: inline-grid;
+  place-items: center;
+  min-width: 26px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 5px;
+  background: var(--ep-ink-1);
+  color: #FFFFFF;
+  font-family: var(--type-font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.id-guide-sec-head h4 {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--ep-ink-1);
+}
+
+.id-guide-section > p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.72;
+  color: var(--ep-ink-2);
+}
+
+.id-guide-section strong {
+  color: var(--ep-ink-1);
+  font-weight: 650;
+}
+
+.id-guide-verdict-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.id-guide-verdict {
+  padding: 12px 14px;
+  border-radius: var(--ep-r-md);
+  background: var(--ep-bg-subtle);
+  border: 1px solid var(--ep-border);
+  border-top: 2.5px solid var(--ep-border-strong);
+}
+
+.id-guide-verdict.id-verdict-point {
+  border-top-color: var(--ep-teal);
+}
+
+.id-guide-verdict.id-verdict-partial {
+  border-top-color: var(--ep-amber);
+}
+
+.id-guide-verdict.id-verdict-ask {
+  border-top-color: var(--ep-cobalt);
+}
+
+.id-guide-verdict > span {
+  display: inline-block;
+  font-family: var(--type-font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  margin-bottom: 5px;
+  color: var(--ep-ink-1);
+}
+
+.id-guide-verdict.id-verdict-point > span {
+  color: var(--ep-teal-ink);
+}
+
+.id-guide-verdict.id-verdict-partial > span {
+  color: var(--ep-amber-ink);
+}
+
+.id-guide-verdict.id-verdict-ask > span {
+  color: var(--ep-cobalt-ink);
+}
+
+.id-guide-verdict > p {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--ep-ink-2);
+}
+
+.id-guide-cap-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.id-guide-cap-card {
+  padding: 13px 15px;
+  border-radius: var(--ep-r-md);
+  background: var(--ep-bg-subtle);
+  border: 1px solid var(--ep-border);
+}
+
+.id-guide-cap-card h5 {
+  margin: 0 0 5px;
   font-size: 13.5px;
   font-weight: 650;
   color: var(--ep-ink-1);
-  margin-bottom: 4px;
 }
 
-.study-desc-dialog-body .study-field > p {
-  margin: 0 0 8px;
+.id-guide-cap-card p {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.62;
+  color: var(--ep-ink-2);
+}
+
+.id-guide-example-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.id-guide-example-card {
+  padding: 15px 16px;
+  border-radius: var(--ep-r-md);
+  background: #FFFFFF;
+  border: 1px solid var(--ep-border-strong);
+  box-shadow: var(--ep-shadow-xs);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.id-guide-example-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding-bottom: 9px;
+  border-bottom: 1px solid var(--ep-border);
+}
+
+.id-guide-example-head strong {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ep-ink-1);
+}
+
+.id-guide-tag-point,
+.id-guide-tag-partial {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.id-guide-tag-point {
+  background: var(--ep-teal-tint);
+  border: 1px solid var(--ep-teal-border);
+  color: var(--ep-teal-ink);
+}
+
+.id-guide-tag-partial {
+  background: var(--ep-amber-tint);
+  border: 1px solid var(--ep-amber-border);
+  color: var(--ep-amber-ink);
+}
+
+.id-guide-example-dl {
+  margin: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.id-guide-example-dl > div {
+  display: grid;
+  grid-template-columns: 60px minmax(0, 1fr);
+  gap: 8px;
+  align-items: baseline;
   font-size: 12.5px;
   line-height: 1.6;
+}
+
+.id-guide-example-dl dt {
+  font-weight: 650;
   color: var(--ep-ink-3);
 }
 
-.study-desc-dialog-body textarea {
-  width: 100%;
-  min-height: 92px;
-  padding: 10px 12px;
-  font-size: 13.5px;
-  line-height: 1.65;
-  background: #FFFFFF;
+.id-guide-example-dl dd {
+  margin: 0;
+  color: var(--ep-ink-2);
 }
 
 .study-desc-dialog-footer {
@@ -6002,7 +6190,7 @@ dialog.study-desc-dialog::backdrop {
   justify-content: space-between;
   gap: 14px;
   flex-wrap: wrap;
-  padding: 14px 24px;
+  padding: 14px 26px;
   background: var(--ep-bg-subtle);
   border-top: 1px solid var(--ep-border);
   flex: none;
@@ -6010,108 +6198,161 @@ dialog.study-desc-dialog::backdrop {
 
 .study-desc-dialog-note {
   font-size: 12px;
+  line-height: 1.5;
   color: var(--ep-ink-3);
+  flex: 1;
+  min-width: 200px;
 }
 
 .study-desc-dialog-footer .primary {
-  min-height: 38px;
-  padding: 8px 20px;
+  min-height: 36px;
+  padding: 7px 20px;
 }
 
-/* --- 15.2 Top-Tier AI Agent Prompt Composer (#agent-composer-shell) --- */
+/* --- 15.2 Flagship Refined AI Agent Prompt Composer (#agent-composer-shell) --- */
+.apple-preview #research-input.panel.composer {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  box-shadow: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
 .agent-composer-shell {
-  border-radius: 16px;
+  position: relative;
+  border-radius: 20px;
   background: #FFFFFF;
-  border: 1px solid var(--ep-border-strong);
-  box-shadow: 0 8px 26px -14px rgba(15, 17, 21, 0.11), 0 1px 3px rgba(15, 17, 21, 0.04);
-  overflow: hidden;
-  transition: border-color 0.18s ease, box-shadow 0.2s ease;
+  border: 1px solid rgba(15, 17, 21, 0.13);
+  box-shadow:
+    0 1px 2px rgba(15, 17, 21, 0.03),
+    0 12px 30px -16px rgba(15, 17, 21, 0.11);
+  transition: border-color 0.2s ease, box-shadow 0.22s ease;
 }
 
 .agent-composer-shell:hover {
-  border-color: #9CA3AF;
+  border-color: rgba(15, 17, 21, 0.22);
+  box-shadow:
+    0 2px 4px rgba(15, 17, 21, 0.04),
+    0 14px 34px -16px rgba(15, 17, 21, 0.13);
 }
 
 .agent-composer-shell:focus-within {
-  border-color: var(--ep-border-ink);
-  box-shadow: 0 0 0 4px var(--ep-teal-tint), 0 14px 32px -16px rgba(15, 17, 21, 0.16);
+  border-color: var(--ep-ink-1);
+  box-shadow:
+    0 0 0 4px rgba(13, 148, 136, 0.10),
+    0 16px 38px -18px rgba(15, 17, 21, 0.18);
 }
 
-.agent-composer-header {
+.agent-composer-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 11px 16px;
-  background: var(--ep-bg-subtle);
-  border-bottom: 1px solid var(--ep-border);
+  padding: 16px 20px 6px;
 }
 
 .agent-identity {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 9px;
   min-width: 0;
 }
 
-.agent-pulse {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--ep-teal);
-  box-shadow: 0 0 0 3px var(--ep-teal-tint);
+.agent-emblem {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
   flex: none;
+  border-radius: 8px;
+  background: var(--ep-ink-1);
+  color: #FFFFFF;
+  box-shadow: 0 2px 6px -2px rgba(15, 17, 21, 0.35);
 }
 
-.agent-name {
-  font-family: var(--type-font-mono);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.01em;
-  color: var(--ep-ink-1);
+.apple-preview .agent-prompt-label {
+  margin: 0 !important;
+  font-size: 15px !important;
+  font-weight: 650 !important;
+  color: var(--ep-ink-1) !important;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  cursor: pointer;
 }
 
 .agent-mode-pill {
+  display: inline-flex;
+  align-items: center;
   padding: 2px 8px;
-  border-radius: 4px;
-  background: #FFFFFF;
-  border: 1px solid var(--ep-border);
-  font-size: 11px;
-  font-weight: 500;
-  color: var(--ep-ink-2);
+  border-radius: 999px;
+  background: var(--ep-teal-tint);
+  border: 1px solid var(--ep-teal-border);
+  font-family: var(--type-font-mono);
+  font-size: 10.5px;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+  color: var(--ep-teal-ink);
+}
+
+.apple-preview #clear-input.agent-new-btn {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 30px !important;
+  padding: 4px 11px !important;
+  border-radius: 999px !important;
+  border: 1px solid var(--ep-border) !important;
+  background: var(--ep-bg-subtle) !important;
+  color: var(--ep-ink-2) !important;
+  font-size: 12px !important;
+  font-weight: 550 !important;
+  line-height: 1 !important;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.apple-preview #clear-input.agent-new-btn:hover {
+  background: #FFFFFF !important;
+  border-color: var(--ep-border-ink) !important;
+  color: var(--ep-ink-1) !important;
 }
 
 .agent-composer-shell #selected-example {
-  margin: 12px 16px 0;
+  margin: 8px 20px 0;
 }
 
 .agent-composer-shell .selected {
-  margin-bottom: 0;
+  margin: 0;
+  padding: 9px 13px;
+  border-radius: 10px;
+  background: var(--ep-teal-tint);
+  border: 1px solid var(--ep-teal-border);
+  color: var(--ep-teal-ink);
+  font-size: 12.5px;
+  line-height: 1.55;
 }
 
 .agent-prompt-body {
-  padding: 14px 18px 6px;
+  padding: 4px 20px 8px;
 }
 
-.apple-preview .agent-prompt-body .study-field-title {
-  margin: 0 0 3px;
-  font-size: 14.5px;
-  font-weight: 650;
-  color: var(--ep-ink-1);
-}
-
-.apple-preview .agent-prompt-body .study-field-hint {
-  margin: 0 0 10px;
-  font-size: 12px;
+.agent-prompt-hint {
+  margin: 0 0 8px;
+  font-size: 12.5px;
+  line-height: 1.55;
   color: var(--ep-ink-3);
 }
 
 .apple-preview .agent-composer-shell #question {
   display: block;
   width: 100%;
-  min-height: 126px;
+  min-height: 124px;
   max-height: 320px;
-  padding: 4px 0 10px !important;
+  padding: 2px 0 8px !important;
+  margin: 0 !important;
   border: 0 !important;
   border-radius: 0 !important;
   background: transparent !important;
@@ -6122,24 +6363,28 @@ dialog.study-desc-dialog::backdrop {
   resize: vertical;
 }
 
+.apple-preview .agent-composer-shell #question::placeholder {
+  color: #9CA3AF;
+}
+
 .apple-preview .agent-composer-shell #question:focus {
   border: 0 !important;
   box-shadow: none !important;
   outline: none !important;
 }
 
-.agent-composer-toolbar {
+.agent-composer-dock {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px 14px;
   flex-wrap: wrap;
-  padding: 10px 14px;
-  background: #FFFFFF;
-  border-top: 1px solid var(--ep-border);
+  margin: 0 16px;
+  padding: 11px 4px 13px;
+  border-top: 1px solid #F1F3F5;
 }
 
-.agent-quick-tools {
+.agent-dock-tools {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
@@ -6149,15 +6394,17 @@ dialog.study-desc-dialog::backdrop {
 .apple-preview .agent-tool-pill {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  min-height: 30px;
-  padding: 4px 11px;
+  justify-content: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 4px 12px;
   border-radius: 999px;
-  background: var(--ep-bg-subtle);
-  border: 1px solid var(--ep-border);
+  background: #F8F9FB;
+  border: 1px solid rgba(15, 17, 21, 0.08);
   color: var(--ep-ink-2);
   font-size: 12px;
-  font-weight: 500;
+  font-weight: 550;
+  line-height: 1;
   box-shadow: none;
   cursor: pointer;
   transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
@@ -6165,13 +6412,32 @@ dialog.study-desc-dialog::backdrop {
 
 .apple-preview .agent-tool-pill:hover {
   background: #FFFFFF;
-  border-color: var(--ep-border-ink);
+  border-color: rgba(15, 17, 21, 0.24);
   color: var(--ep-ink-1);
-  box-shadow: none;
+  box-shadow: 0 1px 3px rgba(15, 17, 21, 0.06);
   transform: none;
 }
 
-.agent-composer-submit-meta {
+.agent-pill-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #CBD5E1;
+  flex: none;
+  transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.agent-pill-dot[data-state="ready"] {
+  background: var(--ep-teal);
+  box-shadow: 0 0 0 2.5px var(--ep-teal-tint);
+}
+
+.agent-pill-dot[data-state="pending"] {
+  background: var(--ep-amber);
+  box-shadow: 0 0 0 2.5px var(--ep-amber-tint);
+}
+
+.agent-dock-submit {
   display: inline-flex;
   align-items: center;
   gap: 10px;
@@ -6182,15 +6448,20 @@ dialog.study-desc-dialog::backdrop {
   display: inline-flex;
   align-items: center;
   gap: 3px;
-  font-size: 11.5px;
+  font-size: 11px;
   color: var(--ep-ink-3);
 }
 
 .agent-shortcut-hint kbd {
-  padding: 1px 5px;
-  border-radius: 4px;
-  background: var(--ep-bg-subtle);
-  border: 1px solid var(--ep-border-strong);
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 5px;
+  background: #F8F9FB;
+  border: 1px solid var(--ep-border);
+  font-family: var(--type-font-mono);
   font-size: 10.5px;
   color: var(--ep-ink-2);
 }
@@ -6198,25 +6469,327 @@ dialog.study-desc-dialog::backdrop {
 .apple-preview .agent-send-btn {
   display: inline-flex !important;
   align-items: center;
+  justify-content: center;
   gap: 7px;
-  min-height: 34px !important;
-  padding: 6px 14px !important;
+  min-height: 36px !important;
+  padding: 6px 8px 6px 15px !important;
   border-radius: 999px !important;
+  background: var(--ep-ink-1) !important;
+  border: 1px solid var(--ep-ink-1) !important;
+  color: #FFFFFF !important;
   font-size: 12.5px !important;
+  font-weight: 600 !important;
+  line-height: 1 !important;
+  box-shadow: 0 2px 8px -2px rgba(15, 17, 21, 0.28) !important;
+  transition: background 0.16s ease, transform 0.14s ease, box-shadow 0.16s ease !important;
+}
+
+.apple-preview .agent-send-btn:hover:not(:disabled) {
+  background: #1F242D !important;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 6px 16px -6px rgba(15, 17, 21, 0.36) !important;
+}
+
+.apple-preview .agent-send-btn:active:not(:disabled) {
+  transform: translateY(0) !important;
 }
 
 .agent-send-arrow {
   display: inline-grid;
   place-items: center;
-  width: 18px;
-  height: 18px;
+  width: 22px;
+  height: 22px;
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.16);
-  font-size: 11px;
-  line-height: 1;
 }
 
-/* --- 15.3 Hidden Retired Modules (#4 Dictionary, #5 Empty Notes & #6 Research Use) --- */
+/* --- 15.3 Holistic Identification Module Alignment & Card Harmony (#4) --- */
+.apple-preview #research-workbench > .intro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0 0 16px;
+}
+
+.apple-preview #research-workbench > .intro h1 {
+  margin: 0;
+  line-height: 1.2;
+}
+
+.apple-preview #research-input > #study-files.study-files {
+  margin: 4px 0 -4px;
+  padding: 0 2px;
+  border-top: 0;
+}
+
+.apple-preview #study-files-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 !important;
+  font-size: 13.5px !important;
+  font-weight: 650 !important;
+  color: var(--ep-ink-2) !important;
+  letter-spacing: 0.01em;
+}
+
+.apple-preview #research-input .core-config-card {
+  margin: 0 !important;
+  border-radius: 14px;
+  border: 1px solid var(--ep-border);
+  border-left: 3px solid var(--ep-ink-1);
+  box-shadow: var(--ep-shadow-xs);
+  background: #FFFFFF;
+}
+
+.apple-preview #research-input #api-settings.core-config-card {
+  border-left-color: var(--ep-teal);
+}
+
+.apple-preview #research-input .core-config-card > summary {
+  min-height: 50px;
+  padding: 12px 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 650;
+  color: var(--ep-ink-1);
+}
+
+.apple-preview #research-input .core-config-card[open] {
+  padding: 0 18px 18px;
+}
+
+.apple-preview #research-input .core-config-card[open] > summary {
+  margin: 0 -18px 14px;
+  padding: 12px 18px;
+  border-radius: 11px 14px 0 0;
+}
+
+.apple-preview #research-input #data-file-status,
+.apple-preview #research-input #key-status,
+.apple-preview #research-input #network-file-status {
+  display: inline-flex !important;
+  align-items: center;
+  margin: 0 !important;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: var(--ep-bg-muted);
+  border: 1px solid var(--ep-border);
+  color: var(--ep-ink-2);
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.apple-preview #research-input #data-input[open] > summary #data-file-status {
+  display: inline-flex !important;
+}
+
+.apple-preview #research-input .data-replacement {
+  margin: 0;
+  padding: 14px 16px;
+  background: var(--ep-bg-subtle);
+  border: 1px solid var(--ep-border);
+  border-radius: var(--ep-r-md);
+}
+
+.apple-preview #research-input .data-replacement > .data-format-label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 340px;
+  margin: 0 0 14px;
+  font-weight: 600;
+  color: var(--ep-ink-1);
+}
+
+.apple-preview #research-input #table-upload,
+.apple-preview #research-input #npz-upload {
+  margin-top: 0;
+}
+
+.apple-preview #research-input #table-upload > label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-weight: 600;
+  color: var(--ep-ink-1);
+}
+
+.apple-preview #research-input #table-upload > p.muted {
+  margin: 8px 0 0;
+  color: var(--ep-ink-3);
+}
+
+.apple-preview #secondary-study-options.secondary-options-drawer {
+  margin: 0 !important;
+  border-radius: 14px;
+}
+
+.apple-preview .secondary-options-body > #study-description.study-description {
+  margin: 0;
+}
+
+.apple-preview .secondary-options-body > #study-description > summary > span {
+  display: inline-flex !important;
+  align-items: center;
+  margin: 0 !important;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: var(--ep-bg-muted);
+  border: 1px solid var(--ep-border);
+  color: var(--ep-ink-2);
+  font-size: 11.5px;
+  font-weight: 500;
+}
+
+/* Unified Bottom Submission Card (.composer-submit-card) */
+.composer-submit-card {
+  padding: 16px 20px;
+  border-radius: 14px;
+  background: #FFFFFF;
+  border: 1px solid var(--ep-border);
+  box-shadow: var(--ep-shadow-xs);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.composer-submit-card .run-options {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: var(--ep-r-md);
+  background: var(--ep-bg-subtle);
+  border: 1px solid var(--ep-border);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.composer-submit-card .run-options.needs-consent {
+  border-color: var(--ep-amber);
+  background: var(--ep-amber-tint);
+  box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.14);
+}
+
+.composer-submit-card .allow-send-label {
+  display: flex !important;
+  align-items: center;
+  gap: 9px;
+  margin: 0 !important;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--ep-ink-1);
+  cursor: pointer;
+}
+
+.composer-submit-card #allow-send {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  flex: none;
+  accent-color: var(--ep-teal);
+  cursor: pointer;
+}
+
+.apple-preview .composer-submit-card .start-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 18px;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  border-top: 0;
+}
+
+.composer-submit-card .start-row-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.apple-preview .composer-submit-card #start,
+.apple-preview .composer-submit-card #preview-input {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  margin: 0 !important;
+  padding: 8px 18px;
+  font-size: 13.5px;
+}
+
+.apple-preview .composer-submit-card .start-row > p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--ep-ink-3);
+  flex: 1;
+  min-width: 210px;
+  text-align: right;
+}
+
+.composer-submit-card #upload-receipt:empty,
+.composer-submit-card #input-message:empty {
+  display: none;
+}
+
+.composer-submit-card #upload-receipt {
+  margin: 0;
+  border: 1px solid var(--ep-border);
+}
+
+.composer-submit-card #input-message {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+/* Right Example Rail Alignment Harmony */
+.apple-preview #identification-page .layout {
+  align-items: start;
+}
+
+.apple-preview #identification-page .layout > aside > .example-library {
+  border-radius: 16px;
+}
+
+.apple-preview #example-library > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.apple-preview #example-library > summary #example-count {
+  display: inline-flex;
+  align-items: center;
+  margin: 0;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: var(--ep-bg-muted);
+  border: 1px solid var(--ep-border);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--ep-ink-2);
+}
+
+.apple-preview article.example .example-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid #F1F3F5;
+}
+
+/* --- 15.4 Hidden Retired Modules (#4 Dictionary, #5 Empty Notes & #6 Research Use) --- */
 .apple-preview .data-dictionary-actions,
 .apple-preview #data-dictionary,
 .apple-preview .composer .research-use,
@@ -6225,7 +6798,7 @@ dialog.study-desc-dialog::backdrop {
   display: none !important;
 }
 
-/* --- 15.4 Upload Data Direct Jump Bar (#7a) --- */
+/* --- 15.5 Upload Data Direct Jump Bar (#7a) --- */
 .data-direct-estimation-bar {
   display: flex;
   align-items: center;
@@ -6249,6 +6822,9 @@ dialog.study-desc-dialog::backdrop {
 }
 
 .apple-preview .data-direct-estimation-bar .skip-id-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   min-height: 36px;
   padding: 6px 14px !important;
   font-size: 12.5px !important;
@@ -6256,7 +6832,7 @@ dialog.study-desc-dialog::backdrop {
   white-space: nowrap;
 }
 
-/* --- 15.5 Standalone Detached Metric Guide Card (#8) --- */
+/* --- 15.6 Standalone Detached Metric Guide Card (#8) --- */
 .synthetic-metric-guide-slot {
   margin: 0 0 18px;
 }
@@ -6354,7 +6930,7 @@ dialog.study-desc-dialog::backdrop {
   color: var(--ep-ink-1);
 }
 
-/* --- 15.6 Estimation Technical Document + arXiv Link Bar (#9) --- */
+/* --- 15.7 Estimation Technical Document + arXiv Link Bar (#9) --- */
 #estimation-section .estimation-technical-document .tech-doc-actions {
   display: flex;
   align-items: center;
@@ -6376,7 +6952,7 @@ dialog.study-desc-dialog::backdrop {
   color: #FFFFFF;
 }
 
-/* --- 15.7 Online Policy One-Click Expand/Collapse Charts Button (#10) --- */
+/* --- 15.8 Online Policy One-Click Expand/Collapse Charts Button (#10) --- */
 .online-deck-drawers {
   align-items: center;
 }
@@ -6391,9 +6967,29 @@ dialog.study-desc-dialog::backdrop {
   white-space: nowrap;
 }
 
+@media (max-width: 760px) {
+  .id-guide-verdict-grid,
+  .id-guide-cap-grid,
+  .id-guide-example-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .apple-preview .composer-submit-card .start-row > p {
+    text-align: left;
+  }
+}
+
 @media (max-width: 640px) {
   .study-desc-launcher {
     padding: 12px 14px;
+  }
+  .agent-composer-top {
+    padding: 14px 16px 6px;
+  }
+  .agent-prompt-body {
+    padding: 4px 16px 8px;
+  }
+  .agent-composer-dock {
+    margin: 0 12px;
   }
   .agent-shortcut-hint {
     display: none;
