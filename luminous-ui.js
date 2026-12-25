@@ -504,10 +504,25 @@
 
     byId('open-connections-subview')?.addEventListener('click', () => setSubview('connections'));
 
-    // Whenever WorkbenchRouter navigates to a workflow page, exit resource subview
+    // Whenever WorkbenchRouter navigates to any page (including home), clean up resource subviews
     document.addEventListener('workbench-pagechange', event => {
       const page = event.detail?.page;
-      if (page && page !== 'home') {
+      if (page === 'home') {
+        activeSubview = null;
+        const exView = byId('subview-examples');
+        const connView = byId('subview-connections');
+        if (exView) exView.hidden = true;
+        if (connView) connView.hidden = true;
+        const apiSettings = byId('api-settings');
+        if (apiSettings && apiSettingsHome && apiSettingsHome.parentNode && apiSettings.parentNode !== apiSettingsHome.parentNode) {
+          apiSettingsHome.after(apiSettings);
+        }
+        const wb = byId('site-workbench');
+        if (wb) {
+          wb.classList.remove('mobile-menu-open');
+          byId('wb-mobile-menu-btn')?.setAttribute('aria-expanded', 'false');
+        }
+      } else if (page) {
         setSubview(null);
         const section = document.querySelector(`section[data-workbench-page="${page}"]`);
         if (section && !reducedMotion.matches) {
@@ -516,6 +531,17 @@
           section.classList.add('lum-view-enter');
         }
       }
+    });
+
+    // Always close the mobile sidebar drawer when clicking any sidebar navigation link
+    document.querySelectorAll('.sidebar-nav a').forEach(link => {
+      link.addEventListener('click', () => {
+        const wb = byId('site-workbench');
+        if (wb && wb.classList.contains('mobile-menu-open')) {
+          wb.classList.remove('mobile-menu-open');
+          byId('wb-mobile-menu-btn')?.setAttribute('aria-expanded', 'false');
+        }
+      });
     });
 
     // Save-key toast feedback
@@ -1208,6 +1234,11 @@
     }
 
     function open() {
+      const wb = byId('site-workbench');
+      if (wb && wb.classList.contains('mobile-menu-open')) {
+        wb.classList.remove('mobile-menu-open');
+        byId('wb-mobile-menu-btn')?.setAttribute('aria-expanded', 'false');
+      }
       backdrop.hidden = false;
       input.value = '';
       selectedIdx = 0;
@@ -1244,6 +1275,12 @@
       } else if (event.key === 'Escape' && !backdrop.hidden) {
         event.preventDefault();
         close();
+      } else if (event.key === 'Escape') {
+        const wb = byId('site-workbench');
+        if (wb && wb.classList.contains('mobile-menu-open')) {
+          wb.classList.remove('mobile-menu-open');
+          byId('wb-mobile-menu-btn')?.setAttribute('aria-expanded', 'false');
+        }
       }
     });
   }

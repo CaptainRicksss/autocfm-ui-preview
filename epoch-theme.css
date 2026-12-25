@@ -2705,30 +2705,30 @@ body.apple-preview[data-site-page="workbench"] {
 }
 
 #policy-sequential .online-timeline-row .seq-timeline button:not(:disabled):hover {
-  background: #F8FAFC !important;
-  border-color: var(--ep-cobalt) !important;
-  box-shadow: 0 2px 6px -2px rgba(37, 99, 235, 0.16) !important;
-  transform: translateY(-1px);
+  background: var(--tw-brand-tint) !important;
+  border-color: var(--ep-dark-hover) !important;
+  box-shadow: none !important;
+  transform: none !important;
 }
 
 #policy-sequential .online-timeline-row .seq-timeline button[aria-current="step"] {
-  background: #EFF6FF !important;
-  border: 1.5px solid var(--ep-cobalt) !important;
-  color: var(--ep-cobalt-ink) !important;
-  box-shadow: 0 2px 10px -4px rgba(37, 99, 235, 0.28) !important;
+  background: var(--tw-brand-tint) !important;
+  border: 1.5px solid var(--tw-brand) !important;
+  color: var(--ep-dark) !important;
+  box-shadow: none !important;
 }
 
 #policy-sequential .online-timeline-row .seq-timeline button[aria-current="step"] .seq-event-field {
-  border-bottom-color: rgba(37, 99, 235, 0.22);
+  border-bottom-color: rgba(4, 119, 126, 0.24);
 }
 
 #policy-sequential .online-timeline-row .seq-timeline button[aria-current="step"] .seq-round-label {
-  color: var(--ep-cobalt-ink) !important;
+  color: var(--ep-dark) !important;
   font-weight: 700;
 }
 
 #policy-sequential .online-timeline-row .seq-timeline button[aria-current="step"] .seq-round-count {
-  color: var(--ep-cobalt-ink) !important;
+  color: var(--tw-brand) !important;
   font-weight: 600;
 }
 
@@ -6316,14 +6316,12 @@ dialog.study-desc-dialog::backdrop {
 
 .agent-composer-shell:focus-within {
   border-color: var(--tw-brand);
-  box-shadow:
-    0 0 0 3.5px rgba(13, 148, 136, 0.11),
-    0 14px 34px -18px rgba(15, 17, 21, 0.18);
+  box-shadow: 0 0 0 2px rgba(4, 119, 126, 0.14);
 }
 
 .agent-composer-shell.needs-question {
   border-color: var(--ep-amber);
-  box-shadow: 0 0 0 3.5px rgba(217, 119, 6, 0.14);
+  box-shadow: 0 0 0 2px rgba(168, 113, 40, 0.18);
 }
 
 .agent-composer-top {
@@ -6918,7 +6916,7 @@ dialog.study-desc-dialog::backdrop {
 .composer-submit-card .run-options.needs-consent {
   border-color: var(--ep-amber);
   background: var(--ep-amber-tint);
-  box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.14);
+  box-shadow: 0 0 0 2px rgba(168, 113, 40, 0.16);
 }
 
 .composer-submit-card .allow-send-label {
@@ -8421,4 +8419,801 @@ dialog.study-desc-dialog,
   border-top: 1px solid var(--ep-border);
   color: var(--ep-ink-3);
   font-size: 12px;
+}
+
+/* ==========================================================================
+   18. Deep Cross-Module Polish — Legacy Color Leak Removal & UX Cohesion
+       - Neutralize all residual luminous purple button hovers & Apple-blue
+         (#0071e3 / #0066cc / #0063bc / #2463b4) focus rings, links & sliders
+       - Harmonize Home #identification-intro flowchart modal & trigger
+       - Harmonize Identification loaded-dataset cards & Directed Study cards
+       - Harmonize Estimation (Real + Synthetic) tabs, tables, likes & sliders
+       - Harmonize Policy (Offline + Online + Teaching Case) controls,
+         disclosure drawers & PolicyView benchmark containers
+   ========================================================================== */
+
+/* --- 18.1 Root Neutralization of Legacy Purple Button Glow & Unified Focus Rings --- */
+.apple-preview button:not(:where(.seq-grid button, .seq-timeline button, .seq-view-controls button, .pv-method-tabs button, .policy-tabs button, .policy-data-views button, .estimation-views button, .guide-trigger, .guide-close, .guide-minimize, .cmdk-trigger, .rail-toggle-btn, .example-filter-chip, .cmdk-item, .baseline-like, .intro-skip, .intro-replay)):hover:not(:disabled) {
+  box-shadow: var(--ep-shadow-xs) !important;
+  transform: none !important;
+}
+
+.apple-preview button.text-button,
+.apple-preview button.text-button:hover:not(:disabled) {
+  background: transparent !important;
+  border-color: transparent !important;
+  color: var(--tw-brand) !important;
+  box-shadow: none !important;
+}
+
+.apple-preview button.text-button:hover:not(:disabled) {
+  background: var(--tw-brand-tint) !important;
+  color: var(--ep-dark) !important;
+}
+
+/* Global Unified Epoch Focus Ring (replaces all #0071e3 / #0063bc / --pv-blue outlines) */
+.apple-preview :is(
+  #policy-workspace .policy-tabs button,
+  #policy-workspace .policy-data-views button,
+  #policy-workspace .policy-technical-document a,
+  #estimation-section .estimation-views button,
+  #estimation-section .estimation-technical-document a,
+  #baseline-results .baseline-like,
+  #estimation-synthetic button,
+  #estimation-synthetic select,
+  .sp-paper-scroll,
+  .sp-table-scroll,
+  .simulation-environment button,
+  .simulation-environment select,
+  .simulation-environment input,
+  .simulation-environment .os-mechanism > summary,
+  .pv-root button,
+  .pv-root summary,
+  .pv-root a,
+  .pv-root [tabindex],
+  #policy-example-spillover
+):focus-visible {
+  outline: 2px solid var(--tw-brand) !important;
+  outline-offset: 2px !important;
+}
+
+/* Global Range Slider & Checkbox Accent Cohesion */
+.apple-preview input[type="range"],
+.apple-preview input[type="checkbox"],
+.apple-preview input[type="radio"],
+#estimation-synthetic .sp-model-heading input[type="range"],
+#policy-sequential .sw-slider input[type="range"] {
+  accent-color: var(--tw-brand) !important;
+}
+
+/* --- 18.2 Home "原理流程图" Modal (#identification-intro) & Trigger Button --- */
+.apple-preview .process-columns button.id-intro-open {
+  background: var(--ep-bg-subtle) !important;
+  border: 1px solid var(--ep-border) !important;
+  border-radius: 10px !important;
+  color: var(--ep-ink-1) !important;
+  box-shadow: none !important;
+  font-weight: 550 !important;
+  padding: 13px 16px !important;
+}
+
+.apple-preview .process-columns button.id-intro-open:hover:not(:disabled) {
+  background: var(--tw-brand-tint) !important;
+  border-color: var(--ep-dark-hover) !important;
+  color: var(--ep-dark) !important;
+  box-shadow: none !important;
+}
+
+.apple-preview .process-columns button.id-intro-open span:last-child {
+  color: var(--tw-brand);
+  font-size: 16px;
+}
+
+#identification-intro {
+  --foreground: var(--ep-ink-1);
+  --background: #FFFFFF;
+  --muted-foreground: var(--ep-ink-3);
+  --viz-series-1: var(--tw-brand);
+  --viz-series-2: var(--ep-amber);
+  --ring: var(--tw-brand);
+  --teal: var(--tw-brand);
+  --line: var(--ep-border);
+  --bg: var(--ep-bg-subtle);
+  --paper: #FFFFFF;
+  --ink: var(--ep-ink-1);
+  --muted: var(--ep-ink-3);
+  border: 1px solid var(--ep-border-strong) !important;
+  box-shadow: var(--ep-shadow-lg) !important;
+}
+
+#identification-intro::backdrop {
+  background: rgba(3, 56, 65, 0.36);
+  backdrop-filter: blur(4px);
+}
+
+#identification-intro .id-intro-heading {
+  padding: 22px 26px 16px;
+  border-bottom: 1px solid var(--ep-border);
+  margin-bottom: 18px;
+}
+
+#identification-intro .id-intro-kicker {
+  color: var(--tw-brand);
+  font-weight: 650;
+}
+
+#identification-intro .id-intro-heading h2 {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ep-ink-1);
+}
+
+.apple-preview #identification-intro button.id-intro-close {
+  width: 32px !important;
+  height: 32px !important;
+  min-height: 32px !important;
+  padding: 0 !important;
+  border-radius: 8px !important;
+  background: var(--ep-bg-subtle) !important;
+  border: 1px solid var(--ep-border) !important;
+  color: var(--ep-ink-2) !important;
+  font-size: 20px !important;
+  box-shadow: none !important;
+}
+
+.apple-preview #identification-intro button.id-intro-close:hover:not(:disabled) {
+  background: var(--ep-bg-muted) !important;
+  border-color: var(--ep-border-strong) !important;
+  color: var(--ep-ink-1) !important;
+  box-shadow: none !important;
+}
+
+.apple-preview #identification-intro .id-intro-tabs {
+  margin: 0 26px 18px;
+  padding: 4px;
+  background: var(--ep-bg-subtle);
+  border: 1px solid var(--ep-border);
+  border-radius: 10px;
+}
+
+.apple-preview #identification-intro .id-intro-tabs button {
+  min-height: 36px !important;
+  padding: 6px 12px !important;
+  border-radius: 7px !important;
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  color: var(--ep-ink-2) !important;
+  font-size: 13.5px !important;
+  font-weight: 550 !important;
+  box-shadow: none !important;
+}
+
+.apple-preview #identification-intro .id-intro-tabs button:hover:not(:disabled) {
+  background: rgba(3, 56, 65, 0.05) !important;
+  color: var(--ep-dark) !important;
+  box-shadow: none !important;
+}
+
+.apple-preview #identification-intro .id-intro-tabs button[aria-selected="true"] {
+  background: #FFFFFF !important;
+  border-color: var(--ep-border-strong) !important;
+  color: var(--ep-dark) !important;
+  font-weight: 650 !important;
+  box-shadow: var(--ep-shadow-xs) !important;
+}
+
+.apple-preview #identification-intro button.back,
+.apple-preview #identification-intro button.id-flow-retry {
+  background: var(--tw-brand-tint) !important;
+  border: 1px solid var(--tw-brand-border) !important;
+  color: var(--ep-dark-hover) !important;
+  border-radius: 8px !important;
+  min-height: 32px !important;
+  padding: 5px 12px !important;
+  box-shadow: none !important;
+}
+
+.apple-preview #identification-intro button.back:hover:not(:disabled),
+.apple-preview #identification-intro button.id-flow-retry:hover:not(:disabled) {
+  background: var(--tw-brand-tint-strong) !important;
+  border-color: var(--ep-dark-hover) !important;
+  color: var(--ep-dark) !important;
+  box-shadow: none !important;
+}
+
+#identification-intro .readout {
+  background: #FAFBFB;
+  border: 1px solid var(--ep-border);
+  border-radius: 10px;
+}
+
+#identification-intro .id-intro-footnote {
+  background: #FAFBFB;
+  border-top: 1px solid var(--ep-border);
+  color: var(--ep-ink-3);
+}
+
+/* --- 18.3 Identification Loaded-Dataset Cards, Links & Directed Study Polish --- */
+.apple-preview .composer .current-data-files,
+.apple-preview .loaded-file-card {
+  background: #FAFBFB !important;
+  border: 1px solid var(--ep-border) !important;
+  border-radius: 10px !important;
+}
+
+.apple-preview .composer .current-data-heading > span {
+  background: var(--tw-brand-tint);
+  border: 1px solid var(--tw-brand-border);
+  color: var(--ep-dark-hover);
+  font-weight: 600;
+}
+
+.apple-preview .composer .current-data-files a,
+.apple-preview a.id-network-link {
+  color: var(--tw-brand) !important;
+  font-weight: 550;
+}
+
+.apple-preview .composer .current-data-files a:hover,
+.apple-preview a.id-network-link:hover {
+  color: var(--ep-dark) !important;
+}
+
+.apple-preview .science-card,
+.apple-preview :is(#directed-study, #alternative-estimation) article,
+.apple-preview :is(#directed-study, #alternative-estimation) .directed-uncertainty {
+  background: #FAFBFB !important;
+  border: 1px solid var(--ep-border) !important;
+  border-radius: 12px !important;
+}
+
+.apple-preview :is(#directed-study, #alternative-estimation) .directed-number {
+  color: var(--ep-dark-hover) !important;
+}
+
+.apple-preview :is(#directed-study, #alternative-estimation) .directed-original-row {
+  background: var(--tw-brand-tint) !important;
+}
+
+.apple-preview :is(#directed-study, #alternative-estimation) .directed-legend {
+  color: var(--tw-brand) !important;
+}
+
+.apple-preview .answer-difference {
+  background: var(--tw-brand-tint) !important;
+  color: var(--ep-dark) !important;
+  border-radius: 10px !important;
+}
+
+.apple-preview .answer-difference.has-difference {
+  background: var(--ep-amber-tint) !important;
+  color: var(--ep-amber-ink) !important;
+  border-color: var(--ep-amber-border) !important;
+}
+
+.apple-preview .whole-plan-coverage th {
+  background: var(--ep-bg-subtle) !important;
+  color: var(--ep-ink-2) !important;
+  border-bottom-color: var(--ep-border) !important;
+}
+
+.apple-preview .whole-plan-coverage td {
+  border-bottom-color: var(--ep-border) !important;
+}
+
+/* --- 18.4 Estimation (Real & Synthetic): Eliminate All Legacy Blue Leaks --- */
+.apple-preview #estimation-synthetic {
+  --sp-ink: var(--ep-ink-1);
+  --sp-muted: var(--ep-ink-3);
+}
+
+.apple-preview #estimation-synthetic .sp-eyebrow,
+.apple-preview #estimation-synthetic .sp-featured,
+.apple-preview #estimation-synthetic .sp-links a {
+  color: var(--tw-brand) !important;
+}
+
+.apple-preview #estimation-synthetic .sp-links a:hover {
+  color: var(--ep-dark) !important;
+}
+
+.apple-preview #estimation-synthetic .sp-tabs {
+  border-bottom: 1px solid var(--ep-border);
+  gap: 20px;
+}
+
+.apple-preview #estimation-synthetic .sp-tabs button {
+  background: transparent !important;
+  border: 0 !important;
+  border-bottom: 2px solid transparent !important;
+  border-radius: 0 !important;
+  color: var(--ep-ink-3) !important;
+  box-shadow: none !important;
+  padding: 10px 4px 12px !important;
+  min-height: 40px !important;
+  font-size: 14px !important;
+}
+
+.apple-preview #estimation-synthetic .sp-tabs button:hover:not(:disabled) {
+  background: transparent !important;
+  color: var(--ep-dark) !important;
+  border-bottom-color: var(--ep-border-strong) !important;
+  box-shadow: none !important;
+}
+
+.apple-preview #estimation-synthetic .sp-tabs button[aria-pressed="true"] {
+  background: transparent !important;
+  color: var(--ep-dark) !important;
+  border-bottom-color: var(--tw-brand) !important;
+  font-weight: 650 !important;
+  box-shadow: none !important;
+}
+
+.apple-preview #estimation-synthetic .sp-rmse-panel,
+.apple-preview #estimation-synthetic .sp-runtime-chart {
+  background: #FAFBFB !important;
+  border: 1px solid var(--ep-border) !important;
+  border-radius: 12px !important;
+}
+
+.apple-preview #estimation-synthetic .sp-table-scroll {
+  border: 1px solid var(--ep-border) !important;
+  border-radius: 12px !important;
+}
+
+.apple-preview #estimation-synthetic .sp-table thead {
+  background: #FAFBFB !important;
+  color: var(--ep-ink-3) !important;
+}
+
+.apple-preview #estimation-synthetic .sp-table tbody .sp-featured {
+  background: var(--tw-brand-tint) !important;
+  color: var(--ep-dark) !important;
+}
+
+.apple-preview #estimation-synthetic .sp-table tbody .sp-featured th,
+.apple-preview #estimation-synthetic .sp-table tbody .sp-featured td {
+  color: var(--ep-dark) !important;
+  font-weight: 600;
+}
+
+.apple-preview .sp-model-dot:is(:focus-visible, :hover) circle {
+  fill: rgba(4, 119, 126, 0.14) !important;
+}
+
+.apple-preview #estimation-synthetic .sp-budget-control select {
+  background-color: #FFFFFF !important;
+  border: 1px solid var(--ep-border-strong) !important;
+  border-radius: 8px !important;
+  color: var(--ep-ink-1) !important;
+  min-height: 36px !important;
+}
+
+/* Real Estimation: Cards, Table First Row, Progress & Like Buttons */
+.apple-preview .paper-effect-card {
+  background: #FFFFFF;
+  border-color: var(--ep-border);
+}
+
+.apple-preview .paper-effect-value {
+  color: var(--ep-ink-1);
+}
+
+.apple-preview .paper-progress,
+.catalyst-preview .paper-progress {
+  background: var(--tw-brand-tint) !important;
+  border: 1px solid #C9E3E0 !important;
+  border-radius: 10px !important;
+  color: var(--ep-dark-hover) !important;
+}
+
+.catalyst-preview .estimate-table tbody tr:first-child {
+  background: var(--tw-brand-tint) !important;
+}
+
+.catalyst-preview .estimate-table tbody tr:first-child th[scope="row"] {
+  color: var(--ep-dark-hover) !important;
+  font-weight: 600;
+}
+
+.apple-preview #baseline-results .baseline-like {
+  border: 1px solid var(--ep-border-strong) !important;
+  color: var(--ep-ink-2) !important;
+  background: #FFFFFF !important;
+  box-shadow: none !important;
+}
+
+.apple-preview #baseline-results .baseline-like:not(:disabled):hover,
+.apple-preview #baseline-results .baseline-like[aria-pressed="true"] {
+  border-color: var(--tw-brand) !important;
+  background: var(--tw-brand-tint) !important;
+  color: var(--ep-dark) !important;
+}
+
+.apple-preview #baseline-results .baseline-like[aria-pressed="true"] svg {
+  fill: rgba(4, 119, 126, 0.22) !important;
+}
+
+/* --- 18.5 Policy Teaching Case, Mode Tabs, Offline Simulation & PolicyView --- */
+.apple-preview .policy-example {
+  --policy-example-accent: var(--tw-brand);
+  color: var(--ep-ink-1);
+}
+
+.apple-preview .policy-example-plan {
+  border-radius: 12px !important;
+  background: #FAFBFB !important;
+  border: 1px solid var(--ep-border) !important;
+}
+
+.apple-preview .policy-example-plan[data-leading="true"] {
+  background: var(--tw-brand-tint) !important;
+  border-color: var(--tw-brand-border) !important;
+}
+
+.apple-preview .policy-example-calculation {
+  border-top-color: var(--ep-border);
+}
+
+.apple-preview .policy-example-dot {
+  border-color: var(--ep-border-strong);
+  color: var(--ep-ink-1);
+}
+
+/* Policy Mode Tabs: Zero Apple-Blue Hover & Zero Click Jitter */
+.apple-preview #policy-workspace .policy-tabs button {
+  border-color: var(--ep-border-strong) !important;
+  color: var(--ep-ink-2) !important;
+  background: #FFFFFF !important;
+  min-height: 44px;
+  font-size: 14.5px;
+}
+
+.apple-preview #policy-workspace .policy-tabs button:hover:not(:disabled) {
+  background: var(--tw-brand-tint) !important;
+  border-color: var(--ep-dark-hover) !important;
+  color: var(--ep-dark) !important;
+  box-shadow: none !important;
+}
+
+.apple-preview #policy-workspace .policy-tabs button:active {
+  transform: none !important;
+}
+
+.apple-preview #policy-workspace #policy-tab-offline[aria-selected="true"] {
+  background: var(--ep-dark) !important;
+  border-color: var(--ep-dark) !important;
+  color: #FFFFFF !important;
+}
+
+.apple-preview #policy-workspace #policy-tab-offline[aria-selected="true"]:hover {
+  background: var(--ep-dark-hover) !important;
+  border-color: var(--ep-dark-hover) !important;
+  color: #FFFFFF !important;
+}
+
+.apple-preview #policy-workspace #policy-tab-sequential[aria-selected="true"] {
+  background: var(--tw-brand) !important;
+  border-color: var(--tw-brand) !important;
+  color: #FFFFFF !important;
+}
+
+.apple-preview #policy-workspace #policy-tab-sequential[aria-selected="true"]:hover {
+  background: var(--ep-dark-hover) !important;
+  border-color: var(--ep-dark-hover) !important;
+  color: #FFFFFF !important;
+}
+
+.apple-preview #policy-workspace .policy-technical-document a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 6px 14px;
+  border-radius: 8px;
+  background: #FFFFFF;
+  border: 1px solid var(--ep-dark-hover);
+  color: var(--ep-dark-hover) !important;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none !important;
+}
+
+.apple-preview #policy-workspace .policy-technical-document a:hover {
+  background: var(--ep-dark) !important;
+  border-color: var(--ep-dark) !important;
+  color: #FFFFFF !important;
+  text-decoration: none !important;
+}
+
+/* Simulation Environment (Shared by Offline & Online Policy) */
+.apple-preview .simulation-environment {
+  --os-blue: var(--tw-brand);
+  --os-ink: var(--ep-ink-1);
+  --os-muted: var(--ep-ink-3);
+}
+
+.apple-preview .simulation-environment .os-mechanism > summary {
+  color: var(--tw-brand) !important;
+  font-weight: 600;
+}
+
+.apple-preview .simulation-environment .os-mechanism > summary:hover {
+  color: var(--ep-dark) !important;
+}
+
+.apple-preview .simulation-environment .os-network {
+  background: #FAFBFB !important;
+  border: 1px solid var(--ep-border) !important;
+  border-radius: 12px !important;
+}
+
+.apple-preview .simulation-environment .os-form {
+  background: #FAFBFB !important;
+  border: 1px solid var(--ep-border) !important;
+  border-radius: 12px !important;
+  padding: 20px !important;
+}
+
+.apple-preview .simulation-environment .os-control {
+  padding: 12px 0;
+  border-bottom-color: var(--ep-border);
+}
+
+.apple-preview .simulation-environment .os-control input {
+  min-height: 38px !important;
+  height: 38px;
+  padding: 6px 10px !important;
+  font-size: 13.5px !important;
+  border-color: var(--ep-border-strong) !important;
+  border-radius: 8px !important;
+  color: var(--ep-ink-1) !important;
+}
+
+.apple-preview .simulation-environment #store-preset,
+.apple-preview .simulation-environment .os-node {
+  min-height: 38px !important;
+  height: 38px;
+  padding: 6px 10px !important;
+  font-size: 13.5px !important;
+  border-color: var(--ep-border-strong) !important;
+  border-radius: 8px !important;
+}
+
+.apple-preview .simulation-environment button.os-reset {
+  display: inline-flex !important;
+  align-items: center !important;
+  min-height: 32px !important;
+  padding: 4px 10px !important;
+  margin-top: 6px;
+  border-radius: 8px !important;
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  color: var(--tw-brand) !important;
+  font-weight: 600 !important;
+  box-shadow: none !important;
+}
+
+.apple-preview .simulation-environment button.os-reset:hover:not(:disabled) {
+  background: var(--tw-brand-tint) !important;
+  border-color: var(--tw-brand-border) !important;
+  color: var(--ep-dark) !important;
+  box-shadow: none !important;
+}
+
+.apple-preview #os-run,
+.apple-preview #seq-dgp-generate {
+  min-height: 42px !important;
+  border-radius: 8px !important;
+  font-size: 14px !important;
+}
+
+/* Upgrade Raw Native <details> Disclosures Inside Offline & Online Simulation */
+.apple-preview .simulation-environment .os-features,
+.apple-preview .simulation-environment .os-mean-preview,
+.apple-preview .simulation-environment .os-more {
+  margin: 14px 0 !important;
+  padding: 0 !important;
+  border: 1px solid var(--ep-border) !important;
+  border-radius: 10px !important;
+  background: #FFFFFF !important;
+}
+
+.apple-preview .simulation-environment .os-features > summary,
+.apple-preview .simulation-environment .os-mean-preview > summary,
+.apple-preview .simulation-environment .os-more > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  color: var(--ep-ink-1) !important;
+  list-style: none;
+  cursor: pointer;
+}
+
+.apple-preview .simulation-environment .os-features > summary::-webkit-details-marker,
+.apple-preview .simulation-environment .os-mean-preview > summary::-webkit-details-marker,
+.apple-preview .simulation-environment .os-more > summary::-webkit-details-marker {
+  display: none;
+}
+
+.apple-preview .simulation-environment .os-features > summary::after,
+.apple-preview .simulation-environment .os-mean-preview > summary::after,
+.apple-preview .simulation-environment .os-more > summary::after {
+  content: "▾";
+  font-size: 12px;
+  color: var(--ep-ink-3);
+  transition: transform 0.16s ease;
+}
+
+.apple-preview .simulation-environment .os-features[open] > summary,
+.apple-preview .simulation-environment .os-mean-preview[open] > summary,
+.apple-preview .simulation-environment .os-more[open] > summary {
+  border-bottom: 1px solid var(--ep-border);
+  background: #FAFBFB;
+  border-radius: 9px 9px 0 0;
+}
+
+.apple-preview .simulation-environment .os-features[open] > summary::after,
+.apple-preview .simulation-environment .os-mean-preview[open] > summary::after,
+.apple-preview .simulation-environment .os-more[open] > summary::after {
+  transform: rotate(180deg);
+}
+
+.apple-preview .simulation-environment .os-features > :not(summary),
+.apple-preview .simulation-environment .os-mean-preview > :not(summary),
+.apple-preview .simulation-environment .os-more > :not(summary) {
+  padding: 12px 14px;
+}
+
+/* PolicyView Benchmark & Offline Result Cards: Unified Epoch Palette & 12px Bordered Cards */
+.apple-preview .pv-root,
+.apple-preview #policy-controls,
+.apple-preview #policy-sequential {
+  --pv-ground: #FAFBFB;
+  --pv-surface: #FFFFFF;
+  --pv-raised: var(--ep-bg-muted);
+  --pv-border: var(--ep-border);
+  --pv-rule: var(--ep-border);
+  --pv-control: var(--ep-border-strong);
+  --pv-ink: var(--ep-ink-1);
+  --pv-muted: var(--ep-ink-3);
+  --pv-blue: var(--tw-brand);
+  --pv-positive: var(--tw-brand);
+  --pv-on-dark: #FFFFFF;
+  --pv-dark-muted: #B6D0D2;
+}
+
+.apple-preview #policy-controls,
+.apple-preview :is(#policy-result, #os-result) .pv-root {
+  border: 1px solid var(--ep-border) !important;
+  border-radius: 12px !important;
+  box-shadow: var(--ep-shadow-xs) !important;
+}
+
+.apple-preview :is(#policy-result, #os-result) .pv-summary,
+.apple-preview :is(#policy-result, #os-result) .pv-method-story,
+.apple-preview :is(#policy-result, #os-result) .pv-store-details,
+.apple-preview :is(#policy-result, #os-result) .pv-network-map > svg {
+  border: 1px solid var(--ep-border);
+  border-radius: 10px !important;
+}
+
+.apple-preview .pv-model {
+  background: var(--ep-dark) !important;
+}
+
+.apple-preview .pv-model-layers > div {
+  border-color: rgba(116, 240, 224, 0.22) !important;
+}
+
+.apple-preview .pv-root button:active {
+  transform: none !important;
+}
+
+.apple-preview :is(#policy-result, #os-result) .pv-method-tabs button[aria-pressed="true"] {
+  background: var(--ep-dark) !important;
+  border-color: var(--ep-dark) !important;
+  color: #FFFFFF !important;
+}
+
+.apple-preview :is(#policy-result, #os-result) .pv-method-tabs button:not([aria-pressed="true"]):hover {
+  background: var(--tw-brand-tint) !important;
+  border-color: var(--ep-dark-hover) !important;
+  color: var(--ep-dark) !important;
+}
+
+/* --- 18.6 Online Policy (#policy-sequential): Eliminate Residual #0071e3 & Polish Drawers --- */
+.apple-preview #policy-sequential .store-demo {
+  --store-surface: #FAFBFB;
+  --store-ink: var(--ep-ink-1);
+  --store-muted: var(--ep-ink-3);
+  --store-accent: var(--tw-brand);
+}
+
+.apple-preview #policy-sequential .store-demo .sw-network .sw-exposure-edge {
+  stroke: var(--tw-brand) !important;
+}
+
+.apple-preview #policy-sequential .store-demo .seq-prob-row[aria-pressed="true"] {
+  background: var(--tw-brand-tint) !important;
+  border-color: var(--tw-brand-border) !important;
+  color: var(--ep-dark) !important;
+}
+
+.apple-preview #policy-sequential .sw-presets button {
+  background: #FFFFFF !important;
+  border: 1px solid var(--ep-border-strong) !important;
+  border-radius: 8px !important;
+  color: var(--ep-ink-2) !important;
+  box-shadow: none !important;
+}
+
+.apple-preview #policy-sequential .sw-presets button:hover:not(:disabled) {
+  background: var(--tw-brand-tint) !important;
+  border-color: var(--ep-dark-hover) !important;
+  color: var(--ep-dark) !important;
+  box-shadow: none !important;
+}
+
+.apple-preview #policy-sequential .sw-presets button[aria-pressed="true"] {
+  background: var(--ep-dark) !important;
+  border-color: var(--ep-dark) !important;
+  color: #FFFFFF !important;
+  box-shadow: none !important;
+}
+
+.apple-preview #policy-sequential .online-bottom-drawers > details,
+.apple-preview #policy-sequential .store-demo .sw-technical {
+  border: 1px solid var(--ep-border) !important;
+  border-radius: 12px !important;
+  background: #FFFFFF !important;
+  margin-top: 12px !important;
+  padding: 0 !important;
+}
+
+.apple-preview #policy-sequential .online-bottom-drawers > details > summary,
+.apple-preview #policy-sequential .store-demo .sw-technical > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px !important;
+  font-size: 13.5px !important;
+  font-weight: 600 !important;
+  color: var(--ep-ink-1) !important;
+  list-style: none;
+  cursor: pointer;
+}
+
+.apple-preview #policy-sequential .online-bottom-drawers > details > summary::-webkit-details-marker,
+.apple-preview #policy-sequential .store-demo .sw-technical > summary::-webkit-details-marker {
+  display: none;
+}
+
+.apple-preview #policy-sequential .online-bottom-drawers > details > summary::after,
+.apple-preview #policy-sequential .store-demo .sw-technical > summary::after {
+  content: "▾";
+  font-size: 12px;
+  color: var(--ep-ink-3);
+  transition: transform 0.16s ease;
+}
+
+.apple-preview #policy-sequential .online-bottom-drawers > details[open] > summary,
+.apple-preview #policy-sequential .store-demo .sw-technical[open] > summary {
+  border-bottom: 1px solid var(--ep-border);
+  background: #FAFBFB;
+  border-radius: 11px 11px 0 0;
+}
+
+.apple-preview #policy-sequential .online-bottom-drawers > details[open] > summary::after,
+.apple-preview #policy-sequential .store-demo .sw-technical[open] > summary::after {
+  transform: rotate(180deg);
+}
+
+.apple-preview #policy-sequential .online-bottom-drawers > details > :not(summary),
+.apple-preview #policy-sequential .store-demo .sw-technical > :not(summary) {
+  padding: 14px 16px;
 }
