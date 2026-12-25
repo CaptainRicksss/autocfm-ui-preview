@@ -1,81 +1,87 @@
 /* ==========================================================================
-   Auto Network Causal Inference · Tingwu-Inspired Airy Indigo & Scientific Theme
-   Inspired by 通义听悟 (tingwu.aliyun.com/home):
-     - Primary Brand Accent: Tingwu Indigo-Violet (#615CED -> #524CE0),
-       paired with airy lavender washes (#F3F4FE / #EFEFFD) and pure white
-       #FFFFFF card surfaces.
-     - Fresh Scientific Auxiliary Accents:
-       * Sky Cyan  #24B0E6 — Estimation / iPFN freshness & secondary cards
-       * Periwinkle #4B6BF5 — Primary data series, interactive links
-       * Mint Teal #0FA98A — Verified/connected states, spillover, PFN bars
-       * Warm Apricot #F08A24 — Policy stage, pending & stale notices
-       * Coral Rose #E5484D — Error & boundary alerts
-     - Refined Charcoal Typography (#1F2329 / #4A5060 / #7A8194) — crisp
-       legibility with zero heavy pitch-black slabs.
+   Auto Network Causal Inference · Flat Multi-Accent Scientific Color System
+   Zero Gradients · Zero Colored Glow Pollution · Multi-Accent Functional Rhythm:
+     - Neutral Calm Foundation: Pure White #FFFFFF surfaces, Cool Neutral
+       #F7F8FA canvas, #F1F3F6 tracks, #E5E7EB hairlines, whisper neutral
+       shadows (rgba(15, 23, 42, 0.04)), Charcoal #1F2329 / #4A5060 / #7A8194 ink.
+     - Primary Brand (Indigo #5B57E6): Primary CTAs, active nav, 01 Identification.
+     - Auxiliary 1 (Sky Cyan #0284C7): 02 Estimation, data upload cues, metric cards.
+     - Auxiliary 2 (Emerald Teal #0D9488): Connected/verified status, spillover, PFN bars.
+     - Auxiliary 3 (Warm Amber/Coral #D97706 / #EA580C): 03 Policy cues, guide tags, alerts.
    Strict CSP Compliant · Zero External Fonts · Preserves All DOM/ARIA Contracts
    ========================================================================== */
 
 :root {
-  /* Tingwu-Inspired Primary Brand Tokens */
-  --tw-brand: #615CED;
-  --tw-brand-hover: #524CE0;
-  --tw-brand-active: #463FD4;
-  --tw-brand-ink: #4A43D8;
-  --tw-brand-tint: #EFEFFD;
-  --tw-brand-tint-strong: #E4E3FC;
-  --tw-brand-border: #D2D0F9;
-  --tw-brand-grad: linear-gradient(135deg, #6E6AF2 0%, #615CED 56%, #544DE0 100%);
-  --tw-brand-grad-hover: linear-gradient(135deg, #615CED 0%, #524CE0 60%, #463FD4 100%);
-  --tw-brand-shadow: 0 6px 18px -6px rgba(97, 92, 237, 0.40);
+  /* Primary Brand — Matte Flat Indigo (Zero Gradient, Zero Neon Shadow) */
+  --tw-brand: #5B57E6;
+  --tw-brand-hover: #4B46D6;
+  --tw-brand-active: #3F3AC2;
+  --tw-brand-ink: #4641C9;
+  --tw-brand-tint: #F2F2FD;
+  --tw-brand-tint-strong: #E7E6FB;
+  --tw-brand-border: #D9D8FA;
+  --tw-brand-grad: #5B57E6;
+  --tw-brand-grad-hover: #4B46D6;
+  --tw-brand-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
 
-  /* Fresh Secondary Accent (Tingwu Ice-Cyan Card) */
-  --tw-cyan: #24B0E6;
-  --tw-cyan-ink: #0E7AA8;
-  --tw-cyan-tint: #EEF9FE;
-  --tw-cyan-border: #C3EBFB;
+  /* Auxiliary 1 — Flat Sky Ocean Cyan (02 Estimation / Data / Metrics) */
+  --tw-cyan: #0284C7;
+  --tw-cyan-hover: #0369A1;
+  --tw-cyan-ink: #0369A1;
+  --tw-cyan-tint: #F0F9FF;
+  --tw-cyan-border: #BAE6FD;
 
-  /* Core Airy Surface & Charcoal Ink Tokens */
+  /* Auxiliary 3b — Flat Warm Coral-Apricot (Featured & Guide Accents) */
+  --tw-coral: #EA580C;
+  --tw-coral-ink: #C2410C;
+  --tw-coral-tint: #FFF7ED;
+  --tw-coral-border: #FED7AA;
+
+  /* Calm Neutral Surfaces & Charcoal Ink (Zero Lavender Wash Pollution) */
   --ep-bg: #FFFFFF;
-  --ep-bg-canvas: #F6F7FC;
-  --ep-bg-subtle: #F7F8FD;
-  --ep-bg-muted: #EFEFFD;
+  --ep-bg-canvas: #F7F8FA;
+  --ep-bg-subtle: #F8F9FB;
+  --ep-bg-muted: #F1F3F6;
   --ep-surface: #FFFFFF;
   --ep-ink-1: #1F2329;
   --ep-ink-2: #4A5060;
   --ep-ink-3: #7A8194;
-  --ep-border: #E6E8F4;
-  --ep-border-strong: #D3D6EA;
-  --ep-border-ink: #615CED;
+  --ep-border: #E5E7EB;
+  --ep-border-strong: #D1D5DB;
+  --ep-border-ink: #5B57E6;
 
-  /* Scientific Data-Viz Auxiliary Accents */
-  --ep-teal: #0FA98A;
-  --ep-teal-ink: #0B7F68;
-  --ep-teal-tint: rgba(15, 169, 138, 0.09);
-  --ep-teal-border: rgba(15, 169, 138, 0.25);
+  /* Auxiliary 2 — Flat Emerald Teal (Ready / Spillover / PFN Winner) */
+  --ep-teal: #0D9488;
+  --ep-teal-ink: #0F766E;
+  --ep-teal-tint: #F0FDFA;
+  --ep-teal-border: #99F6E4;
 
-  --ep-cobalt: #4B6BF5;
-  --ep-cobalt-ink: #3854D6;
-  --ep-cobalt-tint: rgba(75, 107, 245, 0.09);
-  --ep-cobalt-border: rgba(75, 107, 245, 0.24);
+  /* Auxiliary Blue Series (Charts & Links) */
+  --ep-cobalt: #2563EB;
+  --ep-cobalt-ink: #1D4ED8;
+  --ep-cobalt-tint: #EFF6FF;
+  --ep-cobalt-border: #BFDBFE;
 
-  --ep-amber: #F08A24;
-  --ep-amber-ink: #B85D0B;
-  --ep-amber-tint: #FFF5EB;
-  --ep-amber-border: #FAD7B0;
+  /* Auxiliary 3a — Flat Warm Amber (03 Policy / Stale / Attention) */
+  --ep-amber: #D97706;
+  --ep-amber-ink: #B45309;
+  --ep-amber-tint: #FFFBEB;
+  --ep-amber-border: #FDE68A;
 
-  --ep-rose: #E5484D;
-  --ep-rose-tint: rgba(229, 72, 77, 0.08);
+  /* Error Rose */
+  --ep-rose: #DC2626;
+  --ep-rose-tint: #FEF2F2;
 
-  /* Architectural Geometry & Soft Cool Ambient Elevation */
+  /* Architectural Geometry & Clean Neutral Shadows (Zero Colored Glow) */
   --ep-r-sm: 6px;
   --ep-r-md: 8px;
   --ep-r-lg: 12px;
   --ep-r-xl: 14px;
-  --ep-shadow-xs: 0 1px 2px rgba(97, 92, 237, 0.05);
-  --ep-shadow-sm: 0 4px 14px -4px rgba(97, 92, 237, 0.10), 0 1px 3px rgba(31, 35, 41, 0.04);
-  --ep-shadow-md: 0 14px 32px -12px rgba(97, 92, 237, 0.16), 0 4px 10px -4px rgba(31, 35, 41, 0.05);
+  --ep-shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --ep-shadow-sm: 0 2px 6px -1px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03);
+  --ep-shadow-md: 0 10px 24px -10px rgba(15, 23, 42, 0.10), 0 2px 6px -2px rgba(15, 23, 42, 0.04);
 
-  /* Re-map inherited Luminous & Apple tokens to Tingwu Indigo System */
+  /* Neutralize inherited Luminous & Apple gradients into flat matte tokens */
   --lum-bg: var(--ep-bg);
   --lum-surface: var(--ep-surface);
   --lum-surface-solid: var(--ep-surface);
@@ -90,11 +96,11 @@
   --lum-ink-3: var(--ep-ink-3);
 
   --lum-accent: var(--tw-brand);
-  --lum-accent-soft: var(--ep-cobalt);
-  --lum-accent-grad: var(--tw-brand-grad);
-  --lum-accent-grad-hover: var(--tw-brand-grad-hover);
+  --lum-accent-soft: var(--tw-cyan);
+  --lum-accent-grad: #5B57E6;
+  --lum-accent-grad-hover: #4B46D6;
   --lum-accent-tint: var(--tw-brand-tint);
-  --lum-accent-ring: rgba(97, 92, 237, 0.16);
+  --lum-accent-ring: rgba(91, 87, 230, 0.12);
 
   --lum-emerald: var(--ep-teal);
   --lum-emerald-ink: var(--ep-teal-ink);
@@ -388,21 +394,11 @@ body.apple-preview[data-site-page="workbench"] {
   max-width: 100%;
   padding: 68px 28px 52px;
   border-bottom: 1px solid var(--ep-border);
-  background-color: #FFFFFF;
-  background-image:
-    linear-gradient(to right, rgba(15, 17, 21, 0.036) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(15, 17, 21, 0.036) 1px, transparent 1px);
-  background-size: 36px 36px;
-  background-position: center top;
+  background: #FFFFFF;
 }
 
 .apple-preview .home-hero::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: radial-gradient(ellipse 72% 78% at 50% 42%, rgba(255, 255, 255, 0.86) 0%, rgba(255, 255, 255, 0.18) 65%, rgba(255, 255, 255, 0.94) 100%);
-  z-index: 0;
+  display: none;
 }
 
 .apple-preview .home-hero > .hero-canvas {
@@ -1275,7 +1271,7 @@ body.apple-preview[data-site-page="workbench"] {
   background: var(--tw-brand);
   border-color: var(--tw-brand);
   color: #FFFFFF;
-  box-shadow: 0 4px 14px -4px rgba(97, 92, 237, 0.42);
+  box-shadow: var(--ep-shadow-xs);
 }
 
 .policy-example-plan[data-spillover-active="true"] .policy-example-graph li[data-spill-right="true"]::after,
@@ -4965,7 +4961,7 @@ body.apple-preview,
 .apple-preview .project-progress li[aria-current="step"] {
   background: var(--tw-brand);
   border: 1px solid var(--tw-brand);
-  box-shadow: 0 4px 14px -4px rgba(97, 92, 237, 0.42);
+  box-shadow: var(--ep-shadow-xs);
 }
 
 .apple-preview .project-progress li[aria-current="step"]:hover {
@@ -7262,18 +7258,38 @@ dialog.study-desc-dialog::backdrop {
 }
 
 /* ==========================================================================
-   16. Tingwu-Inspired Global Visual Signature (tingwu.aliyun.com/home)
-       - Luminous Airy Lavender Sidebar + Solid #615CED Active Nav Pill
-       - Luminous Hero Backdrop, #615CED Headline Accent & 3 Tinted Stage Cards
-       - Filled Gradient 3-Step Pipeline Ribbon & Harmonized Focus/Hover System
-       - Bright Indigo-Violet + Ice-Cyan + Mint-Teal Scientific Data Viz
+   16. Flat Zero-Gradient Multi-Accent Color System
+       - Zero Gradients & Zero Colored Neon Drop-Shadows (Zero Light Pollution)
+       - Calm Neutral Canvas (#FFFFFF / #F7F8FA / #F3F4F8)
+       - Balanced 4-Color Functional Interleaving:
+         * Indigo  (#5B57E6) — Primary Actions, Brand & 01 Identification
+         * Cyan    (#0284C7) — 02 Estimation, Data Upload, Guides & Metrics
+         * Teal    (#0D9488) — Connected/Ready Status, Spillover & Winning PFN
+         * Amber   (#D97706 / #EA580C) — 03 Policy Cues, Featured & Guide Tags
    ========================================================================== */
 
-/* --- 16.1 Header Brand Mark & Focus Rings --- */
+/* --- 16.1 Kill All Inherited Gradients & Neon Halos --- */
+.apple-preview .selected,
+.apple-preview .home-featured-card,
+.apple-preview .home-start,
+.apple-preview .site-workbench .app-sidebar,
+.apple-preview .home-hero,
+.apple-preview .process-columns article,
+.apple-preview .site-brand svg,
+.apple-preview .site-workbench .project-avatar,
+.apple-preview .id-run-status,
+.apple-preview #result .direct-id-verified,
+.apple-preview #id-estimate-return,
+#policy-workspace .policy-technical-document,
+.policy-example-plan[data-leading="true"],
+#policy-workspace .policy-mode-choice {
+  background-image: none !important;
+}
+
 .apple-preview .site-brand svg,
 .apple-preview .site-workbench .project-avatar {
-  background: var(--tw-brand-grad);
-  box-shadow: 0 4px 12px -4px rgba(97, 92, 237, 0.45);
+  background-color: var(--tw-brand) !important;
+  box-shadow: none !important;
 }
 
 .apple-preview :is(a, button, summary, input, select, textarea):focus-visible {
@@ -7290,7 +7306,7 @@ dialog.study-desc-dialog::backdrop {
 .apple-preview textarea:focus,
 .apple-preview select:focus {
   border-color: var(--tw-brand);
-  box-shadow: 0 0 0 3.5px rgba(97, 92, 237, 0.14);
+  box-shadow: 0 0 0 2px rgba(91, 87, 230, 0.10);
 }
 
 .apple-preview input[type="checkbox"] {
@@ -7306,27 +7322,22 @@ dialog.study-desc-dialog::backdrop {
   background: var(--tw-brand-tint);
 }
 
-/* --- 16.2 Home Hero Atmosphere, Indigo Headline & Tingwu 3-Card Washes --- */
+/* --- 16.2 Home Page: Flat Clean Canvas + 4-Color Stage Interleaving --- */
 .apple-preview .home-hero {
-  background-color: #FFFFFF;
-  background-image:
-    radial-gradient(ellipse 56% 62% at 62% 38%, rgba(97, 92, 237, 0.09) 0%, rgba(36, 176, 230, 0.05) 45%, rgba(255, 255, 255, 0) 76%),
-    radial-gradient(ellipse 42% 52% at 24% 68%, rgba(167, 165, 246, 0.11) 0%, rgba(255, 255, 255, 0) 72%),
-    linear-gradient(to right, rgba(97, 92, 237, 0.032) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(97, 92, 237, 0.032) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
-  border-bottom-color: var(--ep-border);
+  background: #FFFFFF !important;
+  border-bottom: 1px solid var(--ep-border);
 }
 
 .apple-preview .hero-eyebrow-pill {
-  background: rgba(255, 255, 255, 0.92);
-  border-color: var(--tw-brand-border);
-  color: var(--tw-brand-ink);
+  background: #FFFFFF;
+  border-color: var(--ep-border-strong);
+  color: var(--ep-ink-2);
+  box-shadow: none;
 }
 
 .apple-preview .hero-eyebrow-pill::before {
-  background: var(--tw-brand);
-  box-shadow: 0 0 0 3px var(--tw-brand-tint);
+  background: var(--ep-teal);
+  box-shadow: none;
 }
 
 .apple-preview .home-hero h1 span {
@@ -7334,18 +7345,15 @@ dialog.study-desc-dialog::backdrop {
 }
 
 .apple-preview .home-hero h1 span::after {
-  background: linear-gradient(90deg, #615CED 0%, #24B0E6 100%);
+  background: var(--tw-cyan) !important;
   height: 3px;
-  opacity: 0.72;
+  opacity: 0.85;
 }
 
+/* Hero 3-Step Strip: Distinct Stage Accents (Indigo -> Sky Cyan -> Emerald Teal) */
 .apple-preview .hero-steps {
   border-color: var(--ep-border);
-  box-shadow: var(--ep-shadow-sm);
-}
-
-.apple-preview .hero-steps a:hover {
-  background: var(--tw-brand-tint);
+  box-shadow: var(--ep-shadow-xs);
 }
 
 .apple-preview .hero-steps a:first-of-type b {
@@ -7353,112 +7361,190 @@ dialog.study-desc-dialog::backdrop {
   color: var(--tw-brand-ink);
 }
 
+.apple-preview .hero-steps a:first-of-type:hover {
+  background: var(--tw-brand-tint);
+}
+
 .apple-preview .hero-steps a:nth-of-type(2) b {
   background: var(--tw-cyan-tint);
   color: var(--tw-cyan-ink);
 }
 
-.apple-preview .hero-steps a:nth-of-type(3) b {
-  background: var(--ep-cobalt-tint);
-  color: var(--ep-cobalt-ink);
+.apple-preview .hero-steps a:nth-of-type(2):hover {
+  background: var(--tw-cyan-tint);
 }
 
-/* 3 Core Process Cards: Tingwu Lavender / Ice-Cyan / Periwinkle Washes */
+.apple-preview .hero-steps a:nth-of-type(3) b {
+  background: var(--ep-teal-tint);
+  color: var(--ep-teal-ink);
+}
+
+.apple-preview .hero-steps a:nth-of-type(3):hover {
+  background: var(--ep-teal-tint);
+}
+
+/* 3 Core Workflow Cards: Pure Flat White Surface + 3 Distinct Flat Accent Top Bars */
 .apple-preview .process-columns {
   border-color: var(--ep-border);
-  box-shadow: var(--ep-shadow-sm);
+  box-shadow: var(--ep-shadow-xs);
 }
 
-.apple-preview .process-columns article:first-child {
-  background: linear-gradient(180deg, #F5F5FF 0%, #FFFFFF 46%);
-}
-
-.apple-preview .process-columns article:nth-child(2) {
-  background: linear-gradient(180deg, #EFFAFF 0%, #FFFFFF 46%);
-}
-
+.apple-preview .process-columns article,
+.apple-preview .process-columns article:first-child,
+.apple-preview .process-columns article:nth-child(2),
 .apple-preview .process-columns article:last-child {
-  background: linear-gradient(180deg, #F2F5FF 0%, #FFFFFF 46%);
+  background: #FFFFFF !important;
+}
+
+.apple-preview .process-columns article:hover {
+  background: var(--ep-bg-subtle) !important;
 }
 
 .apple-preview .process-columns article:first-child::before {
   background: var(--tw-brand);
 }
 
+.apple-preview .process-columns article:first-child .process-label > span {
+  background: var(--tw-brand-tint);
+  color: var(--tw-brand-ink);
+  border-color: var(--tw-brand-border);
+}
+
 .apple-preview .process-columns article:nth-child(2)::before {
   background: var(--tw-cyan);
 }
 
+.apple-preview .process-columns article:nth-child(2) .process-label > span {
+  background: var(--tw-cyan-tint);
+  color: var(--tw-cyan-ink);
+  border-color: var(--tw-cyan-border);
+}
+
+.apple-preview .process-columns article:nth-child(2) .process-primary-link:hover {
+  background: var(--tw-cyan);
+  border-color: var(--tw-cyan);
+  color: #FFFFFF;
+}
+
 .apple-preview .process-columns article:last-child::before {
-  background: var(--ep-cobalt);
+  background: var(--ep-teal);
 }
 
-.apple-preview .process-columns article:hover {
-  background: #FFFFFF;
+.apple-preview .process-columns article:last-child .process-label > span {
+  background: var(--ep-teal-tint);
+  color: var(--ep-teal-ink);
+  border-color: var(--ep-teal-border);
 }
 
+.apple-preview .process-columns article:last-child .process-primary-link:hover {
+  background: var(--ep-teal);
+  border-color: var(--ep-teal);
+  color: #FFFFFF;
+}
+
+/* Home Quickstart Spotlight: Flat White + Warm Coral Kicker + Teal Spec Chips */
 .apple-preview .home-featured-card {
-  background: linear-gradient(160deg, #F6F6FE 0%, #FFFFFF 55%) !important;
-  border-color: var(--tw-brand-border) !important;
+  background: #FFFFFF !important;
+  border: 1px solid var(--ep-border-strong) !important;
+  border-top: 3px solid var(--tw-brand) !important;
+  box-shadow: var(--ep-shadow-xs) !important;
 }
 
-/* --- 16.3 Tingwu Signature Pale Lavender Sidebar + Solid #615CED Active Pill --- */
+.apple-preview .home-featured-kicker {
+  color: var(--tw-coral-ink) !important;
+  background: var(--tw-coral-tint) !important;
+  border: 1px solid var(--tw-coral-border) !important;
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+.apple-preview .home-featured-specs span {
+  background: var(--ep-teal-tint) !important;
+  border: 1px solid var(--ep-teal-border) !important;
+  color: var(--ep-teal-ink) !important;
+}
+
+.apple-preview .home-feed-badge {
+  background: var(--tw-cyan-tint) !important;
+  border: 1px solid var(--tw-cyan-border) !important;
+  color: var(--tw-cyan-ink) !important;
+}
+
+/* --- 16.3 Flat Neutral-Cool Sidebar + Stage-Aware Active Navigation --- */
 .apple-preview .site-workbench .app-sidebar {
-  background: linear-gradient(180deg, #F3F4FE 0%, #EEF0FD 100%);
-  border: 1px solid #E3E5F8;
-  box-shadow: var(--ep-shadow-sm);
+  background: #F4F5F9 !important;
+  border: 1px solid var(--ep-border);
+  box-shadow: none;
 }
 
-.apple-preview .site-workbench .sidebar-project {
-  background: rgba(255, 255, 255, 0.82);
-  border-color: #E2E4F7;
+.apple-preview .site-workbench .sidebar-project,
+.apple-preview .site-workbench .sidebar-footer {
+  background: #FFFFFF;
+  border-color: var(--ep-border);
 }
 
 .apple-preview .site-workbench .sidebar-nav a {
-  color: #3D4252;
+  color: var(--ep-ink-2);
   font-weight: 500;
-  border-radius: 10px;
-  transition: background 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+  border-radius: 9px;
 }
 
 .apple-preview .site-workbench .sidebar-nav a svg {
-  color: #6B7188;
+  color: #6E758A;
 }
 
 .apple-preview .site-workbench .sidebar-nav a:hover {
-  background: rgba(255, 255, 255, 0.78);
-  color: var(--tw-brand-ink);
+  background: #FFFFFF;
+  border-color: var(--ep-border);
+  color: var(--ep-ink-1);
 }
 
-.apple-preview .site-workbench .sidebar-nav a:hover svg {
+/* Distinct Icon Hints on Sidebar Workflow Links when Inactive */
+.apple-preview .site-workbench .sidebar-nav a[data-workbench-route="identification"]:not([aria-current="page"]) svg {
   color: var(--tw-brand);
+}
+
+.apple-preview .site-workbench .sidebar-nav a[data-workbench-route="estimation"]:not([aria-current="page"]) svg {
+  color: var(--tw-cyan);
+}
+
+.apple-preview .site-workbench .sidebar-nav a[data-workbench-route="policy"]:not([aria-current="page"]) svg {
+  color: var(--ep-teal);
+}
+
+.apple-preview .site-workbench .sidebar-nav a[data-subview-link="examples"]:not(.is-active) svg {
+  color: var(--ep-amber);
 }
 
 .apple-preview .site-workbench .sidebar-nav a[aria-current="page"],
 .apple-preview .site-workbench .sidebar-nav a.is-active {
-  background: var(--tw-brand-grad);
-  border-color: transparent;
+  background: var(--tw-brand) !important;
+  border-color: var(--tw-brand) !important;
   color: #FFFFFF;
   font-weight: 600;
-  box-shadow: 0 6px 16px -6px rgba(97, 92, 237, 0.50);
+  box-shadow: none !important;
 }
 
-.apple-preview .site-workbench .sidebar-nav a[aria-current="page"]:hover,
-.apple-preview .site-workbench .sidebar-nav a.is-active:hover {
-  background: var(--tw-brand-grad-hover);
-  color: #FFFFFF;
+.apple-preview .site-workbench .sidebar-nav a[data-workbench-route="estimation"][aria-current="page"] {
+  background: var(--tw-cyan) !important;
+  border-color: var(--tw-cyan) !important;
+}
+
+.apple-preview .site-workbench .sidebar-nav a[data-workbench-route="policy"][aria-current="page"] {
+  background: var(--ep-teal) !important;
+  border-color: var(--ep-teal) !important;
 }
 
 .apple-preview .site-workbench .sidebar-nav a[aria-current="page"] svg,
 .apple-preview .site-workbench .sidebar-nav a.is-active svg {
-  color: #FFFFFF;
+  color: #FFFFFF !important;
 }
 
 .apple-preview .site-workbench .sidebar-nav a small,
 .sidebar-badge {
-  background: rgba(255, 255, 255, 0.85);
-  border: 1px solid #E2E4F7;
-  color: #5C6278;
+  background: #FFFFFF;
+  border: 1px solid var(--ep-border);
+  color: var(--ep-ink-3);
 }
 
 .apple-preview .site-workbench .sidebar-nav a[aria-current="page"] small,
@@ -7469,37 +7555,54 @@ dialog.study-desc-dialog::backdrop {
   color: #FFFFFF;
 }
 
-.apple-preview .site-workbench .sidebar-footer {
-  background: rgba(255, 255, 255, 0.82);
-  border-color: #E2E4F7;
+.apple-preview .local-mark,
+.sidebar-status-dot[data-connected="true"],
+.agent-pill-dot[data-state="ready"] {
+  background: var(--ep-teal);
+  box-shadow: none !important;
 }
 
-.apple-preview .sidebar-divider {
-  background: #DFE2F6;
+.sidebar-status-dot[data-connected="pending"],
+.agent-pill-dot[data-state="pending"] {
+  background: var(--ep-amber);
+  box-shadow: none !important;
 }
 
-/* --- 16.4 Tingwu Filled 3-Step Progress Ribbon (#project-progress) --- */
+/* --- 16.4 Stage-Colored Flat 3-Step Pipeline Ribbon (#project-progress) --- */
 .apple-preview .project-progress {
-  background: #ECEEFB;
-  border-color: #E0E3F6;
+  background: #F1F3F6;
+  border-color: var(--ep-border);
 }
 
 .apple-preview .project-progress li[aria-current="step"] {
-  background: var(--tw-brand-grad);
-  border-color: transparent;
-  box-shadow: 0 6px 16px -6px rgba(97, 92, 237, 0.48);
+  background: var(--tw-brand) !important;
+  border-color: var(--tw-brand) !important;
+  box-shadow: none !important;
 }
 
-.apple-preview .project-progress li[aria-current="step"]:hover {
-  background: var(--tw-brand-grad-hover);
-  border-color: transparent;
+.apple-preview .project-progress li[data-progress="estimation"][aria-current="step"] {
+  background: var(--tw-cyan) !important;
+  border-color: var(--tw-cyan) !important;
 }
 
-.apple-preview .project-progress li:not([aria-current="step"]):hover b {
+.apple-preview .project-progress li[data-progress="policy"][aria-current="step"] {
+  background: var(--ep-teal) !important;
+  border-color: var(--ep-teal) !important;
+}
+
+.apple-preview .project-progress li[data-progress="identification"]:not([aria-current="step"]):hover b {
   color: var(--tw-brand-ink);
 }
 
-/* --- 16.5 Primary & Secondary Buttons + Agent Composer Tingwu Polish --- */
+.apple-preview .project-progress li[data-progress="estimation"]:not([aria-current="step"]):hover b {
+  color: var(--tw-cyan-ink);
+}
+
+.apple-preview .project-progress li[data-progress="policy"]:not([aria-current="step"]):hover b {
+  color: var(--ep-teal-ink);
+}
+
+/* --- 16.5 Flat Matte Buttons (Zero Glow) + Multi-Accent Identification UI --- */
 .apple-preview button.primary,
 .apple-preview a.primary,
 .apple-preview .site-cta,
@@ -7509,10 +7612,10 @@ dialog.study-desc-dialog::backdrop {
 .apple-preview #online-quick-start,
 .apple-preview button.agent-send-btn,
 .apple-preview #api-settings #save-key {
-  background: var(--tw-brand-grad) !important;
+  background: var(--tw-brand) !important;
   border-color: var(--tw-brand) !important;
   color: #FFFFFF !important;
-  box-shadow: 0 4px 14px -5px rgba(97, 92, 237, 0.42) !important;
+  box-shadow: var(--ep-shadow-xs) !important;
 }
 
 .apple-preview button.primary:hover:not(:disabled),
@@ -7524,138 +7627,265 @@ dialog.study-desc-dialog::backdrop {
 .apple-preview #online-quick-start:hover:not(:disabled),
 .apple-preview button.agent-send-btn:hover:not(:disabled),
 .apple-preview #api-settings #save-key:hover:not(:disabled) {
-  background: var(--tw-brand-grad-hover) !important;
+  background: var(--tw-brand-hover) !important;
   border-color: var(--tw-brand-hover) !important;
   color: #FFFFFF !important;
-  box-shadow: 0 8px 20px -6px rgba(97, 92, 237, 0.50) !important;
+  box-shadow: var(--ep-shadow-sm) !important;
+  transform: none !important;
 }
 
 .apple-preview button.secondary:hover:not(:disabled),
 .apple-preview a.secondary:hover,
 .apple-preview .site-text-link:hover,
 .apple-preview .file-button:hover {
-  background: var(--tw-brand-tint) !important;
-  border-color: var(--tw-brand-border) !important;
-  color: var(--tw-brand-ink) !important;
+  background: var(--ep-bg-subtle) !important;
+  border-color: var(--ep-border-strong) !important;
+  color: var(--ep-ink-1) !important;
+  transform: none !important;
 }
 
-.study-desc-launcher-icon,
+/* Top Read-Only Guide Strip: Sky Cyan Knowledge Cue */
+.study-desc-launcher-icon {
+  background: var(--tw-cyan-tint);
+  border-color: var(--tw-cyan-border);
+  color: var(--tw-cyan);
+}
+
+.study-desc-launcher:hover {
+  border-color: var(--tw-cyan-border);
+  background: #FAFDFE;
+}
+
+.study-desc-launcher:hover .study-desc-launcher-arrow {
+  background: var(--tw-cyan-tint);
+  color: var(--tw-cyan-ink);
+}
+
+/* 3-Pillar Read-Only Modal: Distinct Indigo / Sky Cyan / Emerald Teal Pillars + Warm Amber Assumptions */
+.study-desc-dialog-kicker {
+  color: var(--tw-cyan-ink);
+}
+
+.id-pillar-card:nth-child(1) .id-pillar-num {
+  background: var(--tw-brand);
+}
+
+.id-pillar-card:nth-child(1) .id-pillar-role {
+  color: var(--tw-brand-ink);
+}
+
+.id-pillar-card:nth-child(2) .id-pillar-num {
+  background: var(--tw-cyan);
+}
+
+.id-pillar-card:nth-child(2) .id-pillar-role {
+  color: var(--tw-cyan-ink);
+}
+
+.id-pillar-card:nth-child(3) .id-pillar-num {
+  background: var(--ep-teal);
+}
+
+.id-pillar-card:nth-child(3) .id-pillar-role {
+  color: var(--ep-teal-ink);
+}
+
+.id-assumptions-preview {
+  background: var(--tw-coral-tint);
+  border-color: var(--tw-coral-border);
+}
+
+.id-assumptions-preview-head h4 {
+  color: var(--tw-coral-ink);
+}
+
+/* AI Agent Composer: Clean Neutral Card + Multi-Colored Semantic Tool Icons */
+.agent-composer-shell {
+  border-color: var(--ep-border-strong);
+  box-shadow: var(--ep-shadow-sm);
+}
+
+.agent-composer-shell:hover {
+  border-color: #B9C0D0;
+}
+
+.agent-composer-shell:focus-within {
+  border-color: var(--tw-brand);
+  box-shadow: 0 0 0 2px rgba(91, 87, 230, 0.10), var(--ep-shadow-sm);
+}
+
 .agent-emblem {
   background: var(--tw-brand-tint);
   border-color: var(--tw-brand-border);
   color: var(--tw-brand);
 }
 
-.study-desc-launcher:hover .study-desc-launcher-arrow {
-  background: var(--tw-brand-tint);
-  color: var(--tw-brand);
-}
-
-.agent-composer-shell {
-  border-color: #DCDFF2;
-  box-shadow:
-    0 1px 2px rgba(97, 92, 237, 0.04),
-    0 12px 30px -16px rgba(97, 92, 237, 0.14);
-}
-
-.agent-composer-shell:hover {
-  border-color: var(--tw-brand-border);
-}
-
-.agent-composer-shell:focus-within {
-  border-color: var(--tw-brand);
-  box-shadow:
-    0 0 0 4px rgba(97, 92, 237, 0.12),
-    0 16px 36px -18px rgba(97, 92, 237, 0.22);
-}
-
 .agent-composer-shell .selected {
-  background: var(--tw-brand-tint);
-  border-color: var(--tw-brand-border);
-  color: var(--tw-brand-ink);
+  background: var(--ep-teal-tint);
+  border-color: var(--ep-teal-border);
+  color: var(--ep-teal-ink);
 }
 
 .apple-preview button.agent-tool-pill {
-  background: #F6F7FC !important;
-  border-color: #E3E5F4 !important;
-  color: #4A5060 !important;
+  background: var(--ep-bg-subtle) !important;
+  border-color: var(--ep-border) !important;
+  color: var(--ep-ink-2) !important;
 }
 
-.apple-preview button.agent-tool-pill:hover:not(:disabled) {
-  background: var(--tw-brand-tint) !important;
-  border-color: var(--tw-brand-border) !important;
-  color: var(--tw-brand-ink) !important;
+/* Tool 1: Upload Data -> Sky Cyan Accent */
+.apple-preview button.agent-tool-pill[data-agent-action="open-upload-data"] svg {
+  color: var(--tw-cyan);
 }
 
-.apple-preview button.agent-tool-pill:active:not(:disabled) {
-  background: var(--tw-brand-tint-strong) !important;
-  border-color: var(--tw-brand) !important;
-  color: var(--tw-brand-active) !important;
+.apple-preview button.agent-tool-pill[data-agent-action="open-upload-data"]:hover:not(:disabled) {
+  background: var(--tw-cyan-tint) !important;
+  border-color: var(--tw-cyan-border) !important;
+  color: var(--tw-cyan-ink) !important;
 }
 
-.apple-preview button.agent-tool-pill:hover:not(:disabled) svg,
-.apple-preview button.agent-tool-pill:active:not(:disabled) svg {
-  color: var(--tw-brand);
+.apple-preview button.agent-tool-pill[data-agent-action="open-upload-data"]:hover:not(:disabled) svg {
+  color: var(--tw-cyan-ink);
 }
 
-.apple-preview button#clear-input.agent-new-btn:hover:not(:disabled) {
-  background: var(--tw-brand-tint) !important;
-  border-color: var(--tw-brand-border) !important;
-  color: var(--tw-brand-ink) !important;
+/* Tool 2: Model Connection -> Emerald Teal Accent */
+.apple-preview button.agent-tool-pill[data-agent-action="open-api-settings"] svg {
+  color: var(--ep-teal);
 }
 
-.study-desc-dialog-kicker,
-.id-pillar-role {
-  color: var(--tw-brand-ink);
+.apple-preview button.agent-tool-pill[data-agent-action="open-api-settings"]:hover:not(:disabled) {
+  background: var(--ep-teal-tint) !important;
+  border-color: var(--ep-teal-border) !important;
+  color: var(--ep-teal-ink) !important;
 }
 
-.id-pillar-num {
-  background: var(--tw-brand-grad);
+.apple-preview button.agent-tool-pill[data-agent-action="open-api-settings"]:hover:not(:disabled) svg {
+  color: var(--ep-teal-ink);
 }
 
+/* Tool 3: Study Guide -> Warm Amber Accent */
+.apple-preview button.agent-tool-pill[data-agent-action="open-study-desc"] svg {
+  color: var(--ep-amber);
+}
+
+.apple-preview button.agent-tool-pill[data-agent-action="open-study-desc"]:hover:not(:disabled) {
+  background: var(--ep-amber-tint) !important;
+  border-color: var(--ep-amber-border) !important;
+  color: var(--ep-amber-ink) !important;
+}
+
+.apple-preview button.agent-tool-pill[data-agent-action="open-study-desc"]:hover:not(:disabled) svg {
+  color: var(--ep-amber-ink);
+}
+
+/* Upload Direct-to-Estimation Bar: Emerald Teal Stage Handoff Cue */
 .data-direct-estimation-bar {
-  border-left-color: var(--tw-brand);
-  background: #F7F7FE;
+  border-left-color: var(--ep-teal);
+  background: var(--ep-bg-subtle);
 }
 
-/* --- 16.6 Estimation, Policy & Data-Viz Tingwu Harmonization --- */
-#estimation-section .estimation-views,
-.apple-preview .policy-data-views,
-.apple-preview .id-intro-tabs {
-  background: #ECEEFB;
-  border-color: #E0E3F6;
+.apple-preview .data-direct-estimation-bar .skip-id-btn:hover:not(:disabled) {
+  background: var(--ep-teal-tint) !important;
+  border-color: var(--ep-teal-border) !important;
+  color: var(--ep-teal-ink) !important;
 }
 
-#estimation-section .estimation-views button[aria-pressed="true"],
-.apple-preview .policy-data-views button[aria-pressed="true"],
-.apple-preview .id-intro-tabs button[aria-selected="true"] {
-  color: var(--tw-brand-ink);
-  border-color: var(--tw-brand-border);
-}
-
-#estimation-synthetic .sp-paper-table thead,
-.catalyst-preview .estimate-table {
-  border-top-color: #4A5060;
-}
-
-#estimation-synthetic .sp-paper-table tbody tr:last-child,
-.catalyst-preview .estimate-table {
-  border-bottom-color: #4A5060;
-}
-
-.apple-preview .synthetic-metric-guide-slot .sp-metric-guide {
-  border-left-color: var(--tw-brand);
-}
-
-.apple-preview .synthetic-metric-guide-slot .sp-metric-guide > summary::after {
+/* Example Rail Category Badges & Verdict Legend Multi-Color Differentiation */
+.apple-preview #examples > article.example:nth-of-type(3n+1) .tag {
   background: var(--tw-brand-tint);
   border-color: var(--tw-brand-border);
   color: var(--tw-brand-ink);
 }
 
-#policy-workspace .policy-mode-choice:has(button[aria-selected="true"]) {
+.apple-preview #examples > article.example:nth-of-type(3n+2) .tag {
+  background: var(--tw-cyan-tint);
+  border-color: var(--tw-cyan-border);
+  color: var(--tw-cyan-ink);
+}
+
+.apple-preview #examples > article.example:nth-of-type(3n) .tag {
+  background: var(--ep-teal-tint);
+  border-color: var(--ep-teal-border);
+  color: var(--ep-teal-ink);
+}
+
+.apple-preview .examples-extra article.example .tag {
+  background: var(--ep-amber-tint);
+  border-color: var(--ep-amber-border);
+  color: var(--ep-amber-ink);
+}
+
+.apple-preview .side-note dt:nth-of-type(1) {
+  color: var(--ep-teal-ink);
+}
+
+.apple-preview .side-note dt:nth-of-type(2) {
+  color: var(--tw-cyan-ink);
+}
+
+.apple-preview .side-note dt:nth-of-type(3) {
+  color: var(--ep-amber-ink);
+}
+
+/* --- 16.6 Estimation (Sky Cyan + Teal) & Policy (Teal + Warm Coral + Cyan) --- */
+#estimation-section .estimation-views,
+.apple-preview .policy-data-views,
+.apple-preview .id-intro-tabs {
+  background: var(--ep-bg-muted);
+  border-color: var(--ep-border);
+}
+
+#estimation-section .estimation-views button[aria-pressed="true"] {
+  color: var(--tw-cyan-ink);
+  border-color: var(--tw-cyan-border);
+}
+
+.apple-preview .synthetic-metric-guide-slot .sp-metric-guide {
+  border-left-color: var(--tw-cyan);
+}
+
+.apple-preview .synthetic-metric-guide-slot .sp-metric-guide > summary::after {
+  background: var(--tw-cyan-tint);
+  border-color: var(--tw-cyan-border);
+  color: var(--tw-cyan-ink);
+}
+
+#estimation-section .estimation-technical-document a.tech-doc-arxiv {
+  background: var(--tw-cyan-tint);
+  border-color: var(--tw-cyan-border);
+  color: var(--tw-cyan-ink);
+}
+
+#estimation-section .estimation-technical-document a.tech-doc-arxiv:hover {
+  background: var(--tw-cyan);
+  border-color: var(--tw-cyan);
+  color: #FFFFFF;
+}
+
+/* Policy Guide Badge in Warm Coral-Apricot; Offline Indigo vs Online Teal */
+.policy-guide-pill {
+  background: var(--tw-coral-tint);
+  border: 1px solid var(--tw-coral-border);
+  color: var(--tw-coral-ink);
+}
+
+#policy-workspace .policy-mode-choice:has(#policy-tab-offline[aria-selected="true"]) {
   border-color: var(--tw-brand);
-  box-shadow: 0 8px 22px -12px rgba(97, 92, 237, 0.28);
+  box-shadow: var(--ep-shadow-xs);
+}
+
+#policy-workspace .policy-mode-choice:has(#policy-tab-sequential[aria-selected="true"]) {
+  border-color: var(--ep-teal);
+  box-shadow: var(--ep-shadow-xs);
+}
+
+#policy-workspace #policy-tab-sequential[aria-selected="true"] {
+  background: var(--ep-teal);
+  border-color: var(--ep-teal);
+}
+
+#policy-workspace #policy-tab-sequential[aria-selected="true"]:hover {
+  background: #0F766E;
+  border-color: #0F766E;
 }
 
 #policy-workspace .policy-tabs button[aria-selected="true"]::before {
@@ -7663,38 +7893,47 @@ dialog.study-desc-dialog::backdrop {
   border-color: #FFFFFF;
 }
 
+/* Online Policy Timeline & Nodes: Sky Cyan Direct + Emerald Teal Spillover */
 #policy-sequential .online-timeline-row .seq-timeline button[aria-current="step"] {
-  background: var(--tw-brand-tint) !important;
-  border-color: var(--tw-brand) !important;
-  color: var(--tw-brand-ink) !important;
+  background: var(--tw-cyan-tint) !important;
+  border-color: var(--tw-cyan) !important;
+  color: var(--tw-cyan-ink) !important;
+  box-shadow: none !important;
 }
 
 #policy-sequential .store-demo .sw-selected-node,
 #policy-sequential .store-demo .sw-dot.sw-direct {
-  fill: var(--tw-brand);
-  background: var(--tw-brand);
+  fill: var(--tw-cyan);
+  background: var(--tw-cyan);
 }
 
 #policy-sequential .store-demo .sw-selected-ring,
 #policy-sequential .store-demo .sw-exposure-edge {
-  stroke: var(--tw-brand);
+  stroke: var(--tw-cyan);
 }
 
+#policy-sequential .store-demo .sw-exposed-node,
+#policy-sequential .store-demo .sw-dot.sw-neighbor {
+  fill: var(--ep-teal);
+  background: var(--ep-teal);
+}
+
+/* PolicyView Benchmark Bars: Flat Emerald Teal PFN Winner vs Cool Slate Baselines */
 .apple-preview .pv-bar {
-  background: #A9B2C8;
+  background: #94A3B8;
 }
 
 .apple-preview .pv-rank-pfn .pv-bar {
-  background: var(--tw-brand-grad);
+  background: var(--ep-teal);
 }
 
 .apple-preview .pv-rank-pfn > span,
 .apple-preview .pv-rank-pfn > b {
-  color: var(--tw-brand-ink);
+  color: var(--ep-teal-ink);
 }
 
 .lum-toast {
-  background: #27254A;
-  border-color: rgba(167, 165, 246, 0.32);
-  box-shadow: 0 14px 32px -10px rgba(39, 37, 74, 0.42);
+  background: #1F2329;
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow: var(--ep-shadow-md);
 }
