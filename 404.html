@@ -89,7 +89,7 @@
 <a id="sidebar-link-connections" href="#api-settings" data-site-view="workbench" data-site-anchor="api-settings" data-subview-link="connections"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2.5" fill="currentColor" stroke="none"/><circle cx="15" cy="17" r="2.5" fill="currentColor" stroke="none"/></svg><span>模型连接</span><span id="sidebar-conn-dot" class="sidebar-status-dot" aria-hidden="true"></span></a>
 </nav><div class="sidebar-footer"><span class="local-mark" aria-hidden="true"></span><div><b>本地工作台</b><small>Auto Network Causal Inference</small></div><button id="cmdk-trigger" class="cmdk-trigger sidebar-cmdk-btn" type="button" title="快速跳转与搜索示例（⌘K）" aria-label="打开快速跳转菜单"><kbd>⌘K</kbd></button></div>
 </aside><div class="app-content">
-<main id="research-workbench"><ol id="project-progress" class="project-progress" aria-label="研究进度" hidden><li data-progress="identification"><b>01 因果识别</b><span>待分析</span></li><li data-progress="estimation"><b>02 效应估计</b><span>待识别</span></li><li data-progress="policy"><b>03 策略决策</b><span>待估计</span></li></ol><div class="intro"><h1 id="page-title" tabindex="-1">因果识别</h1><div class="wb-header-actions"><button id="toggle-examples-rail" class="rail-toggle-btn" type="button" aria-expanded="false">展开示例栏 (13)</button></div></div>
+<main id="research-workbench"><ol id="project-progress" class="project-progress" aria-label="研究进度" hidden><li data-progress="identification"><b>01 因果识别</b><span>待分析</span></li><li data-progress="estimation"><b>02 效应估计</b><span>待识别</span></li><li data-progress="policy"><b>03 策略决策</b><span>待估计</span></li></ol><div class="intro"><h1 id="page-title" tabindex="-1">因果识别</h1></div>
 <p id="project-stale" class="project-notice" role="status" hidden>研究问题、数据或识别条件已修改。已有结果保留为历史参考，请重新执行因果识别，再执行效应估计与策略分析。</p>
 <p id="project-message" class="project-notice" role="status" hidden></p>
 <section id="identification-page" data-workbench-page="identification" aria-label="因果识别工作空间">
@@ -103,7 +103,6 @@
       <p>点击了解因果识别如何审查研究开展、数据记录与核心假设</p>
     </div>
   </div>
-  <span class="study-desc-launcher-arrow" aria-hidden="true"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5 10.5 8 6 12.5"/></svg></span>
 </div>
 <dialog id="study-desc-modal" class="study-desc-dialog id-guide-dialog" aria-labelledby="id-guide-modal-title">
   <div class="study-desc-dialog-header">
@@ -187,7 +186,7 @@
 <div class="layout rail-collapsed"><section class="panel composer" id="research-input">
 <div class="agent-composer-stage" id="agent-composer-stage">
   <div class="agent-quick-header">
-    <div class="agent-quick-cases" id="agent-quick-cases" role="group" aria-label="精选完整参考案例"></div>
+    <div class="agent-quick-cases" id="agent-quick-cases" role="group" aria-label="精选完整参考案例"><button id="toggle-examples-rail" class="rail-toggle-btn agent-case-rail-btn" type="button" aria-expanded="false">展开示例栏 (13)</button></div>
     <button type="button" id="agent-panda-peek" class="agent-panda-peek" title="小因向导 · 点击查看研究说明与假设" aria-label="小因向导，点击查看研究说明与假设">
       <img src="assets/brand/panda-guide-v4.png" alt="" width="92" height="68" decoding="async">
     </button>

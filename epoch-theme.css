@@ -9531,6 +9531,55 @@ dialog.study-desc-dialog,
   }
 }
 
+/* Inline Rail Toggle Pill Placed Right After Quick Case Pills */
+.apple-preview button#toggle-examples-rail.agent-case-rail-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex: 0 0 auto;
+  min-height: 32px !important;
+  padding: 5px 13px !important;
+  border-radius: 999px !important;
+  background: #F8FAFD !important;
+  border: 1px solid var(--tw-brand-tint-strong) !important;
+  color: var(--tw-brand-ink) !important;
+  font-size: 12.5px !important;
+  font-weight: 550 !important;
+  line-height: 1.2 !important;
+  white-space: nowrap;
+  box-shadow: 0 1px 2px rgba(60, 64, 67, 0.04) !important;
+  transform: none !important;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease !important;
+}
+
+.apple-preview button#toggle-examples-rail.agent-case-rail-btn:hover:not(:disabled) {
+  background: var(--tw-brand-tint) !important;
+  border-color: var(--tw-brand-border) !important;
+  color: var(--tw-brand-ink) !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+.apple-preview button#toggle-examples-rail.agent-case-rail-btn[aria-expanded="true"] {
+  background: var(--tw-brand-tint) !important;
+  border-color: var(--tw-brand-border) !important;
+  color: var(--tw-brand-ink) !important;
+  font-weight: 600 !important;
+}
+
+/* Lock Expanded Example Library Rail Header (No Vertical Collapse Triangle) */
+.apple-preview #identification-page .example-library > summary {
+  cursor: default !important;
+  user-select: none;
+}
+
+.apple-preview #identification-page .example-library > summary::after,
+.apple-preview #identification-page .example-library > summary::-webkit-details-marker {
+  display: none !important;
+  content: none !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .apple-preview button.agent-panda-peek img {
     transition: none;

@@ -239,7 +239,6 @@
       wbPages.forEach(p => { p.hidden = true; });
       if (ribbon) ribbon.hidden = true;
       if (footerNav) footerNav.hidden = true;
-      if (railToggle) railToggle.hidden = true;
       const label = activeSubview === 'examples' ? '示例与历史结果' : '模型连接';
       if (pageTitle) pageTitle.textContent = label;
       if (mobilePill) mobilePill.textContent = label;
@@ -272,7 +271,6 @@
       wbPages.forEach(p => { p.hidden = p.dataset.workbenchPage !== current; });
       if (ribbon) ribbon.hidden = true;
       if (footerNav) footerNav.hidden = false;
-      if (railToggle) railToggle.hidden = current !== 'identification';
       const labels = { identification: '因果识别', estimation: '效应估计', policy: '策略决策' };
       const mobileLabels = { identification: '01 因果识别', estimation: '02 效应估计', policy: '03 策略决策' };
       if (pageTitle && labels[current]) pageTitle.textContent = labels[current];
@@ -721,6 +719,17 @@
     const library = byId('example-library');
     if (!examplesContainer || !library) return;
 
+    // Lock the right Example Library drawer permanently open once the rail is expanded (no vertical collapse)
+    library.open = true;
+    const librarySummary = library.querySelector(':scope > summary');
+    if (librarySummary) {
+      librarySummary.tabIndex = -1;
+      librarySummary.addEventListener('click', event => event.preventDefault());
+    }
+    library.addEventListener('toggle', () => {
+      if (!library.open) library.open = true;
+    });
+
     const filterBox = document.createElement('div');
     filterBox.className = 'example-filter-box';
     filterBox.innerHTML = `
@@ -826,7 +835,8 @@
     function renderQuickCases(cards) {
       if (!quickCasesBar || !cards.length) return;
       const prevActive = quickCasesBar.querySelector('.agent-case-pill[aria-pressed="true"]')?.dataset.loadIndex || null;
-      quickCasesBar.innerHTML = '';
+      const railToggleBtn = byId('toggle-examples-rail');
+      quickCasesBar.querySelectorAll('.agent-case-pill, .agent-case-more').forEach(el => el.remove());
 
       const picked = [];
       const usedIdx = new Set();
@@ -850,6 +860,7 @@
         }
       }
 
+      const frag = document.createDocumentFragment();
       picked.forEach(item => {
         const btn = document.createElement('button');
         btn.type = 'button';
@@ -862,17 +873,15 @@
         btn.addEventListener('click', () => {
           examplesContainer.querySelector(`button[data-load="${item.idx}"]`)?.click();
         });
-        quickCasesBar.append(btn);
+        frag.append(btn);
       });
 
-      const moreBtn = document.createElement('button');
-      moreBtn.type = 'button';
-      moreBtn.className = 'agent-case-more';
-      moreBtn.title = `展开右侧完整示例栏（共 ${cards.length} 个案例）`;
-      moreBtn.setAttribute('aria-label', `展开全部 ${cards.length} 个参考案例`);
-      moreBtn.innerHTML = '<svg viewBox="0 0 16 16" width="13.5" height="13.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg>';
-      moreBtn.addEventListener('click', () => window.__openExamplesRail?.());
-      quickCasesBar.append(moreBtn);
+      if (railToggleBtn && railToggleBtn.parentNode === quickCasesBar) {
+        quickCasesBar.insertBefore(frag, railToggleBtn);
+      } else {
+        quickCasesBar.append(frag);
+        if (railToggleBtn) quickCasesBar.append(railToggleBtn);
+      }
       window.__syncRailBtn?.();
     }
 
