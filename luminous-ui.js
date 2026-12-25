@@ -356,6 +356,7 @@
       event.stopPropagation();
       openStudyModal();
     });
+    byId('agent-panda-peek')?.addEventListener('click', openStudyModal);
     studyLauncher?.addEventListener('click', event => {
       if (event.target.closest('button')) return;
       openStudyModal();
@@ -598,16 +599,39 @@
       });
     }
 
-    // Collapsible example rail on 01 Identification
+    // Collapsible example rail on 01 Identification (defaults to collapsed for focused Agent workspace)
     const railBtn = byId('toggle-examples-rail');
     const layout = document.querySelector('#identification-page .layout');
+    const syncRailBtn = () => {
+      if (!railBtn || !layout) return;
+      const collapsed = layout.classList.contains('rail-collapsed');
+      const total = document.querySelectorAll('#examples article.example').length;
+      railBtn.textContent = collapsed
+        ? (total ? `展开示例栏 (${total})` : '展开示例栏')
+        : '收起示例栏';
+      railBtn.setAttribute('aria-expanded', String(!collapsed));
+    };
     if (railBtn && layout) {
       railBtn.addEventListener('click', () => {
-        const collapsed = layout.classList.toggle('rail-collapsed');
-        railBtn.textContent = collapsed ? '展开示例栏' : '收起示例栏';
-        railBtn.setAttribute('aria-expanded', String(!collapsed));
+        layout.classList.toggle('rail-collapsed');
+        syncRailBtn();
       });
+      syncRailBtn();
     }
+    window.__syncRailBtn = syncRailBtn;
+    window.__openExamplesRail = () => {
+      if (layout && layout.classList.contains('rail-collapsed')) {
+        layout.classList.remove('rail-collapsed');
+        syncRailBtn();
+      }
+      const lib = byId('example-library');
+      if (lib) {
+        lib.open = true;
+        if (window.innerWidth <= 960) {
+          lib.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }
+    };
 
     // Sync connection & data status across sidebar dot & Agent composer dock pills
     const keyStatus = byId('key-status');
@@ -667,6 +691,9 @@
     assumptionInputs.forEach(el => el.addEventListener('change', syncStudyBadge));
     byId('study-desc-modal')?.addEventListener('close', syncStudyBadge);
     byId('clear-input')?.addEventListener('click', () => {
+      document.querySelectorAll('#agent-quick-cases .agent-case-pill').forEach(btn => {
+        btn.setAttribute('aria-pressed', 'false');
+      });
       setTimeout(() => {
         syncStudyBadge();
         showToast('已新建空白研究问题');
@@ -745,10 +772,14 @@
       applyRailFilter();
     });
 
-    // Load toast when clicking rail examples
+    // Load toast & quick-case pill active sync when clicking rail examples
     examplesContainer.addEventListener('click', event => {
       const loadBtn = event.target.closest('button[data-load]');
       if (loadBtn) {
+        const loadedIdx = loadBtn.dataset.load;
+        document.querySelectorAll('#agent-quick-cases .agent-case-pill').forEach(btn => {
+          btn.setAttribute('aria-pressed', String(btn.dataset.loadIndex === loadedIdx));
+        });
         const title = loadBtn.closest('article.example')?.querySelector('h3')?.textContent?.trim();
         setTimeout(() => {
           window.__syncStudyBadge?.();
@@ -756,6 +787,94 @@
         }, 80);
       }
     });
+
+    // Curated complete reference cases bar directly above the Agent Composer
+    const quickCasesBar = byId('agent-quick-cases');
+    const quickCasePresets = [
+      {
+        match: /100\s*家门店/,
+        label: '100家门店全流程',
+        icon: '<svg viewBox="0 0 16 16" width="13.5" height="13.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="4" cy="4.5" r="1.8"/><circle cx="12" cy="5.5" r="1.8"/><circle cx="7.5" cy="12" r="1.8"/><path d="M5.8 4.8 10.2 5.3M4.7 6.1l2.1 4.2M11 7l-2.4 3.6"/></svg>'
+      },
+      {
+        match: /60\s*家门店/,
+        label: '60家门店三效应',
+        icon: '<svg viewBox="0 0 16 16" width="13.5" height="13.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="4" cy="4.5" r="1.8"/><circle cx="12" cy="5.5" r="1.8"/><circle cx="7.5" cy="12" r="1.8"/><path d="M5.8 4.8 10.2 5.3M4.7 6.1l2.1 4.2M11 7l-2.4 3.6"/></svg>'
+      },
+      {
+        match: /疫苗|接种/,
+        label: '疫苗两阶段试验',
+        icon: '<svg viewBox="0 0 16 16" width="13.5" height="13.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.2 13 4.2v3.7c0 3-2.1 5.1-5 6-2.9-.9-5-3-5-6V4.2L8 2.2Z"/><path d="M6.2 8.1 7.5 9.4 10 6.8"/></svg>'
+      },
+      {
+        match: /朋友被邀请|校园/,
+        label: '校园社交网络',
+        icon: '<svg viewBox="0 0 16 16" width="13.5" height="13.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5.8" cy="5.5" r="2"/><circle cx="11.2" cy="6.2" r="1.6"/><path d="M2.5 13c.4-2.1 1.7-3.2 3.3-3.2s2.9 1.1 3.3 3.2M10.2 10.2c1.4.2 2.5 1.1 3.1 2.8"/></svg>'
+      },
+      {
+        match: /全用相对全不用|试点只开三家|PARTIAL/i,
+        label: '网络部分识别界',
+        icon: '<svg viewBox="0 0 16 16" width="13.5" height="13.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h10M3 12h10M8 4v8M5.8 6.2 8 4l2.2 2.2M5.8 9.8 8 12l2.2-2.2"/></svg>'
+      },
+      {
+        match: /后门|不同病情/,
+        label: '经典后门因果图',
+        icon: '<svg viewBox="0 0 16 16" width="13.5" height="13.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="3.5" r="1.6"/><circle cx="3.5" cy="12" r="1.6"/><circle cx="12.5" cy="12" r="1.6"/><path d="M7.1 4.9 4.3 10.5M8.9 4.9l2.8 5.6M5.2 12h5.6"/></svg>'
+      }
+    ];
+
+    function renderQuickCases(cards) {
+      if (!quickCasesBar || !cards.length) return;
+      const prevActive = quickCasesBar.querySelector('.agent-case-pill[aria-pressed="true"]')?.dataset.loadIndex || null;
+      quickCasesBar.innerHTML = '';
+
+      const picked = [];
+      const usedIdx = new Set();
+      for (const preset of quickCasePresets) {
+        if (picked.length >= 5) break;
+        const found = cards.find(card => {
+          const idx = card.querySelector('button[data-load]')?.dataset.load;
+          if (!idx || usedIdx.has(idx)) return false;
+          return preset.match.test(card.textContent || '');
+        });
+        if (found) {
+          const idx = found.querySelector('button[data-load]').dataset.load;
+          usedIdx.add(idx);
+          picked.push({
+            idx,
+            label: preset.label,
+            icon: preset.icon,
+            fullTitle: found.querySelector('h3')?.textContent?.trim() || preset.label,
+            desc: found.querySelector('p')?.textContent?.trim() || ''
+          });
+        }
+      }
+
+      picked.forEach(item => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'agent-case-pill';
+        btn.dataset.loadIndex = item.idx;
+        btn.setAttribute('aria-pressed', String(prevActive === item.idx));
+        btn.title = item.desc ? `${item.fullTitle} — ${item.desc}` : item.fullTitle;
+        btn.innerHTML = `${item.icon}<span></span>`;
+        btn.querySelector('span').textContent = item.label;
+        btn.addEventListener('click', () => {
+          examplesContainer.querySelector(`button[data-load="${item.idx}"]`)?.click();
+        });
+        quickCasesBar.append(btn);
+      });
+
+      const moreBtn = document.createElement('button');
+      moreBtn.type = 'button';
+      moreBtn.className = 'agent-case-more';
+      moreBtn.title = `展开右侧完整示例栏（共 ${cards.length} 个案例）`;
+      moreBtn.setAttribute('aria-label', `展开全部 ${cards.length} 个参考案例`);
+      moreBtn.innerHTML = '<svg viewBox="0 0 16 16" width="13.5" height="13.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg>';
+      moreBtn.addEventListener('click', () => window.__openExamplesRail?.());
+      quickCasesBar.append(moreBtn);
+      window.__syncRailBtn?.();
+    }
 
     // Gallery subview filtering
     const galleryGrid = byId('gallery-examples-grid');
@@ -766,6 +885,7 @@
     function renderGalleryAndHome() {
       const cards = Array.from(examplesContainer.querySelectorAll('article.example'));
       if (!cards.length) return;
+      renderQuickCases(cards);
 
       // 1. Home Quickstart: Asymmetric Featured Spotlight (left) + Compact Research Feed List (right)
       const homeGrid = byId('home-quickstart-grid');

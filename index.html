@@ -89,7 +89,7 @@
 <a id="sidebar-link-connections" href="#api-settings" data-site-view="workbench" data-site-anchor="api-settings" data-subview-link="connections"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2.5" fill="currentColor" stroke="none"/><circle cx="15" cy="17" r="2.5" fill="currentColor" stroke="none"/></svg><span>模型连接</span><span id="sidebar-conn-dot" class="sidebar-status-dot" aria-hidden="true"></span></a>
 </nav><div class="sidebar-footer"><span class="local-mark" aria-hidden="true"></span><div><b>本地工作台</b><small>Auto Network Causal Inference</small></div><button id="cmdk-trigger" class="cmdk-trigger sidebar-cmdk-btn" type="button" title="快速跳转与搜索示例（⌘K）" aria-label="打开快速跳转菜单"><kbd>⌘K</kbd></button></div>
 </aside><div class="app-content">
-<main id="research-workbench"><ol id="project-progress" class="project-progress" aria-label="研究进度" hidden><li data-progress="identification"><b>01 因果识别</b><span>待分析</span></li><li data-progress="estimation"><b>02 效应估计</b><span>待识别</span></li><li data-progress="policy"><b>03 策略决策</b><span>待估计</span></li></ol><div class="intro"><h1 id="page-title" tabindex="-1">因果识别</h1><div class="wb-header-actions"><button id="toggle-examples-rail" class="rail-toggle-btn" type="button" aria-expanded="true">收起示例栏</button></div></div>
+<main id="research-workbench"><ol id="project-progress" class="project-progress" aria-label="研究进度" hidden><li data-progress="identification"><b>01 因果识别</b><span>待分析</span></li><li data-progress="estimation"><b>02 效应估计</b><span>待识别</span></li><li data-progress="policy"><b>03 策略决策</b><span>待估计</span></li></ol><div class="intro"><h1 id="page-title" tabindex="-1">因果识别</h1><div class="wb-header-actions"><button id="toggle-examples-rail" class="rail-toggle-btn" type="button" aria-expanded="false">展开示例栏 (13)</button></div></div>
 <p id="project-stale" class="project-notice" role="status" hidden>研究问题、数据或识别条件已修改。已有结果保留为历史参考，请重新执行因果识别，再执行效应估计与策略分析。</p>
 <p id="project-message" class="project-notice" role="status" hidden></p>
 <section id="identification-page" data-workbench-page="identification" aria-label="因果识别工作空间">
@@ -184,29 +184,41 @@
     <button id="save-study-desc-modal" type="button" class="primary">我知道了</button>
   </div>
 </dialog>
-<div class="layout"><section class="panel composer" id="research-input">
-<div class="agent-composer-shell" id="agent-composer-shell">
-  <div class="agent-composer-top">
-    <div class="agent-identity">
-      <span class="agent-emblem" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.2"/><circle cx="18" cy="8" r="2.2"/><circle cx="10" cy="18" r="2.2"/><path d="m8.2 6.5 7.5 1.1M7 8.2l2.3 7.5M16.4 9.8l-4.9 6.4"/></svg></span>
-      <label for="question" class="agent-prompt-label">想回答的问题</label>
-    </div>
-    <button class="text-button agent-new-btn" id="clear-input" type="button"><svg viewBox="0 0 16 16" width="12.5" height="12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M8 3.2v9.6M3.2 8h9.6"/></svg><span>新建问题</span></button>
+<div class="layout rail-collapsed"><section class="panel composer" id="research-input">
+<div class="agent-composer-stage" id="agent-composer-stage">
+  <div class="agent-quick-header">
+    <div class="agent-quick-cases" id="agent-quick-cases" role="group" aria-label="精选完整参考案例"></div>
+    <button type="button" id="agent-panda-peek" class="agent-panda-peek" title="小因向导 · 点击查看研究说明与假设" aria-label="小因向导，点击查看研究说明与假设">
+      <img src="assets/brand/panda-guide-v4.png" alt="" width="92" height="68" decoding="async">
+    </button>
   </div>
-  <div id="selected-example" hidden></div>
-  <div class="agent-prompt-body">
-    <p class="agent-prompt-hint" id="question-hint">说明比较哪两种情况、涉及哪些对象、看哪个指标和时期；已有方案可直接粘贴，或从右侧一键载入示例。</p>
-    <p id="input-guidance" class="input-guidance sr-only">先写想回答的问题。已有方案可以直接粘贴或上传；其他框只补充尚未说明的内容。</p>
-    <textarea id="question" rows="4" aria-describedby="question-hint" placeholder="例如：合作门店中超过一半启用助手时，本店启用相比不启用，试点周的评分平均能提高多少？对全部门店取平均，每家权重相同。"></textarea>
-  </div>
-  <div class="agent-composer-dock">
-    <div class="agent-dock-tools" role="group" aria-label="快捷入口">
-      <button type="button" class="agent-tool-pill" data-agent-action="open-upload-data"><span id="agent-data-dot" class="agent-pill-dot" aria-hidden="true"></span><svg viewBox="0 0 16 16" width="13.5" height="13.5" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 10.5V3m0 0L5.2 5.8M8 3l2.8 2.8M3 11.5v1a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-1"/></svg><span>上传数据</span></button>
-      <button type="button" class="agent-tool-pill" data-agent-action="open-api-settings"><span id="agent-conn-dot" class="agent-pill-dot" aria-hidden="true"></span><svg viewBox="0 0 16 16" width="13.5" height="13.5" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 5h11M2.5 11h11"/><circle cx="6" cy="5" r="1.6" fill="currentColor" stroke="none"/><circle cx="10.5" cy="11" r="1.6" fill="currentColor" stroke="none"/></svg><span>模型连接</span></button>
-      <button type="button" class="agent-tool-pill" data-agent-action="open-study-desc"><svg viewBox="0 0 16 16" width="13.5" height="13.5" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 3h9a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1h-9a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M5.5 6.2h5M5.5 8.8h5M5.5 11.2h3"/></svg><span>研究说明</span></button>
+  <div class="agent-composer-shell" id="agent-composer-shell">
+    <div class="agent-composer-inner">
+      <div class="agent-composer-top">
+        <div class="agent-identity">
+          <span class="agent-emblem" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.2"/><circle cx="18" cy="8" r="2.2"/><circle cx="10" cy="18" r="2.2"/><path d="m8.2 6.5 7.5 1.1M7 8.2l2.3 7.5M16.4 9.8l-4.9 6.4"/></svg></span>
+          <label for="question" class="agent-prompt-label">想回答的问题</label>
+        </div>
+        <button class="text-button agent-new-btn" id="clear-input" type="button"><svg viewBox="0 0 16 16" width="12.5" height="12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M8 3.2v9.6M3.2 8h9.6"/></svg><span>新建问题</span></button>
+      </div>
+      <div id="selected-example" hidden></div>
+      <div class="agent-prompt-body">
+        <p class="agent-prompt-hint" id="question-hint">说明比较哪两种情况、涉及哪些对象、看哪个指标和时期；已有方案可直接粘贴，或点击上方参考案例一键载入。</p>
+        <p id="input-guidance" class="input-guidance sr-only">先写想回答的问题。已有方案可以直接粘贴或上传；其他框只补充尚未说明的内容。</p>
+        <textarea id="question" rows="4" aria-describedby="question-hint" placeholder="例如：合作门店中超过一半启用助手时，本店启用相比不启用，试点周的评分平均能提高多少？对全部门店取平均，每家权重相同。"></textarea>
+      </div>
+      <div class="agent-inner-footer">
+        <div class="agent-dock-submit">
+          <button type="button" id="agent-send-trigger" class="agent-send-btn" aria-label="快捷提交开始分析">发送</button>
+        </div>
+      </div>
     </div>
-    <div class="agent-dock-submit">
-      <button type="button" id="agent-send-trigger" class="agent-send-btn" aria-label="快捷提交开始分析">发送</button>
+    <div class="agent-composer-dock">
+      <div class="agent-dock-tools" role="group" aria-label="快捷配置入口">
+        <button type="button" class="agent-tool-pill" data-agent-action="open-upload-data"><span id="agent-data-dot" class="agent-pill-dot" aria-hidden="true"></span><svg viewBox="0 0 16 16" width="13.5" height="13.5" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 10.5V3m0 0L5.2 5.8M8 3l2.8 2.8M3 11.5v1a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-1"/></svg><span>上传数据</span></button>
+        <button type="button" class="agent-tool-pill" data-agent-action="open-api-settings"><span id="agent-conn-dot" class="agent-pill-dot" aria-hidden="true"></span><svg viewBox="0 0 16 16" width="13.5" height="13.5" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 5h11M2.5 11h11"/><circle cx="6" cy="5" r="1.6" fill="currentColor" stroke="none"/><circle cx="10.5" cy="11" r="1.6" fill="currentColor" stroke="none"/></svg><span>模型连接</span></button>
+        <button type="button" class="agent-tool-pill" data-agent-action="open-study-desc"><svg viewBox="0 0 16 16" width="13.5" height="13.5" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 3h9a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1h-9a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M5.5 6.2h5M5.5 8.8h5M5.5 11.2h3"/></svg><span>研究说明</span></button>
+      </div>
     </div>
   </div>
 </div>

@@ -9260,3 +9260,282 @@ dialog.study-desc-dialog,
 .apple-preview #policy-sequential .store-demo .sw-technical > :not(summary) {
   padding: 14px 16px;
 }
+
+/* ==========================================================================
+   19. Plan A Flagship Agent Composer — WorkBuddy-Inspired Layout
+       - Top horizontal quick-case pills bar (#agent-quick-cases) + circular ›
+         expand trigger, paired with peeking IP panda (#agent-panda-peek)
+         tucked flush on the top-right border edge of the composer
+       - Sculpted outer soft-gray tray (.agent-composer-shell) + pure white
+         inner writing card (.agent-composer-inner) + recessed bottom tool tray
+       - Right example rail defaults collapsed for a focused single-column flow
+   ========================================================================== */
+
+.agent-composer-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding-top: 6px;
+}
+
+.agent-quick-header {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  min-height: 44px;
+  padding-right: 112px;
+  padding-bottom: 10px;
+}
+
+.agent-quick-cases {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+  max-width: 100%;
+  padding: 2px 2px 2px 0;
+}
+
+.agent-quick-cases::-webkit-scrollbar {
+  display: none;
+}
+
+/* Quick Reference Case Pills (beats luminous-theme.css:1253 specificity cleanly) */
+.apple-preview button.agent-case-pill {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  flex: 0 0 auto;
+  min-height: 32px !important;
+  padding: 5px 13px !important;
+  border-radius: 999px !important;
+  background: #FFFFFF !important;
+  border: 1px solid var(--ep-border) !important;
+  color: var(--ep-ink-2) !important;
+  font-size: 12.5px !important;
+  font-weight: 500 !important;
+  line-height: 1.2 !important;
+  white-space: nowrap;
+  box-shadow: 0 1px 2px rgba(60, 64, 67, 0.04) !important;
+  transform: none !important;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease !important;
+}
+
+.apple-preview button.agent-case-pill svg {
+  color: var(--ep-ink-3);
+  flex: none;
+  transition: color 0.15s ease;
+}
+
+.apple-preview button.agent-case-pill:hover:not(:disabled) {
+  background: #F4F8FE !important;
+  border-color: var(--tw-brand-border) !important;
+  color: var(--tw-brand-ink) !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+.apple-preview button.agent-case-pill:hover:not(:disabled) svg {
+  color: var(--tw-brand);
+}
+
+.apple-preview button.agent-case-pill[aria-pressed="true"] {
+  background: var(--tw-brand-tint) !important;
+  border-color: var(--tw-brand-border) !important;
+  color: var(--tw-brand-ink) !important;
+  font-weight: 600 !important;
+  box-shadow: none !important;
+}
+
+.apple-preview button.agent-case-pill[aria-pressed="true"] svg {
+  color: var(--tw-brand);
+}
+
+/* Circular More-Examples Button (matches WorkBuddy right chevron circle) */
+.apple-preview button.agent-case-more {
+  display: inline-grid !important;
+  place-items: center !important;
+  flex: 0 0 auto;
+  width: 32px !important;
+  height: 32px !important;
+  min-height: 32px !important;
+  padding: 0 !important;
+  border-radius: 999px !important;
+  background: #FFFFFF !important;
+  border: 1px solid var(--ep-border) !important;
+  color: var(--ep-ink-3) !important;
+  box-shadow: 0 1px 2px rgba(60, 64, 67, 0.04) !important;
+  transform: none !important;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease !important;
+}
+
+.apple-preview button.agent-case-more:hover:not(:disabled) {
+  background: var(--tw-brand-tint) !important;
+  border-color: var(--tw-brand-border) !important;
+  color: var(--tw-brand-ink) !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+/* Peeking IP Panda Mascot Perched Flush on the Top-Right Edge of the Composer */
+.apple-preview button.agent-panda-peek {
+  position: absolute;
+  right: 18px;
+  bottom: -2px;
+  z-index: 2;
+  display: block !important;
+  width: 92px !important;
+  height: 48px !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  overflow: hidden;
+  cursor: pointer;
+  transform: none !important;
+}
+
+.apple-preview button.agent-panda-peek:hover:not(:disabled),
+.apple-preview button.agent-panda-peek:active:not(:disabled) {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  transform: none !important;
+}
+
+.apple-preview button.agent-panda-peek:focus-visible {
+  outline: 2px solid var(--tw-brand) !important;
+  outline-offset: 2px !important;
+  border-radius: 10px !important;
+}
+
+.apple-preview button.agent-panda-peek img {
+  display: block;
+  width: 92px;
+  height: auto;
+  pointer-events: none;
+  transform: translateY(2px);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  filter: drop-shadow(0 3px 6px rgba(60, 64, 67, 0.10));
+}
+
+.apple-preview button.agent-panda-peek:hover img {
+  transform: translateY(-2px);
+}
+
+/* Sculpted WorkBuddy-Style Double-Shell Agent Composer */
+.apple-preview .agent-composer-shell {
+  position: relative;
+  z-index: 3;
+  padding: 5px;
+  border-radius: 16px !important;
+  background: #F3F4F6 !important;
+  border: 1px solid #E3E6EC !important;
+  box-shadow: 0 2px 10px -4px rgba(60, 64, 67, 0.08) !important;
+  transition: border-color 0.18s ease, box-shadow 0.2s ease;
+}
+
+.apple-preview .agent-composer-shell:hover {
+  border-color: #D2D7E0 !important;
+}
+
+.apple-preview .agent-composer-shell:focus-within {
+  border-color: var(--tw-brand-border) !important;
+  box-shadow: 0 0 0 2px rgba(26, 115, 232, 0.12) !important;
+}
+
+.apple-preview .agent-composer-shell.needs-question {
+  border-color: var(--ep-amber) !important;
+  box-shadow: 0 0 0 2px rgba(227, 116, 0, 0.18) !important;
+}
+
+.agent-composer-inner {
+  background: #FFFFFF;
+  border: 1px solid #E6E9EF;
+  border-radius: 12px;
+  box-shadow: 0 1px 2px rgba(60, 64, 67, 0.03);
+  transition: border-color 0.18s ease;
+}
+
+.agent-composer-shell:focus-within .agent-composer-inner {
+  border-color: var(--tw-brand);
+}
+
+.agent-composer-inner .agent-composer-top {
+  padding: 14px 16px 6px;
+}
+
+.agent-composer-inner .agent-prompt-body {
+  padding: 4px 16px 4px;
+}
+
+.agent-inner-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 4px 12px 12px;
+}
+
+/* Recessed Bottom Tool Tray (Matches WorkBuddy's lower workspace/permission strip) */
+.apple-preview .agent-composer-shell > .agent-composer-dock {
+  margin: 0;
+  padding: 7px 10px 4px;
+  border-top: 0;
+  background: transparent;
+}
+
+.apple-preview .agent-composer-shell > .agent-composer-dock button.agent-tool-pill {
+  background: transparent !important;
+  border: 1px solid transparent !important;
+  border-radius: 8px !important;
+  min-height: 30px !important;
+  padding: 4px 10px !important;
+  color: var(--ep-ink-2) !important;
+  font-size: 12.5px !important;
+  font-weight: 500 !important;
+}
+
+.apple-preview .agent-composer-shell > .agent-composer-dock button.agent-tool-pill:hover:not(:disabled) {
+  background: #FFFFFF !important;
+  border-color: var(--ep-border) !important;
+  color: var(--tw-brand-ink) !important;
+}
+
+.apple-preview .agent-composer-shell > .agent-composer-dock button.agent-tool-pill:active:not(:disabled) {
+  background: var(--tw-brand-tint) !important;
+  border-color: var(--tw-brand-border) !important;
+  color: var(--tw-brand-ink) !important;
+}
+
+@media (max-width: 720px) {
+  .agent-quick-header {
+    padding-right: 84px;
+    min-height: 38px;
+  }
+  .apple-preview button.agent-panda-peek {
+    right: 12px;
+    width: 74px !important;
+    height: 39px !important;
+  }
+  .apple-preview button.agent-panda-peek img {
+    width: 74px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .apple-preview button.agent-panda-peek img {
+    transition: none;
+  }
+  .apple-preview button.agent-panda-peek:hover img {
+    transform: translateY(2px);
+  }
+}
