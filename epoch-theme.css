@@ -1,91 +1,94 @@
 /* ==========================================================================
-   Auto Network Causal Inference · Epoch AI Publications Low-Saturation Theme
-   Directly modeled after https://epoch.ai/publications?type=paper&type=report:
-     - Primary + Deep Dual Anchor (Calm, Scholarly — Neither Glaring Nor Gloomy):
-       * Deep Forest-Teal (--ep-dark: #033841 / #044C56) — grounded structural
-         anchors (active nav, active step bar, brand emblem, scientific rules)
-       * Muted Academic Teal (--ep-primary: #04777E / #0E9394 / outline #5BC8C1)
-         — primary interactive CTAs, focus borders, crisp outline badges
-     - Epoch Cool Fog Neutrals (--fog-50 #F1F3F4 -> --fog-950 #2C3335) on pure
-       #FFFFFF editorial surfaces, with restrained sage-teal (#4E9694),
-       muted slate-blue (#3E6B89) & earthy ochre (#A87128) data accents.
+   Auto Network Causal Inference · Apple HIG × Google Material 3 Theme
+   Clean, luminous, high-legibility light-mode scientific workspace:
+     - Neutral Canvas & Surfaces: Apple System Gray (#F7F8FA / #F2F4F7) &
+       Google Material 3 crisp #FFFFFF cards with hairline #E5E7EB borders
+     - Primary Brand Accent: Google Blue (#1A73E8 / hover #1558B0) paired with
+       airy Material 3 Tonal Containers (#E8F0FE bg + #174EA6 ink) for active
+       navigation, selected filter chips, emblems & highlights — zero muddy
+       dark slabs
+     - Restrained Semantic Quartet: Google Green (#188038 / #E6F4EA),
+       Apple/Google Indigo (#4E5BD6 / #EEF0FD), Warm Amber (#E37400 / #FEF7E0),
+       and Semantic Red (#D93025 / #FCE8E6)
      - Zero Gradients · Zero Colored Glow Pollution · Strict CSP Compliant
    ========================================================================== */
 
 :root {
-  /* Epoch Deep Structural Dark + Muted Primary Teal Dual-Tone System */
-  --ep-dark: #033841;
-  --ep-dark-hover: #044C56;
-  --ep-mint-on-dark: #74F0E0;
+  /* Structural Dark (reserved for Snackbars/Toasts & Model Diagram only) */
+  --ep-dark: #202124;
+  --ep-dark-hover: #1558B0;
+  --ep-mint-on-dark: #FFFFFF;
 
-  --tw-brand: #04777E;
-  --tw-brand-hover: #045E66;
-  --tw-brand-active: #044C56;
-  --tw-brand-ink: #044C56;
-  --tw-brand-tint: #F2FAF9;
-  --tw-brand-tint-strong: #E4F3F1;
-  --tw-brand-border: #5BC8C1;
-  --tw-brand-grad: #04777E;
-  --tw-brand-grad-hover: #044C56;
-  --tw-brand-shadow: 0 1px 2px rgba(3, 56, 65, 0.10);
+  /* Google Material 3 × Apple HIG Primary Blue Ramp */
+  --tw-brand: #1A73E8;
+  --tw-brand-hover: #1558B0;
+  --tw-brand-active: #174EA6;
+  --tw-brand-ink: #174EA6;
+  --tw-brand-tint: #E8F0FE;
+  --tw-brand-tint-strong: #D2E3FC;
+  --tw-brand-border: #AECBFA;
+  --tw-brand-grad: #1A73E8;
+  --tw-brand-grad-hover: #1558B0;
+  --tw-brand-shadow: 0 1px 2px rgba(60, 64, 67, 0.16);
 
-  /* Low-Saturation Companion Accents (Muted Slate-Blue & Earthy Ochre) */
-  --tw-cyan: #3E6B89;
-  --tw-cyan-hover: #2F5670;
-  --tw-cyan-ink: #2F5670;
-  --tw-cyan-tint: #F2F6F9;
-  --tw-cyan-border: #C5D7E3;
+  /* Apple/Google Refined Indigo Companion Accent */
+  --tw-cyan: #4E5BD6;
+  --tw-cyan-hover: #3B47B0;
+  --tw-cyan-ink: #3B47B0;
+  --tw-cyan-tint: #EEF0FD;
+  --tw-cyan-border: #C9D0F8;
 
-  --tw-coral: #A87128;
-  --tw-coral-ink: #8A5B1D;
-  --tw-coral-tint: #FAF6EF;
-  --tw-coral-border: #E5D4BA;
+  /* Google Warm Amber Accent */
+  --tw-coral: #E37400;
+  --tw-coral-ink: #B06000;
+  --tw-coral-tint: #FEF7E0;
+  --tw-coral-border: #F5D68E;
 
-  /* Epoch Cool Fog Neutral Ramp (--fog-50 -> --fog-950) */
+  /* Apple HIG × Google Material 3 Pure Neutral Ramp (Zero Green Cast) */
   --ep-bg: #FFFFFF;
-  --ep-bg-canvas: #F6F9F9;
-  --ep-bg-subtle: #F1F3F4;
-  --ep-bg-muted: #E9EFF0;
+  --ep-bg-canvas: #F7F8FA;
+  --ep-bg-subtle: #F2F4F7;
+  --ep-bg-muted: #E8EAED;
   --ep-surface: #FFFFFF;
-  --ep-ink-1: #1A2224;
-  --ep-ink-2: #2C3335;
-  --ep-ink-3: #5D6A6D;
-  --ep-border: #E1E9EA;
-  --ep-border-strong: #BDC5C7;
-  --ep-border-ink: #044C56;
+  --ep-ink-1: #1D1D1F;
+  --ep-ink-2: #3C4043;
+  --ep-ink-3: #6E6E73;
+  --ep-border: #E5E7EB;
+  --ep-border-strong: #DADCE0;
+  --ep-border-ink: #1A73E8;
 
-  /* Epoch Muted Sage-Teal (Charts, Ready States, Spillover & Winning PFN) */
-  --ep-teal: #4E9694;
-  --ep-teal-ink: #044C56;
-  --ep-teal-tint: #F2FAF9;
-  --ep-teal-border: #5BC8C1;
+  /* Google/Apple Emerald-Green (Ready States, Verified & Spillover Series) */
+  --ep-teal: #188038;
+  --ep-teal-ink: #137333;
+  --ep-teal-tint: #E6F4EA;
+  --ep-teal-border: #CEEAD6;
 
-  /* Muted Research Blue (Chart Series & Links) */
-  --ep-cobalt: #3E6B89;
-  --ep-cobalt-ink: #2F5670;
-  --ep-cobalt-tint: #F2F6F9;
-  --ep-cobalt-border: #C5D7E3;
+  /* Primary Research Blue (Chart Series & Links) */
+  --ep-cobalt: #1A73E8;
+  --ep-cobalt-ink: #174EA6;
+  --ep-cobalt-tint: #E8F0FE;
+  --ep-cobalt-border: #AECBFA;
 
-  /* Muted Earthy Ochre (Pending & Stale Notices) */
-  --ep-amber: #A87128;
-  --ep-amber-ink: #8A5B1D;
-  --ep-amber-tint: #FAF6EF;
-  --ep-amber-border: #E5D4BA;
+  /* Warm Amber (Pending & Stale Notices) */
+  --ep-amber: #E37400;
+  --ep-amber-ink: #B06000;
+  --ep-amber-tint: #FEF7E0;
+  --ep-amber-border: #F5D68E;
 
-  /* Muted Berry-Rose (Errors & Boundary Alerts) */
-  --ep-rose: #B94A6C;
-  --ep-rose-tint: #FDF3F6;
+  /* Google Red (Errors & Boundary Alerts) */
+  --ep-rose: #D93025;
+  --ep-rose-tint: #FCE8E6;
 
-  /* Architectural Geometry & Crisp Neutral Shadows */
+  /* Architectural Geometry & Crisp Neutral Hairline Elevation */
   --ep-r-sm: 6px;
   --ep-r-md: 8px;
   --ep-r-lg: 12px;
   --ep-r-xl: 14px;
-  --ep-shadow-xs: 0 1px 2px rgba(3, 56, 65, 0.05);
-  --ep-shadow-sm: 0 2px 6px -1px rgba(3, 56, 65, 0.06), 0 1px 2px rgba(3, 56, 65, 0.03);
-  --ep-shadow-md: 0 10px 24px -10px rgba(3, 56, 65, 0.12), 0 2px 6px -2px rgba(3, 56, 65, 0.04);
+  --ep-shadow-xs: 0 1px 2px rgba(60, 64, 67, 0.06);
+  --ep-shadow-sm: 0 2px 6px -1px rgba(60, 64, 67, 0.08), 0 1px 2px rgba(60, 64, 67, 0.04);
+  --ep-shadow-md: 0 10px 24px -10px rgba(60, 64, 67, 0.14), 0 2px 6px -2px rgba(60, 64, 67, 0.05);
 
-  /* Neutralize inherited Luminous & Apple tokens into flat Epoch tokens */
+  /* Neutralize inherited Luminous & Apple tokens into flat M3/HIG tokens */
   --lum-bg: var(--ep-bg);
   --lum-surface: var(--ep-surface);
   --lum-surface-solid: var(--ep-surface);
@@ -100,11 +103,11 @@
   --lum-ink-3: var(--ep-ink-3);
 
   --lum-accent: var(--tw-brand);
-  --lum-accent-soft: var(--ep-teal);
-  --lum-accent-grad: #04777E;
-  --lum-accent-grad-hover: #044C56;
+  --lum-accent-soft: #4285F4;
+  --lum-accent-grad: #1A73E8;
+  --lum-accent-grad-hover: #1558B0;
   --lum-accent-tint: var(--tw-brand-tint);
-  --lum-accent-ring: rgba(4, 119, 126, 0.12);
+  --lum-accent-ring: rgba(26, 115, 232, 0.16);
 
   --lum-emerald: var(--ep-teal);
   --lum-emerald-ink: var(--ep-teal-ink);
@@ -128,7 +131,7 @@
   --type-ink-primary: var(--ep-ink-1);
   --type-ink-secondary: var(--ep-ink-2);
   --type-ink-tertiary: var(--ep-ink-3);
-  --type-ink-placeholder: #859498;
+  --type-ink-placeholder: #86868B;
 
   --type-ink-1: var(--ep-ink-1);
   --type-ink-2: var(--ep-ink-2);
@@ -164,8 +167,8 @@ body.apple-preview[data-site-page="workbench"] {
 
 /* Editorial Selection Highlight */
 ::selection {
-  background: rgba(48, 218, 207, 0.22);
-  color: var(--ep-dark);
+  background: rgba(26, 115, 232, 0.18);
+  color: var(--tw-brand-ink);
 }
 
 /* ==========================================================================
@@ -2705,8 +2708,8 @@ body.apple-preview[data-site-page="workbench"] {
 }
 
 #policy-sequential .online-timeline-row .seq-timeline button:not(:disabled):hover {
-  background: var(--tw-brand-tint) !important;
-  border-color: var(--ep-dark-hover) !important;
+  background: #F4F8FE !important;
+  border-color: var(--tw-brand-border) !important;
   box-shadow: none !important;
   transform: none !important;
 }
@@ -2714,16 +2717,16 @@ body.apple-preview[data-site-page="workbench"] {
 #policy-sequential .online-timeline-row .seq-timeline button[aria-current="step"] {
   background: var(--tw-brand-tint) !important;
   border: 1.5px solid var(--tw-brand) !important;
-  color: var(--ep-dark) !important;
+  color: var(--tw-brand-ink) !important;
   box-shadow: none !important;
 }
 
 #policy-sequential .online-timeline-row .seq-timeline button[aria-current="step"] .seq-event-field {
-  border-bottom-color: rgba(4, 119, 126, 0.24);
+  border-bottom-color: rgba(26, 115, 232, 0.22);
 }
 
 #policy-sequential .online-timeline-row .seq-timeline button[aria-current="step"] .seq-round-label {
-  color: var(--ep-dark) !important;
+  color: var(--tw-brand-ink) !important;
   font-weight: 700;
 }
 
@@ -6317,12 +6320,12 @@ dialog.study-desc-dialog::backdrop {
 
 .agent-composer-shell:focus-within {
   border-color: var(--tw-brand);
-  box-shadow: 0 0 0 2px rgba(4, 119, 126, 0.14);
+  box-shadow: 0 0 0 2px rgba(26, 115, 232, 0.16);
 }
 
 .agent-composer-shell.needs-question {
   border-color: var(--ep-amber);
-  box-shadow: 0 0 0 2px rgba(168, 113, 40, 0.18);
+  box-shadow: 0 0 0 2px rgba(227, 116, 0, 0.18);
 }
 
 .agent-composer-top {
@@ -7251,14 +7254,12 @@ dialog.study-desc-dialog::backdrop {
 }
 
 /* ==========================================================================
-   16. Epoch Publications Dual-Tone System (Primary Teal #04777E + Deep #033841)
-       Directly modeled after epoch.ai/publications?type=paper&type=report:
-       - Structural Active States & Anchors: Deep Forest-Teal (#033841 / #044C56)
-         paired with crisp mint accents (#74F0E0 / #5BC8C1)
-       - Primary Interactive CTAs & Highlights: Muted Academic Teal (#04777E)
-       - Badges & Tags: Epoch's Outline-First Aesthetic (#FFFFFF + 1px #5BC8C1)
-       - Restrained Companion Tones: Sage-Teal (#4E9694), Slate-Blue (#3E6B89),
-         and Earthy Ochre (#A87128) on Epoch Cool Fog Neutrals (#F1F3F4 / #E1E9EA)
+   16. Apple HIG × Google Material 3 Site-Wide Palette Overhaul
+       - Brand Marks: Crisp Google Blue (#1A73E8) + pure white SVG icons
+       - Active Nav, Selected Chips & Emblems: Airy M3 Tonal Containers
+         (#E8F0FE bg + #D2E3FC border + #174EA6 ink) — zero murky dark blocks
+       - Semantic Quartet: Blue (#1A73E8), Green (#188038), Indigo (#4E5BD6),
+         Amber (#E37400) on pure neutral Apple/Google surfaces (#FFFFFF / #F7F8FA)
        - Zero Gradients · Zero Colored Neon Glows
    ========================================================================== */
 
@@ -7280,12 +7281,16 @@ dialog.study-desc-dialog::backdrop {
   background-image: none !important;
 }
 
-/* Brand Mark & Workspace Emblem: Deep Forest-Teal + Epoch Mint Mark */
+/* Brand Marks: Crisp Apple/Google Blue Icon Tile + Pure White Network Mark */
 .apple-preview .site-brand svg,
 .apple-preview .site-workbench .project-avatar {
-  background-color: var(--ep-dark) !important;
-  color: var(--ep-mint-on-dark) !important;
+  background-color: var(--tw-brand) !important;
+  color: #FFFFFF !important;
   box-shadow: none !important;
+}
+
+.apple-preview .site-workbench .project-avatar svg {
+  color: #FFFFFF !important;
 }
 
 .apple-preview :is(a, button, summary, input, select, textarea):focus-visible {
@@ -7302,7 +7307,7 @@ dialog.study-desc-dialog::backdrop {
 .apple-preview textarea:focus,
 .apple-preview select:focus {
   border-color: var(--tw-brand);
-  box-shadow: 0 0 0 2px rgba(4, 119, 126, 0.12);
+  box-shadow: 0 0 0 2px rgba(26, 115, 232, 0.14);
 }
 
 .apple-preview input[type="checkbox"] {
@@ -7314,20 +7319,20 @@ dialog.study-desc-dialog::backdrop {
 }
 
 .apple-preview .text-button:hover {
-  color: var(--ep-dark);
+  color: var(--tw-brand-ink);
   background: var(--tw-brand-tint);
 }
 
-/* --- 16.2 Home Page: High-Key White + Deep Forest-Teal & Muted Teal --- */
+/* --- 16.2 Home Page: Crisp Apple White + Google Material 3 Accents --- */
 .apple-preview .home-hero {
   background: #FFFFFF !important;
   border-bottom: 1px solid var(--ep-border);
 }
 
 .apple-preview .hero-eyebrow-pill {
-  background: #FFFFFF;
-  border-color: var(--ep-border-strong);
-  color: var(--ep-ink-2);
+  background: #F8FAFD;
+  border-color: var(--tw-brand-tint-strong);
+  color: var(--tw-brand-ink);
   box-shadow: none;
 }
 
@@ -7337,43 +7342,16 @@ dialog.study-desc-dialog::backdrop {
 }
 
 .apple-preview .home-hero h1 span {
-  color: var(--ep-dark-hover) !important;
+  color: var(--tw-brand) !important;
 }
 
 .apple-preview .home-hero h1 span::after {
-  background: #30DACF !important;
+  background: #AECBFA !important;
   height: 3px;
   opacity: 0.9;
 }
 
-/* Hero 3-Step Strip: Deep Forest-Teal -> Muted Teal -> Slate-Blue */
-.apple-preview .hero-steps {
-  border-color: var(--ep-border);
-  box-shadow: var(--ep-shadow-xs);
-}
-
-.apple-preview .hero-steps a:first-of-type b {
-  background: var(--ep-dark);
-  color: var(--ep-mint-on-dark);
-}
-
-.apple-preview .hero-steps a:nth-of-type(2) b {
-  background: var(--tw-brand-tint);
-  border: 1px solid var(--tw-brand-border);
-  color: var(--ep-dark-hover);
-}
-
-.apple-preview .hero-steps a:nth-of-type(3) b {
-  background: var(--tw-cyan-tint);
-  border: 1px solid var(--tw-cyan-border);
-  color: var(--tw-cyan-ink);
-}
-
-.apple-preview .hero-steps a:hover {
-  background: var(--ep-bg-subtle);
-}
-
-/* 3 Core Workflow Cards: Pure Flat White + Deep / Teal / Slate-Blue Top Bars */
+/* 3 Core Workflow Cards: Pure Flat White + Tonal Blue / Green / Indigo */
 .apple-preview .process-columns {
   border-color: var(--ep-border);
   box-shadow: var(--ep-shadow-xs);
@@ -7387,32 +7365,38 @@ dialog.study-desc-dialog::backdrop {
 }
 
 .apple-preview .process-columns article:hover {
-  background: #FAFCFC !important;
+  background: #FAFBFD !important;
 }
 
 .apple-preview .process-columns article:first-child::before {
-  background: var(--ep-dark);
+  background: var(--tw-brand);
 }
 
 .apple-preview .process-columns article:first-child .process-label > span {
-  background: var(--ep-dark);
-  color: var(--ep-mint-on-dark);
-  border-color: var(--ep-dark);
+  background: var(--tw-brand-tint);
+  color: var(--tw-brand-ink);
+  border: 1px solid var(--tw-brand-tint-strong);
+}
+
+.apple-preview .process-columns article:first-child .process-primary-link:hover {
+  background: var(--tw-brand);
+  border-color: var(--tw-brand);
+  color: #FFFFFF;
 }
 
 .apple-preview .process-columns article:nth-child(2)::before {
-  background: var(--tw-brand);
+  background: var(--ep-teal);
 }
 
 .apple-preview .process-columns article:nth-child(2) .process-label > span {
-  background: #FFFFFF;
-  color: var(--ep-dark-hover);
-  border: 1px solid var(--tw-brand-border);
+  background: var(--ep-teal-tint);
+  color: var(--ep-teal-ink);
+  border: 1px solid var(--ep-teal-border);
 }
 
 .apple-preview .process-columns article:nth-child(2) .process-primary-link:hover {
-  background: var(--tw-brand);
-  border-color: var(--tw-brand);
+  background: var(--ep-teal);
+  border-color: var(--ep-teal);
   color: #FFFFFF;
 }
 
@@ -7421,31 +7405,30 @@ dialog.study-desc-dialog::backdrop {
 }
 
 .apple-preview .process-columns article:last-child .process-label > span {
-  background: #FFFFFF;
+  background: var(--tw-cyan-tint);
   color: var(--tw-cyan-ink);
   border: 1px solid var(--tw-cyan-border);
 }
 
 .apple-preview .process-columns article:last-child .process-primary-link:hover {
-  background: var(--ep-dark);
-  border-color: var(--ep-dark);
+  background: var(--tw-cyan);
+  border-color: var(--tw-cyan);
   color: #FFFFFF;
 }
 
-/* Home Quickstart Spotlight: Epoch Outline-First Badges + Deep Dark Top Bar */
+/* Home Quickstart Spotlight & Light Apple/Google Footer */
 .apple-preview .home-featured-card {
   background: #FFFFFF !important;
-  border: 1px solid var(--ep-border-strong) !important;
-  border-top: 3px solid var(--ep-dark) !important;
+  border: 1px solid var(--ep-border) !important;
   box-shadow: var(--ep-shadow-xs) !important;
 }
 
 .apple-preview .home-featured-kicker {
-  color: var(--ep-dark-hover) !important;
-  background: #FFFFFF !important;
-  border: 1px solid var(--tw-brand-border) !important;
+  color: var(--tw-brand-ink) !important;
+  background: var(--tw-brand-tint) !important;
+  border: 1px solid var(--tw-brand-tint-strong) !important;
   padding: 2px 8px;
-  border-radius: 4px;
+  border-radius: 5px;
 }
 
 .apple-preview .home-featured-specs span {
@@ -7455,14 +7438,37 @@ dialog.study-desc-dialog::backdrop {
 }
 
 .apple-preview .home-feed-badge {
-  background: #FFFFFF !important;
-  border: 1px solid var(--tw-brand-border) !important;
-  color: var(--ep-ink-2) !important;
+  background: var(--tw-brand-tint) !important;
+  border: 1px solid var(--tw-brand-tint-strong) !important;
+  color: var(--tw-brand-ink) !important;
 }
 
-/* --- 16.3 Cool Fog Sidebar + Deep Forest-Teal (#033841) Active Nav Pill --- */
+.apple-preview .home-footer {
+  background: #F5F6F8 !important;
+  border-top: 1px solid var(--ep-border) !important;
+  color: var(--ep-ink-3) !important;
+}
+
+.apple-preview .home-footer b {
+  color: var(--ep-ink-1) !important;
+}
+
+.apple-preview .home-footer .intro-replay {
+  background: #FFFFFF !important;
+  border: 1px solid var(--ep-border-strong) !important;
+  color: var(--ep-ink-2) !important;
+  box-shadow: none !important;
+}
+
+.apple-preview .home-footer .intro-replay:hover {
+  background: var(--tw-brand-tint) !important;
+  border-color: var(--tw-brand-border) !important;
+  color: var(--tw-brand-ink) !important;
+}
+
+/* --- 16.3 Apple Neutral Sidebar + Google Material 3 Tonal Active Nav Pill --- */
 .apple-preview .site-workbench .app-sidebar {
-  background: #F4F7F7 !important;
+  background: #F5F6F8 !important;
   border: 1px solid var(--ep-border);
   box-shadow: none;
 }
@@ -7477,6 +7483,7 @@ dialog.study-desc-dialog::backdrop {
   color: var(--ep-ink-2);
   font-weight: 500;
   border-radius: 8px;
+  border: 1px solid transparent;
 }
 
 .apple-preview .site-workbench .sidebar-nav a svg {
@@ -7484,34 +7491,35 @@ dialog.study-desc-dialog::backdrop {
 }
 
 .apple-preview .site-workbench .sidebar-nav a:hover {
-  background: #FFFFFF;
-  border-color: var(--ep-border);
-  color: var(--ep-dark);
+  background: #EAECEF;
+  border-color: transparent;
+  color: var(--ep-ink-1);
 }
 
 .apple-preview .site-workbench .sidebar-nav a:hover svg {
-  color: var(--tw-brand);
+  color: var(--ep-ink-1);
 }
 
-/* Active Sidebar Navigation: Deep Forest-Teal Anchor + Mint Icon Accent */
+/* Active Sidebar Navigation: Luminous Material 3 Tonal Blue Pill (No Dark Slab!) */
 .apple-preview .site-workbench .sidebar-nav a[aria-current="page"],
 .apple-preview .site-workbench .sidebar-nav a.is-active {
-  background: var(--ep-dark) !important;
-  border-color: var(--ep-dark) !important;
-  color: #FFFFFF !important;
+  background: var(--tw-brand-tint) !important;
+  border-color: var(--tw-brand-tint-strong) !important;
+  color: var(--tw-brand-ink) !important;
   font-weight: 600;
   box-shadow: none !important;
 }
 
 .apple-preview .site-workbench .sidebar-nav a[aria-current="page"]:hover,
 .apple-preview .site-workbench .sidebar-nav a.is-active:hover {
-  background: var(--ep-dark-hover) !important;
-  border-color: var(--ep-dark-hover) !important;
+  background: #DCE8FD !important;
+  border-color: var(--tw-brand-border) !important;
+  color: var(--tw-brand-ink) !important;
 }
 
 .apple-preview .site-workbench .sidebar-nav a[aria-current="page"] svg,
 .apple-preview .site-workbench .sidebar-nav a.is-active svg {
-  color: var(--ep-mint-on-dark) !important;
+  color: var(--tw-brand) !important;
 }
 
 .apple-preview .site-workbench .sidebar-nav a small,
@@ -7524,15 +7532,16 @@ dialog.study-desc-dialog::backdrop {
 .apple-preview .site-workbench .sidebar-nav a[aria-current="page"] small,
 .apple-preview .site-workbench .sidebar-nav a.is-active small,
 .apple-preview .site-workbench .sidebar-nav a.is-active .sidebar-badge {
-  background: rgba(116, 240, 224, 0.14);
-  border-color: rgba(116, 240, 224, 0.30);
-  color: var(--ep-mint-on-dark);
+  background: #D2E3FC;
+  border-color: #BDD6FB;
+  color: var(--tw-brand-ink);
+  font-weight: 600;
 }
 
 .apple-preview .local-mark,
 .sidebar-status-dot[data-connected="true"],
 .agent-pill-dot[data-state="ready"] {
-  background: var(--tw-brand);
+  background: var(--ep-teal);
   box-shadow: none !important;
 }
 
@@ -7551,7 +7560,7 @@ dialog.study-desc-dialog::backdrop {
   outline: none;
 }
 
-/* --- 16.5 Primary Buttons (Muted Academic Teal #04777E -> Hover Deep #044C56) --- */
+/* --- 16.5 Primary Buttons (Google Blue #1A73E8 -> Hover #1558B0) --- */
 .apple-preview button.primary,
 .apple-preview a.primary,
 .apple-preview .site-cta,
@@ -7576,14 +7585,14 @@ dialog.study-desc-dialog::backdrop {
 .apple-preview #online-quick-start:hover:not(:disabled),
 .apple-preview button.agent-send-btn:hover:not(:disabled),
 .apple-preview #api-settings #save-key:hover:not(:disabled) {
-  background: var(--ep-dark-hover) !important;
-  border-color: var(--ep-dark-hover) !important;
+  background: var(--tw-brand-hover) !important;
+  border-color: var(--tw-brand-hover) !important;
   color: #FFFFFF !important;
   box-shadow: var(--ep-shadow-sm) !important;
   transform: none !important;
 }
 
-/* Epoch .button-neutral Outlined Secondary Controls */
+/* Apple/Google Crisp Outlined Secondary Controls */
 .apple-preview button.secondary,
 .apple-preview a.secondary,
 .apple-preview .site-text-link,
@@ -7597,13 +7606,13 @@ dialog.study-desc-dialog::backdrop {
 .apple-preview a.secondary:hover,
 .apple-preview .site-text-link:hover,
 .apple-preview .file-button:hover {
-  background: var(--tw-brand-tint) !important;
-  border-color: var(--ep-dark-hover) !important;
-  color: var(--ep-dark) !important;
+  background: #F4F8FE !important;
+  border-color: var(--tw-brand-border) !important;
+  color: var(--tw-brand-ink) !important;
   transform: none !important;
 }
 
-/* --- 16.6 Identification Page: Calm Teal + Deep Forest + Fog Neutrals --- */
+/* --- 16.6 Identification Page: Airy M3 Tonal Containers & Clean Neutrals --- */
 .study-desc-launcher-icon {
   background: transparent;
   border: 0;
@@ -7611,41 +7620,44 @@ dialog.study-desc-dialog::backdrop {
 }
 
 .study-desc-launcher:hover {
-  border-color: var(--ep-dark-hover);
-  background: #FAFCFC;
+  border-color: var(--tw-brand-border);
+  background: #F8FAFD;
 }
 
 .study-desc-launcher:hover .study-desc-launcher-arrow {
   background: var(--tw-brand-tint);
-  color: var(--ep-dark);
+  color: var(--tw-brand-ink);
 }
 
-/* 3-Pillar Read-Only Modal: Deep Forest / Academic Teal / Muted Slate-Blue */
+/* 3-Pillar Read-Only Modal: Tonal Blue / Tonal Green / Tonal Indigo */
 .study-desc-dialog-kicker {
   color: var(--tw-brand);
 }
 
 .id-pillar-card:nth-child(1) .id-pillar-num {
-  background: var(--ep-dark);
-  color: var(--ep-mint-on-dark);
+  background: var(--tw-brand-tint);
+  border: 1px solid var(--tw-brand-tint-strong);
+  color: var(--tw-brand-ink);
 }
 
 .id-pillar-card:nth-child(1) .id-pillar-role {
-  color: var(--ep-dark-hover);
+  color: var(--tw-brand-ink);
 }
 
 .id-pillar-card:nth-child(2) .id-pillar-num {
-  background: var(--tw-brand);
-  color: #FFFFFF;
+  background: var(--ep-teal-tint);
+  border: 1px solid var(--ep-teal-border);
+  color: var(--ep-teal-ink);
 }
 
 .id-pillar-card:nth-child(2) .id-pillar-role {
-  color: var(--tw-brand);
+  color: var(--ep-teal-ink);
 }
 
 .id-pillar-card:nth-child(3) .id-pillar-num {
-  background: var(--tw-cyan);
-  color: #FFFFFF;
+  background: var(--tw-cyan-tint);
+  border: 1px solid var(--tw-cyan-border);
+  color: var(--tw-cyan-ink);
 }
 
 .id-pillar-card:nth-child(3) .id-pillar-role {
@@ -7653,39 +7665,39 @@ dialog.study-desc-dialog::backdrop {
 }
 
 .id-assumptions-preview {
-  background: var(--tw-brand-tint);
-  border-color: #C9E3E0;
+  background: #F8FAFD;
+  border-color: #DCE5F4;
 }
 
 .id-assumptions-preview-head h4 {
-  color: var(--ep-dark);
+  color: var(--ep-ink-1);
 }
 
-/* AI Agent Composer: Crisp White + Epoch Fog Dock Pills */
+/* AI Agent Composer: Crisp White Card + Tonal Blue Emblem */
 .agent-composer-shell {
   border-color: var(--ep-border-strong);
   box-shadow: var(--ep-shadow-xs);
 }
 
 .agent-composer-shell:hover {
-  border-color: #9AA8AB;
+  border-color: #BDC1C6;
 }
 
 .agent-composer-shell:focus-within {
   border-color: var(--tw-brand);
-  box-shadow: 0 0 0 2px rgba(4, 119, 126, 0.12);
+  box-shadow: 0 0 0 2px rgba(26, 115, 232, 0.14);
 }
 
 .agent-emblem {
-  background: var(--ep-dark);
-  border-color: var(--ep-dark);
-  color: var(--ep-mint-on-dark);
+  background: var(--tw-brand-tint);
+  border: 1px solid var(--tw-brand-tint-strong);
+  color: var(--tw-brand);
 }
 
 .agent-composer-shell .selected {
   background: var(--tw-brand-tint);
   border-color: var(--tw-brand-border);
-  color: var(--ep-dark-hover);
+  color: var(--tw-brand-ink);
 }
 
 .apple-preview button.agent-tool-pill {
@@ -7708,34 +7720,46 @@ dialog.study-desc-dialog::backdrop {
 
 .apple-preview button.agent-tool-pill:hover:not(:disabled) {
   background: var(--tw-brand-tint) !important;
-  border-color: var(--ep-dark-hover) !important;
-  color: var(--ep-dark) !important;
+  border-color: var(--tw-brand-border) !important;
+  color: var(--tw-brand-ink) !important;
 }
 
 .apple-preview button.agent-tool-pill:active:not(:disabled) {
   background: var(--tw-brand-tint-strong) !important;
-  border-color: var(--ep-dark) !important;
-  color: var(--ep-dark) !important;
+  border-color: var(--tw-brand) !important;
+  color: var(--tw-brand-ink) !important;
 }
 
 .apple-preview button.agent-tool-pill:hover:not(:disabled) svg {
-  color: var(--ep-dark);
+  color: var(--tw-brand);
 }
 
 /* Upload Direct-to-Estimation Bar */
 .data-direct-estimation-bar {
-  background: var(--tw-brand-tint);
-  border: 1px solid #D2E8E6;
+  background: #F4F8FE;
+  border: 1px solid #DCE5F4;
 }
 
-/* Epoch Outline-First Example Tags (Directly matching Epoch's "Report" pill!) */
+/* Material 3 Soft Semantic Tonal Example Tags */
 .apple-preview #examples > article.example .tag,
-.apple-preview #examples > article.example:nth-of-type(3n+1) .tag,
-.apple-preview #examples > article.example:nth-of-type(3n+2) .tag,
+.apple-preview #examples > article.example:nth-of-type(3n+1) .tag {
+  background: var(--tw-brand-tint);
+  border: 1px solid var(--tw-brand-tint-strong);
+  color: var(--tw-brand-ink);
+  font-weight: 550;
+}
+
+.apple-preview #examples > article.example:nth-of-type(3n+2) .tag {
+  background: var(--ep-teal-tint);
+  border: 1px solid var(--ep-teal-border);
+  color: var(--ep-teal-ink);
+  font-weight: 550;
+}
+
 .apple-preview #examples > article.example:nth-of-type(3n) .tag {
-  background: #FFFFFF;
-  border: 1px solid var(--tw-brand-border);
-  color: #3B4547;
+  background: var(--ep-amber-tint);
+  border: 1px solid var(--ep-amber-border);
+  color: var(--ep-amber-ink);
   font-weight: 550;
 }
 
@@ -7745,48 +7769,57 @@ dialog.study-desc-dialog::backdrop {
   color: var(--ep-ink-3);
 }
 
+/* Material 3 Selected Filter Chip: Airy Tonal Blue (No Heavy Dark Slab!) */
 .apple-preview .example-filter-chip[aria-pressed="true"] {
-  background: var(--ep-dark) !important;
-  border-color: var(--ep-dark) !important;
-  color: #FFFFFF !important;
+  background: var(--tw-brand-tint) !important;
+  border-color: var(--tw-brand-border) !important;
+  color: var(--tw-brand-ink) !important;
+  font-weight: 600 !important;
+}
+
+.apple-preview .example-filter-chip[aria-pressed="true"]:hover {
+  background: var(--tw-brand-tint-strong) !important;
+  border-color: var(--tw-brand) !important;
+  color: var(--tw-brand-ink) !important;
 }
 
 .apple-preview .side-note dt:nth-of-type(1) {
-  color: var(--ep-dark-hover);
+  color: var(--ep-teal-ink);
 }
 
 .apple-preview .side-note dt:nth-of-type(2) {
-  color: var(--tw-cyan-ink);
+  color: var(--tw-brand-ink);
 }
 
 .apple-preview .side-note dt:nth-of-type(3) {
   color: var(--ep-amber-ink);
 }
 
-/* --- 16.7 Estimation & Policy: Epoch Muted Scientific Data-Viz Harmony --- */
+/* --- 16.7 Estimation & Policy: Apple HIG × Google Material 3 Data-Viz Harmony --- */
 #estimation-section .estimation-views,
 .apple-preview .policy-data-views,
 .apple-preview .id-intro-tabs {
-  background: var(--ep-bg-subtle);
-  border-color: var(--ep-border);
+  background: #EFEFF2;
+  border-color: #E2E4E8;
 }
 
 #estimation-section .estimation-views button[aria-pressed="true"],
 .apple-preview .policy-data-views button[aria-pressed="true"],
 .apple-preview .id-intro-tabs button[aria-selected="true"] {
   background: #FFFFFF;
-  color: var(--ep-dark);
+  color: var(--ep-ink-1);
   border-color: var(--ep-border-strong);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
 }
 
 #estimation-synthetic .sp-paper-table thead,
 .catalyst-preview .estimate-table {
-  border-top-color: var(--ep-dark);
+  border-top-color: var(--ep-ink-1);
 }
 
 #estimation-synthetic .sp-paper-table tbody tr:last-child,
 .catalyst-preview .estimate-table {
-  border-bottom-color: var(--ep-dark);
+  border-bottom-color: var(--ep-ink-1);
 }
 
 .apple-preview .synthetic-metric-guide-slot .sp-metric-guide {
@@ -7794,76 +7827,83 @@ dialog.study-desc-dialog::backdrop {
 }
 
 .apple-preview .synthetic-metric-guide-slot .sp-metric-guide > summary::after {
-  background: #FFFFFF;
-  border-color: var(--tw-brand-border);
-  color: var(--ep-dark-hover);
+  background: var(--tw-brand-tint);
+  border-color: var(--tw-brand-tint-strong);
+  color: var(--tw-brand-ink);
 }
 
 #estimation-section .estimation-technical-document a,
 #estimation-section .estimation-technical-document a.tech-doc-arxiv {
   background: #FFFFFF;
-  border-color: var(--ep-dark-hover);
-  color: var(--ep-dark-hover);
+  border-color: var(--tw-brand-border);
+  color: var(--tw-brand-ink);
 }
 
 #estimation-section .estimation-technical-document a:hover,
 #estimation-section .estimation-technical-document a.tech-doc-arxiv:hover {
-  background: var(--ep-dark);
-  border-color: var(--ep-dark);
-  color: #FFFFFF;
-}
-
-/* Policy Guide Badge: Epoch Crisp Outline Pill */
-.policy-guide-pill {
-  background: #FFFFFF;
-  border: 1px solid var(--tw-brand-border);
-  color: var(--ep-dark-hover);
-}
-
-#policy-workspace .policy-mode-choice:has(button[aria-selected="true"]) {
-  border-color: var(--ep-dark-hover);
-  box-shadow: var(--ep-shadow-xs);
-}
-
-#policy-workspace #policy-tab-offline[aria-selected="true"] {
-  background: var(--ep-dark);
-  border-color: var(--ep-dark);
-  color: #FFFFFF;
-}
-
-#policy-workspace #policy-tab-offline[aria-selected="true"]:hover {
-  background: var(--ep-dark-hover);
-  border-color: var(--ep-dark-hover);
-}
-
-#policy-workspace #policy-tab-sequential[aria-selected="true"] {
   background: var(--tw-brand);
   border-color: var(--tw-brand);
   color: #FFFFFF;
 }
 
+/* Policy Guide Badge: Tonal Blue Pill */
+.policy-guide-pill {
+  background: var(--tw-brand-tint);
+  border: 1px solid var(--tw-brand-tint-strong);
+  color: var(--tw-brand-ink);
+}
+
+#policy-workspace .policy-mode-choice:has(button[aria-selected="true"]) {
+  border-color: var(--tw-brand);
+  box-shadow: var(--ep-shadow-xs);
+}
+
+#policy-workspace #policy-tab-offline[aria-selected="true"] {
+  background: var(--tw-brand-tint);
+  border-color: var(--tw-brand-border);
+  color: var(--tw-brand-ink);
+}
+
+#policy-workspace #policy-tab-offline[aria-selected="true"]:hover {
+  background: var(--tw-brand-tint-strong);
+  border-color: var(--tw-brand);
+}
+
+#policy-workspace #policy-tab-sequential[aria-selected="true"] {
+  background: var(--ep-teal-tint);
+  border-color: var(--ep-teal-border);
+  color: var(--ep-teal-ink);
+}
+
 #policy-workspace #policy-tab-sequential[aria-selected="true"]:hover {
-  background: var(--ep-dark-hover);
-  border-color: var(--ep-dark-hover);
+  background: #D6EEDC;
+  border-color: var(--ep-teal);
 }
 
-#policy-workspace .policy-tabs button[aria-selected="true"]::before {
-  background: var(--ep-mint-on-dark);
-  border-color: var(--ep-mint-on-dark);
+#policy-workspace #policy-tab-offline[aria-selected="true"]::before {
+  background: var(--tw-brand);
+  border-color: var(--tw-brand);
+  box-shadow: inset 0 0 0 3px #FFFFFF;
 }
 
-/* Online Policy Timeline & Network Nodes (Epoch Muted Teal + Deep Forest) */
+#policy-workspace #policy-tab-sequential[aria-selected="true"]::before {
+  background: var(--ep-teal);
+  border-color: var(--ep-teal);
+  box-shadow: inset 0 0 0 3px #FFFFFF;
+}
+
+/* Online Policy Timeline & Network Nodes (Google Blue + Refined Emerald) */
 #policy-sequential .online-timeline-row .seq-timeline button[aria-current="step"] {
   background: var(--tw-brand-tint) !important;
   border-color: var(--tw-brand) !important;
-  color: var(--ep-dark) !important;
+  color: var(--tw-brand-ink) !important;
   box-shadow: none !important;
 }
 
 #policy-sequential .store-demo .sw-selected-node,
 #policy-sequential .store-demo .sw-dot.sw-direct {
-  fill: var(--ep-dark-hover);
-  background: var(--ep-dark-hover);
+  fill: var(--tw-brand);
+  background: var(--tw-brand);
 }
 
 #policy-sequential .store-demo .sw-selected-ring,
@@ -7873,28 +7913,28 @@ dialog.study-desc-dialog::backdrop {
 
 #policy-sequential .store-demo .sw-exposed-node,
 #policy-sequential .store-demo .sw-dot.sw-neighbor {
-  fill: var(--ep-teal);
-  background: var(--ep-teal);
+  fill: #0F8A6C;
+  background: #0F8A6C;
 }
 
-/* PolicyView Benchmark Bars: Epoch Screenshot's Exact Sage-Teal (#4E9694) vs Cool Fog (#BDC5C7) */
+/* PolicyView Benchmark Bars: Google Blue (#1A73E8) vs Neutral Gray (#DADCE0) */
 .apple-preview .pv-bar {
-  background: #BDC5C7;
+  background: #DADCE0;
 }
 
 .apple-preview .pv-rank-pfn .pv-bar {
-  background: var(--ep-teal);
+  background: var(--tw-brand);
 }
 
 .apple-preview .pv-rank-pfn > span,
 .apple-preview .pv-rank-pfn > b {
-  color: var(--ep-dark-hover);
+  color: var(--tw-brand-ink);
 }
 
-/* Deep Forest-Teal Toast (matching Epoch's #033841 footer) */
+/* Google Material 3 Snackbar / Toast (#202124 Charcoal) */
 .lum-toast {
-  background: var(--ep-dark);
-  border-color: rgba(116, 240, 224, 0.28);
+  background: #202124;
+  border-color: rgba(255, 255, 255, 0.12);
   color: #FFFFFF;
   box-shadow: var(--ep-shadow-md);
 }
@@ -7925,7 +7965,7 @@ dialog.study-desc-dialog::backdrop {
 }
 
 .apple-preview .data-direct-estimation-bar {
-  border-color: #D2E8E6 !important;
+  border-color: #DCE5F4 !important;
 }
 
 .apple-preview .synthetic-metric-guide-slot .sp-metric-guide,
@@ -7941,7 +7981,7 @@ dialog.study-desc-dialog::backdrop {
 .apple-preview .direct-id-verified,
 .apple-preview #result .direct-id-verified,
 .apple-preview :is(#directed-study, #alternative-estimation) .directed-formula {
-  border-color: #C9E3E0 !important;
+  border-color: var(--tw-brand-tint-strong) !important;
 }
 
 .apple-preview .review-issues,
@@ -7957,7 +7997,7 @@ dialog.study-desc-dialog::backdrop {
 .apple-preview .id-run-status[data-category="bundle"],
 .apple-preview .id-run-status[data-category="point"],
 .apple-preview .id-run-status[data-category="partial"] {
-  border-color: #C9E3E0 !important;
+  border-color: var(--tw-brand-tint-strong) !important;
 }
 
 .apple-preview .id-run-status[data-category="decision"],
@@ -8166,8 +8206,8 @@ dialog.study-desc-dialog,
 }
 
 .apple-preview .data-direct-estimation-bar {
-  background: #F5FAFA !important;
-  border: 1px solid #D7E9E7 !important;
+  background: #F4F8FE !important;
+  border: 1px solid #DCE5F4 !important;
   padding: 12px 16px !important;
 }
 
@@ -8246,7 +8286,7 @@ dialog.study-desc-dialog,
 
 .apple-preview .example-search-input:focus {
   border-color: var(--tw-brand) !important;
-  box-shadow: 0 0 0 2px rgba(4, 119, 126, 0.12) !important;
+  box-shadow: 0 0 0 2px rgba(26, 115, 232, 0.14) !important;
 }
 
 /* --- 17.5 Estimation Readiness, Policy Mode Cards & Seamless 4-Chart Matrix --- */
@@ -8301,8 +8341,8 @@ dialog.study-desc-dialog,
 }
 
 .apple-preview #policy-workspace .policy-mode-choice:has(button[aria-selected="true"]) {
-  background: #FAFDFD !important;
-  border: 1.5px solid var(--ep-dark-hover) !important;
+  background: #F8FAFD !important;
+  border: 1.5px solid var(--tw-brand) !important;
 }
 
 /* Online Policy Secondary Chart Cards: Clean White Header Matching Row 1 Matrix */
@@ -8366,15 +8406,15 @@ dialog.study-desc-dialog,
 }
 
 .apple-preview .gallery-card:hover {
-  border-color: var(--ep-dark-hover) !important;
+  border-color: var(--tw-brand-border) !important;
   box-shadow: var(--ep-shadow-xs) !important;
 }
 
 .apple-preview .gallery-card .home-quickstart-badge {
-  background: #FFFFFF !important;
-  border: 1px solid var(--tw-brand-border) !important;
-  color: var(--ep-ink-2) !important;
-  border-radius: 4px !important;
+  background: var(--tw-brand-tint) !important;
+  border: 1px solid var(--tw-brand-tint-strong) !important;
+  color: var(--tw-brand-ink) !important;
+  border-radius: 5px !important;
 }
 
 .apple-preview .workflow-footer {
@@ -8409,9 +8449,9 @@ dialog.study-desc-dialog,
 }
 
 .apple-preview .workflow-footer .secondary:hover {
-  background: var(--tw-brand-tint) !important;
-  border-color: var(--ep-dark-hover) !important;
-  color: var(--ep-dark) !important;
+  background: #F4F8FE !important;
+  border-color: var(--tw-brand-border) !important;
+  color: var(--tw-brand-ink) !important;
 }
 
 .apple-preview #research-workbench > footer {
@@ -8528,7 +8568,7 @@ dialog.study-desc-dialog,
 }
 
 #identification-intro::backdrop {
-  background: rgba(3, 56, 65, 0.36);
+  background: rgba(32, 33, 36, 0.38);
   backdrop-filter: blur(4px);
 }
 
@@ -8591,8 +8631,8 @@ dialog.study-desc-dialog,
 }
 
 .apple-preview #identification-intro .id-intro-tabs button:hover:not(:disabled) {
-  background: rgba(3, 56, 65, 0.05) !important;
-  color: var(--ep-dark) !important;
+  background: rgba(26, 115, 232, 0.06) !important;
+  color: var(--tw-brand-ink) !important;
   box-shadow: none !important;
 }
 
@@ -8780,7 +8820,7 @@ dialog.study-desc-dialog,
 }
 
 .apple-preview .sp-model-dot:is(:focus-visible, :hover) circle {
-  fill: rgba(4, 119, 126, 0.14) !important;
+  fill: rgba(26, 115, 232, 0.14) !important;
 }
 
 .apple-preview #estimation-synthetic .sp-budget-control select {
@@ -8804,17 +8844,17 @@ dialog.study-desc-dialog,
 .apple-preview .paper-progress,
 .catalyst-preview .paper-progress {
   background: var(--tw-brand-tint) !important;
-  border: 1px solid #C9E3E0 !important;
+  border: 1px solid var(--tw-brand-tint-strong) !important;
   border-radius: 10px !important;
-  color: var(--ep-dark-hover) !important;
+  color: var(--tw-brand-ink) !important;
 }
 
 .catalyst-preview .estimate-table tbody tr:first-child {
-  background: var(--tw-brand-tint) !important;
+  background: #F4F8FE !important;
 }
 
 .catalyst-preview .estimate-table tbody tr:first-child th[scope="row"] {
-  color: var(--ep-dark-hover) !important;
+  color: var(--tw-brand-ink) !important;
   font-weight: 600;
 }
 
@@ -8829,11 +8869,11 @@ dialog.study-desc-dialog,
 .apple-preview #baseline-results .baseline-like[aria-pressed="true"] {
   border-color: var(--tw-brand) !important;
   background: var(--tw-brand-tint) !important;
-  color: var(--ep-dark) !important;
+  color: var(--tw-brand-ink) !important;
 }
 
 .apple-preview #baseline-results .baseline-like[aria-pressed="true"] svg {
-  fill: rgba(4, 119, 126, 0.22) !important;
+  fill: rgba(26, 115, 232, 0.22) !important;
 }
 
 /* --- 18.5 Policy Teaching Case, Mode Tabs, Offline Simulation & PolicyView --- */
@@ -8883,27 +8923,27 @@ dialog.study-desc-dialog,
 }
 
 .apple-preview #policy-workspace #policy-tab-offline[aria-selected="true"] {
-  background: var(--ep-dark) !important;
-  border-color: var(--ep-dark) !important;
-  color: #FFFFFF !important;
+  background: var(--tw-brand-tint) !important;
+  border-color: var(--tw-brand-border) !important;
+  color: var(--tw-brand-ink) !important;
 }
 
 .apple-preview #policy-workspace #policy-tab-offline[aria-selected="true"]:hover {
-  background: var(--ep-dark-hover) !important;
-  border-color: var(--ep-dark-hover) !important;
-  color: #FFFFFF !important;
+  background: var(--tw-brand-tint-strong) !important;
+  border-color: var(--tw-brand) !important;
+  color: var(--tw-brand-ink) !important;
 }
 
 .apple-preview #policy-workspace #policy-tab-sequential[aria-selected="true"] {
-  background: var(--tw-brand) !important;
-  border-color: var(--tw-brand) !important;
-  color: #FFFFFF !important;
+  background: var(--ep-teal-tint) !important;
+  border-color: var(--ep-teal-border) !important;
+  color: var(--ep-teal-ink) !important;
 }
 
 .apple-preview #policy-workspace #policy-tab-sequential[aria-selected="true"]:hover {
-  background: var(--ep-dark-hover) !important;
-  border-color: var(--ep-dark-hover) !important;
-  color: #FFFFFF !important;
+  background: #D6EEDC !important;
+  border-color: var(--ep-teal) !important;
+  color: var(--ep-teal-ink) !important;
 }
 
 .apple-preview #policy-workspace .policy-technical-document a {
@@ -8913,16 +8953,16 @@ dialog.study-desc-dialog,
   padding: 6px 14px;
   border-radius: 8px;
   background: #FFFFFF;
-  border: 1px solid var(--ep-dark-hover);
-  color: var(--ep-dark-hover) !important;
+  border: 1px solid var(--tw-brand-border);
+  color: var(--tw-brand-ink) !important;
   font-size: 13px;
   font-weight: 600;
   text-decoration: none !important;
 }
 
 .apple-preview #policy-workspace .policy-technical-document a:hover {
-  background: var(--ep-dark) !important;
-  border-color: var(--ep-dark) !important;
+  background: var(--tw-brand) !important;
+  border-color: var(--tw-brand) !important;
   color: #FFFFFF !important;
   text-decoration: none !important;
 }
@@ -9104,11 +9144,11 @@ dialog.study-desc-dialog,
 }
 
 .apple-preview .pv-model {
-  background: var(--ep-dark) !important;
+  background: #202124 !important;
 }
 
 .apple-preview .pv-model-layers > div {
-  border-color: rgba(116, 240, 224, 0.22) !important;
+  border-color: rgba(138, 180, 248, 0.28) !important;
 }
 
 .apple-preview .pv-root button:active {
@@ -9116,15 +9156,16 @@ dialog.study-desc-dialog,
 }
 
 .apple-preview :is(#policy-result, #os-result) .pv-method-tabs button[aria-pressed="true"] {
-  background: var(--ep-dark) !important;
-  border-color: var(--ep-dark) !important;
-  color: #FFFFFF !important;
+  background: var(--tw-brand-tint) !important;
+  border-color: var(--tw-brand-border) !important;
+  color: var(--tw-brand-ink) !important;
+  font-weight: 600 !important;
 }
 
 .apple-preview :is(#policy-result, #os-result) .pv-method-tabs button:not([aria-pressed="true"]):hover {
-  background: var(--tw-brand-tint) !important;
-  border-color: var(--ep-dark-hover) !important;
-  color: var(--ep-dark) !important;
+  background: #F4F8FE !important;
+  border-color: var(--tw-brand-border) !important;
+  color: var(--tw-brand-ink) !important;
 }
 
 /* --- 18.6 Online Policy (#policy-sequential): Eliminate Residual #0071e3 & Polish Drawers --- */
@@ -9161,9 +9202,10 @@ dialog.study-desc-dialog,
 }
 
 .apple-preview #policy-sequential .sw-presets button[aria-pressed="true"] {
-  background: var(--ep-dark) !important;
-  border-color: var(--ep-dark) !important;
-  color: #FFFFFF !important;
+  background: var(--tw-brand-tint) !important;
+  border-color: var(--tw-brand-border) !important;
+  color: var(--tw-brand-ink) !important;
+  font-weight: 600 !important;
   box-shadow: none !important;
 }
 

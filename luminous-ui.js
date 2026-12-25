@@ -98,7 +98,7 @@
         }
         ctx.beginPath();
         ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
-        ctx.strokeStyle = `rgba(4, 119, 126, ${(rp.alpha * 0.42).toFixed(3)})`;
+        ctx.strokeStyle = `rgba(26, 115, 232, ${(rp.alpha * 0.36).toFixed(3)})`;
         ctx.lineWidth = 1.2;
         ctx.stroke();
       }
@@ -133,8 +133,8 @@
           ctx.moveTo(a.x, a.y);
           ctx.lineTo(b.x, b.y);
           ctx.strokeStyle = spillMix > 0.2
-            ? `rgba(4, 119, 126, ${((alpha + spillMix * 0.25) * att).toFixed(3)})`
-            : `rgba(93, 106, 109, ${alpha.toFixed(3)})`;
+            ? `rgba(26, 115, 232, ${((alpha + spillMix * 0.24) * att).toFixed(3)})`
+            : `rgba(95, 99, 104, ${alpha.toFixed(3)})`;
           ctx.lineWidth = 0.9;
           ctx.stroke();
         }
@@ -144,7 +144,7 @@
             ctx.beginPath();
             ctx.moveTo(a.x, a.y);
             ctx.lineTo(pointer.x, pointer.y);
-            ctx.strokeStyle = `rgba(4, 119, 126, ${((1 - dp / 145) * 0.22 * attA).toFixed(3)})`;
+            ctx.strokeStyle = `rgba(26, 115, 232, ${((1 - dp / 145) * 0.20 * attA).toFixed(3)})`;
             ctx.lineWidth = 1;
             ctx.stroke();
           }
@@ -158,14 +158,14 @@
         ctx.beginPath();
         ctx.arc(n.x, n.y, n.r + (isSpill ? 1.1 * n.spill : 0), 0, Math.PI * 2);
         ctx.fillStyle = isSpill
-          ? `rgba(4, 119, 126, ${(0.82 * att).toFixed(3)})`
+          ? `rgba(26, 115, 232, ${(0.82 * att).toFixed(3)})`
           : n.kind === 'cobalt'
-            ? `rgba(3, 56, 65, ${(0.58 * att).toFixed(3)})`
+            ? `rgba(26, 115, 232, ${(0.56 * att).toFixed(3)})`
             : n.kind === 'teal'
-              ? `rgba(78, 150, 148, ${(0.62 * att).toFixed(3)})`
+              ? `rgba(24, 128, 56, ${(0.50 * att).toFixed(3)})`
               : n.kind === 'amber'
-                ? `rgba(62, 107, 137, ${(0.52 * att).toFixed(3)})`
-                : `rgba(93, 106, 109, ${(0.42 * att).toFixed(3)})`;
+                ? `rgba(78, 91, 214, ${(0.48 * att).toFixed(3)})`
+                : `rgba(95, 99, 104, ${(0.38 * att).toFixed(3)})`;
         ctx.fill();
       }
 
