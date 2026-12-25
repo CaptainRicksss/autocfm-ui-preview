@@ -7725,10 +7725,8 @@ dialog.study-desc-dialog::backdrop {
 
 /* Upload Direct-to-Estimation Bar */
 .data-direct-estimation-bar {
-  border-left-color: var(--tw-brand);
   background: var(--tw-brand-tint);
-  border-color: #D2E8E6;
-  border-left-width: 3px;
+  border: 1px solid #D2E8E6;
 }
 
 /* Epoch Outline-First Example Tags (Directly matching Epoch's "Report" pill!) */
@@ -7793,7 +7791,7 @@ dialog.study-desc-dialog::backdrop {
 }
 
 .apple-preview .synthetic-metric-guide-slot .sp-metric-guide {
-  border-left-color: var(--tw-brand);
+  border: 1px solid var(--ep-border);
 }
 
 .apple-preview .synthetic-metric-guide-slot .sp-metric-guide > summary::after {
@@ -7900,4 +7898,76 @@ dialog.study-desc-dialog::backdrop {
   border-color: rgba(116, 240, 224, 0.28);
   color: #FFFFFF;
   box-shadow: var(--ep-shadow-md);
+}
+
+/* --- 16.8 Uniform 1px Card Borders (Remove All Thick Left-Side Accent Stripes) --- */
+.apple-preview .data-direct-estimation-bar,
+.apple-preview .synthetic-metric-guide-slot .sp-metric-guide,
+.apple-preview .os-mechanism-formula,
+.apple-preview #research-input .core-config-card,
+.apple-preview #research-input #api-settings.core-config-card,
+.apple-preview .selected,
+.apple-preview #progress,
+.apple-preview .paper-progress,
+.apple-preview .review-highlights article:has(.needs-decision),
+.apple-preview .review-issues,
+.apple-preview .direct-id-verified,
+.apple-preview #result .direct-id-verified,
+.apple-preview .id-run-status,
+.apple-preview .id-run-status[data-category],
+.apple-preview :is(#directed-study, #alternative-estimation) .directed-formula,
+.apple-preview :is(#directed-study, #alternative-estimation) .directed-clarification,
+.apple-preview .answer-difference,
+.apple-preview .example-material-notice,
+.apple-preview .seq-panel .seq-allocation-focus,
+.apple-preview .home-featured-card {
+  border-left-width: 1px !important;
+  border-inline-start-width: 1px !important;
+}
+
+.apple-preview .data-direct-estimation-bar {
+  border-color: #D2E8E6 !important;
+}
+
+.apple-preview .synthetic-metric-guide-slot .sp-metric-guide,
+.apple-preview .os-mechanism-formula,
+.apple-preview .seq-panel .seq-allocation-focus,
+.apple-preview .home-featured-card {
+  border-color: var(--ep-border) !important;
+}
+
+.apple-preview .selected,
+.apple-preview #progress,
+.apple-preview .paper-progress,
+.apple-preview .direct-id-verified,
+.apple-preview #result .direct-id-verified,
+.apple-preview :is(#directed-study, #alternative-estimation) .directed-formula {
+  border-color: #C9E3E0 !important;
+}
+
+.apple-preview .review-issues,
+.apple-preview :is(#directed-study, #alternative-estimation) .directed-clarification,
+.apple-preview .example-material-notice {
+  border-color: var(--ep-amber-border) !important;
+}
+
+.apple-preview .id-run-status {
+  border-color: var(--ep-border-strong) !important;
+}
+
+.apple-preview .id-run-status[data-category="bundle"],
+.apple-preview .id-run-status[data-category="point"],
+.apple-preview .id-run-status[data-category="partial"] {
+  border-color: #C9E3E0 !important;
+}
+
+.apple-preview .id-run-status[data-category="decision"],
+.apple-preview .id-run-status[data-category="missing"] {
+  border-color: var(--ep-amber-border) !important;
+}
+
+.apple-preview .id-run-status[data-category="timeout"],
+.apple-preview .id-run-status[data-category="system"],
+.apple-preview .id-run-status[data-category="auth"] {
+  border-color: #E7B8C5 !important;
 }
