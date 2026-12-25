@@ -222,7 +222,7 @@
   </div>
 </div>
 <div id="example-practice" hidden></div>
-<details id="data-input" class="optional core-config-card"><summary><strong class="core-summary-title">上传数据</strong> <span id="data-file-status">未选择文件</span></summary><div id="selected-data-files" hidden></div>
+<details id="data-input" class="optional core-config-card" open><summary><strong class="core-summary-title">上传数据</strong> <span id="data-file-status">未选择文件</span></summary><div id="selected-data-files" hidden></div>
 <div id="data-file-actions" class="data-file-actions"><button id="replace-data" type="button" class="secondary" aria-controls="data-replacement" aria-expanded="false" hidden>替换数据</button><button id="remove-data" type="button" class="text-button" hidden>移除</button><button id="restore-example-data" type="button" class="text-button" hidden>恢复示例文件</button></div>
 <div id="data-replacement" class="data-replacement">
 <p id="data-replacement-hint" class="muted" hidden>选中新文件后，将替换当前数据。</p>
@@ -256,7 +256,7 @@
 <label>字段说明文件<input id="dictionary-file" type="file" accept=".csv,.tsv,.xlsx"></label>
 <div id="dictionary-settings" hidden><div class="paired"><label>工作表<select id="dictionary-sheet"></select></label><label>表头在第几行<input id="dictionary-header" type="number" min="1" value="1"></label></div><button id="dictionary-refresh" class="secondary" type="button">更新预览</button><div id="dictionary-preview"></div></div></div>
 </details>
-<details id="api-settings" class="optional core-config-card"><summary><strong class="core-summary-title">模型连接</strong> <span id="key-status">尚未配置 API Key</span> <span id="connection" class="tag">正在连接本地服务</span></summary>
+<details id="api-settings" class="optional core-config-card"><summary><strong class="core-summary-title">模型连接</strong> <span id="key-status">尚未配置 API Key</span> <span id="connection" class="tag" hidden>正在连接本地服务</span></summary>
 <div class="paired"><label>厂商／服务平台<select id="provider"><option value="longcat">LongCat 官方</option><option value="deepseek">上海财经大学 SUFE · 中转接口</option><option value="openai">GPT（OpenAI 官方）</option></select></label><label>模型<select id="model-id"><option value="LongCat-2.5">LongCat-2.5</option></select></label></div>
 <label id="custom-model-field" hidden>其他模型 ID<input id="custom-model-id" autocomplete="off" placeholder="填写该平台实际可用的模型 ID"></label>
 <div class="paired api-endpoint-pair"><label>服务地址（Base URL）<input id="model-base-url" type="url" autocomplete="off" placeholder="https://服务地址/v1"></label><label>API Key<input id="api-key" type="password" autocomplete="off" placeholder="首次连接或换平台时填写；同平台换模型可沿用"></label></div>

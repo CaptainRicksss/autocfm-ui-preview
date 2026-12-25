@@ -6751,17 +6751,7 @@ dialog.study-desc-dialog::backdrop {
 }
 
 .apple-preview #api-settings > summary #connection {
-  display: inline-flex !important;
-  align-items: center;
-  margin: 0 !important;
-  padding: 2px 8px;
-  border-radius: 5px;
-  background: var(--ep-teal-tint);
-  border: 1px solid var(--ep-teal-border);
-  color: var(--ep-teal-ink);
-  font-size: 11px;
-  font-weight: 600;
-  line-height: 1.4;
+  display: none !important;
 }
 
 .apple-preview #research-input #data-input[open] > summary #data-file-status {
