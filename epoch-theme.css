@@ -271,7 +271,7 @@ body.apple-preview[data-site-page="workbench"] {
   outline-offset: -2px;
 }
 
-.apple-preview button:not(:where(.secondary, .text-button, .guide-trigger, .guide-close, .guide-minimize, .id-intro-close, .intro-skip, .intro-replay, .cmdk-trigger, .cmdk-item, .example-filter-chip, .rail-toggle-btn, .process-secondary-btn, .home-feed-btn, .os-reset, .pv-secondary, .baseline-like, .seq-prob-row, [role="tab"], [aria-pressed], .seq-timeline button, .seq-grid button, .seq-allocation-list button, .seq-view-controls button, .pv-method-tabs button, .policy-tabs button, .policy-data-views button, .estimation-views button, .sp-tabs button, .cc-pending-item button, #identification-intro .back, #identification-intro .id-flow-retry)),
+.apple-preview button:not(:where(.secondary, .text-button, .guide-trigger, .guide-close, .guide-minimize, .id-intro-close, .intro-skip, .intro-replay, .cmdk-trigger, .cmdk-item, .example-filter-chip, .rail-toggle-btn, .process-secondary-btn, .home-feed-btn, .os-reset, .pv-secondary, .baseline-like, .seq-prob-row, .agent-tool-pill, [role="tab"], [aria-pressed], .seq-timeline button, .seq-grid button, .seq-allocation-list button, .seq-view-controls button, .pv-method-tabs button, .policy-tabs button, .policy-data-views button, .estimation-views button, .sp-tabs button, .cc-pending-item button, #identification-intro .back, #identification-intro .id-flow-retry)),
 .apple-preview button.primary,
 .apple-preview a.primary,
 .apple-preview .site-cta,
@@ -288,7 +288,7 @@ body.apple-preview[data-site-page="workbench"] {
   transition: background 0.16s ease, border-color 0.16s ease, transform 0.14s ease, box-shadow 0.16s ease !important;
 }
 
-.apple-preview button:not(:where(.secondary, .text-button, .guide-trigger, .guide-close, .guide-minimize, .id-intro-close, .intro-skip, .intro-replay, .cmdk-trigger, .cmdk-item, .example-filter-chip, .rail-toggle-btn, .process-secondary-btn, .home-feed-btn, .os-reset, .pv-secondary, .baseline-like, .seq-prob-row, [role="tab"], [aria-pressed], .seq-timeline button, .seq-grid button, .seq-allocation-list button, .seq-view-controls button, .pv-method-tabs button, .policy-tabs button, .policy-data-views button, .estimation-views button, .sp-tabs button, .cc-pending-item button, #identification-intro .back, #identification-intro .id-flow-retry)):hover:not(:disabled),
+.apple-preview button:not(:where(.secondary, .text-button, .guide-trigger, .guide-close, .guide-minimize, .id-intro-close, .intro-skip, .intro-replay, .cmdk-trigger, .cmdk-item, .example-filter-chip, .rail-toggle-btn, .process-secondary-btn, .home-feed-btn, .os-reset, .pv-secondary, .baseline-like, .seq-prob-row, .agent-tool-pill, [role="tab"], [aria-pressed], .seq-timeline button, .seq-grid button, .seq-allocation-list button, .seq-view-controls button, .pv-method-tabs button, .policy-tabs button, .policy-data-views button, .estimation-views button, .sp-tabs button, .cc-pending-item button, #identification-intro .back, #identification-intro .id-flow-retry)):hover:not(:disabled),
 .apple-preview button.primary:hover:not(:disabled),
 .apple-preview a.primary:hover,
 .apple-preview .site-cta:hover,
@@ -5793,5 +5793,612 @@ body.apple-preview,
   }
   #identification-intro .id-intro-tabs {
     margin: 0 16px 16px;
+  }
+}
+
+/* ==========================================================================
+   15. Round 4 Product Overhaul · Study Description Modal, Top-Tier AI Agent
+       Prompt Composer, Upload Direct Jump, Detached Metric Guide, arXiv Link
+       & Online Policy 4-Chart One-Click Toggle
+   ========================================================================== */
+
+/* --- 15.1 Study Description Top Launcher & Modal Dialog (#study-desc-modal) --- */
+.study-desc-launcher {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 13px 18px;
+  margin: 0 0 16px;
+  border-radius: var(--ep-r-lg);
+  background: #FFFFFF;
+  border: 1px solid var(--ep-border);
+  border-left: 3px solid var(--ep-cobalt);
+  box-shadow: var(--ep-shadow-xs);
+  cursor: pointer;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.study-desc-launcher:hover {
+  border-color: var(--ep-border-strong);
+  border-left-color: var(--ep-cobalt);
+  box-shadow: var(--ep-shadow-sm);
+}
+
+.study-desc-launcher-copy {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  flex: 1;
+}
+
+.study-desc-launcher-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex: none;
+  border-radius: var(--ep-r-md);
+  background: var(--ep-cobalt-tint);
+  border: 1px solid var(--ep-cobalt-border);
+  color: var(--ep-cobalt-ink);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.study-desc-launcher-text {
+  min-width: 0;
+}
+
+.study-desc-launcher-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.study-desc-launcher-head strong {
+  font-size: 14px;
+  font-weight: 650;
+  color: var(--ep-ink-1);
+}
+
+.study-desc-launcher-head #study-desc-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.study-desc-launcher-text p {
+  margin: 3px 0 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--ep-ink-3);
+}
+
+.apple-preview .study-desc-open-btn {
+  flex: none;
+  min-height: 36px;
+  padding: 6px 14px !important;
+  font-size: 13px !important;
+  white-space: nowrap;
+}
+
+/* Modal Dialog */
+dialog.study-desc-dialog {
+  width: min(760px, calc(100% - 32px));
+  max-width: none;
+  max-height: 88dvh;
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--ep-border-strong);
+  border-radius: 16px;
+  background: #FFFFFF;
+  color: var(--ep-ink-1);
+  box-shadow: 0 28px 72px -18px rgba(15, 17, 21, 0.34);
+  overflow: hidden;
+}
+
+dialog.study-desc-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+dialog.study-desc-dialog::backdrop {
+  background: rgba(15, 17, 21, 0.44);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+
+.study-desc-dialog-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 24px 16px;
+  background: var(--ep-bg-subtle);
+  border-bottom: 1px solid var(--ep-border);
+  flex: none;
+}
+
+.study-desc-dialog-kicker {
+  display: block;
+  font-family: var(--type-font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--ep-cobalt-ink);
+  margin-bottom: 4px;
+}
+
+.study-desc-dialog-header h3 {
+  margin: 0;
+  font-family: var(--type-font-display);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ep-ink-1);
+  line-height: 1.35;
+}
+
+.study-desc-dialog-header h3 span {
+  display: block;
+  margin: 4px 0 0;
+  font-family: var(--type-font-text);
+  font-size: 12.5px;
+  font-weight: 400;
+  color: var(--ep-ink-3);
+}
+
+.study-desc-dialog-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 18px 24px 20px !important;
+  margin: 0 !important;
+  background: #FFFFFF !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+}
+
+.study-desc-dialog-body .study-field {
+  margin: 0 0 16px;
+}
+
+.study-desc-dialog-body .study-field:last-of-type {
+  margin-bottom: 14px;
+}
+
+.study-desc-dialog-body .study-field > label {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 650;
+  color: var(--ep-ink-1);
+  margin-bottom: 4px;
+}
+
+.study-desc-dialog-body .study-field > p {
+  margin: 0 0 8px;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--ep-ink-3);
+}
+
+.study-desc-dialog-body textarea {
+  width: 100%;
+  min-height: 92px;
+  padding: 10px 12px;
+  font-size: 13.5px;
+  line-height: 1.65;
+  background: #FFFFFF;
+}
+
+.study-desc-dialog-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 14px 24px;
+  background: var(--ep-bg-subtle);
+  border-top: 1px solid var(--ep-border);
+  flex: none;
+}
+
+.study-desc-dialog-note {
+  font-size: 12px;
+  color: var(--ep-ink-3);
+}
+
+.study-desc-dialog-footer .primary {
+  min-height: 38px;
+  padding: 8px 20px;
+}
+
+/* --- 15.2 Top-Tier AI Agent Prompt Composer (#agent-composer-shell) --- */
+.agent-composer-shell {
+  border-radius: 16px;
+  background: #FFFFFF;
+  border: 1px solid var(--ep-border-strong);
+  box-shadow: 0 8px 26px -14px rgba(15, 17, 21, 0.11), 0 1px 3px rgba(15, 17, 21, 0.04);
+  overflow: hidden;
+  transition: border-color 0.18s ease, box-shadow 0.2s ease;
+}
+
+.agent-composer-shell:hover {
+  border-color: #9CA3AF;
+}
+
+.agent-composer-shell:focus-within {
+  border-color: var(--ep-border-ink);
+  box-shadow: 0 0 0 4px var(--ep-teal-tint), 0 14px 32px -16px rgba(15, 17, 21, 0.16);
+}
+
+.agent-composer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 16px;
+  background: var(--ep-bg-subtle);
+  border-bottom: 1px solid var(--ep-border);
+}
+
+.agent-identity {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.agent-pulse {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ep-teal);
+  box-shadow: 0 0 0 3px var(--ep-teal-tint);
+  flex: none;
+}
+
+.agent-name {
+  font-family: var(--type-font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--ep-ink-1);
+}
+
+.agent-mode-pill {
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: #FFFFFF;
+  border: 1px solid var(--ep-border);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--ep-ink-2);
+}
+
+.agent-composer-shell #selected-example {
+  margin: 12px 16px 0;
+}
+
+.agent-composer-shell .selected {
+  margin-bottom: 0;
+}
+
+.agent-prompt-body {
+  padding: 14px 18px 6px;
+}
+
+.apple-preview .agent-prompt-body .study-field-title {
+  margin: 0 0 3px;
+  font-size: 14.5px;
+  font-weight: 650;
+  color: var(--ep-ink-1);
+}
+
+.apple-preview .agent-prompt-body .study-field-hint {
+  margin: 0 0 10px;
+  font-size: 12px;
+  color: var(--ep-ink-3);
+}
+
+.apple-preview .agent-composer-shell #question {
+  display: block;
+  width: 100%;
+  min-height: 126px;
+  max-height: 320px;
+  padding: 4px 0 10px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--ep-ink-1);
+  resize: vertical;
+}
+
+.apple-preview .agent-composer-shell #question:focus {
+  border: 0 !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+.agent-composer-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+  flex-wrap: wrap;
+  padding: 10px 14px;
+  background: #FFFFFF;
+  border-top: 1px solid var(--ep-border);
+}
+
+.agent-quick-tools {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.apple-preview .agent-tool-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 30px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: var(--ep-bg-subtle);
+  border: 1px solid var(--ep-border);
+  color: var(--ep-ink-2);
+  font-size: 12px;
+  font-weight: 500;
+  box-shadow: none;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.apple-preview .agent-tool-pill:hover {
+  background: #FFFFFF;
+  border-color: var(--ep-border-ink);
+  color: var(--ep-ink-1);
+  box-shadow: none;
+  transform: none;
+}
+
+.agent-composer-submit-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+}
+
+.agent-shortcut-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 11.5px;
+  color: var(--ep-ink-3);
+}
+
+.agent-shortcut-hint kbd {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--ep-bg-subtle);
+  border: 1px solid var(--ep-border-strong);
+  font-size: 10.5px;
+  color: var(--ep-ink-2);
+}
+
+.apple-preview .agent-send-btn {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 7px;
+  min-height: 34px !important;
+  padding: 6px 14px !important;
+  border-radius: 999px !important;
+  font-size: 12.5px !important;
+}
+
+.agent-send-arrow {
+  display: inline-grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.16);
+  font-size: 11px;
+  line-height: 1;
+}
+
+/* --- 15.3 Hidden Retired Modules (#4 Dictionary, #5 Empty Notes & #6 Research Use) --- */
+.apple-preview .data-dictionary-actions,
+.apple-preview #data-dictionary,
+.apple-preview .composer .research-use,
+.apple-preview #api-settings #provider-note:empty,
+.apple-preview #api-settings p:has(> #provider-verification:empty):has(> #provider-docs[hidden]) {
+  display: none !important;
+}
+
+/* --- 15.4 Upload Data Direct Jump Bar (#7a) --- */
+.data-direct-estimation-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+  padding: 12px 15px;
+  border-radius: var(--ep-r-md);
+  background: var(--ep-bg-subtle);
+  border: 1px solid var(--ep-border);
+  border-left: 3px solid var(--ep-teal);
+}
+
+.data-direct-estimation-hint {
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--ep-ink-2);
+  flex: 1;
+  min-width: 220px;
+}
+
+.apple-preview .data-direct-estimation-bar .skip-id-btn {
+  min-height: 36px;
+  padding: 6px 14px !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  white-space: nowrap;
+}
+
+/* --- 15.5 Standalone Detached Metric Guide Card (#8) --- */
+.synthetic-metric-guide-slot {
+  margin: 0 0 18px;
+}
+
+.synthetic-metric-guide-slot[hidden] {
+  display: none !important;
+}
+
+.apple-preview .synthetic-metric-guide-slot .sp-metric-guide {
+  margin: 0;
+  padding: 0;
+  border-radius: var(--ep-r-lg);
+  background: #FFFFFF;
+  border: 1px solid var(--ep-border);
+  border-left: 3px solid var(--ep-teal);
+  box-shadow: var(--ep-shadow-xs);
+  color: var(--ep-ink-2);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.apple-preview .synthetic-metric-guide-slot .sp-metric-guide > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 14px 20px;
+  font-size: 14.5px;
+  font-weight: 650;
+  color: var(--ep-ink-1);
+  list-style: none;
+  cursor: pointer;
+}
+
+.apple-preview .synthetic-metric-guide-slot .sp-metric-guide > summary::-webkit-details-marker {
+  display: none;
+}
+
+.apple-preview .synthetic-metric-guide-slot .sp-metric-guide > summary::after {
+  content: "展开说明 ▾";
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ep-teal-ink);
+  padding: 3px 10px;
+  border-radius: var(--ep-r-sm);
+  background: var(--ep-teal-tint);
+  border: 1px solid var(--ep-teal-border);
+}
+
+.apple-preview .synthetic-metric-guide-slot .sp-metric-guide[open] > summary {
+  border-bottom: 1px solid var(--ep-border);
+  background: var(--ep-bg-subtle);
+  border-radius: var(--ep-r-lg) var(--ep-r-lg) 0 0;
+}
+
+.apple-preview .synthetic-metric-guide-slot .sp-metric-guide[open] > summary::after {
+  content: "收起说明 ▴";
+  color: var(--ep-ink-1);
+  background: #FFFFFF;
+  border-color: var(--ep-border-strong);
+}
+
+.apple-preview .synthetic-metric-guide-slot .sp-metric-guide > :not(summary) {
+  padding-inline: 22px;
+}
+
+.apple-preview .synthetic-metric-guide-slot .sp-metric-guide > p:first-of-type {
+  margin-top: 16px;
+}
+
+.apple-preview .synthetic-metric-guide-slot .sp-metric-guide > :last-child {
+  padding-bottom: 18px;
+}
+
+.apple-preview .synthetic-metric-guide-slot .sp-metric-guide dt {
+  margin-top: 14px;
+  font-weight: 650;
+  color: var(--ep-ink-1);
+}
+
+.apple-preview .synthetic-metric-guide-slot .sp-metric-guide dd {
+  margin: 4px 0 0;
+}
+
+.apple-preview .synthetic-metric-guide-slot .sp-metric-guide .model-math-block {
+  display: block;
+  overflow-x: auto;
+  padding: 10px 14px;
+  margin: 8px 0;
+  border-radius: var(--ep-r-md);
+  background: var(--ep-bg-subtle);
+  border: 1px solid var(--ep-border);
+  font-size: 15px;
+  color: var(--ep-ink-1);
+}
+
+/* --- 15.6 Estimation Technical Document + arXiv Link Bar (#9) --- */
+#estimation-section .estimation-technical-document .tech-doc-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+#estimation-section .estimation-technical-document a.tech-doc-arxiv {
+  font-family: var(--type-font-mono);
+  font-size: 12.5px;
+  background: var(--ep-bg-subtle);
+  border-color: var(--ep-border-strong);
+  color: var(--ep-ink-1);
+}
+
+#estimation-section .estimation-technical-document a.tech-doc-arxiv:hover {
+  background: var(--ep-ink-1);
+  border-color: var(--ep-ink-1);
+  color: #FFFFFF;
+}
+
+/* --- 15.7 Online Policy One-Click Expand/Collapse Charts Button (#10) --- */
+.online-deck-drawers {
+  align-items: center;
+}
+
+.apple-preview .online-charts-toggle-btn {
+  margin-left: auto;
+  min-height: 34px !important;
+  padding: 6px 14px !important;
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  border-radius: var(--ep-r-sm) !important;
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .study-desc-launcher {
+    padding: 12px 14px;
+  }
+  .agent-shortcut-hint {
+    display: none;
+  }
+  .apple-preview .online-charts-toggle-btn {
+    margin-left: 0;
   }
 }

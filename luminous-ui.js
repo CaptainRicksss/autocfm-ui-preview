@@ -300,17 +300,105 @@
       syncDrawerCta();
     }
 
-    // Sync expandable secondary chart cue labels in Online Policy
-    document.querySelectorAll('.online-secondary-charts > details.online-expand-card').forEach(card => {
+    // Sync expandable secondary chart cue labels & One-Click Expand/Collapse All Charts in Online Policy
+    const secondaryChartCards = Array.from(document.querySelectorAll('.online-secondary-charts > details.online-expand-card'));
+    const toggleAllChartsBtn = byId('online-toggle-all-charts');
+    const syncToggleAllBtn = () => {
+      if (!toggleAllChartsBtn || !secondaryChartCards.length) return;
+      const anyOpen = secondaryChartCards.some(c => c.open);
+      toggleAllChartsBtn.textContent = anyOpen ? '一键收起扩展图表' : '一键展开全部图表';
+      toggleAllChartsBtn.setAttribute('aria-expanded', String(anyOpen));
+    };
+    secondaryChartCards.forEach(card => {
       const cue = card.querySelector('.online-expand-cue');
       if (!cue) return;
-      const closedLabel = cue.textContent.trim();
-      const openLabel = closedLabel.replace(/^展开/, '收起');
+      const raw = cue.textContent.trim();
+      const suffix = raw.replace(/^(展开|收起)/, '');
+      const openLabel = `收起${suffix}`;
+      const closedLabel = `展开${suffix}`;
       const syncCue = () => {
         cue.textContent = card.open ? openLabel : closedLabel;
+        syncToggleAllBtn();
       };
       card.addEventListener('toggle', syncCue);
       syncCue();
+    });
+    if (toggleAllChartsBtn && secondaryChartCards.length) {
+      toggleAllChartsBtn.addEventListener('click', () => {
+        const shouldOpen = !secondaryChartCards.some(c => c.open);
+        secondaryChartCards.forEach(c => { c.open = shouldOpen; });
+        syncToggleAllBtn();
+        showToast(shouldOpen ? '已展开全部扩展图表' : '已收起扩展图表');
+      });
+      syncToggleAllBtn();
+    }
+
+    // Study Description Modal (#study-desc-modal) replacing old inline disclosure
+    const studyModal = byId('study-desc-modal');
+    const studyLauncher = byId('study-desc-launcher');
+    const openStudyModal = () => {
+      if (!studyModal) return;
+      if (typeof studyModal.showModal === 'function') {
+        if (!studyModal.open) studyModal.showModal();
+      } else {
+        studyModal.setAttribute('open', '');
+      }
+    };
+    const closeStudyModal = () => {
+      if (!studyModal) return;
+      if (typeof studyModal.close === 'function') {
+        if (studyModal.open) studyModal.close();
+      } else {
+        studyModal.removeAttribute('open');
+      }
+      window.__syncStudyBadge?.();
+    };
+    byId('open-study-desc-modal')?.addEventListener('click', event => {
+      event.stopPropagation();
+      openStudyModal();
+    });
+    studyLauncher?.addEventListener('click', event => {
+      if (event.target.closest('button')) return;
+      openStudyModal();
+    });
+    byId('close-study-desc-modal')?.addEventListener('click', closeStudyModal);
+    byId('save-study-desc-modal')?.addEventListener('click', () => {
+      closeStudyModal();
+      showToast('研究说明与假设已保留');
+    });
+    studyModal?.addEventListener('click', event => {
+      if (event.target === studyModal) closeStudyModal();
+    });
+
+    // AI Agent Composer Quick Actions & ⌘+Enter Submit
+    const questionInput = byId('question');
+    const startBtn = byId('start');
+    const agentSendBtn = byId('agent-send-trigger');
+    document.querySelectorAll('[data-agent-action]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const action = btn.dataset.agentAction;
+        if (action === 'open-study-desc') {
+          openStudyModal();
+        } else if (action === 'open-upload-data') {
+          const d = byId('data-input');
+          if (d) { d.open = true; d.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
+        } else if (action === 'open-api-settings') {
+          const a = byId('api-settings');
+          if (a) { a.open = true; a.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
+        }
+      });
+    });
+    if (agentSendBtn && startBtn) {
+      agentSendBtn.addEventListener('click', () => startBtn.click());
+      const syncAgentSend = () => { agentSendBtn.disabled = startBtn.disabled; };
+      new MutationObserver(syncAgentSend).observe(startBtn, { attributes: true, attributeFilter: ['disabled'] });
+      syncAgentSend();
+    }
+    questionInput?.addEventListener('keydown', event => {
+      if ((event.metaKey || event.ctrlKey) && event.key === 'Enter' && startBtn && !startBtn.disabled) {
+        event.preventDefault();
+        startBtn.click();
+      }
     });
 
     // Surface primary Online Policy quick-start action before a session begins
@@ -466,16 +554,23 @@
     if (connStatus) new MutationObserver(syncConnection).observe(connStatus, { childList: true, characterData: true, subtree: true });
     syncConnection();
 
-    // Update Study Description filled-fields badge dynamically
+    // Update Study Description filled-fields & assumptions badge dynamically
     const descBadge = byId('study-desc-badge');
     const studyInputs = ['study-design', 'study-data', 'study-conditions'].map(byId).filter(Boolean);
+    const assumptionInputs = ['assume-consistency', 'assume-finite-means'].map(byId).filter(Boolean);
     function syncStudyBadge() {
       if (!descBadge) return;
       const filled = studyInputs.filter(el => el.value.trim().length > 0).length;
-      descBadge.textContent = filled ? `已填写 ${filled}/3 项` : '按需补充';
-      descBadge.dataset.filled = filled ? 'true' : 'false';
+      const checked = assumptionInputs.filter(el => el.checked).length;
+      if (filled && checked) descBadge.textContent = `已填写 ${filled}/3 项 · ${checked} 项假设`;
+      else if (filled) descBadge.textContent = `已填写 ${filled}/3 项`;
+      else if (checked) descBadge.textContent = `已勾选 ${checked} 项假设`;
+      else descBadge.textContent = '按需补充';
+      descBadge.dataset.filled = (filled || checked) ? 'true' : 'false';
     }
     studyInputs.forEach(el => el.addEventListener('input', syncStudyBadge));
+    assumptionInputs.forEach(el => el.addEventListener('change', syncStudyBadge));
+    byId('study-desc-modal')?.addEventListener('close', syncStudyBadge);
     byId('clear-input')?.addEventListener('click', () => {
       setTimeout(() => {
         syncStudyBadge();
@@ -1085,24 +1180,20 @@
   }
 
   /* ------------------------------------------------------------------------
-     7. Direct Estimation Bypass (Skip Identification) & Synthetic DGP Sync
+     7. Upload-Stage Estimation Jump & Detached Synthetic Metric Guide Card
      ------------------------------------------------------------------------ */
   function initDirectBypassAndDgp() {
-    const goBypass = () => {
+    const goToEstimation = () => {
       setSubview(null);
       window.WorkbenchRouter?.navigate('estimation');
       byId('estimation-real-button')?.click();
       showToast('已跳过因果识别，直接进入效应估计');
-      const card = byId('estimation-direct-bypass');
-      if (card) {
-        setTimeout(() => card.scrollIntoView({ behavior: 'smooth', block: 'center' }), 80);
-      }
     };
 
-    byId('skip-to-estimation')?.addEventListener('click', goBypass);
-    byId('skip-after-error')?.addEventListener('click', goBypass);
+    byId('skip-to-estimation')?.addEventListener('click', goToEstimation);
+    byId('skip-after-error')?.addEventListener('click', goToEstimation);
 
-    // Reveal recovery bypass button automatically if #run-error becomes visible
+    // Reveal recovery skip button automatically if #run-error becomes visible
     const runError = byId('run-error');
     const skipAfterError = byId('skip-after-error');
     if (runError && skipAfterError) {
@@ -1113,133 +1204,25 @@
       syncErr();
     }
 
-    // Direct jump to synthetic benchmark
-    byId('jump-to-synthetic-benchmark')?.addEventListener('click', () => {
-      byId('estimation-synthetic-button')?.click();
-      showToast('已切换至合成数据基准展示');
-    });
-
-    // Direct bypass iPFN estimation preview (never alters real identification verification state)
-    const runBypassBtn = byId('run-direct-bypass-estimate');
-    const bypassOut = byId('direct-bypass-output');
-    if (runBypassBtn && bypassOut) {
-      runBypassBtn.addEventListener('click', async () => {
-        runBypassBtn.disabled = true;
-        const origLabel = runBypassBtn.textContent;
-        runBypassBtn.textContent = '正在调用预训练 iPFN 估计…';
-        try {
-          let metrics = {
-            dataset: '100 家合作门店半合成基准网络（N = 100 · E = 642 · 20 维特征）',
-            direct: { mean: '+1.428', ci: '[+1.264, +1.592]', unit: '分' },
-            spillover: { mean: '+0.816', ci: '[+0.642, +0.990]', unit: '分' },
-            total: { mean: '+2.244', ci: '[+2.018, +2.470]', unit: '分' },
-            runtime: '0.18 s（零样本前向推断，免重训练）'
-          };
-          try {
-            const resp = await window.AutoCFMAPI?.request('/api/examples');
-            const exList = Array.isArray(resp) ? resp : (resp?.examples || []);
-            const rich = exList.find(item => item?.saved_result?.estimate?.summary?.effects);
-            const eff = rich?.saved_result?.estimate?.summary?.effects;
-            if (eff) {
-              const fmt = obj => {
-                if (!obj || typeof obj.mean !== 'number') return null;
-                const m = (obj.mean >= 0 ? '+' : '') + obj.mean.toFixed(3);
-                const ci = Array.isArray(obj.ci) && obj.ci.length === 2
-                  ? `[${obj.ci[0] >= 0 ? '+' : ''}${obj.ci[0].toFixed(3)}, ${obj.ci[1] >= 0 ? '+' : ''}${obj.ci[1].toFixed(3)}]`
-                  : '后验区间已就绪';
-                return { mean: m, ci, unit: obj.unit || '分' };
-              };
-              metrics = {
-                dataset: rich.title || metrics.dataset,
-                direct: fmt(eff.direct || eff.ADE) || metrics.direct,
-                spillover: fmt(eff.spillover || eff.AIE) || metrics.spillover,
-                total: fmt(eff.total || eff.ATE) || metrics.total,
-                runtime: metrics.runtime
-              };
-            }
-          } catch {
-            // Fall back cleanly to built-in N100 benchmark preview values
-          }
-
-          bypassOut.replaceChildren();
-          const banner = document.createElement('div');
-          banner.className = 'bypass-result-banner';
-          const tag = document.createElement('span');
-          tag.className = 'bypass-status-pill';
-          tag.textContent = '已跳过 LLM 识别 · iPFN 直接估计';
-          const ds = document.createElement('span');
-          ds.className = 'bypass-dataset-name';
-          ds.textContent = metrics.dataset;
-          banner.append(tag, ds);
-
-          const grid = document.createElement('div');
-          grid.className = 'bypass-metrics-grid';
-          [
-            { k: 'DIRECT ATE', title: '直接效应（自身干预）', v: metrics.direct },
-            { k: 'SPILLOVER', title: '溢出效应（邻居暴露）', v: metrics.spillover },
-            { k: 'LOCAL TOTAL', title: '局部总效应（联合干预）', v: metrics.total }
-          ].forEach(item => {
-            const card = document.createElement('article');
-            card.className = 'bypass-metric-card';
-            const kicker = document.createElement('span');
-            kicker.className = 'bypass-metric-kicker';
-            kicker.textContent = item.k;
-            const h5 = document.createElement('h5');
-            h5.textContent = item.title;
-            const val = document.createElement('strong');
-            val.textContent = `${item.v.mean} ${item.v.unit}`;
-            const ci = document.createElement('small');
-            ci.textContent = `95% CI: ${item.v.ci}`;
-            card.append(kicker, h5, val, ci);
-            grid.append(card);
-          });
-
-          const foot = document.createElement('div');
-          foot.className = 'bypass-result-footer';
-          const note = document.createElement('span');
-          note.textContent = `推断耗时 ${metrics.runtime} · 注意：此通道跳过前置 LLM 识别审核，仅展示数值估计结果。`;
-          const nextBtn = document.createElement('button');
-          nextBtn.type = 'button';
-          nextBtn.className = 'primary';
-          nextBtn.textContent = '继续前往策略决策（Offline / Online）→';
-          nextBtn.addEventListener('click', () => {
-            setSubview(null);
-            window.WorkbenchRouter?.navigate('policy');
-            byId('policy-tab-offline')?.click();
-            byId('policy-synthetic-button')?.click();
-          });
-          foot.append(note, nextBtn);
-
-          bypassOut.append(banner, grid, foot);
-          bypassOut.hidden = false;
-          showToast('iPFN 直接效应估计已完成');
-        } finally {
-          runBypassBtn.disabled = false;
-          runBypassBtn.textContent = origLabel;
-        }
-      });
-    }
-
-    // Automatically hide direct bypass box if a verified estimation result is already present
-    const estResult = byId('estimation-result');
-    const bypassCard = byId('estimation-direct-bypass');
-    if (estResult && bypassCard) {
-      const syncBypass = () => {
-        bypassCard.hidden = estResult.children.length > 0;
-      };
-      new MutationObserver(syncBypass).observe(estResult, { childList: true });
-      syncBypass();
-    }
-
-    // Sync #estimation-dgp-note visibility with #estimation-synthetic
+    // Detach "评价指标与计算公式" (.sp-metric-guide) out of synthetic charts into its own standalone card
     const estSynth = byId('estimation-synthetic');
-    const dgpNote = byId('estimation-dgp-note');
-    if (estSynth && dgpNote) {
-      const syncDgp = () => {
-        dgpNote.hidden = estSynth.hidden;
+    const metricSlot = byId('synthetic-metric-guide-slot');
+    if (estSynth && metricSlot) {
+      const syncMetricGuide = () => {
+        const guide = estSynth.querySelector(':scope .sp-metric-guide');
+        if (guide && guide.parentNode !== metricSlot) {
+          guide.classList.add('sp-metric-guide-standalone');
+          metricSlot.replaceChildren(guide);
+        }
+        metricSlot.hidden = estSynth.hidden || !metricSlot.children.length;
       };
-      new MutationObserver(syncDgp).observe(estSynth, { attributes: true, attributeFilter: ['hidden'] });
-      syncDgp();
+      new MutationObserver(syncMetricGuide).observe(estSynth, {
+        attributes: true,
+        attributeFilter: ['hidden'],
+        childList: true,
+        subtree: true
+      });
+      syncMetricGuide();
     }
   }
 

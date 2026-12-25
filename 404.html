@@ -37,7 +37,7 @@
     </nav>
   </section>
   <section id="research-flow" class="home-process" aria-labelledby="process-title" tabindex="-1">
-    <div class="home-section-heading" data-reveal><div><p class="home-kicker">CORE WORKFLOW</p><h2 id="process-title">从识别条件到最优干预分配</h2></div><p>三大核心模块首尾衔接，覆盖网络干扰下的完整因果研究闭环。</p></div>
+    <div class="home-section-heading" data-reveal><div><h2 id="process-title">从识别条件到最优干预分配</h2></div></div>
     <div class="process-columns">
       <article data-reveal>
         <div class="process-card-top"><div class="process-label"><span>01</span> Identification</div></div>
@@ -69,7 +69,7 @@
     </div>
   </section>
   <section id="home-quickstart" class="home-quickstart" aria-labelledby="home-quickstart-title" hidden>
-    <div class="home-quickstart-head"><div><p class="home-kicker">QUICKSTART EXAMPLES</p><h2 id="home-quickstart-title">精选研究场景示例</h2></div><p class="home-quickstart-sub">一键载入代表性研究问题与数据，快速体验全流程。</p></div>
+    <div class="home-quickstart-head"><div><h2 id="home-quickstart-title">精选研究场景示例</h2></div></div>
     <div id="home-quickstart-grid" class="home-quickstart-grid"></div>
   </section>
   <footer class="home-footer"><span><b>Auto Network Causal Inference</b> · 网络因果推断工作台</span><div class="home-footer-links"><span>Identification · Estimation · Policy</span><button class="intro-replay" type="button" data-intro-replay>重播开场 <span aria-hidden="true">↻</span></button></div></footer>
@@ -101,15 +101,78 @@
 <p id="project-message" class="project-notice" role="status" hidden></p>
 <section id="identification-page" data-workbench-page="identification" aria-label="因果识别工作空间">
 
-<details id="identification-help" class="identification-purpose"><summary>为什么先做因果识别？</summary><p>即使收集到无限多同类数据，也可能无法唯一确定因果效果。因果识别先判断：在已有信息和采用的研究假设下，你的问题能否得到唯一答案。</p><p>能唯一确定时，给出识别公式，再用实际数据估计数值；不能唯一确定时，也可能得到效果的上下界。</p></details>
-<div class="layout"><section class="panel composer" id="research-input"><div class="section-head"><button class="text-button" id="clear-input">新建问题</button></div>
-<p id="input-guidance" class="input-guidance">先写想回答的问题。已有方案可以直接粘贴或上传；其他框只补充尚未说明的内容。</p>
-<div id="selected-example" hidden></div>
-<label for="question" class="study-field-title">想回答的问题</label><p class="study-field-hint" id="question-hint">说明比较哪两种情况、涉及哪些对象、看哪个指标和时期。</p>
-<textarea id="question" rows="4" aria-describedby="question-hint" placeholder="例如：合作门店中超过一半启用助手时，本店启用相比不启用，试点周的评分平均能提高多少？对全部门店取平均，每家权重相同。"></textarea>
-<section id="study-files" class="study-files" aria-labelledby="study-files-title"><h3 id="study-files-title">核心配置：数据与模型连接 <span>核心项</span></h3><p class="study-field-hint">只需填写或上传数据并配置模型连接即可开始分析；其余研究说明、关系表与高级入口已收纳至下方折叠区。</p></section>
+<div class="study-desc-launcher" id="study-desc-launcher">
+  <div class="study-desc-launcher-copy">
+    <span class="study-desc-launcher-icon" aria-hidden="true">✎</span>
+    <div class="study-desc-launcher-text">
+      <div class="study-desc-launcher-head">
+        <strong>研究说明与假设</strong>
+        <span id="study-desc-badge">按需补充</span>
+      </div>
+      <p>补充研究怎么开展、数据记录了什么、采用的假设限制与常用研究前提。</p>
+    </div>
+  </div>
+  <button id="open-study-desc-modal" type="button" class="secondary study-desc-open-btn" aria-haspopup="dialog" aria-controls="study-desc-modal">填写研究说明 <span aria-hidden="true">↗</span></button>
+</div>
+<dialog id="study-desc-modal" class="study-desc-dialog" aria-labelledby="study-description-title">
+  <div class="study-desc-dialog-header">
+    <div>
+      <span class="study-desc-dialog-kicker">STUDY SPECIFICATION</span>
+      <h3 id="study-description-title">研究说明与假设 <span>已有方案中的内容不用重复填写</span></h3>
+    </div>
+    <button id="close-study-desc-modal" class="id-intro-close" type="button" aria-label="关闭研究说明弹窗">×</button>
+  </div>
+  <div id="study-description" class="study-description study-desc-dialog-body">
+    <div class="study-field"><label for="study-design">研究怎么开展</label><p id="design-hint">说明研究对象、时期，以及谁接受处理、如何决定。对象之间有相互影响时，请说明关系；名单和关系表可在下方上传。</p><textarea id="study-design" rows="5" aria-describedby="design-hint" placeholder="例如：100家门店参加试点。每家店分别抽签，一半机会启用助手。试点前有固定合作关系。本次同伴状态按启用助手的合作店是否严格超过一半区分。"></textarea></div>
+    <div class="study-field"><label for="study-data">数据记录了什么</label><p id="data-hint">说明各列的含义、编码、单位、记录时期和缺失情况。若提供已知的总体比例或均值，也请注明来源。</p><textarea id="study-data" rows="4" aria-describedby="data-hint" placeholder="例如：每行一家门店。启用=1，未启用=0；结果为试点周经营评分，越高越好。现有80家结果，20家尚未上报，原因不清楚。"></textarea></div>
+    <div class="study-field"><label for="study-conditions">采用的假设与其他限制</label><p id="conditions-hint">写明采用哪些假设、有哪些限制。尚未决定或明确不采用的条件也请注明；只适用于部分对象或时期时，写清范围。</p><textarea id="study-conditions" rows="4" aria-describedby="conditions-hint" placeholder="例如：门店关系在试点期间保持不变；其他因素的影响尚不能排除。某项假设尚未决定时，直接注明。"></textarea></div>
+    <details class="optional common-assumptions" id="id-assumptions">
+    <summary><b data-copy-en="Study assumptions">常用研究假设</b> <span id="assumptions-status">可选</span></summary>
+    <p data-copy-en="Select only what applies throughout this study. Leave a box blank if unsure. Describe any exceptions in the study notes.">只勾选适用于本次全部研究对象、时期和安排的前提。未勾选表示尚未表态。有例外请写在研究说明里。</p>
+    <label><input type="checkbox" id="assume-consistency"> <span data-copy-en="The treatment matches the study description. Each result corresponds to the actual assignments, including those of others when relevant.">实际处理与研究说明一致。每条结果对应当时的实际安排，包括会影响本人的其他人的安排。</span></label>
+    <label><input type="checkbox" id="assume-finite-means"> <span data-copy-en="The averages I want to compare exist and are finite.">这次比较涉及的平均值都存在，且是有限数值。</span></label>
+    <p data-copy-en="If your notes already say this, you can leave it unchecked.">材料中已经写明的前提不用再勾选。</p>
+    </details>
+  </div>
+  <div class="study-desc-dialog-footer">
+    <span class="study-desc-dialog-note">修改内容自动实时保留在当前工作台表单中。</span>
+    <button id="save-study-desc-modal" type="button" class="primary">完成并返回</button>
+  </div>
+</dialog>
+<div class="layout"><section class="panel composer" id="research-input">
+<div class="agent-composer-shell" id="agent-composer-shell">
+  <div class="agent-composer-header">
+    <div class="agent-identity">
+      <span class="agent-pulse" aria-hidden="true"></span>
+      <span class="agent-name">Causal Identification Agent</span>
+      <span class="agent-mode-pill">研究问题对话舱</span>
+    </div>
+    <button class="text-button" id="clear-input" type="button">新建问题</button>
+  </div>
+  <div id="selected-example" hidden></div>
+  <div class="agent-prompt-body">
+    <label for="question" class="study-field-title">想回答的问题</label>
+    <p class="study-field-hint" id="question-hint">说明比较哪两种情况、涉及哪些对象、看哪个指标和时期；已有方案可直接粘贴。</p>
+    <p id="input-guidance" class="input-guidance sr-only">先写想回答的问题。已有方案可以直接粘贴或上传；其他框只补充尚未说明的内容。</p>
+    <textarea id="question" rows="4" aria-describedby="question-hint" placeholder="向 Causal Agent 描述你的网络因果问题，例如：合作门店中超过一半启用助手时，本店启用相比不启用，试点周的评分平均能提高多少？对全部门店取平均，每家权重相同。"></textarea>
+  </div>
+  <div class="agent-composer-toolbar">
+    <div class="agent-quick-tools" role="group" aria-label="快捷工具">
+      <button type="button" class="agent-tool-pill" data-agent-action="open-study-desc"><span aria-hidden="true">✎</span>研究说明</button>
+      <button type="button" class="agent-tool-pill" data-agent-action="open-upload-data"><span aria-hidden="true">＋</span>上传数据</button>
+      <button type="button" class="agent-tool-pill" data-agent-action="open-api-settings"><span aria-hidden="true">⚙</span>模型连接</button>
+    </div>
+    <div class="agent-composer-submit-meta">
+      <span class="agent-shortcut-hint" aria-hidden="true"><kbd>⌘</kbd><kbd>↩</kbd> 提交</span>
+      <button type="button" id="agent-send-trigger" class="agent-send-btn" aria-label="开始分析">
+        <span>开始分析</span><span class="agent-send-arrow" aria-hidden="true">↑</span>
+      </button>
+    </div>
+  </div>
+</div>
+<section id="study-files" class="study-files" aria-labelledby="study-files-title"><h3 id="study-files-title">核心配置：上传数据与模型连接 <span>核心项</span></h3><p class="study-field-hint">上传数据并配置模型连接即可开始分析；方案文档、对象关系与高级规格入口已收纳至下方折叠区。</p></section>
 <div id="example-practice" hidden></div>
-<details id="data-input" class="optional core-config-card"><summary>数据与变量说明 <span id="data-file-status">未选择文件</span></summary><div id="selected-data-files" hidden></div>
+<details id="data-input" class="optional core-config-card"><summary>上传数据 <span id="data-file-status">未选择文件</span></summary><div id="selected-data-files" hidden></div>
 <div id="data-file-actions" class="data-file-actions"><button id="replace-data" type="button" class="secondary" aria-controls="data-replacement" aria-expanded="false" hidden>替换数据</button><button id="remove-data" type="button" class="text-button" hidden>移除</button><button id="restore-example-data" type="button" class="text-button" hidden>恢复示例文件</button></div>
 <div id="data-replacement" class="data-replacement">
 <div class="data-replacement-heading"><label for="data-format">上传数据</label></div><p id="data-replacement-hint" class="muted" hidden>选中新文件后，将替换当前数据。</p>
@@ -135,15 +198,18 @@
 <p class="muted">请先处理缺失特征、类别编码、重复编号和多个时期。模型只接收字段说明及记录范围，逐条数值留在本地。</p></div></div></div>
 <div id="npz-upload" hidden><div class="paired"><label>数据文件（NPZ）<input id="data-file" type="file" accept=".npz"></label><label>配套变量说明（JSON）<input id="schema-file" type="file" accept=".json"></label></div><p class="muted">两份文件需符合本项目的数据格式。当前估计器支持二元独立随机分配、严格过半同伴状态、1–20 项特征下的局部直接／同伴／总效应。其他目标仍可进行识别。</p></div>
 </div>
-<div class="data-dictionary-actions"><button id="toggle-data-dictionary" class="text-button" type="button" aria-controls="data-dictionary" aria-expanded="false">＋ 补充变量说明表（可选）</button><button id="remove-data-dictionary" class="text-button" type="button" hidden>移除说明表</button></div>
+<div class="data-direct-estimation-bar">
+  <span class="data-direct-estimation-hint">已准备好数据或已有明确识别前提，可直接跳过因果识别进入第二步。</span>
+  <button id="skip-to-estimation" type="button" class="secondary skip-id-btn">跳过识别，直接去效应估计 →</button>
+</div>
+<div class="data-dictionary-actions" hidden><button id="toggle-data-dictionary" class="text-button" type="button" aria-controls="data-dictionary" aria-expanded="false">＋ 补充变量说明表（可选）</button><button id="remove-data-dictionary" class="text-button" type="button" hidden>移除说明表</button></div>
 <div id="data-dictionary" class="data-dictionary" hidden>
-<p>上传各列的含义、单位和编码说明。所选工作表的文字会发送给模型。</p>
 <label>字段说明文件<input id="dictionary-file" type="file" accept=".csv,.tsv,.xlsx"></label>
 <div id="dictionary-settings" hidden><div class="paired"><label>工作表<select id="dictionary-sheet"></select></label><label>表头在第几行<input id="dictionary-header" type="number" min="1" value="1"></label></div><button id="dictionary-refresh" class="secondary" type="button">更新预览</button><div id="dictionary-preview"></div></div></div>
 </details>
 <details id="api-settings" class="optional core-config-card"><summary>模型连接 <span id="key-status">尚未配置 API Key</span></summary>
 <p><span id="connection" class="tag">正在连接本地服务</span></p>
-<div class="paired"><label>厂商／服务平台<select id="provider"><option value="longcat">LongCat 官方</option><option value="deepseek">上海财经大学 SUFE · 中转接口</option></select></label><label>模型<select id="model-id"><option value="LongCat-2.5">LongCat-2.5</option></select></label></div>
+<div class="paired"><label>厂商／服务平台<select id="provider"><option value="longcat">LongCat 官方</option><option value="deepseek">上海财经大学 SUFE · 中转接口</option><option value="openai">GPT（OpenAI 官方）</option></select></label><label>模型<select id="model-id"><option value="LongCat-2.5">LongCat-2.5</option></select></label></div>
 <label id="custom-model-field" hidden>其他模型 ID<input id="custom-model-id" autocomplete="off" placeholder="填写该平台实际可用的模型 ID"></label>
 <label>服务地址（Base URL）<input id="model-base-url" type="url" autocomplete="off" placeholder="https://服务地址/v1"></label>
 <p id="provider-note" class="muted"></p><p class="muted"><span id="provider-verification"></span> <a id="provider-docs" target="_blank" rel="noopener noreferrer" hidden>查看厂商接入说明 ↗</a></p>
@@ -151,31 +217,19 @@
 <div id="custom-protocol" class="paired" hidden><label>输出长度参数<select id="output-token-parameter"><option value="max_tokens">max_tokens（常见兼容服务）</option><option value="max_completion_tokens">max_completion_tokens（OpenAI 推理模型）</option></select></label><label>JSON 输出选项<select id="model-json-mode"><option value="true">服务支持 JSON mode</option><option value="false">仅要求模型返回 JSON，由本地严格检查</option></select></label></div>
 <label>API Key<input id="api-key" type="password" autocomplete="off" placeholder="首次连接或换平台时填写；同平台换模型可沿用已保存密钥"></label>
 <div class="actions"><label class="file-button">从本地 .txt 文件导入<input id="key-file" type="file" accept=".txt"></label><button id="save-key" class="secondary">保存模型设置</button><button id="clear-key" class="text-button">清除密钥</button></div>
-<p class="muted">密钥须属于所选平台；SUFE 与厂商官方密钥不通用。模型列表为常用预设，其他模型可自行填写，能否调用取决于账号权限。保存时不调用模型；密钥仅存本机服务内存，关闭服务即清除。</p></details>
+</details>
 <details id="secondary-study-options" class="secondary-options-drawer">
   <summary>
     <span class="secondary-drawer-left">
       <span class="secondary-drawer-icon" aria-hidden="true">＋</span>
       <span class="secondary-drawer-title">更多研究附件与次要配置</span>
     </span>
-    <span class="secondary-drawer-tags" aria-hidden="true"><i>研究说明</i><i>方案文档</i><i>对象关系</i><i>高级规格</i></span>
+    <span class="secondary-drawer-tags" aria-hidden="true"><i>方案文档</i><i>对象关系</i><i>高级规格</i></span>
     <span class="secondary-drawer-cta" aria-hidden="true">展开配置</span>
   </summary>
   <div class="secondary-options-body">
-    <div class="secondary-quick-bar"><span>按需补充以下研究背景、文档或网络关系文件（非必填）</span><a href="#network-input" id="go-to-network-files" class="id-network-link" data-copy-en="Upload a roster and a file of connections">定位到对象与关系表 ↓</a></div>
-    <details id="study-description" class="study-description"><summary id="study-description-title">研究说明与假设 <span id="study-desc-badge">按需补充</span></summary>
-    <div class="study-field"><label for="study-design">研究怎么开展</label><p id="design-hint">说明研究对象、时期，以及谁接受处理、如何决定。对象之间有相互影响时，请说明关系；名单和关系表可在下方上传。</p><textarea id="study-design" rows="5" aria-describedby="design-hint" placeholder="例如：100家门店参加试点。每家店分别抽签，一半机会启用助手。试点前有固定合作关系。本次同伴状态按启用助手的合作店是否严格超过一半区分。"></textarea></div>
-    <div class="study-field"><label for="study-data">数据记录了什么</label><p id="data-hint">说明各列的含义、编码、单位、记录时期和缺失情况。若提供已知的总体比例或均值，也请注明来源。</p><textarea id="study-data" rows="4" aria-describedby="data-hint" placeholder="例如：每行一家门店。启用=1，未启用=0；结果为试点周经营评分，越高越好。现有80家结果，20家尚未上报，原因不清楚。"></textarea></div>
-    <div class="study-field"><label for="study-conditions">采用的假设与其他限制</label><p id="conditions-hint">写明采用哪些假设、有哪些限制。尚未决定或明确不采用的条件也请注明；只适用于部分对象或时期时，写清范围。</p><textarea id="study-conditions" rows="4" aria-describedby="conditions-hint" placeholder="例如：门店关系在试点期间保持不变；其他因素的影响尚不能排除。某项假设尚未决定时，直接注明。"></textarea></div>
-    <details class="optional common-assumptions" id="id-assumptions">
-    <summary><b data-copy-en="Study assumptions">常用研究假设</b> <span id="assumptions-status">可选</span></summary>
-    <p data-copy-en="Select only what applies throughout this study. Leave a box blank if unsure. Describe any exceptions in the study notes.">只勾选适用于本次全部研究对象、时期和安排的前提。未勾选表示尚未表态。有例外请写在研究说明里。</p>
-    <label><input type="checkbox" id="assume-consistency"> <span data-copy-en="The treatment matches the study description. Each result corresponds to the actual assignments, including those of others when relevant.">实际处理与研究说明一致。每条结果对应当时的实际安排，包括会影响本人的其他人的安排。</span></label>
-    <label><input type="checkbox" id="assume-finite-means"> <span data-copy-en="The averages I want to compare exist and are finite.">这次比较涉及的平均值都存在，且是有限数值。</span></label>
-    <p data-copy-en="If your notes already say this, you can leave it unchecked.">材料中已经写明的前提不用再勾选。</p>
-    </details>
-    </details>
-    <details id="documents-input" class="optional"><summary>方案或其他说明文件 <span>可选</span></summary><div class="upload-grid"><label class="upload"><span class="upload-icon">＋</span><strong>上传方案或其他说明</strong><span>文字方案、报告等</span><small>TXT / MD / JSON / PDF / DOCX / CSV / TSV / XLSX</small><input id="documents" type="file" multiple accept=".txt,.md,.json,.pdf,.docx,.csv,.tsv,.xlsx"></label><div class="upload-info"><b>方案与数据说明</b><p>上传研究说明、因果关系表或已知概率表。这里上传的表格会完整提取文字，供模型读取和复核。用于估计的逐条数值记录请放在上方“数据与变量说明”中。</p><p>单文件 ≤ 8 MB，总计 ≤ 20 MB。</p></div></div><div id="file-list"></div></details>
+    <div class="secondary-quick-bar"><span>按需补充以下方案文档、网络关系文件或完整研究规格（非必填）</span><a href="#network-input" id="go-to-network-files" class="id-network-link" data-copy-en="Upload a roster and a file of connections">定位到对象与关系表 ↓</a></div>
+    <details id="documents-input" class="optional"><summary>方案或其他说明文件 <span>可选</span></summary><div class="upload-grid"><label class="upload"><span class="upload-icon">＋</span><strong>上传方案或其他说明</strong><span>文字方案、报告等</span><small>TXT / MD / JSON / PDF / DOCX / CSV / TSV / XLSX</small><input id="documents" type="file" multiple accept=".txt,.md,.json,.pdf,.docx,.csv,.tsv,.xlsx"></label><div class="upload-info"><b>方案与数据说明</b><p>上传研究说明、因果关系表或已知概率表。这里上传的表格会完整提取文字，供模型读取和复核。用于估计的逐条数值记录请放在上方“上传数据”中。</p><p>单文件 ≤ 8 MB，总计 ≤ 20 MB。</p></div></div><div id="file-list"></div></details>
     <details id="network-input" class="optional"><summary>对象与关系文件 <span id="network-file-status">未选择文件</span></summary><div id="selected-network-files" hidden></div>
     <p>上传对象名单及对象之间的关系，如门店合作或人员交流。无向关系最多2000个对象；有向关系最多10000个对象。关系表最多50000行。有向入口目前接分层固定名额随机研究的本人及同伴事件比较，使用通用HT估计器，非PFN。</p>
     <div class="paired"><label>对象表（有向关系可直接用上方数据表名单）<input id="network-nodes" type="file" accept=".csv,.tsv,.xlsx"></label><label>关系表（每行一对对象编号）<input id="network-edges" type="file" accept=".csv,.tsv,.xlsx"></label></div>
@@ -186,7 +240,7 @@
     <details id="directed-study"><summary>高级入口 · 已有完整研究规格文件</summary><div class="directed-body"></div></details>
   </div>
 </details>
-<button id="preview-input" type="button" class="secondary">重新检查文件</button><div id="upload-receipt" aria-live="polite"></div><div class="run-options"><div class="research-use"><span id="research-use-note">研究用途：真实研究</span><details><summary>更改用途</summary><label>本次材料用于<select id="research-use-kind"><option value="external">真实研究</option><option value="synthetic">示例或模拟研究</option></select></label><p>内置示例自动按模拟研究处理。换用自己的真实材料时，请改为真实研究；这项选择不会确认任何科学假设。</p></details><input id="synthetic" type="checkbox" hidden></div><label><input id="allow-send" type="checkbox"> 同意将本次问题和材料中提取的文字发送给所选 API 服务</label></div><div class="start-row"><div class="start-row-actions"><button id="start" class="primary">开始分析 <span>→</span></button><button id="skip-to-estimation" type="button" class="secondary skip-id-btn">跳过识别，直接去效应估计 →</button></div><p>读取和核对在后台进行；若 API 偶发超时或已有明确假设，可直接跳过识别进入效应估计。</p></div><p id="input-message" class="message" role="status"></p>
+<button id="preview-input" type="button" class="secondary">重新检查文件</button><div id="upload-receipt" aria-live="polite"></div><div class="run-options"><div class="research-use" hidden><span id="research-use-note">研究用途：真实研究</span><details><summary>更改用途</summary><label>本次材料用于<select id="research-use-kind"><option value="external">真实研究</option><option value="synthetic">示例或模拟研究</option></select></label><p>内置示例自动按模拟研究处理。换用自己的真实材料时，请改为真实研究；这项选择不会确认任何科学假设。</p></details><input id="synthetic" type="checkbox" hidden></div><label><input id="allow-send" type="checkbox"> 同意将本次问题和材料中提取的文字发送给所选 API 服务</label></div><div class="start-row"><div class="start-row-actions"><button id="start" class="primary">开始分析 <span>→</span></button></div><p>读取和核对在后台进行；若需直接进入效应估计，可在上方「上传数据」中跳转。</p></div><p id="input-message" class="message" role="status"></p>
 </section>
 <aside><details id="example-library" class="example-library" open><summary>示例与历史结果 <span id="example-count">正在载入示例</span></summary><div class="aside-heading"><p>选择示例可载入问题和附件，也可查看之前保存的结果。100 家门店示例包含估计与策略演示。</p></div><details id="project-history"><summary>本项目的分析记录</summary><div id="project-runs"><p class="muted">尚无运行记录</p></div></details><div id="examples"></div><div class="side-note"><span>结果说明</span><dl><dt>可点识别 · POINT</dt><dd>在所列假设下，可用现有信息唯一确定目标。</dd><dt>可确定上下界 · PARTIAL</dt><dd>只能确定范围；是否为最紧界限会单独说明。</dd><dt>需要补充信息</dt><dd>回答页面列出的问题后继续。</dd><dt>当前方法未覆盖</dt><dd>现有方法尚不能处理，不代表已证明不可识别。</dd></dl></div></details></aside></div>
 <section id="workspace" class="panel workspace" hidden><div class="section-head"><h2><span id="workspace-title">正在分析你的问题</span></h2><span id="run-label" class="tag"></span></div><ol id="workflow-status" aria-label="本次研究流程"></ol><ol id="steps" aria-hidden="true"><li>业务读取与核对</li><li>条件审核与识别</li><li>效应估计</li><li>预测策略</li></ol><div id="progress" aria-live="polite"></div><div id="run-error" class="message error" hidden></div><div class="workspace-recovery-actions"><button id="retry-reading" class="secondary" hidden>重新核对（再请求模型）</button><button id="skip-after-error" type="button" class="secondary skip-id-btn" hidden>跳过识别，直接去效应估计 →</button></div><div id="query-select"></div><div id="material-summary"></div>
@@ -215,38 +269,17 @@
 <p id="estimation-click-note" class="muted" hidden>点击“开始效应估计”即采用已关联的数据用于本次估计；可展开查看数据或修改用途选择。</p>
 <div id="estimation-action"><a class="secondary" href="/identification" data-site-view="workbench" data-workbench-route="identification">前往因果识别 →</a></div>
 </div>
-<section id="estimation-direct-bypass" class="direct-bypass-card" aria-labelledby="direct-bypass-title">
-  <div class="direct-bypass-head">
-    <div><span class="direct-bypass-kicker">DIRECT BYPASS · 免卡死通道</span><h4 id="direct-bypass-title">跳过因果识别，直接进入效应估计</h4></div>
-    <span class="direct-bypass-badge">无需等待 LLM 接口</span>
-  </div>
-  <p class="direct-bypass-desc">当 API 调用偶发失败或你已明确满足网络识别前提时，可直接跳过前置识别步骤，使用预训练 iPFN 模型体验效应估计或查看合成基准（本通道不会伪造识别核验结论）。</p>
-  <div class="direct-bypass-actions">
-    <button id="run-direct-bypass-estimate" type="button" class="primary">跳过识别 · 运行示例数据 iPFN 估计 →</button>
-    <button id="jump-to-synthetic-benchmark" type="button" class="secondary">直接查看合成数据基准 →</button>
-  </div>
-  <div id="direct-bypass-output" class="direct-bypass-output" hidden></div>
-</section>
 <div id="estimation-result"></div>
 <section id="baseline-controls" class="optional" hidden><h3>Baseline 方法对照</h3><button id="calculate-baselines" class="primary">计算 baseline</button><p id="baseline-status" role="status"></p><div id="baseline-results"></div></section>
 </section>
-<details id="estimation-dgp-note" class="dgp-spec-drawer" hidden open>
-  <summary><span>仿真数据 DGP 与真实数据半合成方法说明</span><span class="dgp-spec-tag">Methodology</span></summary>
-  <div class="dgp-spec-grid">
-    <div class="dgp-spec-col">
-      <h4>合成数据生成过程（Synthetic DGP）</h4>
-      <p>在可控合成网络图（Erdős–Rényi / Barabási–Albert / 社区块结构）与 1–20 维节点协变量上，设定二元独立随机处理 Zᵢ ~ Bernoulli(0.5) 及邻居干预比例暴露 Gᵢ；通过非线性异质性响应方程生成潜在结果 Yᵢ(z, g) 并叠加独立高斯噪声，所有基线与预训练 iPFN 在同一份观测数据上统一评测 ATE / ITE 误差与后验区间覆盖率。</p>
-    </div>
-    <div class="dgp-spec-col">
-      <h4>真实数据半合成构建（Real-Data Semi-Synthetic）</h4>
-      <p>由于真实观测数据中每个节点仅能观测到一种实际干预状态，无法直接获取反事实真值；半合成方法完整保留真实关系网络的拓扑结构（度分布、社群聚类、边连接）与真实脱敏节点特征，仅采用参数化结果方程模拟反事实响应 Yᵢ(z, g)，从而在不失真保留真实网络复杂性的前提下实现可复现的真值误差对比。</p>
-    </div>
-  </div>
-</details>
+<div id="synthetic-metric-guide-slot" class="synthetic-metric-guide-slot" hidden></div>
 <section id="estimation-synthetic" class="panel" aria-labelledby="estimation-synthetic-button" hidden></section>
 <section class="estimation-technical-document" aria-labelledby="estimation-technical-title">
-  <div><h3 id="estimation-technical-title">技术文档</h3><p>iPFN · 网络干扰下的因果效应估计</p></div>
-  <a href="docs/ipfn-estimation.pdf" target="_blank" rel="noopener" aria-label="阅读 iPFN 技术文档 PDF（新标签页）">阅读 PDF <span aria-hidden="true">↗</span></a>
+  <div><h3 id="estimation-technical-title">技术文档与论文支撑</h3><p>iPFN · 网络干扰下的因果效应估计</p></div>
+  <div class="tech-doc-actions">
+    <a href="docs/ipfn-estimation.pdf" target="_blank" rel="noopener" aria-label="阅读 iPFN 技术文档 PDF（新标签页）">阅读 PDF <span aria-hidden="true">↗</span></a>
+    <a class="tech-doc-arxiv" href="https://arxiv.org/abs/2612.30997" target="_blank" rel="noopener noreferrer" aria-label="查看 arXiv 论文 2612.30997（新标签页）">arXiv:2612.30997 <span aria-hidden="true">↗</span></a>
+  </div>
 </section>
 </div>
 </section>
@@ -458,6 +491,7 @@
         <summary>查看模拟机制与 DGP 说明</summary>
         <div class="os-mechanism-body"></div>
       </details>
+      <button id="online-toggle-all-charts" type="button" class="secondary online-charts-toggle-btn" aria-expanded="true">一键收起扩展图表</button>
     </div>
   </section>
 
@@ -508,22 +542,22 @@
     </section>
   </div>
 
-  <!-- Adaptive Secondary Diagnostic Charts Strip (Eliminates Left-Side Vacuum When Expanded) -->
+  <!-- Adaptive Secondary Diagnostic Charts Strip (Default Expanded for 4-Chart Matrix) -->
   <div class="online-secondary-charts simulation-environment" aria-label="扩展响应与环境拓扑视图">
-    <details id="online-preview-mean-details" class="os-mean-preview online-expand-card">
+    <details id="online-preview-mean-details" class="os-mean-preview online-expand-card" open>
       <summary>
-        <span class="online-expand-meta"><span class="online-card-index">02B · POPULATION CURVE</span><span class="online-expand-title">查看全体平均响应曲线</span></span>
-        <span class="online-expand-cue" aria-hidden="true">展开图表</span>
+        <span class="online-expand-meta"><span class="online-card-index">02B · POPULATION CURVE</span><span class="online-expand-title">全体平均响应曲线</span></span>
+        <span class="online-expand-cue" aria-hidden="true">收起图表</span>
       </summary>
       <div class="online-expand-body">
         <p class="online-expand-desc">假设每个人的干预状态和邻居干预比例都相同，再求预期得分的平均值。</p>
         <div id="online-preview-mean-curves" class="os-curves"></div>
       </div>
     </details>
-    <details class="online-preview-graph-drawer online-expand-card">
+    <details class="online-preview-graph-drawer online-expand-card" open>
       <summary>
-        <span class="online-expand-meta"><span class="online-card-index">01B · BASE TOPOLOGY</span><span class="online-expand-title">展开环境原始关系拓扑预览</span></span>
-        <span class="online-expand-cue" aria-hidden="true">展开网络</span>
+        <span class="online-expand-meta"><span class="online-card-index">01B · BASE TOPOLOGY</span><span class="online-expand-title">环境原始关系拓扑预览</span></span>
+        <span class="online-expand-cue" aria-hidden="true">收起网络</span>
       </summary>
       <div class="online-expand-body">
         <div class="os-map-heading"><h4>关系网络</h4><label><input type="checkbox" id="online-preview-all-links" class="os-all-links"> 全部关系</label></div>
