@@ -4889,26 +4889,102 @@ body.apple-preview,
        Online Policy Quick-Start Flow & Precision Chrome Compression
    ========================================================================== */
 
-/* --- 13.1 Tighter Workbench Top Chrome & Understated Sidebar ⌘K Trigger --- */
+/* --- 13.1 Workbench 3-Step Pipeline Ribbon (Filled Active Step) --- */
 .apple-preview .project-progress {
   padding: 5px;
   gap: 6px;
-  margin-bottom: 12px;
+  margin-bottom: 14px;
+  background: #F1F3F6;
+  border: 1px solid var(--ep-border);
+  border-radius: 12px;
+  box-shadow: none;
 }
 
 .apple-preview .project-progress li {
-  padding: 7px 11px;
-  border-bottom: 0;
-  border-radius: var(--ep-r-sm);
+  padding: 8px 14px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: transparent;
+  cursor: pointer;
+  transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.apple-preview .project-progress li b {
+  color: var(--ep-ink-2);
+  font-weight: 550;
+  transition: color 0.16s ease;
+}
+
+.apple-preview .project-progress li span {
+  background: #FFFFFF;
+  border: 1px solid var(--ep-border);
+  color: var(--ep-ink-3);
+  border-radius: 999px;
+  padding: 2px 9px;
+  font-size: 11px;
+  font-weight: 550;
+  transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+.apple-preview .project-progress li:not([aria-current="step"]):hover {
+  background: #FFFFFF;
+  border-color: var(--ep-border);
+  box-shadow: var(--ep-shadow-xs);
+}
+
+.apple-preview .project-progress li:not([aria-current="step"]):hover b {
+  color: var(--ep-ink-1);
+}
+
+.apple-preview .project-progress li:not([aria-current="step"]):hover span {
+  background: var(--ep-bg-subtle);
+  color: var(--ep-ink-2);
 }
 
 .apple-preview .project-progress li[aria-current="step"] {
-  background: var(--ep-bg-subtle);
-  border: 1px solid var(--ep-border-ink);
+  background: var(--ep-ink-1);
+  border: 1px solid var(--ep-ink-1);
+  box-shadow: 0 2px 8px -2px rgba(15, 17, 21, 0.26);
 }
 
-.apple-preview .project-progress li[data-step-state="done"] {
+.apple-preview .project-progress li[aria-current="step"]:hover {
+  background: #1F242D;
+  border-color: #1F242D;
+}
+
+.apple-preview .project-progress li[aria-current="step"] b {
+  color: #FFFFFF;
+  font-weight: 650;
+}
+
+.apple-preview .project-progress li[aria-current="step"] span {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.22);
+  color: #FFFFFF;
+}
+
+.apple-preview .project-progress li[data-step-state="done"]:not([aria-current="step"]) span {
+  background: var(--ep-teal-tint);
   border-color: var(--ep-teal-border);
+  color: var(--ep-teal-ink);
+}
+
+.apple-preview .project-progress li[aria-current="step"][data-step-state="done"] span {
+  background: rgba(20, 184, 166, 0.26);
+  border-color: rgba(45, 212, 191, 0.42);
+  color: #CCFBF1;
+}
+
+.apple-preview .project-progress li[data-step-state="stale"]:not([aria-current="step"]) span {
+  background: var(--ep-amber-tint);
+  border-color: var(--ep-amber-border);
+  color: var(--ep-amber-ink);
+}
+
+.apple-preview .project-progress li[aria-current="step"][data-step-state="stale"] span {
+  background: rgba(245, 158, 11, 0.26);
+  border-color: rgba(251, 191, 36, 0.42);
+  color: #FEF3C7;
 }
 
 .apple-preview #research-workbench > .intro {

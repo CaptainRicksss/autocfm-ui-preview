@@ -195,10 +195,8 @@
 <div class="agent-composer-shell" id="agent-composer-shell">
   <div class="agent-composer-top">
     <div class="agent-identity">
-      <span class="id-step-badge">01</span>
       <span class="agent-emblem" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.2"/><circle cx="18" cy="8" r="2.2"/><circle cx="10" cy="18" r="2.2"/><path d="m8.2 6.5 7.5 1.1M7 8.2l2.3 7.5M16.4 9.8l-4.9 6.4"/></svg></span>
       <label for="question" class="agent-prompt-label">想回答的问题</label>
-      <span class="agent-mode-pill">Causal Agent</span>
     </div>
     <button class="text-button agent-new-btn" id="clear-input" type="button"><svg viewBox="0 0 16 16" width="12.5" height="12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M8 3.2v9.6M3.2 8h9.6"/></svg><span>新建问题</span></button>
   </div>
@@ -223,7 +221,6 @@
     </div>
   </div>
 </div>
-<section id="study-files" class="study-files" aria-labelledby="study-files-title"><h3 id="study-files-title"><span class="id-step-badge">02</span>核心配置：上传数据与模型连接 <span class="core-tag">必填配置</span></h3></section>
 <div id="example-practice" hidden></div>
 <details id="data-input" class="optional core-config-card"><summary><strong class="core-summary-title">上传数据</strong> <span id="data-file-status">未选择文件</span></summary><div id="selected-data-files" hidden></div>
 <div id="data-file-actions" class="data-file-actions"><button id="replace-data" type="button" class="secondary" aria-controls="data-replacement" aria-expanded="false" hidden>替换数据</button><button id="remove-data" type="button" class="text-button" hidden>移除</button><button id="restore-example-data" type="button" class="text-button" hidden>恢复示例文件</button></div>
@@ -278,7 +275,6 @@
     <span class="secondary-drawer-cta" aria-hidden="true">展开配置</span>
   </summary>
   <div class="secondary-options-body">
-    <div class="secondary-quick-bar"><span>按需补充方案文档、网络关系文件或完整研究规格（非必填）</span><a href="#network-input" id="go-to-network-files" class="id-network-link" data-copy-en="Upload a roster and a file of connections">定位到对象与关系表 ↓</a></div>
     <details id="documents-input" class="optional"><summary>方案或其他说明文件 <span>可选</span></summary><div class="upload-grid"><label class="upload"><span class="upload-icon">＋</span><strong>上传方案或其他说明</strong><span>文字方案、报告等</span><small>TXT / MD / JSON / PDF / DOCX / CSV / TSV / XLSX</small><input id="documents" type="file" multiple accept=".txt,.md,.json,.pdf,.docx,.csv,.tsv,.xlsx"></label><div class="upload-info"><b>方案与数据说明</b><p>上传研究说明、因果关系表或已知概率表。这里上传的表格会完整提取文字，供模型读取和复核。用于估计的逐条数值记录请放在上方“上传数据”中。</p><p>单文件 ≤ 8 MB，总计 ≤ 20 MB。</p></div></div><div id="file-list"></div></details>
     <details id="network-input" class="optional"><summary>对象与关系文件 <span id="network-file-status">未选择文件</span></summary><div id="selected-network-files" hidden></div>
     <p>上传对象名单及对象之间的关系，如门店合作或人员交流。无向关系最多2000个对象；有向关系最多10000个对象。关系表最多50000行。有向入口目前接分层固定名额随机研究的本人及同伴事件比较，使用通用HT估计器，非PFN。</p>
@@ -302,14 +298,12 @@
   </details>
 </details>
 <div class="composer-submit-card" id="composer-submit-card">
-  <div class="submit-card-step"><span class="id-step-badge">03</span><strong>确认并开始识别</strong></div>
   <div class="run-options"><div class="research-use" hidden><span id="research-use-note">研究用途：真实研究</span><details><summary>更改用途</summary><label>本次材料用于<select id="research-use-kind"><option value="external">真实研究</option><option value="synthetic">示例或模拟研究</option></select></label><p>内置示例自动按模拟研究处理。换用自己的真实材料时，请改为真实研究；这项选择不会确认任何科学假设。</p></details><input id="synthetic" type="checkbox" hidden></div><label class="allow-send-label"><input id="allow-send" type="checkbox"><span>同意将本次问题和材料中提取的文字发送给所选 API 服务</span></label></div>
   <div class="start-row">
     <div class="start-row-actions">
       <button id="start" class="primary">开始分析 <span>→</span></button>
       <button id="preview-input" type="button" class="secondary">重新检查文件</button>
     </div>
-    <p>读取与核对在后台进行；无需识别时可在「上传数据」中直达效应估计。</p>
   </div>
   <div id="upload-receipt" aria-live="polite"></div>
   <p id="input-message" class="message" role="status"></p>
