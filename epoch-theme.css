@@ -1,60 +1,81 @@
 /* ==========================================================================
-   Auto Causal Inference · Epoch AI Monochrome & Scientific Accent Theme
-   Inspired by Epoch AI Benchmarks (GPQA Diamond):
-     - Primary Monochrome Architecture (~90%): Pure White #FFFFFF canvas,
-       Crisp Off-White #F7F8FA wells, Obsidian #0F1115 primary ink & controls,
-       Graphite #3F444E body ink, Slate #6B7280 metadata, precision 1px
-       hairlines (#E5E7EB / #D1D5DB / #111315).
-     - Scientific Auxiliary Accents (~10%):
-       * Teal   #0D9488 — verified/ready states, spillover, Estimation / iPFN
-       * Cobalt #2563EB — Identification stage, primary chart series, links
-       * Amber  #D97706 — Policy stage, budget/constraint & stale alerts
-       * Rose   #DC2626 — error & boundary alerts
+   Auto Network Causal Inference · Tingwu-Inspired Airy Indigo & Scientific Theme
+   Inspired by 通义听悟 (tingwu.aliyun.com/home):
+     - Primary Brand Accent: Tingwu Indigo-Violet (#615CED -> #524CE0),
+       paired with airy lavender washes (#F3F4FE / #EFEFFD) and pure white
+       #FFFFFF card surfaces.
+     - Fresh Scientific Auxiliary Accents:
+       * Sky Cyan  #24B0E6 — Estimation / iPFN freshness & secondary cards
+       * Periwinkle #4B6BF5 — Primary data series, interactive links
+       * Mint Teal #0FA98A — Verified/connected states, spillover, PFN bars
+       * Warm Apricot #F08A24 — Policy stage, pending & stale notices
+       * Coral Rose #E5484D — Error & boundary alerts
+     - Refined Charcoal Typography (#1F2329 / #4A5060 / #7A8194) — crisp
+       legibility with zero heavy pitch-black slabs.
    Strict CSP Compliant · Zero External Fonts · Preserves All DOM/ARIA Contracts
    ========================================================================== */
 
 :root {
-  /* Core Epoch Monochrome Tokens */
+  /* Tingwu-Inspired Primary Brand Tokens */
+  --tw-brand: #615CED;
+  --tw-brand-hover: #524CE0;
+  --tw-brand-active: #463FD4;
+  --tw-brand-ink: #4A43D8;
+  --tw-brand-tint: #EFEFFD;
+  --tw-brand-tint-strong: #E4E3FC;
+  --tw-brand-border: #D2D0F9;
+  --tw-brand-grad: linear-gradient(135deg, #6E6AF2 0%, #615CED 56%, #544DE0 100%);
+  --tw-brand-grad-hover: linear-gradient(135deg, #615CED 0%, #524CE0 60%, #463FD4 100%);
+  --tw-brand-shadow: 0 6px 18px -6px rgba(97, 92, 237, 0.40);
+
+  /* Fresh Secondary Accent (Tingwu Ice-Cyan Card) */
+  --tw-cyan: #24B0E6;
+  --tw-cyan-ink: #0E7AA8;
+  --tw-cyan-tint: #EEF9FE;
+  --tw-cyan-border: #C3EBFB;
+
+  /* Core Airy Surface & Charcoal Ink Tokens */
   --ep-bg: #FFFFFF;
-  --ep-bg-subtle: #F7F8FA;
-  --ep-bg-muted: #F1F3F5;
+  --ep-bg-canvas: #F6F7FC;
+  --ep-bg-subtle: #F7F8FD;
+  --ep-bg-muted: #EFEFFD;
   --ep-surface: #FFFFFF;
-  --ep-ink-1: #0F1115;
-  --ep-ink-2: #3F444E;
-  --ep-ink-3: #6B7280;
-  --ep-border: #E5E7EB;
-  --ep-border-strong: #D1D5DB;
-  --ep-border-ink: #111315;
+  --ep-ink-1: #1F2329;
+  --ep-ink-2: #4A5060;
+  --ep-ink-3: #7A8194;
+  --ep-border: #E6E8F4;
+  --ep-border-strong: #D3D6EA;
+  --ep-border-ink: #615CED;
 
   /* Scientific Data-Viz Auxiliary Accents */
-  --ep-teal: #0D9488;
-  --ep-teal-ink: #0F766E;
-  --ep-teal-tint: rgba(13, 148, 136, 0.09);
-  --ep-teal-border: rgba(13, 148, 136, 0.24);
+  --ep-teal: #0FA98A;
+  --ep-teal-ink: #0B7F68;
+  --ep-teal-tint: rgba(15, 169, 138, 0.09);
+  --ep-teal-border: rgba(15, 169, 138, 0.25);
 
-  --ep-cobalt: #2563EB;
-  --ep-cobalt-ink: #1D4ED8;
-  --ep-cobalt-tint: rgba(37, 99, 235, 0.08);
-  --ep-cobalt-border: rgba(37, 99, 235, 0.22);
+  --ep-cobalt: #4B6BF5;
+  --ep-cobalt-ink: #3854D6;
+  --ep-cobalt-tint: rgba(75, 107, 245, 0.09);
+  --ep-cobalt-border: rgba(75, 107, 245, 0.24);
 
-  --ep-amber: #D97706;
-  --ep-amber-ink: #B45309;
-  --ep-amber-tint: rgba(217, 119, 6, 0.09);
-  --ep-amber-border: rgba(217, 119, 6, 0.26);
+  --ep-amber: #F08A24;
+  --ep-amber-ink: #B85D0B;
+  --ep-amber-tint: #FFF5EB;
+  --ep-amber-border: #FAD7B0;
 
-  --ep-rose: #DC2626;
-  --ep-rose-tint: rgba(220, 38, 38, 0.08);
+  --ep-rose: #E5484D;
+  --ep-rose-tint: rgba(229, 72, 77, 0.08);
 
-  /* Architectural Geometry & Crisp Elevation */
+  /* Architectural Geometry & Soft Cool Ambient Elevation */
   --ep-r-sm: 6px;
   --ep-r-md: 8px;
   --ep-r-lg: 12px;
   --ep-r-xl: 14px;
-  --ep-shadow-xs: 0 1px 2px rgba(15, 17, 21, 0.04);
-  --ep-shadow-sm: 0 2px 8px -2px rgba(15, 17, 21, 0.06), 0 1px 2px rgba(15, 17, 21, 0.04);
-  --ep-shadow-md: 0 12px 28px -12px rgba(15, 17, 21, 0.14), 0 2px 6px -2px rgba(15, 17, 21, 0.05);
+  --ep-shadow-xs: 0 1px 2px rgba(97, 92, 237, 0.05);
+  --ep-shadow-sm: 0 4px 14px -4px rgba(97, 92, 237, 0.10), 0 1px 3px rgba(31, 35, 41, 0.04);
+  --ep-shadow-md: 0 14px 32px -12px rgba(97, 92, 237, 0.16), 0 4px 10px -4px rgba(31, 35, 41, 0.05);
 
-  /* Re-map inherited Luminous & Apple tokens to Epoch Monochrome */
+  /* Re-map inherited Luminous & Apple tokens to Tingwu Indigo System */
   --lum-bg: var(--ep-bg);
   --lum-surface: var(--ep-surface);
   --lum-surface-solid: var(--ep-surface);
@@ -68,12 +89,12 @@
   --lum-ink-2: var(--ep-ink-2);
   --lum-ink-3: var(--ep-ink-3);
 
-  --lum-accent: var(--ep-ink-1);
+  --lum-accent: var(--tw-brand);
   --lum-accent-soft: var(--ep-cobalt);
-  --lum-accent-grad: linear-gradient(180deg, #1F232B 0%, #0F1115 100%);
-  --lum-accent-grad-hover: linear-gradient(180deg, #2B303A 0%, #171A21 100%);
-  --lum-accent-tint: var(--ep-bg-muted);
-  --lum-accent-ring: rgba(13, 148, 136, 0.18);
+  --lum-accent-grad: var(--tw-brand-grad);
+  --lum-accent-grad-hover: var(--tw-brand-grad-hover);
+  --lum-accent-tint: var(--tw-brand-tint);
+  --lum-accent-ring: rgba(97, 92, 237, 0.16);
 
   --lum-emerald: var(--ep-teal);
   --lum-emerald-ink: var(--ep-teal-ink);
@@ -89,7 +110,7 @@
   --lum-r-xl: var(--ep-r-xl);
   --lum-shadow-surface: var(--ep-shadow-xs);
   --lum-shadow-elevated: var(--ep-shadow-md);
-  --lum-shadow-primary: 0 1px 2px rgba(15, 17, 21, 0.18);
+  --lum-shadow-primary: var(--tw-brand-shadow);
 
   --type-font-sans: var(--type-font-text);
   --lum-font-mono: var(--type-font-mono);
@@ -97,24 +118,24 @@
   --type-ink-primary: var(--ep-ink-1);
   --type-ink-secondary: var(--ep-ink-2);
   --type-ink-tertiary: var(--ep-ink-3);
-  --type-ink-placeholder: #9CA3AF;
+  --type-ink-placeholder: #9BA2B4;
 
   --type-ink-1: var(--ep-ink-1);
   --type-ink-2: var(--ep-ink-2);
   --type-ink-3: var(--ep-ink-3);
-  --type-ink-4: #9CA3AF;
+  --type-ink-4: #9BA2B4;
 
   --apple-bg: var(--ep-bg);
   --apple-surface: var(--ep-bg-subtle);
   --apple-ink: var(--ep-ink-1);
   --apple-muted: var(--ep-ink-2);
-  --apple-blue: var(--ep-teal-ink);
-  --apple-blue-hover: var(--ep-ink-1);
+  --apple-blue: var(--tw-brand);
+  --apple-blue-hover: var(--tw-brand-hover);
   --apple-border: var(--ep-border);
 }
 
 /* ==========================================================================
-   1. Base Canvas & Removal of Ambient Pastel Blobs
+   1. Base Canvas & Airy Lavender Atmosphere
    ========================================================================== */
 html,
 body.apple-preview {
@@ -123,7 +144,7 @@ body.apple-preview {
 }
 
 body.apple-preview[data-site-page="workbench"] {
-  background: var(--ep-bg-subtle) !important;
+  background: var(--ep-bg-canvas) !important;
 }
 
 .ambient-aurora,
@@ -133,7 +154,7 @@ body.apple-preview[data-site-page="workbench"] {
 
 /* Editorial Selection Highlight */
 ::selection {
-  background: rgba(13, 148, 136, 0.18);
+  background: rgba(97, 92, 237, 0.16);
   color: var(--ep-ink-1);
 }
 
@@ -163,7 +184,7 @@ body.apple-preview[data-site-page="workbench"] {
   height: 24px;
   padding: 4px;
   border-radius: 6px;
-  background: var(--ep-ink-1);
+  background: var(--tw-brand);
   color: #FFFFFF;
   box-shadow: none;
 }
@@ -212,7 +233,7 @@ body.apple-preview[data-site-page="workbench"] {
   right: 14px;
   bottom: -12px;
   height: 2px;
-  background: var(--ep-ink-1);
+  background: var(--tw-brand);
 }
 
 .cmdk-trigger {
@@ -279,9 +300,9 @@ body.apple-preview[data-site-page="workbench"] {
 .apple-preview #policy-controls button.primary,
 .apple-preview #seq-dgp-generate,
 .apple-preview #os-run {
-  background: var(--ep-ink-1) !important;
+  background: var(--tw-brand) !important;
   color: #FFFFFF !important;
-  border: 1px solid var(--ep-ink-1) !important;
+  border: 1px solid var(--tw-brand) !important;
   border-radius: var(--ep-r-md) !important;
   box-shadow: var(--ep-shadow-xs) !important;
   font-weight: 600 !important;
@@ -296,9 +317,9 @@ body.apple-preview[data-site-page="workbench"] {
 .apple-preview #policy-controls button.primary:hover:not(:disabled),
 .apple-preview #seq-dgp-generate:hover:not(:disabled),
 .apple-preview #os-run:hover:not(:disabled) {
-  background: #232730 !important;
-  border-color: #232730 !important;
-  box-shadow: 0 6px 16px -6px rgba(15, 17, 21, 0.34) !important;
+  background: var(--tw-brand-hover) !important;
+  border-color: var(--tw-brand-hover) !important;
+  box-shadow: var(--tw-brand-shadow) !important;
   transform: translateY(-1px);
 }
 
@@ -354,7 +375,7 @@ body.apple-preview[data-site-page="workbench"] {
 .apple-preview input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]):focus,
 .apple-preview textarea:focus,
 .apple-preview select:focus {
-  border-color: var(--ep-ink-1);
+  border-color: var(--tw-brand);
   box-shadow: 0 0 0 3px var(--ep-teal-tint);
   outline: none;
 }
@@ -655,8 +676,8 @@ body.apple-preview[data-site-page="workbench"] {
 .apple-preview .process-columns article .process-primary-link:hover,
 .apple-preview .process-columns article:nth-child(2) .process-primary-link:hover,
 .apple-preview .process-columns article:nth-child(3) .process-primary-link:hover {
-  background: var(--ep-ink-1);
-  border-color: var(--ep-ink-1);
+  background: var(--tw-brand);
+  border-color: var(--tw-brand);
   color: #FFFFFF;
   box-shadow: var(--ep-shadow-xs);
 }
@@ -798,8 +819,8 @@ body.apple-preview[data-site-page="workbench"] {
 }
 
 .home-feed-row:hover .home-feed-btn {
-  background: var(--ep-ink-1) !important;
-  border-color: var(--ep-ink-1) !important;
+  background: var(--tw-brand) !important;
+  border-color: var(--tw-brand) !important;
   color: #FFFFFF !important;
   box-shadow: none !important;
 }
@@ -865,7 +886,7 @@ body.apple-preview[data-site-page="workbench"] {
   height: 34px;
   flex: none;
   line-height: 1;
-  background: var(--ep-ink-1);
+  background: var(--tw-brand);
   color: #FFFFFF;
   border-radius: var(--ep-r-sm);
   box-shadow: none;
@@ -888,7 +909,7 @@ body.apple-preview[data-site-page="workbench"] {
   border-color: var(--ep-border-strong);
   color: var(--ep-ink-1);
   font-weight: 600;
-  box-shadow: inset 3px 0 0 var(--ep-ink-1);
+  box-shadow: none;
 }
 
 .apple-preview .site-workbench .sidebar-nav a[aria-current="page"] svg,
@@ -906,7 +927,7 @@ body.apple-preview[data-site-page="workbench"] {
 
 .apple-preview .site-workbench .sidebar-nav a[aria-current="page"] small,
 .apple-preview .site-workbench .sidebar-nav a.is-active small {
-  background: var(--ep-ink-1);
+  background: var(--tw-brand);
   color: #FFFFFF;
 }
 
@@ -962,7 +983,7 @@ body.apple-preview[data-site-page="workbench"] {
 }
 
 .apple-preview .project-progress li[aria-current="step"] span {
-  background: var(--ep-ink-1);
+  background: var(--tw-brand);
   color: #FFFFFF;
 }
 
@@ -1053,8 +1074,8 @@ body.apple-preview[data-site-page="workbench"] {
 }
 
 .apple-preview .example-filter-chip[aria-pressed="true"] {
-  background: var(--ep-ink-1) !important;
-  border-color: var(--ep-ink-1) !important;
+  background: var(--tw-brand) !important;
+  border-color: var(--tw-brand) !important;
   color: #FFFFFF !important;
   font-weight: 600 !important;
 }
@@ -1202,8 +1223,8 @@ body.apple-preview[data-site-page="workbench"] {
 
 #estimation-section .estimation-technical-document a:hover,
 #policy-workspace .policy-technical-document a:hover {
-  background: var(--ep-ink-1);
-  border-color: var(--ep-ink-1);
+  background: var(--tw-brand);
+  border-color: var(--tw-brand);
   color: #FFFFFF;
 }
 
@@ -1251,10 +1272,10 @@ body.apple-preview[data-site-page="workbench"] {
 
 .policy-example-graph .policy-example-treated,
 .policy-example-legend .policy-example-treated {
-  background: var(--ep-ink-1);
-  border-color: var(--ep-ink-1);
+  background: var(--tw-brand);
+  border-color: var(--tw-brand);
   color: #FFFFFF;
-  box-shadow: 0 4px 12px -4px rgba(15, 17, 21, 0.45);
+  box-shadow: 0 4px 14px -4px rgba(97, 92, 237, 0.42);
 }
 
 .policy-example-plan[data-spillover-active="true"] .policy-example-graph li[data-spill-right="true"]::after,
@@ -1299,8 +1320,8 @@ body.apple-preview[data-site-page="workbench"] {
 }
 
 #policy-workspace .policy-tabs button[aria-selected="true"] {
-  background: var(--ep-ink-1);
-  border-color: var(--ep-ink-1);
+  background: var(--tw-brand);
+  border-color: var(--tw-brand);
   color: #FFFFFF;
 }
 
@@ -1580,8 +1601,8 @@ body.apple-preview[data-site-page="workbench"] {
 
 .apple-preview .seq-view-controls [aria-pressed="true"],
 .apple-preview .pv-method-tabs button[aria-pressed="true"] {
-  background: var(--ep-ink-1);
-  border-color: var(--ep-ink-1);
+  background: var(--tw-brand);
+  border-color: var(--tw-brand);
   color: #FFFFFF;
 }
 
@@ -1632,7 +1653,7 @@ body.apple-preview[data-site-page="workbench"] {
 }
 
 .cmdk-item[aria-selected="true"] .cmdk-item-tag {
-  background: var(--ep-ink-1);
+  background: var(--tw-brand);
   color: #FFFFFF;
 }
 
@@ -1644,7 +1665,7 @@ body.apple-preview[data-site-page="workbench"] {
 }
 
 .lum-toast {
-  background: var(--ep-ink-1);
+  background: var(--tw-brand);
   color: #FFFFFF;
   border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: var(--ep-r-md);
@@ -1800,7 +1821,7 @@ body.apple-preview[data-site-page="workbench"] {
 .apple-preview #research-input .core-config-card {
   background: #FFFFFF;
   border: 1px solid var(--ep-border-strong);
-  border-left: 3px solid var(--ep-ink-1);
+  border-left: 3px solid var(--tw-brand);
   border-radius: var(--ep-r-md);
   margin: 12px 0;
   padding: 0;
@@ -2263,7 +2284,7 @@ body.apple-preview[data-site-page="workbench"] {
 }
 
 #estimation-synthetic .sp-tabs button[aria-pressed="true"] {
-  border-bottom-color: var(--ep-ink-1);
+  border-bottom-color: var(--tw-brand);
   color: var(--ep-ink-1);
   font-weight: 650;
 }
@@ -2320,7 +2341,7 @@ body.apple-preview[data-site-page="workbench"] {
   align-items: center;
   padding: 3px 10px;
   border-radius: var(--ep-r-sm);
-  background: var(--ep-ink-1);
+  background: var(--tw-brand);
   color: #FFFFFF;
   font-size: 12px;
   font-weight: 600;
@@ -3353,8 +3374,8 @@ body.apple-preview,
 }
 
 .apple-preview input[type="file"]::file-selector-button:hover {
-  background: var(--ep-ink-1);
-  border-color: var(--ep-ink-1);
+  background: var(--tw-brand);
+  border-color: var(--tw-brand);
   color: #FFFFFF;
 }
 
@@ -3437,8 +3458,8 @@ body.apple-preview,
 }
 
 #secondary-study-options[open] .secondary-drawer-icon {
-  background: var(--ep-ink-1);
-  border-color: var(--ep-ink-1);
+  background: var(--tw-brand);
+  border-color: var(--tw-brand);
   color: #FFFFFF;
   transform: rotate(45deg);
 }
@@ -3492,8 +3513,8 @@ body.apple-preview,
 }
 
 #secondary-study-options > summary:hover .secondary-drawer-cta {
-  background: var(--ep-ink-1);
-  border-color: var(--ep-ink-1);
+  background: var(--tw-brand);
+  border-color: var(--tw-brand);
   color: #FFFFFF !important;
 }
 
@@ -3667,8 +3688,8 @@ body.apple-preview,
 }
 
 .apple-preview .secondary-options-body #network-input a[download]:hover {
-  background: var(--ep-ink-1);
-  border-color: var(--ep-ink-1);
+  background: var(--tw-brand);
+  border-color: var(--tw-brand);
   color: #FFFFFF;
 }
 
@@ -3910,7 +3931,7 @@ body.apple-preview,
 }
 
 #estimation-synthetic .sp-tabs button[aria-pressed="true"] {
-  border-bottom: 2px solid var(--ep-ink-1);
+  border-bottom: 2px solid var(--tw-brand);
   color: var(--ep-ink-1);
   font-weight: 650;
 }
@@ -4114,8 +4135,8 @@ body.apple-preview,
 }
 
 .apple-preview .download-links a:hover {
-  background: var(--ep-ink-1);
-  border-color: var(--ep-ink-1);
+  background: var(--tw-brand);
+  border-color: var(--tw-brand);
   color: #FFFFFF;
 }
 
@@ -4211,8 +4232,8 @@ body.apple-preview,
 }
 
 .apple-preview .id-intro-close:hover {
-  background: var(--ep-ink-1);
-  border-color: var(--ep-ink-1);
+  background: var(--tw-brand);
+  border-color: var(--tw-brand);
   color: #FFFFFF;
 }
 
@@ -4599,7 +4620,7 @@ body.apple-preview,
 .apple-preview .id-run-status {
   background: #FFFFFF;
   border: 1px solid var(--ep-border);
-  border-left: 3px solid var(--ep-ink-1);
+  border-left: 3px solid var(--tw-brand);
   border-radius: var(--ep-r-lg);
   box-shadow: var(--ep-shadow-xs);
   color: var(--ep-ink-1);
@@ -4942,14 +4963,14 @@ body.apple-preview,
 }
 
 .apple-preview .project-progress li[aria-current="step"] {
-  background: var(--ep-ink-1);
-  border: 1px solid var(--ep-ink-1);
-  box-shadow: 0 2px 8px -2px rgba(15, 17, 21, 0.26);
+  background: var(--tw-brand);
+  border: 1px solid var(--tw-brand);
+  box-shadow: 0 4px 14px -4px rgba(97, 92, 237, 0.42);
 }
 
 .apple-preview .project-progress li[aria-current="step"]:hover {
-  background: #1F242D;
-  border-color: #1F242D;
+  background: var(--tw-brand-hover);
+  border-color: var(--tw-brand-hover);
 }
 
 .apple-preview .project-progress li[aria-current="step"] b {
@@ -5278,14 +5299,14 @@ body.apple-preview,
 }
 
 #policy-workspace .policy-tabs button[aria-selected="true"] {
-  background: var(--ep-ink-1);
-  border-color: var(--ep-ink-1);
+  background: var(--tw-brand);
+  border-color: var(--tw-brand);
   color: #FFFFFF;
 }
 
 #policy-workspace .policy-tabs button[aria-selected="true"]:hover {
-  background: #232730;
-  border-color: #232730;
+  background: var(--tw-brand-hover);
+  border-color: var(--tw-brand-hover);
   color: #FFFFFF;
 }
 
@@ -5917,7 +5938,7 @@ body.apple-preview,
   height: 22px;
   padding: 0 6px;
   border-radius: 6px;
-  background: var(--ep-ink-1);
+  background: var(--tw-brand);
   color: #FFFFFF;
   font-family: var(--type-font-mono);
   font-size: 11px;
@@ -6123,7 +6144,7 @@ dialog.study-desc-dialog::backdrop {
   height: 28px;
   flex: none;
   border-radius: 8px;
-  background: var(--ep-ink-1);
+  background: var(--tw-brand);
   color: #FFFFFF;
   font-family: var(--type-font-mono);
   font-size: 11.5px;
@@ -6294,7 +6315,7 @@ dialog.study-desc-dialog::backdrop {
 }
 
 .agent-composer-shell:focus-within {
-  border-color: var(--ep-ink-1);
+  border-color: var(--tw-brand);
   box-shadow:
     0 0 0 3.5px rgba(13, 148, 136, 0.11),
     0 14px 34px -18px rgba(15, 17, 21, 0.18);
@@ -6568,8 +6589,8 @@ dialog.study-desc-dialog::backdrop {
   min-height: 34px !important;
   padding: 5px 7px 5px 13px !important;
   border-radius: 999px !important;
-  background: var(--ep-ink-1) !important;
-  border: 1px solid var(--ep-ink-1) !important;
+  background: var(--tw-brand) !important;
+  border: 1px solid var(--tw-brand) !important;
   color: #FFFFFF !important;
   font-size: 12.5px !important;
   font-weight: 600 !important;
@@ -6579,11 +6600,11 @@ dialog.study-desc-dialog::backdrop {
 }
 
 .apple-preview button.agent-send-btn:hover:not(:disabled) {
-  background: #1F242D !important;
-  border-color: #1F242D !important;
+  background: var(--tw-brand-hover) !important;
+  border-color: var(--tw-brand-hover) !important;
   color: #FFFFFF !important;
   transform: translateY(-1px) !important;
-  box-shadow: 0 6px 14px -6px rgba(15, 17, 21, 0.34) !important;
+  box-shadow: var(--tw-brand-shadow) !important;
 }
 
 .apple-preview button.agent-send-btn:active:not(:disabled) {
@@ -6637,7 +6658,7 @@ dialog.study-desc-dialog::backdrop {
   height: 22px !important;
   padding: 0 6px !important;
   border-radius: 6px !important;
-  background: var(--ep-ink-1) !important;
+  background: var(--tw-brand) !important;
   border: 0 !important;
   color: #FFFFFF !important;
   font-family: var(--type-font-mono) !important;
@@ -6843,15 +6864,15 @@ dialog.study-desc-dialog::backdrop {
 }
 
 .apple-preview #api-settings #save-key {
-  background: var(--ep-ink-1) !important;
-  border-color: var(--ep-ink-1) !important;
+  background: var(--tw-brand) !important;
+  border-color: var(--tw-brand) !important;
   color: #FFFFFF !important;
   font-weight: 600 !important;
 }
 
 .apple-preview #api-settings #save-key:hover:not(:disabled) {
-  background: #1F242D !important;
-  border-color: #1F242D !important;
+  background: var(--tw-brand-hover) !important;
+  border-color: var(--tw-brand-hover) !important;
   color: #FFFFFF !important;
 }
 
@@ -7186,8 +7207,8 @@ dialog.study-desc-dialog::backdrop {
 }
 
 #estimation-section .estimation-technical-document a.tech-doc-arxiv:hover {
-  background: var(--ep-ink-1);
-  border-color: var(--ep-ink-1);
+  background: var(--tw-brand);
+  border-color: var(--tw-brand);
   color: #FFFFFF;
 }
 
@@ -7238,4 +7259,442 @@ dialog.study-desc-dialog::backdrop {
   .apple-preview .online-charts-toggle-btn {
     margin-left: 0;
   }
+}
+
+/* ==========================================================================
+   16. Tingwu-Inspired Global Visual Signature (tingwu.aliyun.com/home)
+       - Luminous Airy Lavender Sidebar + Solid #615CED Active Nav Pill
+       - Luminous Hero Backdrop, #615CED Headline Accent & 3 Tinted Stage Cards
+       - Filled Gradient 3-Step Pipeline Ribbon & Harmonized Focus/Hover System
+       - Bright Indigo-Violet + Ice-Cyan + Mint-Teal Scientific Data Viz
+   ========================================================================== */
+
+/* --- 16.1 Header Brand Mark & Focus Rings --- */
+.apple-preview .site-brand svg,
+.apple-preview .site-workbench .project-avatar {
+  background: var(--tw-brand-grad);
+  box-shadow: 0 4px 12px -4px rgba(97, 92, 237, 0.45);
+}
+
+.apple-preview :is(a, button, summary, input, select, textarea):focus-visible {
+  outline: 2px solid var(--tw-brand);
+  outline-offset: 2px;
+}
+
+.apple-preview details > summary:focus-visible {
+  outline: 2px solid var(--tw-brand);
+  outline-offset: -2px;
+}
+
+.apple-preview input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]):focus,
+.apple-preview textarea:focus,
+.apple-preview select:focus {
+  border-color: var(--tw-brand);
+  box-shadow: 0 0 0 3.5px rgba(97, 92, 237, 0.14);
+}
+
+.apple-preview input[type="checkbox"] {
+  accent-color: var(--tw-brand);
+}
+
+.apple-preview .text-button {
+  color: var(--tw-brand-ink);
+}
+
+.apple-preview .text-button:hover {
+  color: var(--tw-brand-active);
+  background: var(--tw-brand-tint);
+}
+
+/* --- 16.2 Home Hero Atmosphere, Indigo Headline & Tingwu 3-Card Washes --- */
+.apple-preview .home-hero {
+  background-color: #FFFFFF;
+  background-image:
+    radial-gradient(ellipse 56% 62% at 62% 38%, rgba(97, 92, 237, 0.09) 0%, rgba(36, 176, 230, 0.05) 45%, rgba(255, 255, 255, 0) 76%),
+    radial-gradient(ellipse 42% 52% at 24% 68%, rgba(167, 165, 246, 0.11) 0%, rgba(255, 255, 255, 0) 72%),
+    linear-gradient(to right, rgba(97, 92, 237, 0.032) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(97, 92, 237, 0.032) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+  border-bottom-color: var(--ep-border);
+}
+
+.apple-preview .hero-eyebrow-pill {
+  background: rgba(255, 255, 255, 0.92);
+  border-color: var(--tw-brand-border);
+  color: var(--tw-brand-ink);
+}
+
+.apple-preview .hero-eyebrow-pill::before {
+  background: var(--tw-brand);
+  box-shadow: 0 0 0 3px var(--tw-brand-tint);
+}
+
+.apple-preview .home-hero h1 span {
+  color: var(--tw-brand) !important;
+}
+
+.apple-preview .home-hero h1 span::after {
+  background: linear-gradient(90deg, #615CED 0%, #24B0E6 100%);
+  height: 3px;
+  opacity: 0.72;
+}
+
+.apple-preview .hero-steps {
+  border-color: var(--ep-border);
+  box-shadow: var(--ep-shadow-sm);
+}
+
+.apple-preview .hero-steps a:hover {
+  background: var(--tw-brand-tint);
+}
+
+.apple-preview .hero-steps a:first-of-type b {
+  background: var(--tw-brand-tint);
+  color: var(--tw-brand-ink);
+}
+
+.apple-preview .hero-steps a:nth-of-type(2) b {
+  background: var(--tw-cyan-tint);
+  color: var(--tw-cyan-ink);
+}
+
+.apple-preview .hero-steps a:nth-of-type(3) b {
+  background: var(--ep-cobalt-tint);
+  color: var(--ep-cobalt-ink);
+}
+
+/* 3 Core Process Cards: Tingwu Lavender / Ice-Cyan / Periwinkle Washes */
+.apple-preview .process-columns {
+  border-color: var(--ep-border);
+  box-shadow: var(--ep-shadow-sm);
+}
+
+.apple-preview .process-columns article:first-child {
+  background: linear-gradient(180deg, #F5F5FF 0%, #FFFFFF 46%);
+}
+
+.apple-preview .process-columns article:nth-child(2) {
+  background: linear-gradient(180deg, #EFFAFF 0%, #FFFFFF 46%);
+}
+
+.apple-preview .process-columns article:last-child {
+  background: linear-gradient(180deg, #F2F5FF 0%, #FFFFFF 46%);
+}
+
+.apple-preview .process-columns article:first-child::before {
+  background: var(--tw-brand);
+}
+
+.apple-preview .process-columns article:nth-child(2)::before {
+  background: var(--tw-cyan);
+}
+
+.apple-preview .process-columns article:last-child::before {
+  background: var(--ep-cobalt);
+}
+
+.apple-preview .process-columns article:hover {
+  background: #FFFFFF;
+}
+
+.apple-preview .home-featured-card {
+  background: linear-gradient(160deg, #F6F6FE 0%, #FFFFFF 55%) !important;
+  border-color: var(--tw-brand-border) !important;
+}
+
+/* --- 16.3 Tingwu Signature Pale Lavender Sidebar + Solid #615CED Active Pill --- */
+.apple-preview .site-workbench .app-sidebar {
+  background: linear-gradient(180deg, #F3F4FE 0%, #EEF0FD 100%);
+  border: 1px solid #E3E5F8;
+  box-shadow: var(--ep-shadow-sm);
+}
+
+.apple-preview .site-workbench .sidebar-project {
+  background: rgba(255, 255, 255, 0.82);
+  border-color: #E2E4F7;
+}
+
+.apple-preview .site-workbench .sidebar-nav a {
+  color: #3D4252;
+  font-weight: 500;
+  border-radius: 10px;
+  transition: background 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.apple-preview .site-workbench .sidebar-nav a svg {
+  color: #6B7188;
+}
+
+.apple-preview .site-workbench .sidebar-nav a:hover {
+  background: rgba(255, 255, 255, 0.78);
+  color: var(--tw-brand-ink);
+}
+
+.apple-preview .site-workbench .sidebar-nav a:hover svg {
+  color: var(--tw-brand);
+}
+
+.apple-preview .site-workbench .sidebar-nav a[aria-current="page"],
+.apple-preview .site-workbench .sidebar-nav a.is-active {
+  background: var(--tw-brand-grad);
+  border-color: transparent;
+  color: #FFFFFF;
+  font-weight: 600;
+  box-shadow: 0 6px 16px -6px rgba(97, 92, 237, 0.50);
+}
+
+.apple-preview .site-workbench .sidebar-nav a[aria-current="page"]:hover,
+.apple-preview .site-workbench .sidebar-nav a.is-active:hover {
+  background: var(--tw-brand-grad-hover);
+  color: #FFFFFF;
+}
+
+.apple-preview .site-workbench .sidebar-nav a[aria-current="page"] svg,
+.apple-preview .site-workbench .sidebar-nav a.is-active svg {
+  color: #FFFFFF;
+}
+
+.apple-preview .site-workbench .sidebar-nav a small,
+.sidebar-badge {
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid #E2E4F7;
+  color: #5C6278;
+}
+
+.apple-preview .site-workbench .sidebar-nav a[aria-current="page"] small,
+.apple-preview .site-workbench .sidebar-nav a.is-active small,
+.apple-preview .site-workbench .sidebar-nav a.is-active .sidebar-badge {
+  background: rgba(255, 255, 255, 0.22);
+  border-color: rgba(255, 255, 255, 0.28);
+  color: #FFFFFF;
+}
+
+.apple-preview .site-workbench .sidebar-footer {
+  background: rgba(255, 255, 255, 0.82);
+  border-color: #E2E4F7;
+}
+
+.apple-preview .sidebar-divider {
+  background: #DFE2F6;
+}
+
+/* --- 16.4 Tingwu Filled 3-Step Progress Ribbon (#project-progress) --- */
+.apple-preview .project-progress {
+  background: #ECEEFB;
+  border-color: #E0E3F6;
+}
+
+.apple-preview .project-progress li[aria-current="step"] {
+  background: var(--tw-brand-grad);
+  border-color: transparent;
+  box-shadow: 0 6px 16px -6px rgba(97, 92, 237, 0.48);
+}
+
+.apple-preview .project-progress li[aria-current="step"]:hover {
+  background: var(--tw-brand-grad-hover);
+  border-color: transparent;
+}
+
+.apple-preview .project-progress li:not([aria-current="step"]):hover b {
+  color: var(--tw-brand-ink);
+}
+
+/* --- 16.5 Primary & Secondary Buttons + Agent Composer Tingwu Polish --- */
+.apple-preview button.primary,
+.apple-preview a.primary,
+.apple-preview .site-cta,
+.apple-preview #start,
+.apple-preview #os-run,
+.apple-preview #seq-dgp-generate,
+.apple-preview #online-quick-start,
+.apple-preview button.agent-send-btn,
+.apple-preview #api-settings #save-key {
+  background: var(--tw-brand-grad) !important;
+  border-color: var(--tw-brand) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 4px 14px -5px rgba(97, 92, 237, 0.42) !important;
+}
+
+.apple-preview button.primary:hover:not(:disabled),
+.apple-preview a.primary:hover,
+.apple-preview .site-cta:hover,
+.apple-preview #start:hover:not(:disabled),
+.apple-preview #os-run:hover:not(:disabled),
+.apple-preview #seq-dgp-generate:hover:not(:disabled),
+.apple-preview #online-quick-start:hover:not(:disabled),
+.apple-preview button.agent-send-btn:hover:not(:disabled),
+.apple-preview #api-settings #save-key:hover:not(:disabled) {
+  background: var(--tw-brand-grad-hover) !important;
+  border-color: var(--tw-brand-hover) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 8px 20px -6px rgba(97, 92, 237, 0.50) !important;
+}
+
+.apple-preview button.secondary:hover:not(:disabled),
+.apple-preview a.secondary:hover,
+.apple-preview .site-text-link:hover,
+.apple-preview .file-button:hover {
+  background: var(--tw-brand-tint) !important;
+  border-color: var(--tw-brand-border) !important;
+  color: var(--tw-brand-ink) !important;
+}
+
+.study-desc-launcher-icon,
+.agent-emblem {
+  background: var(--tw-brand-tint);
+  border-color: var(--tw-brand-border);
+  color: var(--tw-brand);
+}
+
+.study-desc-launcher:hover .study-desc-launcher-arrow {
+  background: var(--tw-brand-tint);
+  color: var(--tw-brand);
+}
+
+.agent-composer-shell {
+  border-color: #DCDFF2;
+  box-shadow:
+    0 1px 2px rgba(97, 92, 237, 0.04),
+    0 12px 30px -16px rgba(97, 92, 237, 0.14);
+}
+
+.agent-composer-shell:hover {
+  border-color: var(--tw-brand-border);
+}
+
+.agent-composer-shell:focus-within {
+  border-color: var(--tw-brand);
+  box-shadow:
+    0 0 0 4px rgba(97, 92, 237, 0.12),
+    0 16px 36px -18px rgba(97, 92, 237, 0.22);
+}
+
+.agent-composer-shell .selected {
+  background: var(--tw-brand-tint);
+  border-color: var(--tw-brand-border);
+  color: var(--tw-brand-ink);
+}
+
+.apple-preview button.agent-tool-pill {
+  background: #F6F7FC !important;
+  border-color: #E3E5F4 !important;
+  color: #4A5060 !important;
+}
+
+.apple-preview button.agent-tool-pill:hover:not(:disabled) {
+  background: var(--tw-brand-tint) !important;
+  border-color: var(--tw-brand-border) !important;
+  color: var(--tw-brand-ink) !important;
+}
+
+.apple-preview button.agent-tool-pill:active:not(:disabled) {
+  background: var(--tw-brand-tint-strong) !important;
+  border-color: var(--tw-brand) !important;
+  color: var(--tw-brand-active) !important;
+}
+
+.apple-preview button.agent-tool-pill:hover:not(:disabled) svg,
+.apple-preview button.agent-tool-pill:active:not(:disabled) svg {
+  color: var(--tw-brand);
+}
+
+.apple-preview button#clear-input.agent-new-btn:hover:not(:disabled) {
+  background: var(--tw-brand-tint) !important;
+  border-color: var(--tw-brand-border) !important;
+  color: var(--tw-brand-ink) !important;
+}
+
+.study-desc-dialog-kicker,
+.id-pillar-role {
+  color: var(--tw-brand-ink);
+}
+
+.id-pillar-num {
+  background: var(--tw-brand-grad);
+}
+
+.data-direct-estimation-bar {
+  border-left-color: var(--tw-brand);
+  background: #F7F7FE;
+}
+
+/* --- 16.6 Estimation, Policy & Data-Viz Tingwu Harmonization --- */
+#estimation-section .estimation-views,
+.apple-preview .policy-data-views,
+.apple-preview .id-intro-tabs {
+  background: #ECEEFB;
+  border-color: #E0E3F6;
+}
+
+#estimation-section .estimation-views button[aria-pressed="true"],
+.apple-preview .policy-data-views button[aria-pressed="true"],
+.apple-preview .id-intro-tabs button[aria-selected="true"] {
+  color: var(--tw-brand-ink);
+  border-color: var(--tw-brand-border);
+}
+
+#estimation-synthetic .sp-paper-table thead,
+.catalyst-preview .estimate-table {
+  border-top-color: #4A5060;
+}
+
+#estimation-synthetic .sp-paper-table tbody tr:last-child,
+.catalyst-preview .estimate-table {
+  border-bottom-color: #4A5060;
+}
+
+.apple-preview .synthetic-metric-guide-slot .sp-metric-guide {
+  border-left-color: var(--tw-brand);
+}
+
+.apple-preview .synthetic-metric-guide-slot .sp-metric-guide > summary::after {
+  background: var(--tw-brand-tint);
+  border-color: var(--tw-brand-border);
+  color: var(--tw-brand-ink);
+}
+
+#policy-workspace .policy-mode-choice:has(button[aria-selected="true"]) {
+  border-color: var(--tw-brand);
+  box-shadow: 0 8px 22px -12px rgba(97, 92, 237, 0.28);
+}
+
+#policy-workspace .policy-tabs button[aria-selected="true"]::before {
+  background: #FFFFFF;
+  border-color: #FFFFFF;
+}
+
+#policy-sequential .online-timeline-row .seq-timeline button[aria-current="step"] {
+  background: var(--tw-brand-tint) !important;
+  border-color: var(--tw-brand) !important;
+  color: var(--tw-brand-ink) !important;
+}
+
+#policy-sequential .store-demo .sw-selected-node,
+#policy-sequential .store-demo .sw-dot.sw-direct {
+  fill: var(--tw-brand);
+  background: var(--tw-brand);
+}
+
+#policy-sequential .store-demo .sw-selected-ring,
+#policy-sequential .store-demo .sw-exposure-edge {
+  stroke: var(--tw-brand);
+}
+
+.apple-preview .pv-bar {
+  background: #A9B2C8;
+}
+
+.apple-preview .pv-rank-pfn .pv-bar {
+  background: var(--tw-brand-grad);
+}
+
+.apple-preview .pv-rank-pfn > span,
+.apple-preview .pv-rank-pfn > b {
+  color: var(--tw-brand-ink);
+}
+
+.lum-toast {
+  background: #27254A;
+  border-color: rgba(167, 165, 246, 0.32);
+  box-shadow: 0 14px 32px -10px rgba(39, 37, 74, 0.42);
 }

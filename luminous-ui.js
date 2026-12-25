@@ -98,8 +98,8 @@
         }
         ctx.beginPath();
         ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
-        ctx.strokeStyle = `rgba(13, 148, 136, ${(rp.alpha * 0.55).toFixed(3)})`;
-        ctx.lineWidth = 1.25;
+        ctx.strokeStyle = `rgba(97, 92, 237, ${(rp.alpha * 0.48).toFixed(3)})`;
+        ctx.lineWidth = 1.3;
         ctx.stroke();
       }
 
@@ -127,15 +127,15 @@
           if (d > linkDist) continue;
           const att = Math.min(attA, centerAttenuation(b.x, b.y));
           if (att < 0.12) continue;
-          const alpha = (1 - d / linkDist) * 0.16 * att;
+          const alpha = (1 - d / linkDist) * 0.20 * att;
           const spillMix = Math.max(a.spill, b.spill);
           ctx.beginPath();
           ctx.moveTo(a.x, a.y);
           ctx.lineTo(b.x, b.y);
           ctx.strokeStyle = spillMix > 0.2
-            ? `rgba(13, 148, 136, ${((alpha + spillMix * 0.30) * att).toFixed(3)})`
-            : `rgba(15, 17, 21, ${alpha.toFixed(3)})`;
-          ctx.lineWidth = 0.9;
+            ? `rgba(36, 176, 230, ${((alpha + spillMix * 0.34) * att).toFixed(3)})`
+            : `rgba(97, 92, 237, ${alpha.toFixed(3)})`;
+          ctx.lineWidth = 0.95;
           ctx.stroke();
         }
         if (pointer.active && attA > 0.15) {
@@ -144,8 +144,8 @@
             ctx.beginPath();
             ctx.moveTo(a.x, a.y);
             ctx.lineTo(pointer.x, pointer.y);
-            ctx.strokeStyle = `rgba(37, 99, 235, ${((1 - dp / 145) * 0.24 * attA).toFixed(3)})`;
-            ctx.lineWidth = 1;
+            ctx.strokeStyle = `rgba(97, 92, 237, ${((1 - dp / 145) * 0.30 * attA).toFixed(3)})`;
+            ctx.lineWidth = 1.05;
             ctx.stroke();
           }
         }
@@ -158,14 +158,14 @@
         ctx.beginPath();
         ctx.arc(n.x, n.y, n.r + (isSpill ? 1.2 * n.spill : 0), 0, Math.PI * 2);
         ctx.fillStyle = isSpill
-          ? `rgba(13, 148, 136, ${(0.88 * att).toFixed(3)})`
+          ? `rgba(36, 176, 230, ${(0.88 * att).toFixed(3)})`
           : n.kind === 'cobalt'
-            ? `rgba(37, 99, 235, ${(0.62 * att).toFixed(3)})`
+            ? `rgba(97, 92, 237, ${(0.68 * att).toFixed(3)})`
             : n.kind === 'teal'
-              ? `rgba(13, 148, 136, ${(0.56 * att).toFixed(3)})`
+              ? `rgba(36, 176, 230, ${(0.62 * att).toFixed(3)})`
               : n.kind === 'amber'
-                ? `rgba(217, 119, 6, ${(0.58 * att).toFixed(3)})`
-                : `rgba(15, 17, 21, ${(0.34 * att).toFixed(3)})`;
+                ? `rgba(75, 107, 245, ${(0.58 * att).toFixed(3)})`
+                : `rgba(135, 132, 241, ${(0.44 * att).toFixed(3)})`;
         ctx.fill();
       }
 
