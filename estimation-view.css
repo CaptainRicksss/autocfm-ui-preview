@@ -83,13 +83,115 @@
 .estimation-references ol{display:grid;gap:5px;list-style:none;margin:0;padding:0}
 .estimation-references li{display:grid;grid-template-columns:2em minmax(0,1fr);scroll-margin-top:88px}
 .estimation-citation{margin-inline-start:3px;font-size:.72em}
-.ate-interval-figure{margin:32px 0 0;padding:0;border:0;background:#fff}
-.ate-interval-heading{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:18px}
-.ate-interval-heading h4{margin:0;font-size:17px;font-weight:600;color:#203343}
-.ate-interval-heading span{font-size:12px;color:#516273;white-space:nowrap}
-.ate-interval-figure>svg{display:block;width:100%;height:auto}
-.ate-interval-figure>figcaption{margin:14px 0 0;color:#647586;font-size:12px;line-height:1.7}
-@media(max-width:760px){.ate-interval-heading{display:block}.ate-interval-heading span{display:block;margin-top:8px}.ate-interval-figure{overflow-x:auto}.ate-interval-figure>svg{min-width:860px}}
+/* A method keeps its colour across all three effects. The interval is lighter than its point. */
+#estimation-real .ate-matrix [data-series=current_ipfn] {--ate-color:var(--brand-600)}
+#estimation-real .ate-matrix [data-series=causalpfn] {--ate-color:#be185d}
+#estimation-real .ate-matrix [data-series=f-z2] {--ate-color:#0369a1}
+#estimation-real .ate-matrix [data-series=lin-z2] {--ate-color:#0f8575}
+#estimation-real .ate-matrix [data-series=kernel-old] {--ate-color:#c15a08}
+#estimation-real .ate-matrix [data-series=kernel-new] {--ate-color:#8639b5}
+#estimation-real .ate-matrix [data-series=non-interference] {--ate-color:#475569}
+#estimation-real .ate-line, #estimation-real .ate-ticks {
+  display:block; width:100%; height:100%; pointer-events:none; color:var(--ate-color,var(--text-secondary));
+  font:var(--type-notes); font-variant-numeric:tabular-nums;
+}
+#estimation-real .ate-line text, #estimation-real .ate-ticks text {fill:var(--text-muted)}
+#estimation-real .ate-ticks {height:30px; border-top:var(--id-hairline)}
+#estimation-real .ate-grid {stroke:var(--border-subtle); stroke-width:1}
+#estimation-real .ate-zero {stroke:#94a3b8; stroke-dasharray:4 3; stroke-width:1.25}
+#estimation-real .ate-whisker {
+  stroke:color-mix(in srgb,currentColor 64%,white); stroke-width:2.25; stroke-linecap:round;
+}
+#estimation-real .ate-interval-figure {
+  --ate-row:44px; --ate-head:64px; --ate-split:1px solid var(--border-default);
+  display:grid; grid-template-columns:minmax(0,1fr); margin:22px 0 0; padding:20px 0 0;
+  border:0; border-top:var(--ate-split); background:white; color:var(--text-primary); box-shadow:none;
+}
+#estimation-real .ate-interval-heading {margin-bottom:14px}
+#estimation-real .ate-interval-heading span {display:block; margin-top:8px; font:var(--type-compact); color:var(--text-secondary)}
+#estimation-real .ate-tabs {display:none}
+#estimation-real .ate-matrix {
+  grid-row:3; display:grid; grid-template-columns:minmax(160px,16%) repeat(3,minmax(0,1fr)) minmax(252px,24%);
+  border:var(--ate-split); border-radius:var(--radius-md); overflow:hidden;
+  font:var(--type-compact); font-variant-numeric:tabular-nums; text-align:center;
+}
+#estimation-real .ate-matrix > div + div {border-left:var(--ate-split)}
+#estimation-real .ate-matrix strong {
+  display:flex; align-items:center; justify-content:center; height:calc(var(--ate-head) / 2);
+  font:var(--type-control); border-bottom:var(--ate-split); background:#f5f7fb;
+}
+#estimation-real .ate-matrix .ate-col-heading {height:var(--ate-head); font:var(--type-subtitle)}
+#estimation-real .ate-names [data-series]::before {
+  content:"";flex:none;margin-right:8px;border-radius:2px;width:9px;height:9px;background:var(--ate-color);
+}
+#estimation-real .ate-variances {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); align-content:start}
+#estimation-real .ate-variances > strong {grid-column:1/-1; font:var(--type-subtitle)}
+#estimation-real .ate-variance strong {font:var(--type-label); color:var(--text-secondary)}
+#estimation-real .ate-matrix [data-series] {
+  display:flex; align-items:center; justify-content:center; height:var(--ate-row); width:100%; padding:0; margin:0;
+  border:0; border-bottom:1px solid var(--border-subtle); background:white; color:var(--text-primary);
+  border-radius:0; box-shadow:none; transform:none; font:inherit; font-variant-numeric:tabular-nums;
+}
+#estimation-real .ate-matrix .ate-names > * {justify-content:flex-start; padding-left:14px; text-align:left}
+#estimation-real .ate-names [data-series] {font:var(--type-control)}
+#estimation-real .ate-variance [data-series] {overflow-wrap:anywhere}
+#estimation-real .ate-matrix .ate-track {cursor:pointer}
+#estimation-real .ate-matrix .ate-track:focus-visible {outline:2px solid var(--brand-600);outline-offset:-2px}
+#estimation-real .ate-matrix [data-series].is-inspected {background:color-mix(in srgb,var(--ate-color) 6%,white)}
+#estimation-real .ate-matrix .ate-track:is(:hover,[aria-pressed=true]) {background:color-mix(in srgb,var(--ate-color) 10%,white)}
+#estimation-real .ate-matrix .ate-track[aria-pressed=true] {box-shadow:inset 0 0 0 1.5px var(--ate-color)}
+#estimation-real .ate-matrix .ate-track:is(:hover,[aria-pressed=true]) circle {r:5.6px}
+#estimation-real .ate-interval-figure :is(figcaption,.ate-detail) {
+  grid-area:4/1; margin:8px 0 0; padding:8px 10px; display:flex; justify-content:center;
+  align-items:center; gap:6px 22px; flex-wrap:wrap; color:var(--text-secondary);
+  font:var(--type-notes); font-variant-numeric:tabular-nums;
+}
+#estimation-real .ate-interval-figure .ate-detail {
+  background:var(--brand-50); border-radius:var(--radius-md); color:var(--text-primary);
+  overflow-wrap:anywhere; text-align:center;
+}
+#estimation-real .ate-interval-figure:has(.ate-detail:not([hidden])) figcaption {visibility:hidden}
+#estimation-real .ate-interval-figure figcaption span {display:inline-flex; align-items:center; gap:7px}
+#estimation-real .ate-interval-figure figcaption :where(span:not(.ate-axis-name))::before {
+  content:"";display:block;width:7px;height:7px;border-radius:50%;border:1.5px solid currentColor;
+}
+#estimation-real .ate-interval-figure figcaption .ate-key-point::before {background:currentColor}
+#estimation-real .ate-interval-figure figcaption .ate-key-ci::before {
+  color:var(--text-muted);
+  width:18px; border-radius:0; border-block:0; background:linear-gradient(currentColor,currentColor) center/100% 1.5px no-repeat;
+}
+#estimation-real .ate-interval-figure figcaption .ate-key-zero::before {
+  width:18px;height:0; border:0;border-top:1.5px dashed currentColor;border-radius:0;
+}
+#estimation-real .ate-interval-figure figcaption .ate-key-fixed::before {border-radius:0;transform:rotate(45deg)}
+#estimation-real .ate-interval-figure figcaption .ate-axis-name {color:var(--text-muted)}
+@container estimation (width < 940px) {
+  #estimation-real .ate-tabs {
+    display:flex; grid-row:2; gap:4px; padding:4px; border-radius:var(--radius-md);
+    background:var(--bg-muted); margin-bottom:10px;
+  }
+  #estimation-real .ate-tabs button {
+    flex:1; padding:5px 2px; min-height:32px; border:0; border-radius:var(--radius-sm);
+    background:none; color:var(--text-secondary); font:var(--type-control); box-shadow:none; transform:none;
+  }
+  #estimation-real .ate-tabs button[aria-pressed=true] {background:white; color:var(--brand-700);box-shadow:var(--shadow-xs)}
+  #estimation-real .ate-matrix {grid-template-columns:160px minmax(0,1fr) 90px}
+  #estimation-real .ate-variances {grid-template-columns:1fr}
+  #estimation-real .ate-interval-figure[data-view=direct] [data-effect]:not([data-effect=direct]),
+  #estimation-real .ate-interval-figure[data-view=spillover] [data-effect]:not([data-effect=spillover]),
+  #estimation-real .ate-interval-figure[data-view=total] [data-effect]:not([data-effect=total]) {display:none}
+}
+@container estimation (width < 520px) {
+  #estimation-real .ate-matrix {grid-template-columns:29% minmax(0,1fr) 23%;font:var(--type-notes)}
+  #estimation-real .ate-matrix .ate-names > * {padding-inline:6px;font:var(--type-notes);overflow-wrap:anywhere}
+  #estimation-real .ate-matrix .ate-col-heading, #estimation-real .ate-variances > strong {font:var(--type-label)}
+  #estimation-real .ate-interval-figure :is(figcaption,.ate-detail) {padding:8px;gap:6px 12px;min-height:74px}
+  #estimation-real .ate-interval-figure {--ate-row:48px}
+  #estimation-real .ate-ticks {font-size:11px}
+  #estimation-real .ate-variance strong {display:none}
+  #estimation-real .ate-variances > strong {height:var(--ate-head)}
+}
+
 .apple-preview #ipfn-ite{border-top:0;margin-top:0;padding-top:0}
 @media(max-width:760px){.paper-effect-cards{grid-template-columns:1fr}.paper-effect-card>.muted{min-height:0}}
 

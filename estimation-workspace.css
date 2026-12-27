@@ -1,0 +1,581 @@
+/* Effect estimation shares the workspace shell, fonts and icon scale with identification. */
+#id-app #estimation-page {
+  --ep-ink-1:var(--text-primary); --ep-ink-2:var(--text-secondary); --ep-ink-3:var(--text-muted);
+  --ep-border:var(--border-default); --ep-border-strong:var(--border-hover);
+  --ep-bg-subtle:var(--bg-subtle); --ep-shadow-xs:var(--shadow-xs);
+  --ep-r-lg:var(--radius-lg); --ep-r-md:var(--radius-md);
+  --tw-brand-ink:var(--brand-700); --tw-brand-tint-strong:var(--brand-200); --tw-brand-border:var(--brand-200);
+  container:estimation / inline-size;
+  font:var(--type-body); color:var(--text-primary);
+  --est-pad:20px;
+  --est-gap:16px;
+  --card-tile:36px;
+}
+#estimation-page .id-card-art {--icon-size:var(--icon-card)}
+
+/* Keep the toolbar and footer in the same column as the research cards. */
+#estimation-page #estimation-section {
+  margin:0; padding:0; min-width:0; display:flex; flex-direction:column; gap:var(--est-gap);
+}
+#estimation-section .estimation-toolbar {display:flex; align-items:center; flex-wrap:wrap; gap:10px 16px}
+#id-app #estimation-example-tools {
+  display:flex; align-items:center; flex-wrap:wrap; margin-left:auto; gap:6px;
+  font:var(--type-compact); color:var(--text-muted);
+}
+#id-app #estimation-section:has(#estimation-real[hidden]) #estimation-example-tools {display:none}
+#id-app #estimation-example-label:not(:empty) {margin-right:6px}
+#id-app #estimation-example-tools button {
+  --icon-size:var(--icon-inline);
+  gap:6px; padding:6px 10px; min-height:34px; border:var(--id-hairline);
+  background:var(--bg-surface); color:var(--text-secondary); font:var(--type-control); border-radius:var(--radius-md);
+}
+#id-app #estimation-example-tools button:hover {color:var(--brand-700); background:var(--brand-50); border-color:var(--brand-200)}
+@container estimation (width < 720px) {
+  #id-app #estimation-example-tools {width:100%;margin:0}
+  #id-app #estimation-example-label:not(:empty) {margin-right:auto}
+}
+@container estimation (width < 432px) {
+  #id-app #estimation-example-tools {margin:0}
+  #id-app #estimation-example-label:not(:empty) {flex-basis:100%}
+}
+#id-app #estimation-section .estimation-views {
+  display:inline-flex; flex:none; align-items:center; gap:4px; margin:0; padding:3px;
+  border:var(--id-hairline); border-radius:10px; background:var(--bg-surface); box-shadow:var(--shadow-xs);
+}
+#id-app #estimation-section .estimation-views button {
+  --icon-size:var(--icon-control);
+  padding:6px 14px; min-height:32px; border:0; border-radius:var(--radius-sm); box-shadow:none;
+  font:var(--type-control); color:var(--text-secondary); background:transparent; white-space:nowrap;
+}
+#id-app #estimation-section .estimation-views button:hover {background:var(--bg-subtle);color:var(--brand-700)}
+#id-app #estimation-section .estimation-views button[aria-pressed=true] {
+  background:var(--brand-50); color:var(--brand-600); font-weight:var(--type-w-semibold);
+}
+#id-app #estimation-section :is(#estimation-real, #estimation-synthetic.panel, .sp-results, #synthetic-metric-guide-slot) {
+  margin:0!important; padding:0!important; border:0!important; border-radius:0; background:transparent!important; box-shadow:none!important;
+}
+#id-app #estimation-page :is(#estimation-readiness, .estimation-technical-document,
+    #estimation-synthetic .effect-baseline-panel, #estimation-result:not(:empty), #baseline-controls) {
+  background:var(--bg-surface)!important; border:var(--id-hairline)!important; border-radius:var(--radius-lg)!important;
+  box-shadow:var(--shadow-xs)!important; padding:var(--est-pad)!important; margin:0!important; min-width:0;
+}
+#id-app #estimation-page :is(#estimation-state-title, #estimation-technical-title, .effect-baseline-panel > h4,
+    #baseline-controls > h3) {
+  font:var(--type-section); letter-spacing:normal; color:var(--text-primary); margin:0;
+}
+#id-app #estimation-readiness .stage-readiness-heading {align-items:center}
+#id-app #estimation-readiness .stage-state-badge {
+  font:var(--type-label); color:var(--text-muted); background:var(--bg-muted);
+  border:0; border-radius:var(--radius-pill); padding:2px 8px; flex:none;
+}
+#id-app #estimation-readiness:is([data-state="complete"],[data-state="ready"]) .stage-state-badge {
+  color:var(--success-600); background:var(--success-50);
+}
+#id-app #estimation-readiness:is([data-state="complete"],[data-state="ready"]) #estimation-state-title {
+  color:var(--success-700);
+}
+#id-app #estimation-readiness:is([data-state="stale"],[data-state="missing"]) .stage-state-badge {
+  color:var(--id-amber-text); background:var(--warning-50);
+}
+#id-app #estimation-readiness > p:not(.error) {margin:8px 0 0; padding:0; font:var(--type-body); color:var(--text-secondary)}
+#id-app #estimation-readiness .stage-readiness-facts {
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px!important;
+  border:0; padding:0; margin:18px 0 0!important;
+}
+#id-app #estimation-readiness .stage-readiness-facts > div {
+  position:relative; display:flex; flex-direction:column; align-items:start; justify-content:center; gap:4px;
+  border:var(--id-hairline)!important; border-radius:var(--radius-md)!important;
+  background:var(--bg-subtle)!important; padding:15px 12px 15px 64px!important;
+}
+#id-app #estimation-readiness .id-card-art {position:absolute; left:15px; top:50%; transform:translateY(-50%)}
+#id-app #estimation-readiness dt {font:var(--type-compact); margin:0; color:var(--text-muted)!important}
+#id-app #estimation-readiness dd {font:var(--type-subtitle); margin:0; color:var(--text-primary)!important}
+#id-app #estimation-readiness :is(#id-handoff .id-handoff-note, #estimation-click-note) {
+  font:var(--type-compact); color:var(--text-muted);
+}
+#id-app #estimation-data-details > summary {font:var(--type-control); color:var(--brand-600); padding:12px 0 0}
+#id-app :is(#estimation-review-slot:has(>section:not([hidden])), #estimation-example-review) {
+  margin:12px 0; padding:14px; border:var(--id-hairline); border-radius:var(--radius-md); background:var(--bg-subtle);
+}
+#id-app #estimation-data-details :is(h3,h4) {font:var(--type-subtitle); color:var(--text-primary)}
+#id-app #estimation-data-details :is(label,p,details summary) {font:var(--type-compact); color:var(--text-secondary)}
+#id-app #estimation-data-details :is(select,input) {font:var(--type-control); max-width:100%; accent-color:var(--brand-600)}
+#id-app #estimation-data-details pre {white-space:pre-wrap; overflow-wrap:anywhere}
+#id-app #estimation-data-details .data-use-summary :is(dt,dd) {font:var(--type-compact)}
+#id-app #estimation-data-details .data-use-summary dt {font-weight:var(--type-w-semibold)}
+#id-app #estimation-action:empty {display:none}
+#id-app #estimation-action:not(:empty) {display:flex; align-items:center; justify-content:flex-end; gap:10px; margin-top:18px}
+#id-app #estimation-page :where(#estimation-action > *, .tech-doc-actions a, .workflow-footer a, #calculate-baselines) {
+  display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  min-height:36px; height:auto; width:auto; flex:none; padding:7px 12px; border-radius:var(--radius-md);
+  background:var(--bg-surface); color:var(--text-secondary); border:var(--id-hairline);
+  box-shadow:none; font:var(--type-control); letter-spacing:normal; text-decoration:none; transform:none;
+  --icon-size:var(--icon-inline);
+}
+#id-app #estimation-page :is(.tech-doc-actions a,.workflow-footer a):hover {
+  color:var(--brand-600); border-color:var(--brand-200); background:var(--brand-50);
+}
+#id-app #estimation-page #estimation-action > * {
+  color:white!important; background:var(--brand-600)!important; border-color:var(--brand-600)!important;
+  font:var(--type-action); margin:0; padding-inline:18px; box-shadow:none!important;
+}
+#id-app #estimation-page #estimation-action > :not(:disabled,.hint-only):hover {background:var(--brand-700)!important}
+#id-app #estimation-page #estimation-action > button:is(:disabled,.hint-only):not([aria-busy=true]) {
+  color:var(--text-muted)!important; background:var(--bg-muted)!important; border-color:var(--border-default)!important;
+  cursor:not-allowed; opacity:1;
+}
+#id-app #estimation-action button[aria-busy=true] {min-width:138px;cursor:progress;opacity:.8}
+#id-app #estimation-section .estimation-technical-document {
+  display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px; min-height:100px;
+}
+#estimation-section .estimation-source {display:flex; align-items:center; gap:14px}
+#id-app #estimation-page .estimation-source p {font:var(--type-compact); color:var(--text-muted); margin:6px 0 0}
+#id-app #estimation-page .tech-doc-actions {display:flex; gap:8px; flex-wrap:wrap; align-items:center}
+#id-app #estimation-page .tech-doc-actions a {color:var(--brand-600)}
+#id-app #estimation-page .tech-doc-actions .tech-doc-arxiv {font:var(--type-code);font-weight:var(--type-w-medium)}
+#id-app #estimation-page .workflow-footer {
+  display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px;
+  padding:0!important; margin:var(--est-gap) 0 0!important; border:none!important; box-shadow:none!important; background:none!important;
+}
+#id-app #estimation-page .workflow-footer a {min-height:36px!important; padding:7px 11px!important; font:var(--type-control)}
+#id-app #estimation-page .workflow-footer #next-module {
+  color:var(--brand-600)!important; background:none!important; border:0!important; margin-left:auto;
+  padding-inline:0!important; box-shadow:none!important;
+}
+#id-app #estimation-page .workflow-footer #next-module:hover {color:var(--brand-700)!important;text-decoration:underline!important}
+
+/* The check and title signal completion. The three facts share the card surface. */
+#id-app .estimation-done-icon {display:none}
+#id-app #estimation-page #estimation-readiness[data-state=complete] {
+  display:grid; grid-template-columns:auto minmax(0,1fr) minmax(472px,49%);
+  align-items:center; column-gap:14px;
+}
+#id-app #estimation-readiness[data-state=complete] .estimation-done-icon {
+  grid-column:1; grid-row:1/3; display:block; width:40px; height:40px; padding:5px; box-sizing:border-box;
+  color:var(--bg-surface); stroke-width:2.7; background:var(--success-600);
+  border:5px solid var(--success-50); border-radius:50%;
+}
+#id-app #estimation-readiness[data-state=complete] .stage-readiness-heading {grid-area:1/2}
+#id-app #estimation-readiness[data-state=complete] #estimation-state-title {
+  font:var(--type-w-semibold) 1.375rem/1.35 var(--type-font-text);
+}
+#id-app #estimation-readiness[data-state=complete] .stage-state-badge {display:none}
+#id-app #estimation-readiness[data-state=complete] #estimation-empty:not(.error) {
+  grid-area:2/2; font:var(--type-compact); color:var(--text-secondary); margin-top:4px;
+}
+#id-app #estimation-readiness[data-state=complete] .stage-readiness-facts {
+  grid-column:3; grid-row:1/3; margin:0!important; gap:0!important;
+}
+#id-app #estimation-readiness[data-state=complete] .stage-readiness-facts > div {
+  --fact-inset:clamp(20px,16%,56px);
+  padding:0 0 0 calc(var(--fact-inset) + var(--card-tile) + 12px)!important; background:none!important; border:0!important;
+  border-left:var(--id-hairline)!important; border-radius:0!important; gap:2px;
+}
+#id-app #estimation-readiness[data-state=complete] dt {color:var(--text-secondary)!important}
+#id-app #estimation-readiness[data-state=complete] .id-card-art {left:var(--fact-inset)}
+#id-app #estimation-readiness[data-state=complete] #id-handoff {grid-column:1/-1; margin-top:10px}
+@container estimation (width < 960px) {
+  #id-app #estimation-page #estimation-readiness[data-state=complete] {
+    grid-template-columns:auto minmax(0,1fr); padding:21px!important;
+  }
+  #id-app #estimation-readiness[data-state=complete] .stage-readiness-facts {
+    grid-column:1/-1; grid-row:3; margin:14px 0 0!important; border-top:var(--id-hairline); padding-top:12px;
+  }
+  #id-app #estimation-readiness[data-state=complete] .stage-readiness-facts > div:first-child {border-left:0!important}
+}
+@container estimation (width < 620px) {
+  #id-app #estimation-page #estimation-readiness[data-state=complete] {padding:18px!important;column-gap:10px}
+  #id-app #estimation-readiness[data-state=complete] #estimation-state-title {font-size:var(--type-title-lg-size)}
+  #id-app #estimation-readiness[data-state=complete] .stage-readiness-facts > div {padding:0 6px!important;align-items:center}
+  #id-app #estimation-readiness[data-state=complete] .estimation-done-icon {align-self:start; width:28px; height:28px; padding:3px; border-width:3px}
+}
+@container estimation (620px <= width < 858px) {
+  #id-app #estimation-readiness {--card-tile:26px}
+  #id-app #estimation-readiness .id-card-art {--icon-size:var(--icon-card-compact)}
+  #id-app #estimation-readiness .stage-readiness-facts > div {padding-left:52px!important}
+}
+@container estimation (width < 620px) {
+  #id-app #estimation-section {--est-pad:16px; --est-gap:12px; --card-tile:30px}
+  #id-app #estimation-section .id-card-art {--icon-size:var(--icon-card-compact)}
+  #id-app #estimation-readiness .stage-readiness-facts {gap:8px!important}
+  #id-app #estimation-readiness .stage-readiness-facts > div {padding:12px!important}
+  #id-app #estimation-readiness .id-card-art {display:none}
+  #id-app #estimation-page .tech-doc-actions a {padding-inline:10px}
+  #id-app #estimation-section .estimation-technical-document {align-items:flex-start; flex-direction:column; gap:12px}
+}
+@container estimation (width < 430px) {
+  #id-app #estimation-section .estimation-views button {gap:4px; padding-inline:8px}
+  #id-app #estimation-page .workflow-footer a {font:var(--type-label); padding-inline:8px!important}
+  #id-app #estimation-readiness .stage-readiness-facts > div {gap:2px; padding:10px 8px!important}
+  #id-app #estimation-readiness dt {font:var(--type-notes)}
+  #id-app #estimation-page .tech-doc-actions a {padding-inline:8px; font-size:var(--type-label-sm-size)}
+}
+@container estimation (width < 320px) {
+  #id-app #estimation-section .estimation-views button i {display:none}
+  #id-app #estimation-readiness .stage-readiness-facts {grid-template-columns:1fr}
+  #id-app #estimation-readiness .stage-readiness-facts > div {flex-direction:row;justify-content:space-between; align-items:center}
+}
+
+/* Keep the paper's heatmaps at their original aspect ratio. */
+#id-app #estimation-real, #id-app #estimation-synthetic .sp-results {
+  display:flex; flex-direction:column; gap:var(--est-gap); min-width:0;
+}
+#id-app #estimation-result:empty {display:none}
+#id-app #estimation-result .progressive-estimation + .case-estimate:has(.estimation-report-title) {
+  border-top:var(--id-hairline); margin-top:20px; padding-top:18px;
+}
+#id-app #estimation-real .example-model-input {margin:10px 0 0; padding:0; border:0; background:none}
+#id-app #estimation-real .example-model-input summary {
+  width:fit-content; font:var(--type-control); color:var(--brand-700); cursor:pointer;
+}
+#id-app #estimation-real .example-model-input summary:hover {text-decoration:underline}
+#id-app #estimation-real .example-model-input .estimate-table-scroll {max-height:320px; overflow:auto}
+#id-app #estimation-real .example-model-input thead {position:sticky; top:0; z-index:1}
+#id-app #estimation-real .example-model-input .estimate-table :is(th,td) {text-align:left}
+#id-app #estimation-real .example-model-input .estimate-table tbody tr:first-child {background:var(--bg-surface)!important}
+#id-app #estimation-real .example-model-input .estimate-table tbody tr:first-child th {color:var(--text-primary)!important}
+#id-app .case-estimate > p {color:var(--text-secondary);font:var(--type-body);margin:10px 0 18px}
+#id-app .case-estimate dl {
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(min(235px,100%),1fr));gap:12px;margin:0;
+}
+#id-app .case-estimate dl > div {padding:16px 18px;background:var(--bg-subtle);border-radius:var(--radius-md)}
+#id-app .case-estimate dt {font:var(--type-subtitle);color:var(--text-primary)}
+#id-app .case-estimate dd {display:grid;gap:8px;margin:6px 0 0;font:var(--type-compact);color:var(--text-secondary)}
+#id-app .case-estimate dd strong {
+  color:var(--brand-700);font:var(--type-w-semibold) 1.6rem/1.3 var(--type-font-text);font-variant-numeric:tabular-nums;
+}
+#id-app .case-estimate footer {
+  display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin:18px 0 0;padding-top:14px;
+  border-top:var(--id-hairline);font:var(--type-control);
+}
+#id-app .case-estimate footer a {flex:none;color:var(--brand-600);text-decoration:none}
+#id-app .case-estimate details {flex:1;min-width:0;margin:0;padding:0;border:none;background:none}
+#id-app .case-estimate summary {color:var(--text-secondary);font:var(--type-control);cursor:pointer}
+#id-app .case-estimate details h4 {margin:20px 0 6px;font:var(--type-subtitle)}
+#id-app .case-estimate details p {font:var(--type-compact);color:var(--text-secondary);margin:0}
+#id-app .case-estimate .estimate-table-scroll {max-height: min(42vh, 360px); overflow:auto}
+#id-app .case-estimate .estimate-table-scroll thead {position:sticky;top:0;z-index:1}
+#id-app .case-estimate table {width:100%;font:var(--type-compact);margin-top:12px;font-variant-numeric:tabular-nums}
+#id-app .case-estimate :is(th,td) {padding:9px;text-align:left;white-space:nowrap;border-bottom:var(--id-hairline)}
+#id-app .case-estimate th {background:var(--bg-subtle);font:var(--type-control)}
+#idp-results #workspace #id-estimate-return:not([hidden]):has(> a.secondary) {
+  order:1;display:flex;justify-content:flex-end;margin:14px 0;padding:0;background:none;border:0;box-shadow:none;
+}
+#idp-results #id-estimate-return a.secondary {
+  padding:9px 18px;background:var(--brand-600);color:var(--bg-surface);text-decoration:none;
+  font:var(--type-control);border:0;border-radius:var(--radius-md);
+}
+#idp-results #id-estimate-return a.secondary:hover {background:var(--brand-700)}
+#id-app #estimation-result {scroll-margin-top:var(--est-gap)}
+@media (max-width:768px) {
+  #id-app #estimation-result {scroll-margin-top:calc(var(--topbar-h) + var(--est-gap))}
+}
+#id-app #estimation-result .result-card,
+#id-app #estimation-synthetic .sp-original-table {
+  min-width:0; padding:0; margin:0; border:none; border-radius:0; box-shadow:none; background:none;
+}
+#id-app #estimation-page :is(.sp-table-viewport, .estimate-table-scroll, .sp-metric-guide .model-math-block) {
+  min-width:0; max-width:100%; overflow-x:auto; scrollbar-width:thin; scrollbar-color:var(--border-hover) transparent;
+}
+#id-app #estimation-page :is(.sp-table-viewport, .estimate-table-scroll, summary):focus-visible {
+  outline:2px solid var(--brand-600); outline-offset:2px;
+}
+#id-app #estimation-synthetic .sp-table-viewport {margin:16px 0 12px}
+#id-app #estimation-synthetic .sp-table-viewport img {
+  margin:0 auto; width:100%; min-width:640px; max-width:1024px; height:auto;
+  padding:0; border:0; border-radius:0; box-shadow:none;
+}
+#id-app #estimation-synthetic .sp-effect-figure {
+  padding:18px 0 0; margin:18px 0 0; border:0; border-top:var(--id-hairline); border-radius:0; box-shadow:none;
+}
+#id-app #estimation-synthetic .sp-figure-title {font:var(--type-subtitle); color:var(--text-primary)}
+#id-app #estimation-synthetic :is(.sp-metric-key,figcaption,.sp-model-heading label,output) {
+  color:var(--text-muted); font:var(--type-notes);
+}
+#id-app #estimation-synthetic .sp-structural-note {color:var(--danger-600)}
+#id-app #estimation-synthetic .sp-metric-key a {color:var(--brand-600)}
+#id-app #estimation-synthetic .sp-model-heading input {accent-color:var(--brand-600)}
+#id-app #estimation-page .sp-metric-guide {font:var(--type-compact);color:var(--text-secondary);margin:0}
+#id-app #estimation-page .sp-metric-guide > .model-math-block {margin-inline:var(--est-pad); width:auto}
+#id-app #estimation-page .sp-metric-guide > summary {
+  padding:13px var(--est-pad); font:var(--type-subtitle); color:var(--text-primary);
+}
+#id-app #estimation-page .sp-metric-guide > summary::after {
+  font:var(--type-label); color:var(--brand-600); border-color:var(--brand-200);
+  background:var(--brand-50); white-space:nowrap; border-radius:var(--radius-sm);
+}
+/* Real-data report. The section accents match the two identification columns. */
+#id-app #estimation-real {
+  --effect-direct:var(--brand-600); --effect-spillover:#0d9488;
+  --report-accent:var(--effect-direct);
+}
+#estimation-real :is(#ipfn-ate,#ate-baselines,#baseline-controls) {--report-accent:var(--effect-spillover)}
+#estimation-real #ite-baselines {--report-accent:var(--effect-direct)}
+#id-app #estimation-real .estimation-report-title {display:flex; align-items:center; gap:8px 14px; flex-wrap:wrap}
+#id-app #estimation-real .estimation-report-title span {
+  color:var(--text-secondary); font:var(--type-action); padding-left:14px; border-left:var(--id-hairline);
+}
+#id-app #estimation-real :is(.estimation-report-title h3, .effect-baseline-panel > h4, #baseline-controls > h3, .ate-interval-heading h4) {
+  display:flex; align-items:center; gap:9px; margin:0; font:var(--type-section); letter-spacing:normal; color:var(--text-primary);
+}
+#id-app #estimation-real :is(.estimation-report-title h3, .effect-baseline-panel > h4, #baseline-controls > h3, .ate-interval-heading h4)::before {
+  content:""; display:block; width:3px; height:1em; border-radius:2px; background:var(--report-accent);
+}
+#id-app #estimation-real #estimation-result .estimation-report-title h3 {font:var(--type-page)}
+#id-app #estimation-real #estimation-result .estimation-report-title h3::before {width:4px}
+#id-app #estimation-real .progressive-estimation .muted {
+  font:var(--type-compact); color:var(--text-secondary); margin:8px 0 0; padding:0;
+}
+#id-app #estimation-real .effect-baseline-panel {
+  margin:18px 0 0; padding:18px 0 0; border:0; border-top:var(--id-hairline);
+}
+#id-app #estimation-real #ite-baselines {border-top:0; padding-top:0}
+#id-app #estimation-section :is(button,select,summary,a):focus-visible {
+  outline:2px solid var(--brand-600); outline-offset:2px;
+}
+#id-app #estimation-real .ite-node-control {
+  display:flex; flex-wrap:wrap; align-items:center; gap:8px; padding:0; margin:12px 0 0; min-width:0;
+}
+#id-app #estimation-real .ite-node-control label {font:var(--type-control); margin:0; color:var(--text-secondary)}
+#id-app #estimation-real .ite-node-control > span {font:var(--type-notes); color:var(--text-muted)}
+#id-app #estimation-real .ite-node-control :is(button,select) {
+  display:inline-flex; align-items:center; justify-content:center; gap:4px; width:auto; min-height:34px;
+  padding:5px 9px; border:var(--id-hairline); border-radius:var(--radius-md); box-shadow:none;
+  font:var(--type-control); color:var(--text-secondary); background:var(--bg-surface);
+  letter-spacing:normal; cursor:pointer; transform:none; white-space:nowrap;
+}
+#id-app #estimation-real .ite-node-control select {
+  min-width:76px; max-width:144px; padding:5px 26px 5px 11px; font-variant-numeric:tabular-nums;
+  color:var(--text-primary); appearance:none; text-overflow:ellipsis;
+  background:var(--bg-surface) url("assets/identification/remix/arrow-down-s-line.svg") right 7px center/16px no-repeat;
+}
+#id-app #estimation-real .ite-node-control button::before,
+#id-app #estimation-real .ite-effect-guide > summary::before {
+  content:""; display:inline-block; flex:none; width:var(--icon-control); height:var(--icon-control);
+  mask:url("assets/identification/remix/arrow-right-s-line.svg") center/contain no-repeat;
+  background:currentColor;
+}
+#id-app #estimation-real [data-node-step="-1"]::before {transform:rotate(180deg)}
+#id-app #estimation-real [data-node-step="1"]::before {order:1}
+#id-app #estimation-real .ite-node-control button:disabled {opacity:.48; cursor:not-allowed; background:var(--bg-subtle)}
+#id-app #estimation-real .ite-node-control :is(select,button:enabled):hover {
+  color:var(--brand-700); background-color:var(--brand-50); border-color:var(--brand-200);
+}
+#id-app #estimation-real .ite-node-control button:enabled:active {background:var(--id-brand-tint)}
+@container estimation (width >= 820px) {
+  #id-app #estimation-real :is(#ipfn-ite,#ite-baselines) {
+    display:grid; grid-template-columns:minmax(0,1fr) auto; column-gap:16px;
+  }
+  #id-app #estimation-real .ite-node-control {grid-column:2;grid-row:1/3;align-self:center;margin:0}
+  #id-app #estimation-real .effect-baseline-panel :is(.estimate-table-scroll,.ite-effect-guide,.estimation-references) {grid-column:1/-1}
+}
+@container estimation (width < 980px) {
+  #id-app #estimation-real .ite-node-control button {width:34px; padding:0}
+  #id-app #estimation-real .ite-node-control button span {display:none}
+}
+
+/* Numeric columns stay right aligned and retain the report's full precision. */
+#id-app #estimation-real .estimate-table-scroll {
+  margin:14px 0 0; padding:0; border:var(--id-hairline); border-radius:var(--radius-md);
+}
+#id-app #estimation-real .estimate-table {
+  border:0; margin:0; font:var(--type-compact); font-variant-numeric:tabular-nums; color:var(--text-primary);
+}
+#id-app #estimation-real .estimate-table caption {font:var(--type-control); color:var(--text-secondary); padding:9px 16px}
+#id-app #estimation-real .estimate-table caption span {display:inline-block; position:sticky; left:12px}
+@container estimation (width >= 820px) {
+  #id-app #ipfn-ite .estimate-table {table-layout:fixed}
+  #id-app #ipfn-ite .estimate-table th:first-child {width:19%}
+  #id-app #baseline-results .estimate-table th:first-child {width:26%}
+}
+#id-app #estimation-real .estimate-table :is(td,th) {
+  padding:10px 16px; border:0; border-top:var(--id-hairline); letter-spacing:normal; vertical-align:middle;
+}
+#id-app #estimation-real .estimate-table thead th {
+  font:var(--type-control); color:var(--text-secondary); background:#f5f7fb;
+}
+#id-app #estimation-real .estimate-table tbody tr {background:var(--bg-surface)}
+#id-app #estimation-real .estimate-table tbody th {color:var(--text-primary); font:var(--type-control)}
+#id-app #estimation-real .estimate-table tbody td {
+  font:var(--type-body); font-variant-numeric:tabular-nums; color:var(--text-primary);
+}
+#id-app #estimation-real .estimate-table tbody td[colspan] {font:var(--type-compact); color:var(--text-muted)}
+#id-app #estimation-real .estimate-table tbody tr:hover {background:var(--bg-subtle)}
+#id-app #estimation-real .estimate-table tbody tr:has(.ipfn-label) {background:var(--bg-surface)!important}
+#id-app #estimation-real .ipfn-label {
+  color:var(--brand-700); background:var(--bg-surface); font:var(--type-subtitle);
+}
+#id-app #estimation-real #ipfn-ite td:nth-child(-n+4), #id-app #estimation-real #ipfn-ate td:nth-child(2) {
+  font-weight:var(--type-w-medium);
+}
+#id-app #estimation-real .ite-effect-guide {margin:12px 0 0;padding:0;color:var(--text-secondary);font:var(--type-compact)}
+#id-app #estimation-real .ite-effect-guide > summary {
+  display:flex; align-items:center; gap:4px; width:fit-content; font:var(--type-control);
+  color:var(--brand-600); margin:0; padding:4px 0; cursor:pointer; list-style:none;
+}
+#id-app #estimation-real .ite-effect-guide > summary::-webkit-details-marker {display:none}
+#id-app #estimation-real .ite-effect-guide[open] > summary::before {transform:rotate(90deg)}
+#id-app #estimation-real .ite-effect-guide > summary:hover {color:var(--brand-700)}
+#id-app #estimation-real .ite-effect-guide > p {margin:8px 0 0; font:inherit; color:inherit}
+#id-app #estimation-real .ite-effect-guide dl {
+  background:var(--bg-subtle); padding:14px 16px; margin-top:10px; gap:8px 18px; border-radius:var(--radius-md);
+}
+#id-app #estimation-real .ite-effect-guide dt {color:var(--text-primary)}
+#id-app #ipfn-ate .estimate-table {table-layout:fixed; width:100%}
+#id-app #ipfn-ate .estimate-table thead th:first-child {width:30%}
+#id-app #ipfn-ate .estimate-table thead th:nth-child(3) {width:40%}
+#id-app :is(#ipfn-ate,.direct-estimation-report) .estimate-table tbody tr:first-child th {color:var(--text-primary)!important}
+#id-app :is(#ipfn-ate,.direct-estimation-report) .estimate-table tbody tr:first-child {background:var(--bg-surface)!important}
+#id-app :is(#ipfn-ate,.direct-estimation-report) .estimate-table tbody tr:first-child:hover {background:var(--bg-subtle)!important}
+
+/* Method comparison, availability and references. */
+#id-app #baseline-controls {
+  display:grid; grid-template-columns:minmax(0,1fr) auto; column-gap:14px; align-items:center;
+}
+#id-app #baseline-pending {grid-column:1;grid-row:1/3;min-height:50px;min-width:0}
+#id-app #baseline-activity {overflow-wrap:anywhere}
+#id-app #estimation-page #baseline-controls #calculate-baselines {
+  grid-column:2; grid-row:1/3; gap:8px; min-height:36px; padding-inline:15px;
+  color:var(--brand-600)!important; background:var(--bg-surface)!important;
+  border-color:var(--brand-200)!important; font:var(--type-action); box-shadow:none!important;
+}
+#id-app #estimation-page #baseline-controls #calculate-baselines:enabled:hover {
+  background:var(--brand-50)!important; border-color:var(--brand-600)!important;
+}
+#id-app #baseline-controls #calculate-baselines::before {
+  content:""; width:14px; height:14px; background:currentColor; clip-path:polygon(20% 6%,95% 50%,20% 94%);
+}
+#id-app #baseline-controls[data-phase=retry] #calculate-baselines::before {
+  clip-path:none; mask:url("assets/identification/remix/refresh-line.svg") center/contain no-repeat;
+}
+#id-app #baseline-controls:is([data-phase=busy],[data-phase=complete]) #calculate-baselines::before {display:none}
+#id-app #baseline-controls #calculate-baselines[aria-busy=true] {min-width:142px;cursor:progress;opacity:.8}
+#id-app #baseline-controls #baseline-status {font:var(--type-compact);color:var(--text-secondary);margin:6px 0 0}
+#id-app #baseline-results {grid-column:1/-1; min-width:0}
+#id-app #baseline-results:not(:empty) {margin-top:16px;padding-top:14px;border-top:var(--id-hairline)}
+#id-app #baseline-results p[role=status] {
+  font:var(--type-compact); color:var(--id-amber-text); margin:0; padding:9px 12px;
+  background:var(--warning-50); border-radius:var(--radius-md);
+}
+#id-app #baseline-results .baseline-like-note {color:var(--text-muted); font:var(--type-notes)}
+#id-app #baseline-results .estimate-table tbody td {padding-block:7px}
+#id-app #baseline-results .estimate-table tbody td.estimate-na {font:var(--type-compact);color:var(--text-muted)}
+#id-app #baseline-results .baseline-like {
+  --ep-border-strong:var(--border-default); --tw-brand:var(--brand-600); --tw-brand-tint:var(--brand-50);
+  --icon-size:var(--icon-control); border-radius:var(--radius-md); min-width:56px; width:auto; height:32px;
+  display:inline-flex; align-items:center; justify-content:center; gap:6px; padding-inline:9px;
+  font:var(--type-control); font-variant-numeric:tabular-nums; transform:none;
+}
+#id-app #baseline-results .baseline-like[aria-pressed=true] svg {fill:var(--brand-200)!important}
+#id-app #baseline-results .baseline-like-count {min-width:1ch;text-align:center}
+#id-app #baseline-results [data-like-refresh] {color:var(--brand-600);font:inherit;padding:0 4px}
+#id-app #baseline-results [data-like-refresh]:hover {text-decoration:underline}
+#id-app #baseline-results .baseline-like-total {font:var(--type-control);color:var(--text-primary);font-variant-numeric:tabular-nums}
+#id-app #baseline-results .estimation-references {
+  margin:12px 0 0; padding:12px 16px; border-radius:var(--radius-md); background:var(--bg-subtle);
+  font:var(--type-notes); color:var(--text-secondary);
+}
+#id-app #baseline-results .estimation-references h5 {font:var(--type-control);color:var(--text-primary);margin:0 0 8px}
+#id-app #baseline-results .estimation-references li {scroll-margin-top:80px; line-height:1.6}
+#id-app #baseline-results .estimation-references li:target {background:var(--id-brand-tint); border-radius:4px}
+#id-app #baseline-results .estimation-citation {margin-left:5px;color:var(--brand-600)}
+#id-app #baseline-results :is(.estimation-references,.estimation-citation) a {color:var(--brand-700);text-decoration:none}
+#id-app #baseline-results :is(.estimation-references,.estimation-citation) a:hover {text-decoration:underline;text-underline-offset:3px}
+
+@media (prefers-reduced-motion:no-preference) {
+  #id-app #estimation-page :is(button,select,summary,.estimate-table tr) {
+    transition:background-color .15s, color .15s, border-color .15s, box-shadow .15s;
+  }
+  #id-app #estimation-real details > summary::before {transition:transform .15s}
+}
+@container estimation (width < 820px) {
+  /* Keep method names in view when comparing the last columns on a phone. */
+  #id-app #baseline-results .estimate-table th:first-child {
+    position:sticky; left:0; z-index:1; box-shadow:1px 0 0 var(--border-default);
+    min-width:108px; max-width:130px; white-space:normal; overflow-wrap:anywhere;
+  }
+  #id-app #baseline-results .estimate-table tbody th:first-child {background:inherit}
+  #id-app #baseline-results .estimate-table th[scope=row] {padding:9px 10px}
+}
+@container estimation (width < 540px) {
+  #id-app #estimation-real .estimation-report-title {gap:4px; align-items:start; flex-direction:column}
+  #id-app #estimation-real .estimation-report-title span {font:var(--type-compact);border:0;padding-left:13px}
+  #id-app #estimation-real .estimate-table :is(th,td) {min-width:auto; padding:9px 10px}
+  #id-app #estimation-real .estimate-table tbody td {font-size:var(--type-body-sm-size)}
+  #id-app #estimation-real .ite-effect-guide dl {grid-template-columns:1fr}
+  #id-app #estimation-real .ite-node-control {gap:6px}
+  #id-app #estimation-real .ite-node-control select {min-width:64px; max-width:90px}
+  #id-app #baseline-controls {grid-template-columns:minmax(0,1fr)}
+  #id-app #estimation-page #baseline-controls #calculate-baselines {grid-column:1;grid-row:3;justify-self:start;margin-top:12px}
+  #id-app #estimation-real .ipfn-label {font-size:inherit}
+}
+@container estimation (width < 402px) {
+  #id-app #estimation-real #estimation-result .estimate-table :is(td,th) {
+    padding-inline:5px; font-size:var(--type-label-sm-size);
+  }
+  #id-app #estimation-real #ipfn-ate td:nth-child(3) {white-space:normal}
+  #id-app #estimation-real .estimate-table caption {padding-inline:10px}
+  #id-app #estimation-real .estimate-table-scroll {margin-inline:-4px}
+  #id-app #estimation-data-details .data-use-summary > div {grid-template-columns:1fr; gap:4px}
+}
+@container estimation (width < 342px) {
+  #id-app #estimation-real #estimation-result .estimate-table :is(td,th) {padding-inline:2px}
+  #id-app #estimation-real .estimate-table-scroll {margin-inline:-8px}
+  #id-app #estimation-real #ipfn-ite :is(td,th):last-child {white-space:normal}
+  #id-app #estimation-real #ipfn-ate thead th {white-space:normal}
+  #id-app #estimation-real .ite-node-control > span {flex-basis:100%}
+}
+
+/* Directed-study results use the same main pane and can be narrower than the viewport. */
+#id-app #alternative-estimation:not(:empty) {
+  --line:var(--border-default); --teal:var(--brand-600); --ink:var(--text-primary); --muted:var(--text-muted);
+  background:var(--bg-surface); border:var(--id-hairline); border-radius:var(--radius-lg);
+  padding:var(--est-pad); margin-bottom:var(--est-gap); box-shadow:var(--shadow-xs);
+}
+#id-app #alternative-estimation :is(.directed-estimation > h4, .directed-comparison > summary) {
+  margin:0; font:var(--type-section); color:var(--text-primary);
+}
+#id-app #alternative-estimation article h4 {font:var(--type-subtitle); color:var(--text-primary)}
+#id-app #alternative-estimation :is(p,label) {font:var(--type-compact); color:var(--text-secondary)}
+@container estimation (width < 620px) {
+  #id-app #alternative-estimation :is(.directed-targets,.directed-range) {grid-template-columns:minmax(0,1fr)}
+}
+
+/* Local data review when identification was explicitly skipped. */
+#id-app #direct-estimation-fields {border-top:var(--id-hairline); margin-top:20px; padding-top:16px}
+#id-app #estimation-real .direct-heading {display:flex; justify-content:space-between; align-items:center; gap:18px}
+#id-app #estimation-real .direct-heading :is(h3,h4) {margin:0; color:var(--text-primary); font:var(--type-subtitle); overflow-wrap:anywhere}
+#id-app #estimation-real .direct-heading strong {color:var(--brand-700); font:var(--type-page); margin-left:8px; font-variant-numeric:tabular-nums}
+#id-app #estimation-real :is(.direct-heading,.direct-estimation-report) p {
+  margin:6px 0 0; color:var(--text-secondary); font:var(--type-compact); overflow-wrap:anywhere;
+}
+#id-app #estimation-real .direct-estimation-report > p {margin-top:14px}
+#id-app #estimation-real .direct-heading button, #id-app #direct-estimation-fields summary {
+  color:var(--brand-700); font:var(--type-control); flex:none; cursor:pointer;
+}
+#id-app #estimation-real .direct-heading button:hover, #id-app #direct-estimation-fields summary:hover {text-decoration:underline}
+#id-app #direct-estimation-fields .direct-grid {display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; margin:14px 0 0}
+#id-app #direct-estimation-fields label {display:grid; gap:6px; margin:0; font:var(--type-control); color:var(--text-secondary); min-width:0}
+#id-app #direct-estimation-fields :is(select,input) {
+  width:100%; min-width:0; margin:0; height:36px; padding:0 12px;
+  color:var(--text-primary); font:var(--type-body); border:var(--id-hairline); border-radius:var(--radius-md); background-color:var(--bg-surface);
+}
+#id-app #direct-estimation-fields :is(select,input):is(:hover,:focus-visible) {border-color:var(--brand-600)}
+#id-app #direct-estimation-fields details {grid-column:1/-1; padding:0; margin:0; background:transparent; border:0}
+#id-app #direct-estimation-fields summary {width:fit-content}
+#id-app #direct-estimation-fields #direct-error {margin:12px 0 0}
+
+
+#id-app #direct-estimation-fields :is(.direct-network,.direct-features) {
+  display:flex; align-items:center; flex-wrap:wrap; gap:10px 16px; grid-column:1/-1; color:var(--text-secondary); font:var(--type-compact);
+}
+#id-app #direct-estimation-fields .direct-network {
+  padding:10px 14px; background:var(--bg-subtle); border:var(--id-hairline); border-radius:var(--radius-md);
+}
+#id-app #direct-estimation-fields .direct-network button {color:var(--brand-700); font:var(--type-control)}
+#id-app #direct-estimation-fields :is(.direct-network,.direct-features) label {display:flex; align-items:center; cursor:pointer}
+#id-app #direct-estimation-fields input[type=checkbox] {
+  accent-color:var(--brand-600); width:15px; height:15px; padding:0; flex:none; appearance:auto;
+}
+#id-app #estimation-result > .direct-heading {border-bottom:var(--id-hairline); padding-bottom:14px; margin-bottom:16px}
+

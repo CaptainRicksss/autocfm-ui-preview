@@ -1,74 +1,86 @@
 /* ==========================================================================
-   Auto Causal Inference · Global Typography System (v1.0)
-   Synthesis of Apple Human Interface Guidelines (optical sizing, tight
-   display tracking, SF Pro / PingFang SC clarity) & Google Material 3
-   (strict modular type scale, 4-weight discipline, WCAG AA ink contrast).
-   CSP-compliant: local/system font stacks + bundled Geist only.
+   Auto Network Causal Inference · Desktop typography
+   The shared roles below apply to both the site and the research workspace.
+   See TYPOGRAPHY.md for usage, type sizes and the responsive checks.
    ========================================================================== */
 
 :root {
   /* 1. Font Families */
-  --type-font-display: "SF Pro Display", "SF Pro SC", "Geist", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", sans-serif;
-  --type-font-text: "SF Pro Text", "SF Pro SC", "Geist", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", sans-serif;
-  --type-font-mono: "SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  --type-font-text: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif;
+  --type-font-display: var(--type-font-text);
+  --type-font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
   --type-font-serif: "New York", Georgia, "Times New Roman", "Songti SC", "STSong", serif;
 
-  /* 2. Disciplined 4-Weight Ladder (Apple HIG / Google M3 Standard) */
+  /* 2. Regular copy, medium controls, semibold headings, bold display. */
   --type-w-regular: 400;
   --type-w-medium: 500;
   --type-w-semibold: 600;
   --type-w-bold: 700;
 
-  /* 3. Modular Type Scale (14px UI Base · 2pt/4pt Grid) */
-  --type-display-lg-size: clamp(40px, 5vw, 56px);
-  --type-display-lg-lh: 1.12;
-  --type-display-lg-ls: -0.032em;
+  /* 3. Scalable dimensions. The page follows the browser's root font size. */
+  --type-display-lg-size: clamp(2.5rem, 5vw, 3.5rem);
+  --type-display-lg-lh: 1.22;
+  --type-display-lg-ls: -0.02em;
 
-  --type-display-sm-size: clamp(28px, 2.8vw, 34px);
+  --type-display-sm-size: clamp(1.75rem, 2.8vw, 2.125rem);
   --type-display-sm-lh: 1.20;
   --type-display-sm-ls: -0.024em;
 
-  --type-headline-lg-size: clamp(24px, 2.4vw, 28px);
-  --type-headline-lg-lh: 1.26;
-  --type-headline-lg-ls: -0.022em;
+  --type-headline-lg-size: clamp(1.5rem, 2.4vw, 1.75rem);
+  --type-headline-lg-lh: 1.3;
+  --type-headline-lg-ls: -0.01em;
 
-  --type-headline-md-size: 24px;
-  --type-headline-md-lh: 1.30;
-  --type-headline-md-ls: -0.020em;
+  --type-headline-md-size: 1.25rem;
+  --type-headline-md-lh: 1.4;
+  --type-headline-md-ls: normal;
 
-  --type-title-lg-size: 18px;
-  --type-title-lg-lh: 1.38;
-  --type-title-lg-ls: -0.014em;
+  --type-title-lg-size: 1.125rem;
+  --type-title-lg-lh: 1.625rem;
+  --type-title-lg-ls: normal;
 
-  --type-title-md-size: 16px;
-  --type-title-md-lh: 1.44;
-  --type-title-md-ls: -0.010em;
+  --type-title-md-size: 1rem;
+  --type-title-md-lh: 1.5;
+  --type-title-md-ls: normal;
 
-  --type-title-sm-size: 14px;
-  --type-title-sm-lh: 1.46;
-  --type-title-sm-ls: -0.004em;
+  --type-title-sm-size: .875rem;
+  --type-title-sm-lh: 1.25rem;
+  --type-title-sm-ls: normal;
 
-  --type-body-lg-size: 15px;
-  --type-body-lg-lh: 1.72;
-  --type-body-lg-ls: 0em;
+  --type-body-lg-size: .9375rem;
+  --type-body-lg-lh: 1.6;
+  --type-body-lg-ls: normal;
 
-  --type-body-md-size: 14px;
-  --type-body-md-lh: 1.66;
-  --type-body-md-ls: 0em;
+  --type-body-md-size: .875rem;
+  --type-body-md-lh: 1.375rem;
+  --type-body-md-ls: normal;
 
-  --type-body-sm-size: 13px;
-  --type-body-sm-lh: 1.60;
-  --type-body-sm-ls: 0.002em;
+  --type-body-sm-size: .8125rem;
+  --type-body-sm-lh: 1.25rem;
+  --type-body-sm-ls: normal;
 
-  --type-label-sm-size: 12px;
-  --type-label-sm-lh: 1.45;
-  --type-label-sm-ls: 0.005em;
+  --type-label-sm-size: .75rem;
+  --type-label-sm-lh: 1.125rem;
+  --type-label-sm-ls: normal;
 
-  --type-overline-size: 11px;
-  --type-overline-lh: 1.35;
-  --type-overline-ls: 0.08em;
+  --type-overline-size: var(--type-label-sm-size);
+  --type-overline-lh: var(--type-label-sm-lh);
+  --type-overline-ls: normal;
 
-  /* 4. WCAG AA+ Ink Contrast Hierarchy (on #FFFFFF & #F6F7FB) */
+  /* Complete roles for use with the font shorthand. */
+  --type-page: var(--type-w-semibold) var(--type-headline-md-size)/var(--type-headline-md-lh) var(--type-font-text);
+  --type-section: var(--type-w-semibold) var(--type-title-md-size)/var(--type-title-md-lh) var(--type-font-text);
+  --type-subtitle: var(--type-w-semibold) var(--type-title-sm-size)/var(--type-title-sm-lh) var(--type-font-text);
+  --type-body: var(--type-w-regular) var(--type-body-md-size)/var(--type-body-md-lh) var(--type-font-text);
+  --type-compact: var(--type-w-regular) var(--type-body-sm-size)/var(--type-body-sm-lh) var(--type-font-text);
+  --type-notes: var(--type-w-regular) var(--type-label-sm-size)/var(--type-label-sm-lh) var(--type-font-text);
+  --type-action: var(--type-w-medium) var(--type-title-sm-size)/var(--type-title-sm-lh) var(--type-font-text);
+  --type-control: var(--type-w-medium) var(--type-body-sm-size)/var(--type-body-sm-lh) var(--type-font-text);
+  --type-label: var(--type-w-medium) var(--type-label-sm-size)/var(--type-label-sm-lh) var(--type-font-text);
+  --type-code: var(--type-w-regular) var(--type-label-sm-size)/var(--type-label-sm-lh) var(--type-font-mono);
+  --type-index: var(--type-w-medium) .6875rem/1rem var(--type-font-mono);
+
+  /* 4. Content and secondary text */
+  --type-ink-list: #334155;
   --type-ink-primary: #0F172A;      /* ~17.5:1 on white */
   --type-ink-secondary: #475569;    /* ~7.5:1 on white */
   --type-ink-tertiary: #64748B;     /* ~4.8:1 on white (AA compliant) */
@@ -168,18 +180,11 @@ body.apple-preview {
    Global Chrome: Header, Sidebar & Pipeline Ribbon
    ========================================================================== */
 .apple-preview .site-brand {
-  font-family: var(--type-font-display);
-  font-size: var(--type-title-md-size);
-  line-height: 1.25;
-  font-weight: var(--type-w-bold);
-  letter-spacing: -0.02em;
+  font: var(--type-section);
 }
 
 .apple-preview .site-navigation a {
-  font-size: var(--type-body-sm-size);
-  line-height: var(--type-label-sm-lh);
-  font-weight: var(--type-w-medium);
-  letter-spacing: 0;
+  font: var(--type-control);
 }
 
 .apple-preview .site-navigation a[aria-current] {
@@ -188,46 +193,32 @@ body.apple-preview {
 
 .apple-preview .cmdk-trigger,
 .apple-preview .site-repository {
-  font-size: var(--type-label-sm-size);
-  line-height: var(--type-label-sm-lh);
-  font-weight: var(--type-w-medium);
+  font: var(--type-label);
 }
 
 .cmdk-trigger kbd {
-  font-size: var(--type-overline-size);
-  font-weight: var(--type-w-semibold);
-  letter-spacing: 0.02em;
+  font: var(--type-index);
 }
 
 .apple-preview .sidebar-project b {
-  font-family: var(--type-font-display);
-  font-size: var(--type-title-sm-size);
-  line-height: 1.35;
-  font-weight: var(--type-w-semibold);
-  letter-spacing: var(--type-title-sm-ls);
+  font: var(--type-subtitle);
 }
 
 .apple-preview .sidebar-project small,
 .apple-preview .sidebar-footer small {
-  font-size: var(--type-overline-size);
-  line-height: var(--type-overline-lh);
-  font-weight: var(--type-w-regular);
+  font: var(--type-notes);
   color: var(--type-ink-tertiary);
 }
 
 .apple-preview .sidebar-label {
-  font-size: var(--type-overline-size);
-  line-height: var(--type-overline-lh);
-  font-weight: var(--type-w-semibold);
-  letter-spacing: 0.06em;
+  letter-spacing: normal;
+  font: var(--type-label);
   text-transform: uppercase;
   color: var(--type-ink-tertiary);
 }
 
 .apple-preview .sidebar-nav a {
-  font-size: var(--type-body-sm-size);
-  line-height: 1.4;
-  font-weight: var(--type-w-medium);
+  font: var(--type-control);
 }
 
 .apple-preview .sidebar-nav a[aria-current="page"] {
@@ -235,9 +226,8 @@ body.apple-preview {
 }
 
 .apple-preview .sidebar-nav a > small,
-.sidebar-badge {
-  font-size: var(--type-overline-size);
-  font-weight: var(--type-w-semibold);
+.apple-preview .sidebar-badge {
+  font: var(--type-index);
 }
 
 .apple-preview .sidebar-footer b {
@@ -261,11 +251,8 @@ body.apple-preview {
 /* ==========================================================================
    Landing Page (#site-home)
    ========================================================================== */
-.hero-eyebrow-pill {
-  font-size: var(--type-label-sm-size);
-  line-height: var(--type-label-sm-lh);
-  font-weight: var(--type-w-semibold);
-  letter-spacing: 0.02em;
+#site-home .hero-eyebrow-pill {
+  font: var(--type-label);
 }
 
 .apple-preview .hero-copy h1 {
@@ -276,12 +263,9 @@ body.apple-preview {
   letter-spacing: var(--type-display-lg-ls);
 }
 
-.apple-preview .site-cta,
-.apple-preview .site-text-link {
-  font-size: var(--type-body-md-size);
-  line-height: 1.4;
-  font-weight: var(--type-w-semibold);
-  letter-spacing: -0.005em;
+#site-home .site-cta,
+#site-home .site-text-link {
+  font: var(--type-action);
 }
 
 .apple-preview .hero-steps a span {
@@ -309,7 +293,7 @@ body.apple-preview {
   font-family: var(--type-font-display);
   font-size: var(--type-headline-lg-size);
   line-height: var(--type-headline-lg-lh);
-  font-weight: var(--type-w-bold);
+  font-weight: var(--type-w-semibold);
   letter-spacing: var(--type-headline-lg-ls);
 }
 
@@ -320,29 +304,28 @@ body.apple-preview {
 }
 
 .apple-preview .process-label {
-  font-size: var(--type-label-sm-size);
-  font-weight: var(--type-w-semibold);
-  letter-spacing: 0.01em;
+  font: var(--type-label);
 }
 
-.apple-preview .process-columns h3 {
+.apple-preview .process-columns h3,
+#site-home .home-featured-card h3 {
   font-family: var(--type-font-display);
   font-size: var(--type-title-lg-size);
   line-height: var(--type-title-lg-lh);
-  font-weight: var(--type-w-bold);
+  font-weight: var(--type-w-semibold);
   letter-spacing: var(--type-title-lg-ls);
 }
 
-.apple-preview .process-columns p {
-  font-size: var(--type-body-sm-size);
-  line-height: 1.70;
-  font-weight: var(--type-w-regular);
+.apple-preview .process-columns p,
+#site-home .home-featured-card p {
+  font: var(--type-body);
   color: var(--type-ink-secondary);
 }
 
-.apple-preview .process-primary-link {
-  font-size: var(--type-label-sm-size);
-  font-weight: var(--type-w-semibold);
+#site-home .process-primary-link,
+#site-home .home-featured-actions button,
+#site-home .home-feed-footer button {
+  font: var(--type-control);
 }
 
 .apple-preview .process-secondary-btn,
@@ -351,31 +334,27 @@ body.apple-preview {
   font-weight: var(--type-w-medium) !important;
 }
 
-.home-quickstart-badge {
-  font-size: var(--type-overline-size);
-  line-height: var(--type-overline-lh);
-  font-weight: var(--type-w-semibold);
+#site-home :is(.home-featured-kicker, .home-featured-specs span, .home-feed-badge, .home-quickstart-badge),
+#subview-examples .home-quickstart-badge {
+  letter-spacing: normal;
+  font: var(--type-label);
 }
 
 .home-quickstart-card h3,
-.gallery-card h3 {
-  font-family: var(--type-font-display);
-  font-size: var(--type-title-md-size);
-  line-height: var(--type-title-md-lh);
-  font-weight: var(--type-w-semibold);
-  letter-spacing: var(--type-title-md-ls);
+#subview-examples .gallery-card h3,
+#site-home .home-feed-info h3 {
+  font: var(--type-action);
 }
 
 .home-quickstart-card p,
-.gallery-card p {
-  font-size: var(--type-body-sm-size);
-  line-height: var(--type-body-sm-lh);
+#subview-examples .gallery-card p,
+#site-home .home-feed-info p {
+  font: var(--type-compact);
   color: var(--type-ink-secondary);
 }
 
 .apple-preview .home-footer {
-  font-size: var(--type-label-sm-size);
-  line-height: var(--type-label-sm-lh);
+  font: var(--type-notes);
   color: var(--type-ink-tertiary);
 }
 
@@ -389,31 +368,20 @@ body.apple-preview {
    Workbench Global Headings, Buttons, Forms & Sub-Views
    ========================================================================== */
 .apple-preview #research-workbench > .intro h1 {
-  font-family: var(--type-font-display);
-  font-size: var(--type-headline-md-size);
-  line-height: var(--type-headline-md-lh);
-  font-weight: var(--type-w-bold);
-  letter-spacing: var(--type-headline-md-ls);
+  font: var(--type-page);
 }
 
 .subview-intro h2 {
-  font-family: var(--type-font-display);
-  font-size: var(--type-title-lg-size);
-  line-height: var(--type-title-lg-lh);
-  font-weight: var(--type-w-bold);
-  letter-spacing: var(--type-title-lg-ls);
+  font: var(--type-section);
 }
 
 .subview-intro p {
-  font-size: var(--type-body-sm-size);
-  line-height: var(--type-body-sm-lh);
+  font: var(--type-compact);
   color: var(--type-ink-secondary);
 }
 
 .apple-preview label {
-  font-size: var(--type-body-sm-size);
-  line-height: 1.45;
-  font-weight: var(--type-w-semibold);
+  font: var(--type-control);
   color: var(--type-ink-primary);
 }
 
@@ -421,8 +389,7 @@ body.apple-preview {
 .apple-preview .composer .study-field-hint,
 .apple-preview .study-field > p,
 .apple-preview .input-guidance,
-.apple-preview .start-row p,
-.apple-preview .aside-heading p {
+.apple-preview .start-row p {
   font-size: var(--type-label-sm-size);
   line-height: 1.62;
   font-weight: var(--type-w-regular);
@@ -432,18 +399,11 @@ body.apple-preview {
 .apple-preview input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]),
 .apple-preview textarea,
 .apple-preview select {
-  font-family: var(--type-font-text);
-  font-size: var(--type-body-md-size);
-  line-height: 1.55;
-  font-weight: var(--type-w-regular);
+  font: var(--type-body);
 }
 
 .apple-preview .composer .study-field-title {
-  font-family: var(--type-font-display);
-  font-size: var(--type-title-md-size);
-  line-height: var(--type-title-md-lh);
-  font-weight: var(--type-w-semibold);
-  letter-spacing: var(--type-title-md-ls);
+  font: var(--type-section);
 }
 
 .apple-preview .composer #question {
@@ -472,16 +432,11 @@ body.apple-preview {
 .apple-preview button,
 .apple-preview .file-button,
 .apple-preview .workflow-footer a {
-  font-family: var(--type-font-text);
-  font-size: var(--type-body-sm-size);
-  line-height: 1.35;
-  font-weight: var(--type-w-semibold);
-  letter-spacing: 0;
+  font: var(--type-control);
 }
 
 .apple-preview #start {
-  font-size: var(--type-body-md-size);
-  font-weight: var(--type-w-semibold);
+  font: var(--type-action);
 }
 
 /* Example Rail Typography */
@@ -493,15 +448,11 @@ body.apple-preview {
 }
 
 .apple-preview .example h3 {
-  font-size: var(--type-title-sm-size);
-  line-height: var(--type-title-sm-lh);
-  font-weight: var(--type-w-semibold);
-  letter-spacing: var(--type-title-sm-ls);
+  font: var(--type-body);
 }
 
 .apple-preview .example p {
-  font-size: var(--type-label-sm-size);
-  line-height: 1.60;
+  font: var(--type-notes);
   color: var(--type-ink-secondary);
 }
 
@@ -523,7 +474,7 @@ body.apple-preview {
   font-family: var(--type-font-display);
   font-size: var(--type-title-lg-size);
   line-height: var(--type-title-lg-lh);
-  font-weight: var(--type-w-bold);
+  font-weight: var(--type-w-semibold);
   letter-spacing: var(--type-title-lg-ls);
 }
 
@@ -531,7 +482,7 @@ body.apple-preview {
   font-family: var(--type-font-display);
   font-size: var(--type-headline-md-size) !important;
   line-height: 1.25;
-  font-weight: var(--type-w-bold) !important;
+  font-weight: var(--type-w-semibold) !important;
   letter-spacing: var(--type-headline-md-ls);
 }
 
@@ -542,7 +493,7 @@ body.apple-preview {
 
 .apple-preview .formula-symbols dt {
   font-family: var(--type-font-serif);
-  font-weight: var(--type-w-bold);
+  font-weight: var(--type-w-semibold);
 }
 
 .apple-preview .science-card h4 {
@@ -556,76 +507,73 @@ body.apple-preview {
   color: var(--type-ink-secondary);
 }
 
-/* ==========================================================================
-   Page 02: Estimation & Academic Tables
-   ========================================================================== */
-#estimation-section .estimation-views button,
-#policy-workspace .policy-data-views button {
-  font-size: var(--type-body-sm-size);
-  font-weight: var(--type-w-medium);
-}
-
-#estimation-section .estimation-views button[aria-pressed="true"],
-#policy-workspace .policy-data-views button[aria-pressed="true"] {
-  font-weight: var(--type-w-semibold);
-}
-
 .apple-preview .stage-readiness-heading h3 {
-  font-family: var(--type-font-display);
-  font-size: var(--type-title-lg-size);
-  line-height: var(--type-title-lg-lh);
-  font-weight: var(--type-w-bold);
-  letter-spacing: var(--type-title-lg-ls);
+  font: var(--type-section);
 }
 
 .apple-preview .stage-state-badge {
-  font-size: var(--type-label-sm-size);
-  font-weight: var(--type-w-semibold);
+  font: var(--type-label);
 }
 
 .apple-preview .stage-readiness > p {
-  font-size: var(--type-body-md-size);
-  line-height: var(--type-body-md-lh);
+  font: var(--type-body);
   color: var(--type-ink-secondary);
 }
 
 .apple-preview .stage-readiness-facts dt {
-  font-size: var(--type-label-sm-size);
-  font-weight: var(--type-w-medium);
+  font: var(--type-label);
   color: var(--type-ink-tertiary);
 }
 
 .apple-preview .stage-readiness-facts dd {
-  font-size: var(--type-title-sm-size);
-  font-weight: var(--type-w-semibold);
+  font: var(--type-action);
+}
+
+#policy-readiness {
+  --type-section: 700 var(--type-title-lg-size)/1.38 var(--type-font-display);
+  --type-body: 400 var(--type-body-md-size)/1.66 var(--type-font-text);
+  --type-label: 600 var(--type-label-sm-size)/1.66 var(--type-font-text);
+}
+
+#policy-state-title { letter-spacing: -.014em; }
+#policy-readiness .stage-readiness-facts dt { font: 500 .71875rem/1.66 var(--type-font-text); }
+#policy-readiness .stage-readiness-facts dd { font: 600 var(--type-title-sm-size)/1.66 var(--type-font-text); }
+
+/* ==========================================================================
+   Page 02: Estimation & Academic Tables
+   ========================================================================== */
+.apple-preview :where(#estimation-section) label {
+  line-height: 1.45;
+  font-variant-numeric: inherit;
 }
 
 .apple-preview .paper-effect-value {
   font-family: var(--type-font-display);
   font-size: var(--type-display-sm-size);
   line-height: var(--type-display-sm-lh);
-  font-weight: var(--type-w-bold);
+  font-weight: var(--type-w-semibold);
   letter-spacing: var(--type-display-sm-ls);
 }
 
-.apple-preview .estimate-table {
-  font-size: var(--type-body-sm-size);
-  line-height: 1.55;
+.apple-preview .estimate-table,
+#estimation-synthetic table {
+  font: var(--type-compact);
+  font-variant-numeric: tabular-nums lining-nums;
 }
 
-.apple-preview .estimate-table thead th {
+.apple-preview .estimate-table thead th,
+#estimation-synthetic thead th {
   font-size: var(--type-label-sm-size);
   font-weight: var(--type-w-semibold);
   letter-spacing: 0.01em;
 }
 
-.apple-preview .estimate-table th[scope="row"] {
+#estimation-section .estimate-table th[scope="row"] {
   font-weight: var(--type-w-semibold);
 }
 
 .apple-preview .effect-baseline-panel > h4,
-.apple-preview .estimation-technical-document h3,
-.apple-preview .policy-technical-document h3 {
+.apple-preview .estimation-technical-document h3 {
   font-family: var(--type-font-display);
   font-size: var(--type-title-md-size);
   line-height: var(--type-title-md-lh);
@@ -639,9 +587,23 @@ body.apple-preview {
   color: var(--type-ink-secondary);
 }
 
+#estimation-synthetic .sp-panel h4 {
+  font: var(--type-subtitle);
+}
+
+#estimation-synthetic .sp-eyebrow {
+  font: var(--type-index);
+}
+
 /* ==========================================================================
    Page 03: Policy Simulator, Offline & Online Sequential Policy
    ========================================================================== */
+.apple-preview :where(#policy-page) label { line-height: 1.45; }
+
+/* Preserve each panel's numeric alignment after the shared form font shorthand. */
+#policy-page :is(button, label, select) { font-variant-numeric: inherit; }
+#policy-page input[type="number"] { font-variant-numeric: tabular-nums lining-nums; }
+
 .apple-preview .policy-example h3,
 .apple-preview .simulation-environment h3,
 .apple-preview .pv-root h3 {
@@ -661,6 +623,7 @@ body.apple-preview {
 }
 
 .apple-preview #policy-workspace .policy-mode-description h3,
+.apple-preview .policy-technical-document h3,
 .apple-preview .policy-example-plan h4,
 .apple-preview .simulation-environment h4,
 .apple-preview .os-settings legend,
@@ -722,44 +685,34 @@ body.apple-preview {
    Overlays: Command Palette, Dialog & Toast
    ========================================================================== */
 .cmdk-group-label {
-  font-size: var(--type-overline-size);
-  font-weight: var(--type-w-semibold);
-  letter-spacing: 0.06em;
+  font: var(--type-label);
   text-transform: uppercase;
   color: var(--type-ink-tertiary);
 }
 
-.cmdk-item-main strong {
-  font-size: var(--type-title-sm-size);
-  font-weight: var(--type-w-semibold);
+#cmdk-modal .cmdk-item-main strong {
+  font: var(--type-action);
 }
 
-.cmdk-item-main small {
-  font-size: var(--type-label-sm-size);
+#cmdk-modal .cmdk-item-main small {
+  font: var(--type-notes);
   color: var(--type-ink-tertiary);
 }
 
 .cmdk-item-tag {
-  font-size: var(--type-overline-size);
-  font-weight: var(--type-w-semibold);
+  font: var(--type-label);
 }
 
 .lum-toast {
-  font-size: var(--type-body-sm-size);
-  line-height: 1.4;
-  font-weight: var(--type-w-medium);
+  font: var(--type-control);
 }
 
 #identification-intro .id-intro-heading h2 {
-  font-family: var(--type-font-display);
-  font-size: var(--type-headline-md-size);
-  font-weight: var(--type-w-bold);
-  letter-spacing: var(--type-headline-md-ls);
+  font: var(--type-page);
 }
 
 .apple-preview #research-workbench > footer {
-  font-size: var(--type-label-sm-size);
-  line-height: 1.6;
+  font: var(--type-notes);
   color: var(--type-ink-tertiary);
 }
 
@@ -768,7 +721,7 @@ body.apple-preview {
    ========================================================================== */
 @media (max-width: 760px) {
   :root {
-    --type-headline-md-size: 22px;
+    --type-headline-md-size: 1.125rem;
     --type-title-lg-size: 17px;
   }
   .apple-preview .site-brand {

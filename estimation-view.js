@@ -102,41 +102,110 @@
     return [primaryRow(e), ...methods.map(method_id => byMethod.get(method_id) || {method_id,state:'NOT_RUN'})];
   }
   let selectedNode = null, nodeSelectionKey = '', currentITE = null;
-  let likeScope = '';
-  const sessionLikes = new Map();
+  // One server record per user and method, shared across reports and tables.
+  const comparedMethods = [...new Set(['current_ipfn', ...iteMethods, ...ateMethods])];
+  let votes = null, likeError = '', refreshTimer, readingLikes = false, voteVersion = 0;
+  const savingLikes = new Set();
   const likeHeading = '<th scope="col" class="baseline-like-cell">点赞</th>';
   const thumb = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">' +
     '<path d="M7 10H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2zM7 10l4.5-6.5a1.5 1.5 0 0 1 2.7 1.2L13 9h6a2 2 0 0 1 2 2.4l-1.4 7a2 2 0 0 1-2 1.6H7"/></svg>';
-  function hasLike(key) {
-    if (sessionLikes.has(key)) return sessionLikes.get(key);
-    try { return localStorage.getItem(key) === '1'; } catch { return false; }
+  function voteLabel(id) {
+    const vote = votes?.[id];
+    if (!vote) return labels[id] + ' 的赞数暂未加载';
+    return (vote.liked ? '取消点赞 ' : '点赞 ') + labels[id] + '，共 ' + vote.count + ' 赞';
   }
-  const likeAction = (row, liked) => (liked ? '取消点赞 ' : '点赞 ') + methodLabel(row);
   function likeCellHTML(row, available) {
     if (!available) return '<td class="baseline-like-cell">—</td>';
-    const liked = hasLike(likeScope + row.method_id);
-    const label = likeAction(row, liked);
+    const id = row.method_id, vote = votes?.[id], busy = savingLikes.has(id);
+    const label = esc(voteLabel(id));
     return '<td class="baseline-like-cell"><button type="button" class="baseline-like" data-baseline-like="' +
-      esc(row.method_id) + '" aria-pressed="' + liked + '" aria-label="' + esc(label) + '" title="' + esc(label) +
-      '">' + thumb + '</button></td>';
+      esc(id) + '" aria-pressed="' + !!vote?.liked + '" aria-label="' + label + '" title="' + label +
+      '" aria-busy="' + busy + '"' + (!vote || busy ? ' disabled' : '') + '>' + thumb +
+      '<span class="baseline-like-count">' + (vote?.count ?? '—') + '</span></button></td>';
   }
-  function likeMethod(event) {
-    const button = event.target?.closest?.('[data-baseline-like]');
-    if (!likeScope || !button || button.disabled) return;
-    const method = button.dataset.baselineLike;
-    const key = likeScope + method;
-    const liked = !hasLike(key);
+  function likeNoteHTML() {
+    if (likeError) return esc(likeError) + ' <button type="button" class="text-button" data-like-refresh>重新获取</button>';
+    if (!votes) return '正在获取各方法的累计赞数…';
+    const total = comparedMethods.filter(id => votes[id].liked).length;
+    return '你已赞 <span class="baseline-like-total">' + total +
+      '</span> 个方法。公开预览仅在本浏览器记录点赞。同一方法在 ITE 和 ATE 中只计一次，再次点击可取消。';
+  }
+  function updateLikes() {
+    const note = baselineResults.querySelector('.baseline-like-note');
+    if (!note) return;
+    const message = likeNoteHTML();
+    if (note.innerHTML !== message) note.innerHTML = message;
+    for (const button of baselineResults.querySelectorAll('[data-baseline-like]')) {
+      const id = button.dataset.baselineLike, vote = votes?.[id], busy = savingLikes.has(id);
+      button.disabled = !vote || busy;
+      button.setAttribute('aria-busy', String(busy));
+      button.setAttribute('aria-pressed', String(!!vote?.liked));
+      const label = voteLabel(id);
+      button.setAttribute('aria-label', label);
+      button.title = label;
+      const count = button.querySelector('.baseline-like-count');
+      const value = String(vote?.count ?? '—');
+      if (count.textContent !== value) count.textContent = value;
+    }
+  }
+  async function fetchLikes(body) {
+    const {methods} = await window.AutoCFMAPI.request('/api/method-likes', body, {signal:AbortSignal.timeout(10000)});
+    if (!comparedMethods.every(id => {
+      const vote = methods?.[id];
+      return typeof vote?.liked === 'boolean' && Number.isSafeInteger(vote.count) && vote.count >= Number(vote.liked);
+    })) throw Error('Invalid method counts');
+    return methods;
+  }
+  function likesVisible() {
+    return !document.hidden && baselineResults.querySelector('.baseline-like-note')?.getClientRects().length;
+  }
+  function scheduleRefresh() {
+    clearTimeout(refreshTimer);
+    if (likesVisible()) refreshTimer = setTimeout(refreshLikes, 5000);
+  }
+  async function refreshLikes() {
+    clearTimeout(refreshTimer);
+    if (!likesVisible() || readingLikes || savingLikes.size) return;
+    readingLikes = true;
+    const version = voteVersion;
     try {
-      if (liked) localStorage.setItem(key, '1');
-      else localStorage.removeItem(key);
-      sessionLikes.delete(key);
-    } catch { sessionLikes.set(key, liked); }
-    const label = likeAction({method_id:method}, liked);
-    for (const peer of baselineResults.querySelectorAll('[data-baseline-like]')) {
-      if (peer.dataset.baselineLike !== method) continue;
-      peer.setAttribute('aria-pressed', String(liked));
-      peer.setAttribute('aria-label', label);
-      peer.title = label;
+      const methods = await fetchLikes();
+      // Never let a read started before a button press undo that press.
+      if (version !== voteVersion) return;
+      votes = methods;
+      likeError = '';
+    } catch (error) {
+      if (version !== voteVersion) return;
+      likeError = error.status === 404 ? '当前服务尚未接入累计点赞。' :
+        votes ? '赞数暂未更新，显示上次获取的结果。' : '暂时无法获取赞数。';
+    } finally {
+      readingLikes = false;
+      updateLikes();
+      if (!likeError) scheduleRefresh();
+    }
+  }
+  async function likeMethod(event) {
+    if (event.target.closest('[data-like-refresh]')) return refreshLikes();
+    const button = event.target.closest('[data-baseline-like]');
+    if (!button || button.disabled || !votes) return;
+    const id = button.dataset.baselineLike;
+    if (savingLikes.has(id)) return;
+    savingLikes.add(id);
+    voteVersion++;
+    updateLikes();
+    try {
+      const methods = await fetchLikes({method_id:id, liked:!votes[id].liked});
+      // Other methods may have their own writes in flight.
+      votes[id] = methods[id];
+      likeError = '';
+    } catch (error) {
+      likeError = error.status === 401 ? '请允许本站使用 Cookie 后重新获取赞数。' : '点赞状态未确认，请重新获取赞数。';
+      if (likesVisible()) window.IDWorkspace?.toast(likeError);
+    } finally {
+      savingLikes.delete(id);
+      updateLikes();
+      if (!event.detail && document.activeElement === document.body) button.focus({preventScroll:true});
+      scheduleRefresh();
     }
   }
   const warmedReceipt = row => row.receipt?.call_count===1 && row.receipt.warmup_calls===1 &&
@@ -228,6 +297,7 @@
       ? '<span title="按评价人群权重拟合，邻居暴露按全网计算">' + esc(methodLabel(row)) + '</span>'
       : esc(methodLabel(row));
     const numbers = referenceNumbers[row.method_id];
+    if (row.method_id === 'current_ipfn') return '<span class="ipfn-label">'+name+'</span>';
     if (!scope || !numbers) return name;
     const links = numbers.map(ref => '<a href="#' + scope + '-ref-' + ref +
       '" aria-label="参考文献 ' + ref + '">' + ref + '</a>');
@@ -248,10 +318,19 @@
   function effectHeadings() {
     return effects.map(s => '<th scope="col" title="' + esc(s.subtitle) + '">' + esc(s.label) + '</th>').join('');
   }
+  function nodeControlHTML(ids, primary) {
+    const id = primary ? 'ipfn-ite-node' : 'ite-node';
+    const index = ids.indexOf(selectedNode);
+    const step = (n,label,disabled) => '<button type="button" data-node-step="'+n+'" aria-controls="'+id+
+      '" aria-label="'+label+'" title="'+label+'"'+(disabled?' disabled':'')+'><span>'+label+'</span></button>';
+    return '<div class="ite-node-control">' + step(-1,'上一个节点',index===0) +
+      '<label for="'+id+'">评价节点</label><select id="'+id+'">' +
+      ids.map(node => '<option value="'+esc(node)+'"'+(node===selectedNode?' selected':'')+'>'+esc(node)+'</option>').join('') +
+      '</select>' + step(1,'下一个节点',index===ids.length-1) + '<span>共 '+ids.length+' 个节点</span></div>';
+  }
   function individualComparisonHTML(e, primary=false) {
     const ids = e.estimand?.population || [];
     const rows = primary ? [primaryRow(e)] : paperRows(e, iteMethods);
-    const showLikes = !primary && likeScope;
     const key = JSON.stringify([e.input_digest,e.data_sha256,e.identification_binding_sha256,e.estimand]);
     if (key !== nodeSelectionKey || !ids.includes(selectedNode)) selectedNode = ids[0];
     nodeSelectionKey = key; currentITE = e;
@@ -260,11 +339,17 @@
     let html = '<section id="' + (primary ? 'ipfn-ite' : 'ite-baselines') + '" class="effect-baseline-panel"><h4>A. 个体效应（ITE）</h4>' +
       '<p class="muted">' + (primary ? '选择评价节点查看个体效应。' : '各方法比较同一个节点的效应，可切换评价节点。') + timing + '</p>';
     if (!ids.length || new Set(ids).size !== ids.length) return html + '<p>本次评价节点尚未完整提供。</p></section>';
-    html += '<label class="ite-node-control">评价节点<select id="' + (primary ? 'ipfn-ite-node' : 'ite-node') + '">' +
-      ids.map(id => '<option value="' + esc(id) + '"' + (id === selectedNode ? ' selected' : '') +
-        '>' + esc(id) + '</option>').join('') + '</select><span>共 ' + ids.length + ' 个节点</span></label>';
+    html += nodeControlHTML(ids, primary);
     html += '<div class="estimate-table-scroll" tabindex="0" role="region" aria-label="ITE 个体效应方法对比">' +
-      '<table class="estimate-table"><caption>本次运行 · 节点 ' + esc(selectedNode) + ' 的 ITE</caption>' +
+      individualTableHTML(e, primary, rows) + '</div>';
+    return html + (primary ? iteEffectGuideHTML(e) :
+      methodReferencesHTML(rows, 'ite')) + '</section>';
+  }
+  function individualTableHTML(e, primary, rows) {
+    const ids = e.estimand.population;
+    const showLikes = !primary;
+    return (
+      '<table class="estimate-table"><caption><span>本次运行 · 节点 ' + esc(selectedNode) + ' 的 ITE</span></caption>' +
       '<thead><tr><th scope="col">方法</th>' +
       effectHeadings() +
       '<th scope="col">时间</th>' + (showLikes ? likeHeading : '') + '</tr></thead><tbody>' + rows.map(row =>
@@ -278,9 +363,7 @@
             '>' + (map ? estimateNumber(map.get(selectedNode)) : '—') + '</td>';
         }).join('') + '<td class="estimate-number">' + timingHTML(e,row) + '</td>') +
         (showLikes ? likeCellHTML(row, effects.some(s => nodeValues(row,s.id,ids))) : '') + '</tr>'
-      ).join('') + '</tbody></table></div>';
-    return html + (primary ? iteEffectGuideHTML(e) :
-      methodReferencesHTML(rows, 'ite')) + '</section>';
+      ).join('') + '</tbody></table>');
   }
   function changeNode(event) {
     if (!['ipfn-ite-node','ite-node'].includes(event.target?.id) || !currentITE) return;
@@ -288,15 +371,44 @@
     const node = e.estimand.population.find(id => String(id) === event.target.value);
     if (node === undefined) return;
     selectedNode = node;
-    const primary = document.querySelector('#ipfn-ite'), comparison = document.querySelector('#ite-baselines');
-    if (primary) primary.outerHTML = individualComparisonHTML(e, true);
-    if (comparison) comparison.outerHTML = individualComparisonHTML(e, false);
+    // Only the selected node and table values change. Keep focus, the
+    // calculation guide and the comparison's horizontal scroll position.
+    for (const primary of [true,false]) {
+      const panel = document.querySelector(primary ? '#ipfn-ite' : '#ite-baselines');
+      if (!panel) continue;
+      const rows = primary ? [primaryRow(e)] : paperRows(e, iteMethods);
+      const control = panel.querySelector('select');
+      if (!control) continue;
+      control.value = String(node);
+      panel.querySelector('[data-node-step="-1"]').disabled = control.selectedIndex === 0;
+      panel.querySelector('[data-node-step="1"]').disabled = control.selectedIndex === control.length-1;
+      panel.querySelector('.estimate-table-scroll').innerHTML = individualTableHTML(e,primary,rows);
+    }
   }
-  document.querySelector('#estimation-result').onchange = changeNode;
+  function stepNode(event) {
+    const button = event.target.closest('[data-node-step]');
+    if (!button || button.disabled) return;
+    const select = button.parentElement.querySelector('select');
+    const next = select.selectedIndex + Number(button.dataset.nodeStep);
+    if (next < 0 || next >= select.length) return;
+    select.selectedIndex = next;
+    select.dispatchEvent(new Event('change',{bubbles:true}));
+    if (button.disabled) select.focus({preventScroll:true});
+  }
+  const primaryResults = document.querySelector('#estimation-result');
+  primaryResults.onchange = changeNode;
+  primaryResults.addEventListener('click',stepNode);
   const baselineResults = document.querySelector('#baseline-results');
   if (baselineResults) {
     baselineResults.onchange = changeNode;
+    baselineResults.addEventListener('click',stepNode);
     baselineResults.onclick = likeMethod;
+    new MutationObserver(refreshLikes).observe(baselineResults, {childList:true});
+    document.addEventListener('visibilitychange', refreshLikes);
+    document.addEventListener('workbench-pagechange', refreshLikes);
+    window.addEventListener('focus', refreshLikes);
+    window.addEventListener('online', refreshLikes);
+    document.getElementById('estimation-real-button')?.addEventListener('click', refreshLikes);
   }
   const posteriorLabel = '95%后验可信区间';
   const posteriorDescription = 'iPFN 后验可信区间，取模型后验分布的 2.5% 至 97.5% 分位数';
@@ -304,36 +416,37 @@
     const regional = e.branch === 'regional_ensemble';
     const rows = effects.map(spec => {
       const result = e.effect_results.find(r => r.effect_id === spec.id);
-      return {label:spec.label,
-        estimate:estimateNumber(result?.estimate),
-        interval:finite(result?.estimate) ? intervalText(result.credible_interval) : ''};
+      const interval = !regional && finite(result?.estimate) ? intervalText(result.credible_interval) : '';
+      return {id:spec.id, label:spec.label, estimate:estimateNumber(result?.estimate), interval};
     });
     return (regional ? '<p class="muted">本次使用 iPFN 小网络集成模型，仅提供点估计。</p>' : '') +
       '<div class="estimate-table-scroll" tabindex="0" role="region" aria-label="iPFN 平均效应">' +
-      '<table class="estimate-table"><caption>iPFN · 评价对象的平均效应</caption>' +
+      '<table class="estimate-table"><caption><span>iPFN · 评价对象的平均效应</span></caption>' +
       '<thead><tr><th scope="col">效应</th><th scope="col">平均效应估计</th>' +
       (regional ? '' : '<th scope="col" title="'+posteriorDescription+'">'+posteriorLabel+'</th>') +
-      '</tr></thead><tbody>' + rows.map(row => '<tr><th scope="row">'+esc(row.label)+'</th>' +
+      '</tr></thead><tbody>' + rows.map(row => '<tr data-effect="'+row.id+'"><th scope="row">'+esc(row.label)+'</th>' +
         '<td class="estimate-number">'+(row.estimate ?? '—')+'</td>' +
         (regional ? '' : '<td class="estimate-number"'+(row.interval ? '' : ' title="本次后验区间不可用"')+'>'+(row.interval || '—')+'</td>') +
         '</tr>').join('') + '</tbody></table></div>';
   }
   function comparisonHTML(e) {
     const rows = paperRows(e, ateMethods);
-    const showLikes = !!likeScope;
     return '<div class="estimate-table-scroll" tabindex="0" role="region" aria-label="ATE 平均效应方法对比">' +
-      '<table class="estimate-table"><caption>本次运行 · ATE 平均效应</caption>' +
+      '<table class="estimate-table"><caption><span>本次运行 · ATE 平均效应</span></caption>' +
       '<thead><tr><th scope="col">方法</th>' + effectHeadings() +
-      (showLikes ? likeHeading : '') + '</tr></thead><tbody>' + rows.map(row =>
+      likeHeading + '</tr></thead><tbody>' + rows.map(row =>
         '<tr><th scope="row">' + citedMethodHTML(row, 'ate') + '</th>' +
         (row.state === 'NOT_RUN' ? '<td colspan="'+effects.length+'">未计算</td>' :
         !row.paper_effects && Object.hasOwn(limitation,row.reason) ? '<td colspan="'+effects.length+'">'+esc(limitation[row.reason])+'</td>' : effects.map(s => {
+          if (row.method_id === 'causalpfn' && s.id === 'spillover') {
+            return '<td class="estimate-number estimate-na" title="'+esc(effectReason(row,s.id))+'">不适用</td>';
+          }
           const v = effectValue(row,s.id);
           const note = v === null ? effectReason(row,s.id) :
             row.method_id === 'causalpfn' && s.id === 'total' ? '按无干扰假设沿用直接效应' : '';
           return '<td class="estimate-number"' + (note ? ' title="' + esc(note) + '"' : '') +
             '>' + (v === null ? '—' : estimateNumber(v)) + '</td>';
-        }).join('')) + (showLikes ? likeCellHTML(row, effects.some(s => effectValue(row,s.id) !== null)) : '') + '</tr>'
+        }).join('')) + likeCellHTML(row, effects.some(s => effectValue(row,s.id) !== null)) + '</tr>'
       ).join('') + '</tbody></table></div>';
   }
   function intervalText(interval) {
@@ -341,19 +454,40 @@
         !finite(interval.lower) || !finite(interval.upper) || interval.lower > interval.upper) return '';
     return '[' + estimateNumber(interval.lower) + ', ' + estimateNumber(interval.upper) + ']';
   }
+  function modelInputHTML(e) {
+    const input = e.model_input;
+    if (!input) return '';
+    const ids = input.node_ids, neighbors = ids.map(()=>[]);
+    for (const [a,b] of input.edges) {
+      neighbors[a].push(ids[b]);
+      neighbors[b].push(ids[a]);
+    }
+    const rows = ids.map((id,i)=>`<tr><th scope="row">${esc(id)}</th>
+      <td>${esc(input.treatment[i])}</td><td>${esc(input.outcomes[i])}</td>
+      <td>${esc(input.x[i].join('、'))}</td><td>${esc(neighbors[i].join('、'))}</td></tr>`).join('');
+    return `<details class="example-model-input"><summary>查看本例模拟输入（${ids.length} 个对象 · ${input.edges.length} 条关系）</summary>
+      <p class="muted">${esc(e.model_note)}</p>
+      <div class="estimate-table-scroll" tabindex="0" role="region" aria-label="iPFN 模拟输入">
+        <table class="estimate-table"><thead><tr><th scope="col">评价节点</th><th scope="col">处理</th>
+        <th scope="col">模拟结果</th><th scope="col">${esc(e.model_feature)}</th><th scope="col">关联节点</th></tr></thead>
+        <tbody>${rows}</tbody></table></div></details>`;
+  }
   window.estimationHTML = function(estimate) {
     const e = estimate?.estimate;
     if (!Array.isArray(e?.effect_results)) return legacyEstimationHTML(estimate);
-    return '<article class="result-card progressive-estimation"><h3>Estimation · iPFN 已完成</h3>' +
-      '<h4 class="additional-effects-heading">模型效应估计</h4><p class="muted">' +
-      'ITE 看单个对象，ATE 按本次指定的权重对所有评价对象求平均。识别结论仅适用于本次已审核的问题。</p>' +
+    return '<article class="result-card progressive-estimation">' +
+      '<div class="estimation-report-title"><h3>模型效应估计</h3><span>' +
+      (e.model_input ? 'iPFN · 模拟数据' : 'Estimation · iPFN 已完成') + '</span></div><p class="muted">' +
+      (e.model_input ? '模型按本例的模拟输入比较自身参与和邻居参与过半的影响。原题结果保留在下方。' :
+        'ITE 看单个对象，ATE 按本次指定的权重对所有评价对象求平均。') +
+      (estimate.skipped ? '本次跳过了因果识别，模型估计未经识别校验。' : '识别结论仅适用于本次已审核的问题。') + '</p>' +
+      modelInputHTML(e) +
       individualComparisonHTML(e, true) +
       '<section id="ipfn-ate" class="effect-baseline-panel"><h4>B. 平均效应（ATE）</h4>' +
       primaryATEHTML(e) +
       '</section></article>';
   };
-  window.baselineComparisonHTML = function(estimate, baselineBusy, runId) {
-    likeScope = '';
+  window.baselineComparisonHTML = function(estimate, baselineBusy) {
     const e = estimate?.estimate;
     if (!Array.isArray(e?.effect_results)) return '';
     const rows = e.comparison?.rows || [];
@@ -361,29 +495,36 @@
     const running = baselineBusy || pending(e), stopped = e.completion === 'BASELINES_STOPPED';
     if (!completed && !running && !stopped) return '';
     const retrying = running && completed && ['PARTIAL','COMPLETE'].includes(e.comparison?.status);
-    if (running && !retrying) return '<p role="status">正在计算 baseline，全部方法完成后显示对比。</p>';
+    // Live progress is announced by the card header. Older saved runs may
+    // only have a completion code and still need the inline status.
+    if (running && !retrying) return baselineBusy ? '' : '<p role="status">正在计算 baseline，全部方法完成后显示对比。</p>';
     if (stopped) return '<p role="status">对照计算已停止。'+esc(estimate.reason_code || '')+'</p>';
     const ids=e.estimand?.population || [];
-    const missing=[];
+    const missing=[], unsupported=[];
+    const sparse = rows.filter(row=>effects.some(s=>
+      effectResult(row,s.id)?.uncertainty?.reason==='SPARSE_OBSERVATION_DESIGN_UNSUPPORTED'));
     for (const method of new Set([...iteMethods,...ateMethods])) {
       const row=rows.find(item=>item.method_id===method);
       const required=method==='causalpfn'?['direct']:effects.map(s=>s.id);
       const absent=required.filter(id=>effectValue(row,id)===null ||
         (iteMethods.includes(method) && !nodeValues(row,id,ids)));
-      if (absent.length) missing.push(labels[method]);
-    }
-    if (runId) {
-      const comparisonId = e.comparison?.id ?? e.supplement_binding ?? e.input_digest ?? 'saved';
-      likeScope = 'autocfm.estimation.like:' + JSON.stringify([runId,comparisonId]) + ':';
+      if (absent.length && ateMethods.includes(method) &&
+          absent.every(id=>effectResult(row,id)?.reason==='empty_target_arm')) {
+        unsupported.push(labels[method]);
+      } else if (absent.length) missing.push(labels[method]);
     }
     let html = '<div class="progressive-estimation estimation-comparison">';
-    if (retrying) html += '<p role="status">正在补算，下方保留上次的结果。</p>';
-    else if (missing.length) html += '<p role="status">'+esc(missing.join('、'))+' 有缺项，已保留其他结果。</p>';
-    if (likeScope) html += '<p class="muted baseline-like-note">再次点击可取消点赞。ITE 与 ATE 共用本次点赞记录。</p>';
+    if (e.model_input) html += '<p class="muted">所有方法均使用本例的同一份模拟输入与评价名单。</p>';
+    if (retrying && !baselineBusy) html += '<p role="status">正在补算，下方保留上次的结果。</p>';
+    if (!retrying && missing.length) html += '<p role="status">'+esc(missing.join('、'))+' 有缺项，已保留其他结果。</p>';
+    html += '<p class="muted baseline-like-note" aria-live="polite" aria-atomic="true">' + likeNoteHTML() + '</p>';
     html += individualComparisonHTML(e, false);
     html += '<section id="ate-baselines" class="effect-baseline-panel"><h4>B. 平均效应（ATE）</h4>' +
-      '<p class="muted">各方法使用同一份评价名单。CausalPFN 在无干扰假设下将直接效应作为局部总效应。</p>' +
+      '<p class="muted">各方法使用同一份评价名单。CausalPFN 仅估计 S=0 时的直接效应，不单独估计溢出效应，其局部总效应按无干扰假设沿用直接效应。</p>' +
+      (unsupported.length ? '<p class="muted ate-unsupported">'+esc(unsupported.join('、'))+
+        ' 标为「—」的效应缺少相应的自身处理与邻居暴露组合，当前数据无法估计。</p>' : '') +
       comparisonHTML(e) + methodReferencesHTML(paperRows(e, ateMethods), 'ate') +
+      (sparse.length ? '<p class="muted">仅部分对象有观测结果，'+esc(sparse.map(methodLabel).join('、'))+' 不支持该情形下的方差估计，图中仅显示点估计。</p>' : '') +
       window.ateUncertaintyHTML(paperRows(e, ateMethods)) + '</section>';
     return html + '</div>';
   };

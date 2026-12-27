@@ -1,0 +1,63 @@
+/* Desktop UI glyphs. Diagrams, mathematical notation and brand artwork
+   manage their own viewports. See ICONS.md for sizes and usage. */
+:root {
+  --icon-micro: 12px;
+  --icon-inline: 14px;
+  --icon-control: 16px;
+  --icon-card-compact: 18px;
+  --icon-card: 20px;
+  --icon-empty: 24px;
+}
+
+/* Size the drawing independently of the button's hit area. */
+.apple-preview .site-workbench .sidebar-nav a > svg,
+.apple-preview .site-workbench .project-avatar > svg,
+.cmdk-search-row > svg,
+.baseline-like > svg,
+.id-icon {
+  flex: none;
+  width: var(--icon-size, var(--icon-control));
+  height: var(--icon-size, var(--icon-control));
+}
+.id-icon {
+  display: block;
+  margin: 0;
+  stroke-width: 1.8;
+}
+.id-logo .id-icon { stroke-width: 1.75; }
+.id-guide-link, .examples-toggle, #id-next-examples, #clear-input, #preview-input,
+#id-right .idp-title {
+  --icon-size: var(--icon-inline);
+}
+#id-quick-list { --icon-size: var(--icon-micro); }
+#id-quick-list .id-icon, .id-guide-link .id-icon { stroke-width: 2; }
+
+/* The card owns the layout size. The artwork is decorative, not a control. */
+.id-config[data-open="data"]    { --card-art: url("assets/identification/icons/database.svg"); }
+.id-config[data-open="network"] { --card-art: url("assets/identification/icons/network.svg"); }
+.id-card-art[data-art="document"],
+.id-config[data-open="docs"]    { --card-art: url("assets/identification/icons/document.svg"); }
+.id-config[data-open="model"]   { --card-art: url("assets/identification/icons/plug.svg"); }
+.id-config[data-open="model"].ready { --card-art: url("assets/identification/icons/chip.svg"); }
+
+.id-card-art[data-art="identification-status"] { --card-art: url("assets/estimation/icons/identification-status.svg"); }
+.id-card-art[data-art="identification-result"] { --card-art: url("assets/estimation/icons/identification-result.svg"); }
+.id-card-art[data-art="estimation-data"]       { --card-art: url("assets/estimation/icons/estimation-data.svg"); }
+
+.id-card-art {
+  grid-area: icon;
+  display: grid;
+  place-items: center;
+  width: var(--card-tile);
+  height: var(--card-tile);
+  border-radius: 28%;
+  background: linear-gradient(150deg, #fafbff, #e9edff);
+  box-shadow: inset 0 0 0 1px rgb(86 99 210 / 10%), inset 0 2px 1px #fff, 0 1px 2px rgb(39 55 128 / 6%);
+}
+.id-card-art::before {
+  content: "";
+  width: var(--icon-size);
+  height: var(--icon-size);
+  background: var(--card-art) center / contain no-repeat;
+  filter: drop-shadow(0 1px 1px rgb(46 47 150 / 14%));
+}

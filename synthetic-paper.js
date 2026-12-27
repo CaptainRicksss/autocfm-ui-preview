@@ -71,16 +71,17 @@
       const renderRow=row=>`<tr${row.section?' class="sp-paper-section"':''}>${row.cells.map((cell,index)=>{
         const tag=row.header||row.section||index===0?'th':'td';
         const scope=row.header?(cell.colspan>1?'colgroup':'col'):index===0&&!row.section?'row':null;
-        let style='';
-        if(cell.color){const pale=Math.round(255*(1-cell.shade/100));style=` style="background:rgb(${cell.color==='red'?255:pale},${pale},${cell.color==='blue'?255:pale})"`;}
-        return `<${tag}${scope?` scope="${scope}"`:''}${cell.colspan>1?` colspan="${cell.colspan}"`:''}${style}>${cell.html}</${tag}>`;
+        // The visible SVG carries the heatmap. Its screen-reader table only needs the cell semantics.
+        return `<${tag}${scope?` scope="${scope}"`:''}${cell.colspan>1?` colspan="${cell.colspan}"`:''}>${cell.html}</${tag}>`;
       }).join('')}</tr>`;
       const rankingNote=table.rows.some(row=>row.cells.some(cell=>cell.color==='blue'))
         ? '<p class="sp-metric-key"><span class="sp-rank-swatch" aria-hidden="true"></span>蓝色越深，数值越小。<strong class="sp-best-key">黑色粗体</strong>表示同列最小值（含并列）。</p><p class="sp-metric-key">方差越小，重复估计的波动越小。判断估计是否准确，请看 RMSE。</p>' : '';
       const structuralNote=table.rows.some(row=>row.cells.some(cell=>cell.color==='red'))
         ? '<p class="sp-metric-key sp-structural-note"><span class="sp-structural-swatch" aria-hidden="true"></span>红色标记：OLS 假定无干扰，将溢出效应固定为 0，因此该项方差为 0；这不代表估计更准确。</p>' : '';
       return `<section class="sp-original-table" id="${escape(table.id)}">
-        <img class="sp-native-table" src="${base+table.render.svg}" width="${table.render.width}" height="${table.render.height}" alt="" loading="lazy">
+        <div class="sp-table-viewport" tabindex="0" role="region" aria-label="合成实验结果表">
+          <img class="sp-native-table" src="${base+table.render.svg}" width="${table.render.width}" height="${table.render.height}" alt="" loading="lazy">
+        </div>
         ${metricNote?`<p class="sp-metric-key">${metricNote}</p>`:''}${rankingNote}${structuralNote}
         <div class="sp-accessible-table"><table class="sp-paper-table">
         <caption>${table.caption_html}</caption><thead>${headers.map(renderRow).join('')}</thead><tbody>${body.map(renderRow).join('')}</tbody></table>${table.notes_html?`<p>${table.notes_html}</p>`:''}</div>
@@ -313,12 +314,13 @@
     };
     plot.onpointerup=plot.onpointercancel=plot.onlostpointercapture=()=>{drag=null;};
     const inspect=e=>{details.textContent=e.target.closest('[data-model]')?.getAttribute('aria-label')||'';};
-    plot.onpointerover=plot.onfocusin=inspect;
+    plot.onpointerover=inspect;
+    plot.addEventListener('focusin',inspect);
     plot.onpointerleave=e=>{
       if(!plot.hasPointerCapture(e.pointerId))drag=null;
       if(e.pointerType!=='touch')details.textContent='';
     };
-    plot.onfocusout=()=>{details.textContent='';};
+    plot.addEventListener('focusout',()=>{details.textContent='';});
     draw();
     if(typeof ResizeObserver!=='undefined')new ResizeObserver(draw).observe(plot);
   }
@@ -334,7 +336,9 @@
       strength !== undefined && strength !== 1 ? '合成数据的邻居处理项使用原强度的 ' + strength + ' 倍。' : '';
     const pareto = `<figure class="sp-effect-figure" id="network-runtime" aria-labelledby="synthetic-ate-runtime-title">
           <h5 class="sp-figure-title" id="synthetic-ate-runtime-title">ATE 的精度和耗时</h5>
-          <img src="${COHORT}ate-pareto.svg" alt="各方法的直接、溢出和局部总效应 ATE RMSE 与预热后耗时中位数。横轴为毫秒，对数刻度。">
+          <div class="sp-table-viewport" tabindex="0" role="region" aria-labelledby="synthetic-ate-runtime-title">
+            <img src="${COHORT}ate-pareto.svg" alt="各方法的直接、溢出和局部总效应 ATE RMSE 与预热后耗时中位数。横轴为毫秒，对数刻度。">
+          </div>
           <figcaption>横轴为预热后的耗时中位数（毫秒），纵轴为 ATE 的均方根误差（RMSE）。CausalPFN (S0) 仅估计直接效应。</figcaption>
         </figure>`;
     const sections = levels.map(([level, title], index) =>

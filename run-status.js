@@ -41,7 +41,12 @@ window.IdentificationStatus = (() => {
   else if(progressNode.parentElement!==card.querySelector('.id-status-progress'))card.querySelector('.id-status-progress').append(progressNode);
   const en=f.language==='en';card.dataset.category=f.category;
   const details=f.issue?.details||[];
-  const summary='<h3>'+esc(f.title)+'</h3><p>'+esc(f.message)+'</p>'+
+  const outcome=options.moveForms==='identification' && !en && !run.busy && !run.error && !run.public_request && !f.progress?.downstream &&
+   ['point','partial','bundle','nonidentifiable','not_identified'].includes(f.category) &&
+   typeof DirectIDView!=='undefined' && DirectIDView.conclusion?.(run.result);
+  if(outcome)card.dataset.category=outcome.category;
+  const mark=typeof IDExampleResults!=='undefined' ? IDExampleResults.verdictIcon(card.dataset.category) : '';
+  const summary=mark+'<h3>'+esc(outcome?.title||f.title)+'</h3><p>'+esc(f.message)+'</p>'+
    (f.retained?.length?'<p class="id-status-retained">'+(en?'Retained: ':'已保留：')+f.retained.map(esc).join(en?', ':'、')+'</p>':'')+
    (details.length?'<details><summary>'+(en?'What needs attention':'查看具体原因')+'</summary><ul>'+details.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ul></details>':'')+
    (run.error&&f.issue?'<details class="id-status-diagnostics"><summary>'+(en?'Technical details':'技术诊断')+'</summary><p>'+esc(run.error.code)+(run.error.http_status?' · HTTP '+esc(run.error.http_status):'')+'</p></details>':'');

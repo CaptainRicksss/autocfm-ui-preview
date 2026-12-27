@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <defs>
+    <linearGradient id="side">
+      <stop stop-color="#484dc2"/>
+      <stop offset=".3" stop-color="#7388f2"/>
+      <stop offset="1" stop-color="#3439aa"/>
+    </linearGradient>
+    <linearGradient id="pie" x1=".2" x2=".8" y2="1">
+      <stop stop-color="#adc4ff"/>
+      <stop offset=".52" stop-color="#7484f9"/>
+      <stop offset="1" stop-color="#4a4dce"/>
+    </linearGradient>
+    <linearGradient id="share" x2=".55" y2="1">
+      <stop stop-color="#d9e6ff"/>
+      <stop offset="1" stop-color="#8ca4ff"/>
+    </linearGradient>
+  </defs>
+  <path d="M1 12v2.4a9.9 8.4 0 0 0 19.8 0V12Z" fill="url(#side)"/>
+  <path d="M10.9 3.6a9.9 8.4 0 1 0 9.9 8.4h-9.9Z" fill="url(#pie)" stroke="#5a62d6" stroke-width=".65" stroke-linejoin="round"/>
+  <path d="M1.7 13.4c1.6 7.8 16.6 8.7 18.5 0" fill="none" stroke="#c3d2ff" stroke-width="1" stroke-linecap="round"/>
+  <path d="M13.2 8v2.4h9.7V9Z" fill="#545dcf"/>
+  <path d="M13.2 1.3a9.7 7.7 0 0 1 9.7 7.7h-9.7Z" fill="url(#share)" stroke="#6976de" stroke-width=".7" stroke-linejoin="round"/>
+</svg>

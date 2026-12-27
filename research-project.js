@@ -10,8 +10,10 @@
   let displayedClarification = null;
   const reviewHome = document.createComment('Shared review home');
   byId('review').before(reviewHome);
+  // The card grid can also contain model credentials. Only snapshot study fields.
+  const fieldRoots = '#research-input .prompt-card, #id-data-body, #id-network-body, #id-docs-body';
   function controls() {
-    return [...byId('research-input').querySelectorAll('input[id],textarea[id],select[id]')]
+    return [...document.querySelectorAll(fieldRoots)].flatMap(root=>[...root.querySelectorAll('input[id],textarea[id],select[id]')])
       .filter(el => !el.closest('#api-settings,#directed-study') && el.id !== 'allow-send');
   }
   function inputs() {
@@ -23,11 +25,30 @@
     return JSON.stringify([data.example || null, Object.entries(data.fields).sort(([a],[b])=>a.localeCompare(b)).map(([id,field]) =>
       [id,field.files ? field.files.map(f=>[f.name,f.size,f.lastModified]) : field.options ? field.options.filter(o=>o.selected).map(o=>o.value) : [field.value,field.checked]])]);
   }
+  // Preview runs retain their inputs in this tab only. Read the submitted
+  // revision, never the possibly modified fields currently in the editor.
+  function previewInput(id) {
+    const input = record.history.find(item=>item.hash==='#run='+id)?.inputs;
+    if (!input) return null;
+    const f=input.fields;
+    const example=examples.find(x=>x.id===input.example);
+    const bundled=f['use-example-data']?.checked ?
+      [example?.data,example?.data_schema,example?.preview_table].filter(Boolean).map(path=>path.split('/').pop()) : [];
+    if(f['use-example-network']?.checked)bundled.push(...(example?.network_files?.files||[]).map(file=>file.name));
+    return {
+      question:f.question.value,
+      study_fields:Object.fromEntries(['design','data','conditions'].map(key=>[key,f['study-'+key]?.value||''])),
+      common_assumptions:['consistency','finite-means'].filter(key=>f['assume-'+key]?.checked).map(key=>key.replace('-','_')),
+      network:f['network-description']?.value,
+      files:bundled.concat(Object.values(f).flatMap(field=>field.files?.map(file=>file.name)||[]))
+    };
+  }
   function isStale() {return !!record.baseline && fingerprint() !== record.baseline;}
   function projectMessage(text) {
     const message=byId('project-message');
     message.textContent=text;
     message.hidden=!text;
+    if(text && !byId('id-app').hidden)window.IDWorkspace?.toast(text);
   }
   function setRunHistory({push=false}={}) {
     const url=new URL(location.href);
@@ -82,11 +103,18 @@
   }
   function applyInputs(data, catalog) {
     if (!data) return;
+    window.IDWorkspace?.resetStudyCard();
+    // A pending quick example must not overwrite files from this history entry.
+    invalidateExampleLoad();
+    byId('start').disabled=startSubmitting||!!current?.busy||directedBusy;
+    byId('allow-send').checked=false;
+    byId('allow-send').removeAttribute('aria-invalid');
+    byId('question').removeAttribute('aria-invalid');
     resetTableInputs();resetStudyInput();
-    selected=catalog.find(item=>item.id===data.example)||null;
+    selected=catalog.find(item=>item.id===data.example)||(data.example==='n100'?window.IDFeatured:null);
     if(selected) fillStudyInput(selected);
     for(const [id,field] of Object.entries(data.fields)) {
-      const el=byId(id);if(!el || !byId('research-input').contains(el) || el.closest('#api-settings,#directed-study') || id==='allow-send')continue;
+      const el=byId(id);if(!el || !el.closest(fieldRoots) || el.closest('#api-settings,#directed-study') || id==='allow-send')continue;
       if(field.files) {const transfer=new DataTransfer();field.files.forEach(file=>transfer.items.add(file));el.files=transfer.files;}
       else {
         if(field.options && el.tagName==='SELECT') el.replaceChildren(...field.options.map(o=>new Option(o.text,o.value,false,o.selected)));
@@ -97,10 +125,15 @@
     inputTouched=true;
     byId('selected-example').hidden=!selected;
     byId('selected-example').innerHTML=selected?exampleNotice(selected):'';
-    byId('documents').onchange();setTableLayout();updateResearchUse();updateFileStatus();
+    byId('example-practice').hidden=!selected?.clarification_practice;
+    byId('example-practice').innerHTML=selected?clarificationPracticeHTML(selected):'';
+    byId('documents').onchange();setTableLayout();updateFileStatus();
     dataDictionaryOpen=!!byId('dictionary-file').files.length;updateDataFiles();
+    window.IDPanel?.syncSelection();
+    window.IDWorkspace?.refresh();
   }
   function selectRun(item) {
+    byId('allow-send').checked=false;
     applyingInputs=true;
     try {
       applyInputs(item.inputs,examples);
@@ -110,25 +143,43 @@
   }
   function started(hash, submitted) {
     record.hash=hash;clearResults();record.baseline=fingerprint(submitted);
+    byId('allow-send').checked=false;
     setRunHistory();
     record.history=record.history.filter(item=>item.hash!==hash);
     record.history.unshift({hash,baseline:record.baseline,inputs:submitted,title:submitted.fields.question?.value||'未命名研究',time:Date.now()});
     latestRun=null;projectMessage('');update();
   }
+  // A new draft leaves the previous run accessible from the project history.
+  function newDraft({keepExample=false}={}) {
+    window.IDWorkspace?.resetStudyCard();
+    window.DirectEstimation?.clear();
+    if (!keepExample) window.EstimationExample?.clearDraft();
+    captureClarification();
+    byId('allow-send').checked=false;
+    window.IDPanel?.reset();
+    if (!record.hash) return;
+    clearTimeout(timer);
+    current=null;runId=null;latestRun=null;reviewSignature='';
+    record.hash='';record.baseline=null;
+    window.AutoCFMDirected?.hide();
+    window.AutoCFMPaired?.hide();
+    clearResults();setRunHistory();
+  }
   function update(run) {
     if(run)latestRun=run;
     const r=latestRun, stale=isStale();
-    if(r?._route){byId('estimation-action').replaceChildren();byId('baseline-controls').hidden=true;byId('policy-controls').hidden=true;byId('estimation-empty').hidden=!!(r.estimates||r.result?.estimate_exact!=null||r.result?.sample_bounds);}
+    if(r?._route){byId('estimation-action').replaceChildren();clearBaselineControls();byId('policy-controls').hidden=true;byId('estimation-empty').hidden=!!(r.estimates||r.result?.estimate_exact!=null||r.result?.sample_bounds);}
     byId('project-stale').hidden=!stale;
     const alternative = r?._route;
-    const identified=alternative ? !!(r.replay || r.result?.state==='POINT' || r.result?.state==='PARTIAL') : !!r?.result?.independent_replay;
+    const identified=alternative ? !!(r.replay || r.result?.state==='POINT' || r.result?.state==='PARTIAL') : DirectIDView.isVerified(r?.result);
     const estimated=alternative ? !!(r.estimates || r.result?.estimate_exact!=null || r.result?.sample_bounds) : r?.estimate?.state==='ESTIMATED';
     const policy=r?.policy?.state==='POLICY_DECIDED';
     const estimationStage=alternative?'waiting':estimationState(r).state;
     const states=[stale?'有修改，待重算':identified?'已完成':r?.busy?'分析中':'待分析',
       stale?'需重新估计':estimated?'已完成':estimationStage==='ready'?'可开始估计':estimationStage==='unsupported'?'暂不支持':estimationStage==='missing'?'待补充数据':identified?'尚未就绪':'待识别',
       stale?'需重新分析':policy?'已完成':alternative?'暂不支持':policyReady(r)?'可开始决策':'待估计'];
-    document.querySelectorAll('[data-progress] span').forEach((node,index)=>node.textContent=states[index]);
+    window.IDWorkspace?.progress(r,stale,states);
+    if(run)window.IDPanel?.update(run);
     const review=byId('review'),kind=r?.public_request?.kind;
     const slot=kind==='DATA_ALIGNMENT'?byId('estimation-review-slot'):kind==='POLICY_PURPOSE'?byId('policy-review-slot'):null;
     if(slot && review.parentElement!==slot)slot.append(review);
@@ -138,6 +189,7 @@
       button.textContent=new Date(item.time).toLocaleString()+' · '+item.title;
       button.addEventListener('click',async()=>{
         if(current?.busy||directedBusy){projectMessage('当前分析仍在运行，请完成后打开历史记录。');return;}
+        window.IDWorkspace?.closeDialog();
         selectRun(item);
         projectMessage('');setRunHistory({push:true});
         window.WorkbenchRouter.navigate('identification',{replace:true});
@@ -154,13 +206,14 @@
   function clearResults() {
     displayedClarification=null;
     for(const id of ['estimation-result','estimation-action','baseline-results','policy-result','alternative-estimation'])byId(id).replaceChildren();
-    byId('baseline-controls').hidden=true;byId('policy-controls').hidden=true;
+    clearBaselineControls();byId('policy-controls').hidden=true;
     renderEstimationAction(null);renderPolicyReadiness(null);
     byId('review').hidden=true;policyResultMarkup='';policyInputRun='';
   }
   async function resumeRun() {
     const hash=record.hash;
     if(!runHash.test(hash))return false;
+    window.IDPanel?.pending();
     clearTimeout(timer);current=null;runId=null;latestRun=null;
     byId('workspace').hidden=true;clearResults();
     window.AutoCFMDirected?.hide();window.AutoCFMPaired?.hide();
@@ -178,7 +231,7 @@
   });
   for (const type of ['input','change']) {
     document.addEventListener(type,event=>{
-      if(event.target.closest('#research-input')&&!event.target.closest('#api-settings,#directed-study'))changed();
+      if(event.target.closest('#research-input .prompt-card')&&event.target.id!=='allow-send')changed();
     });
   }
   document.addEventListener('click',event=>{
@@ -186,7 +239,7 @@
       event.preventDefault();event.stopImmediatePropagation();window.WorkbenchRouter.navigate('identification');
     }
   },true);
-  document.addEventListener('click',event=>{if(event.target.closest('#remove-data,#restore-example-data,#remove-data-dictionary'))changed();});
+
   window.addEventListener('popstate',async(event)=>{
     const entry=event.state?.workbenchRun;
     if(entry?.projectId!==projectId){
@@ -201,8 +254,9 @@
     await resumeRun();
   });
   setRunHistory();
-  window.AutoCFMProject={resumeRun,changed,started,rendered,isStale,inputs,get run(){return latestRun;},
+  window.AutoCFMProject={resumeRun,changed,started,newDraft,rendered,isStale,inputs,previewInput,fingerprint,
+    get run(){return latestRun;},
     beginAlternative(hash){clearTimeout(timer);current=null;runId=null;byId('workspace').hidden=true;window.AutoCFMPaired?.hide();started(hash,inputs());},
-    unavailable(){clearResults();latestRun=null;update();projectMessage('此分析已不可用，请返回因果识别页面重新分析。');},
+    unavailable(){clearResults();latestRun=null;update();window.IDPanel?.failed('此分析已不可用，请检查输入内容并重新分析。');},
     alternative(run,route){update({...run,_route:route});}};
 })();

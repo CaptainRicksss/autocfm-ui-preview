@@ -7,6 +7,7 @@
   const tabs = modes.map(mode => document.getElementById('policy-tab-' + mode));
   const controls = document.getElementById('policy-controls');
   const mechanism = document.getElementById('policy-simulation-mechanism');
+  const onlineMechanism = document.getElementById('online-mechanism');
 
   const exampleSwitch = document.getElementById('policy-example-spillover');
   const examplePlans = document.getElementById('policy-example-plans');
@@ -61,18 +62,34 @@
   exampleSwitch.addEventListener('change', renderExample);
   renderExample();
 
-  function selectData(view) {
+  const page = document.getElementById('policy-page');
+  const offline = document.getElementById('policy-panel-offline');
+  const real = document.getElementById('policy-real');
+
+  function selectData(view, reveal = false) {
+    const openingSimulation = view === 'synthetic' && !real.hidden;
+    if (view === 'real' && location.hash === '#policy-synthetic') {
+      const url = new URL(location.href);
+      url.hash = 'policy-workspace';
+      history.replaceState(history.state, '', url);
+    }
     for (const name of ['real', 'synthetic']) {
       document.getElementById('policy-' + name).hidden = name !== view;
       document.getElementById('policy-' + name + '-button').setAttribute('aria-pressed', String(name === view));
     }
-    if (view === 'synthetic') document.dispatchEvent(new CustomEvent('offline-simulation-open'));
+    if (view === 'synthetic') {
+      document.dispatchEvent(new CustomEvent('offline-simulation-open'));
+      if (reveal && openingSimulation && offline.querySelector('.os-explore').getBoundingClientRect().bottom > window.innerHeight) {
+        offline.querySelector('.policy-source').scrollIntoView({block:'start'});
+      }
+    }
   }
   for (const name of ['real', 'synthetic']) {
-    document.getElementById('policy-' + name + '-button').addEventListener('click', () => selectData(name));
+    document.getElementById('policy-' + name + '-button').addEventListener('click', () => selectData(name, true));
   }
   function select(mode, {persist = true, focus = false} = {}) {
     if (!modes.includes(mode)) mode = 'offline';
+    onlineMechanism.hidden = mode !== 'sequential';
     modes.forEach((name, index) => {
       const active = name === mode;
       tabs[index].setAttribute('aria-selected', String(active));
@@ -84,19 +101,20 @@
     if (persist) {
       const url = new URL(location.href);
       url.searchParams.set('policy', mode);
-      if (['#policy-sequential', '#policy-controls', '#policy-result', '#' + mechanism.id].includes(url.hash)) url.hash = 'policy-workspace';
+      if (['#policy-sequential', '#policy-controls', '#policy-result', '#policy-synthetic', '#' + mechanism.id].includes(url.hash)) url.hash = 'policy-workspace';
       history.replaceState(history.state, '', url);
     }
   }
   function fromLocation() {
     const anchor = location.hash.slice(1);
-    if (anchor === mechanism.id) {
+    if (anchor === mechanism.id || anchor === 'policy-synthetic') {
       select('offline', {persist: false});
       selectData('synthetic');
-      mechanism.open = true;
-      mechanism.scrollIntoView({block: 'start'});
+      if (anchor === mechanism.id) mechanism.open = true;
+      document.getElementById(anchor).scrollIntoView({block: 'start'});
       return;
     }
+    if (['policy-controls', 'policy-result'].includes(anchor)) selectData('real');
     select(anchor === 'policy-sequential' ? 'sequential' :
       ['policy-controls', 'policy-result'].includes(anchor) ? 'offline' :
       new URL(location.href).searchParams.get('policy'), {persist: false});
@@ -120,9 +138,17 @@
   }, true);
   function availability() {
     if(window.renderPolicyReadiness)window.renderPolicyReadiness(window.AutoCFMProject?.run||(typeof current==='undefined'?null:current));
+    // A newly completed estimate should be visible even after trying the simulator.
+    if (page.hidden && !controls.hidden && real.hidden) selectData('real');
   }
   new MutationObserver(availability).observe(controls, {attributes: true, attributeFilter: ['hidden']});
   window.addEventListener('popstate', fromLocation);
+  document.addEventListener('workbench-pagechange',event=>{
+    if (event.detail.page !== 'policy' || location.hash || !window.EstimationExample?.active?.estimate) return;
+    select('offline');
+    selectData('real');
+    controls.scrollIntoView({block:'nearest'});
+  });
   window.addEventListener('hashchange', fromLocation);
   // Wait for the simulation preview listeners in the deferred scripts.
   document.addEventListener('DOMContentLoaded', fromLocation, {once: true});

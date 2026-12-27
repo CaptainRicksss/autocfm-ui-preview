@@ -12,10 +12,11 @@
     const base = configured ? new URL(String(configured).replace(/\/?$/, '/'), page) : new URL('.', page);
     return new URL(String(path).replace(/^\/+/, ''), base).href;
   }
-  async function request(path, body) {
+  async function request(path, body, {signal} = {}) {
     if (body !== undefined && !csrf) await request('/api/health');
     const endpoint = url(path);
     const response = await root.fetch(endpoint, {
+      signal,
       method: body === undefined ? 'GET' : 'POST',
       credentials: new URL(endpoint).origin === new URL(root.location?.href || endpoint).origin ? 'same-origin' : 'include',
       headers: body === undefined ? {} : {'Content-Type': 'application/json', 'X-CSRF-Token': csrf},

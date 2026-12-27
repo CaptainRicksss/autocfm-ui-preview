@@ -1,0 +1,322 @@
+/* Retain the original study, attachment, provider and directed-study contracts.
+   Draft values live in the native controls and can be restored without re-uploading. */
+(() => {
+  'use strict';
+  const el = id => document.getElementById(id);
+  const MB = 1024 * 1024;
+  let initialized = false, healthState = null, docsDraft, modelDraft;
+  let pendingFiles = [], modelBusy = false;
+  const previewMode = () => !!healthState?.preview_example || healthState?.csrf === 'preview-token';
+  function node(tag, className, text) {
+    const element = document.createElement(tag);
+    if (className) element.className = className;
+    if (text) element.textContent = text;
+    return element;
+  }
+
+  function mountGuide(key, source, confirm) {
+    const body = el('id-' + key + '-body');
+    body.classList.add('id-guide-body');
+    body.append(...source.children);
+    confirm.type = 'button';
+    confirm.className = 'id-btn id-primary';
+    confirm.addEventListener('click', () => window.IDWorkspace.closeDialog());
+    el('id-' + key + '-footer').append(confirm);
+  }
+
+  function assignFiles(input, files) {
+    const transfer = new DataTransfer();
+    files.forEach(file => transfer.items.add(file));
+    input.files = transfer.files;
+  }
+
+  function renderFiles() {
+    pendingFiles = [...el('documents').files];
+    const list = el('file-list');
+    list.replaceChildren();
+    pendingFiles.forEach((file, index) => {
+      const item = node('div', 'ids-attachment');
+      const size = file.size >= MB ? (file.size / MB).toFixed(2) + ' MB' : Math.max(1, Math.ceil(file.size / 1024)) + ' KB';
+      const remove = node('button', 'ids-link', '移除');
+      remove.type = 'button';
+      remove.setAttribute('aria-label', '移除 ' + file.name);
+      remove.addEventListener('click', () => {
+        assignFiles(el('documents'), pendingFiles.filter((_, i) => i !== index));
+        el('ids-doc-error').textContent = '';
+        renderFiles();
+      });
+      item.append(node('span', '', file.name), node('small', '', size), remove);
+      list.append(item);
+    });
+  }
+
+  function mountAttachments() {
+    const input = el('documents');
+    const group = node('section', 'ids-group');
+    const upload = node('button', 'ids-upload');
+    upload.type = 'button';
+    upload.append(node('strong', '', '＋ 上传方案或其他说明'),
+      node('small', '', '文字方案、报告等 TXT / MD / JSON / PDF / DOCX / CSV / TSV / XLSX'));
+    input.hidden = true;
+    upload.addEventListener('click', () => input.click());
+    const help = node('p', 'ids-hint', '上传研究说明、因果关系表或已知概率表。这里上传的表格会完整提取文字，供模型读取和复核。用于估计的逐条数值记录请放在上方“上传数据”中。单文件 ≤ 8 MB，总计 ≤ 20 MB。');
+    const error = node('p', 'ids-error');
+    error.id = 'ids-doc-error';
+    error.setAttribute('role', 'alert');
+    group.append(node('h4', '', '方案或其他说明文件（可选）'), upload, input, help, error, el('file-list'));
+    const previous = el('documents-input');
+    group.id = previous.id;
+    previous.remove();
+    el('id-docs-body').append(group);
+    input.onchange = event => {
+      // A history restore calls onchange directly after replacing the FileList.
+      if (event) {
+        const merged = new Map([...pendingFiles, ...input.files].map(f => [f.name, f]));
+        const files = [...merged.values()];
+        error.textContent = '';
+        if (files.some(f => !/\.(txt|md|json|pdf|docx|csv|tsv|xlsx)$/i.test(f.name))) {
+          error.textContent = '请选择 TXT / MD / JSON / PDF / DOCX / CSV / TSV / XLSX 文件。';
+        } else if (files.some(f => f.size > 8 * MB) || files.reduce((sum, f) => sum + f.size, 0) > 20 * MB) {
+          error.textContent = '单文件 ≤ 8 MB，总计 ≤ 20 MB。';
+        } else if (files.length + el('dictionary-file').files.length > 8) {
+          error.textContent = '普通材料与字段说明合计最多8份。';
+        }
+        assignFiles(input, error.textContent ? pendingFiles : files);
+      }
+      renderFiles();
+    };
+  }
+
+  const advancedTitle = el('directed-study').querySelector('summary').textContent;
+  function mountDocs() {
+    // Study fields from a saved example stay in the original hidden container.
+    // The native disclosure owns its preset list and JSON upload handlers.
+    mountAttachments();
+    const advanced = el('directed-study');
+    advanced.classList.add('ids-group');
+    el('id-docs-body').append(advanced);
+  }
+
+  function syncProvider() {
+    const provider = el('provider').value;
+    // connectionFields owns the provider fields, hints and documentation link.
+    el('ids-preview-note').hidden = !previewMode();
+    el('connection').hidden = false;
+    el('connection').classList.toggle('ids-connected', el('connection').textContent.includes('已连接'));
+    el('key-status').classList.toggle('ids-connected', !!healthState?.configured && healthState.provider === provider && !providerSettingsDirty);
+  }
+
+  function setVisible(visible) {
+    el('api-key').type = visible ? 'text' : 'password';
+    const btn = el('ids-key-eye');
+    btn.title = visible ? '隐藏密钥' : '显示密钥';
+    btn.setAttribute('aria-label', btn.title);
+    btn.setAttribute('aria-pressed', String(visible));
+  }
+
+  function mountModel() {
+    const body = el('id-model-body'), footer = el('id-model-footer');
+    const source = el('api-settings');
+    const status = node('div', 'ids-status');
+    status.setAttribute('role', 'status');
+    status.append(el('key-status'), el('connection'));
+    el('id-model-title').parentElement.after(status);
+    const help = node('p', 'ids-hint', '实时因果识别需要配置模型和密钥。iPFN 效应估计与策略仿真使用本地预训练权重，无需配置 API Key。');
+    const preview = node('p', 'ids-hint', '当前为公开预览，连接状态仅在浏览器内模拟，请勿输入真实密钥。');
+    preview.id = 'ids-preview-note';
+    preview.hidden = true;
+    const hint = node('div', 'ids-model-help');
+    hint.append(help, preview);
+    const key = el('api-key'), label = key.parentElement;
+    const endpoints = label.parentElement;
+    const eye = node('button');
+    eye.type = 'button';
+    eye.id = 'ids-key-eye';
+    eye.innerHTML = '<svg class="id-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M2 12s3.7-7 10-7 10 7 10 7-3.7 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/><path class="ids-strike" d="M3 3l18 18"/></svg>';
+    eye.addEventListener('click', () => setVisible(key.type === 'password'));
+    const keyField = node('div', 'ids-key-field');
+    const keyHead = node('div', 'ids-key-label');
+    label.htmlFor = 'api-key';
+    const wrap = node('div', 'ids-key-wrap');
+    wrap.append(key, eye);
+    keyHead.append(label, el('provider-docs'));
+    keyField.append(keyHead, wrap);
+    endpoints.append(keyField);
+    const error = node('p', 'ids-error');
+    error.id = 'ids-model-error';
+    error.setAttribute('role', 'alert');
+    const fields = node('section');
+    const picker = el('provider').closest('.paired');
+    picker.classList.add('ids-model-picker');
+    picker.append(el('custom-model-field'));
+    fields.append(picker,
+      endpoints, el('workspace-field'), el('custom-protocol'),
+      el('provider-note'), el('provider-verification').parentElement, error, hint);
+    const save = el('save-key'), clear = el('clear-key');
+    const importBtn = node('button', 'ids-link', '从本地 .txt 文件导入');
+    importBtn.type = 'button';
+    const file = el('key-file');
+    file.hidden = true;
+    importBtn.addEventListener('click', () => file.click());
+    clear.className = 'ids-link';
+    save.className = 'id-btn id-primary';
+    footer.append(importBtn, file, clear, save);
+    source.replaceWith(fields);
+    fields.id = 'api-settings';
+    body.append(fields);
+    setVisible(false);
+    el('provider').addEventListener('change', () => {
+      setVisible(false);
+      syncProvider();
+      error.textContent = '';
+    });
+    fields.addEventListener('input', () => {
+      error.textContent = '';
+      el('key-status').classList.remove('ids-connected');
+    });
+    const importKey = file.onchange;
+    file.onchange = async () => {
+      const draft = modelDraft, provider = el('provider').value;
+      try {
+        if (file.files.length && !/\.txt$/i.test(file.files[0].name)) throw Error('请选择 .txt 文件。');
+        setVisible(false);
+        await importKey.call(file);
+        if (!draft || draft !== modelDraft || el('provider').value !== provider) key.value = '';
+        el('key-status').classList.remove('ids-connected');
+      } catch (e) { error.textContent = e.message; }
+      finally { file.value = ''; }
+    };
+    for (const button of [save, clear]) {
+      const original = button.onclick;
+      button.onclick = async () => {
+        if (modelBusy) return;
+        if (button === save && el('model-id').value === '__custom__' && !el('custom-model-id').value.trim()) {
+          error.textContent = '请填写所选平台已开通的模型 ID。';
+          el('custom-model-id').focus();
+          return;
+        }
+        const previous = healthState, draft = modelDraft;
+        save.disabled = clear.disabled = modelBusy = true;
+        fields.inert = true;
+        error.textContent = '';
+        try {
+          await original.call(button);
+          if (healthState === previous || (button === save && !healthState?.configured)) {
+            error.textContent = el('input-message').textContent || '模型设置未保存。';
+            error.scrollIntoView({block:'nearest'});
+            fields.inert = false;
+            if (!key.value && body.closest('dialog').open) key.focus({preventScroll:true});
+            return;
+          }
+          setVisible(false);
+          // Clearing a key keeps the editor open. The refreshed health response
+          // owns the default model and any pending parameter edits.
+          if (button === clear) {
+            if (modelDraft) modelDraft.status = el('key-status').textContent;
+            window.IDWorkspace.toast('已清除密钥');
+            return;
+          }
+          if (modelDraft === draft) {
+            modelDraft = null;
+            if (body.closest('dialog').open) window.IDWorkspace.closeDialog('save','question');
+          }
+          window.IDWorkspace.toast(previewMode() ? '已保存预览设置' : '模型连接已保存到本机内存，尚未测试账号权限。');
+        } catch (e) { error.textContent = e.message; }
+        finally { fields.inert = save.disabled = clear.disabled = modelBusy = false; }
+      };
+    }
+  }
+
+  function syncHealth(h) {
+    healthState = h;
+    if (!initialized) return;
+    syncProvider();
+    window.IDWorkspace?.refresh();
+  }
+
+  function resetDocs() {
+    if (!initialized) return;
+    el('ids-doc-error').textContent = '';
+    // Ordinary directed runs temporarily reuse this disclosure for their report.
+    const advanced = el('directed-study');
+    if (advanced.dataset.origin==='ordinary' && el('directed-ordinary-result')?.hidden) {
+      delete advanced.dataset.origin;
+      advanced.querySelector('summary').textContent = advancedTitle;
+      el('directed-run')?.replaceChildren();
+      el('id-docs-body').append(advanced);
+    }
+    if (el('id-docs-body').contains(advanced)) advanced.open = false;
+    pendingFiles = [];
+  }
+
+  function docsSummary() {
+    const count = el('documents').files.length;
+    return {status: count ? '已含 ' + count + ' 份附件' : '可选', badge: count ? count + ' 份' : null,
+      summary: count ? [...el('documents').files].map(file=>file.name).join(' · ') : '方案文档与高级规格', ready: count > 0};
+  }
+
+  function summary() {
+    const h = healthState, provider = h?.providers?.[h?.provider], ready = !!h?.configured;
+    const model = h?.model_settings?.model || provider?.model;
+    const platform = provider?.label || h?.provider;
+    return {docs: docsDraft?.summary || docsSummary(), model: {
+      status: ready ? '已就绪' : '未配置密钥', ready, model, platform,
+      summary: ready ? [model,platform].filter(Boolean).join(' · ') : '尚未配置 API Key'
+    }};
+  }
+
+  function begin(name) {
+    if (name === 'docs') {
+      renderFiles();
+      el('ids-doc-error').textContent = '';
+      docsDraft = {summary:docsSummary(), files:[...pendingFiles]};
+    } else if (name === 'model') {
+      modelDraft ??= {provider:el('provider').value, touched:providerTouched, status:el('key-status').textContent};
+      setVisible(false);
+      syncProvider();
+      el('ids-model-error').textContent = '';
+    }
+  }
+
+  function commit(name) {
+    if (name === 'docs' && docsDraft) {
+      docsDraft = null;
+      scheduleFilePreview();
+    }
+    return true;
+  }
+
+  function cancel(name) {
+    if (name === 'docs' && docsDraft) {
+      assignFiles(el('documents'), docsDraft.files);
+      renderFiles();
+      docsDraft = null;
+    } else if (name === 'model' && modelDraft) {
+      setVisible(false);
+      el('api-key').value = el('key-file').value = '';
+      providerSettingsDirty = false;
+      providerTouched = modelDraft.touched;
+      el('provider').value = modelDraft.provider;
+      el('key-status').textContent = modelDraft.status;
+      connectionFields(true);
+      syncProvider();
+      modelDraft = null;
+    }
+  }
+
+  function init() {
+    if (initialized) return;
+    const study = el('study-desc-modal');
+    mountGuide('guide', study.querySelector('.id-guide-body'), el('save-study-desc-modal'));
+    study.remove();
+    const policyGuide = el('policy-help-content');
+    mountGuide('policy-guide', policyGuide, node('button', '', '我知道了'));
+    policyGuide.remove();
+    mountDocs();
+    mountModel();
+    initialized = true;
+    if (healthState || savedConnection) syncHealth(healthState || savedConnection);
+  }
+
+  window.IDSettings = {init, syncHealth, begin, commit, cancel, summary, resetDocs, maskKey:()=>setVisible(false)};
+})();

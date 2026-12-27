@@ -1,14 +1,6 @@
 'use strict';
 // Examples and blank studies submit exactly the same editable fields.
 let dataReplacementOpen=false,dataDictionaryOpen=false;
-function updateResearchUse(){
- const synthetic=$('#synthetic').checked;
- $('#research-use-kind').value=synthetic?'synthetic':'external';
- $('#research-use-note').textContent=synthetic?'研究用途：示例或模拟研究':'研究用途：真实研究';
-}
-$('#research-use-kind').addEventListener('change',()=>{
- $('#synthetic').checked=$('#research-use-kind').value==='synthetic';updateResearchUse();
-});
 // Question language only affects the labels. Choices always come from the user.
 function showAssumptionChoices(reset=false){
  const group=$('#id-assumptions');
@@ -28,6 +20,10 @@ $('#question').addEventListener('input',()=>showAssumptionChoices());
 $('#id-assumptions')?.addEventListener('change',()=>showAssumptionChoices());
 $('#go-to-network-files')?.addEventListener('click',event=>{
  event.preventDefault();
+ if(window.IDData?.mounted){
+  document.dispatchEvent(new CustomEvent('id-open',{detail:'network'}));
+  return;
+ }
  const panel=$('#network-input');
  panel.open=true;panel.scrollIntoView({block:'start'});
  panel.querySelector('summary').focus({preventScroll:true});
@@ -37,6 +33,7 @@ function studyInputValue(){
   common_assumptions:[['consistency','assume-consistency'],['finite_means','assume-finite-means']].filter(([,id])=>$('#'+id).checked).map(([code])=>code)};
 }
 function resetStudyInput(){
+ window.IDSettings?.resetDocs();
  dataReplacementOpen=false;dataDictionaryOpen=false;$('#data-format').value='table';
  $('#study-description').open=true;
  $('#study-description-title').innerHTML='研究说明 <span>已有方案中的内容不用重复填写</span>';
@@ -48,26 +45,37 @@ function resetStudyInput(){
  }
  updateFileStatus();
 }
+// Older bundled examples keep the editable material in case.sources.
+function studyFormFromSources(sources=[]){
+ const form={design:[],data:[],conditions:[]};
+ for(const {source_id:id,label,text} of sources){
+  if(!text)continue;
+  const field=['science','model','sufficiency','bounds','orders','complete_model'].includes(id)?'conditions':
+   ['variables','network','information','features','sample','population'].includes(id)||label==='data_dictionary.md'?'data':'design';
+  form[field].push(label?label+'\n'+text:text);
+ }
+ return Object.fromEntries(Object.entries(form).map(([field,parts])=>[field,parts.join('\n\n')]));
+}
 function fillStudyInput(example){
  resetStudyInput();
- const form=example.study_form;
- if(!form)throw Error('示例尚未提供统一表单，请刷新页面或更新服务。');
+ const form=example.study_form||studyFormFromSources(example.case?.sources);
  for(const key of ['design','data','conditions'])$('#study-'+key).value=form[key]||'';
  $('#study-description').open=false;
  $('#study-description-title').innerHTML='研究说明 <span>已载入研究安排、数据含义和条件；展开查看或修改</span>';
- const link=(role,name)=>`<a href="${esc(window.AutoCFMAPI.url('/api/example-file'))}?id=${encodeURIComponent(example.id)}&role=${encodeURIComponent(role)}" download>${esc(name)}</a>`;
+ const link=(role,name)=>`<a href="${esc(window.AutoCFMAPI.exampleFile(example.id,role))}" download>${esc(name)}</a>`;
  const network=example.network_files;
  const networkHTML=network?'<div class="loaded-file-card"><label><input id="use-example-network" type="checkbox" checked> 使用示例关系文件</label><p>'+network.files.map(f=>link(f.role,f.name)).join(' · ')+'</p><p class="muted">下载后可修改，用本栏的上传按钮替换。</p></div>':'<input id="use-example-network" type="checkbox" hidden>';
  $('#selected-network-files').innerHTML=networkHTML;$('#selected-network-files').hidden=!network;
- $('#use-example-data').checked=!!example.data;
- updateFileStatus();
+ $('#use-example-data').checked=!!(example.data||example.preview_table);
+ if(example.data)$('#data-format').value='npz';
  if(network){const d=network.declaration;$('#network-kind').value=d.kind;$('#network-completeness').value=d.completeness;$('#network-description').value=d.description;}
  else{$('#network-kind').value='';$('#network-completeness').value='UNKNOWN';$('#network-description').value='';}
+ updateFileStatus();
  if(typeof scheduleFilePreview==='function')scheduleFilePreview();
 }
 resetStudyInput();
 for(const id of ['network-nodes','network-edges'])$('#'+id).addEventListener('change',()=>{
- if($('#'+id).files.length){$('#use-example-network').checked=false;message('已改用上传的关系文件。请提供对象表和关系表，并核对数据编号。');}
+ if($('#'+id).files.length){$('#use-example-network').checked=false;if(!window.IDData?.editing)message('已改用上传的关系文件。请提供对象表和关系表，并核对数据编号。');}
  updateFileStatus();
 });
 for(const id of ['data-file','schema-file','table-file'])$('#'+id).addEventListener('change',()=>{
@@ -79,7 +87,7 @@ for(const id of ['data-file','schema-file','table-file'])$('#'+id).addEventListe
    clearDataTable();$('#data-format').value='npz';
   }
   dataReplacementOpen=true;
-  message('已改用上传的数据。请核对变量说明和对象范围。');
+  if(!window.IDData?.editing)message('已改用上传的数据。请核对变量说明和对象范围。');
  }
  updateFileStatus();
 });
@@ -88,6 +96,7 @@ function updateFileStatus(){
  updateDataFiles();
  const chosen=$('#use-example-network')?.checked?(selected?.network_files?.files||[]).map(f=>f.name):['network-nodes','network-edges'].flatMap(id=>[...$('#'+id).files].map(f=>f.name));
  $('#network-file-status').textContent=chosen.length?chosen.join(' · '):'未选择文件';
+ window.IDData?.syncNetwork();
 }
 $('#selected-network-files').addEventListener('change',event=>{
  if(event.target.id!=='use-example-network')return;
@@ -100,7 +109,7 @@ function updateDataFiles(){
  const exampleChecked=!!$('#use-example-data')?.checked;
  const files=[];
  if(exampleChecked){
-  for(const [role,label] of [['data','数据'],['data_schema','变量说明']])if(selected?.[role])files.push({label,name:selected[role].split('/').pop(),role});
+  for(const [role,label] of [['data','数据'],['data_schema','变量说明'],['preview_table',selected?.preview_estimation?.source==='bounds'?'总体条件均值':'合成演示数据']])if(selected?.[role])files.push({label,name:selected[role].split('/').pop(),role});
  }else{
   for(const [id,label] of [['table-file','数据'],['data-file','数据'],['schema-file','变量说明']])
    for(const f of $('#'+id).files)files.push({label,name:f.name});
@@ -111,12 +120,13 @@ function updateDataFiles(){
  host.hidden=!files.length;
  host.innerHTML='<input id="use-example-data" type="checkbox" hidden'+(exampleChecked?' checked':'')+'>'+
   (files.length?'<div class="current-data-files"><div class="current-data-heading"><strong>当前文件</strong>'+(exampleChecked?'<span>来自示例</span>':'')+'</div><dl>'+files.map(f=>
-   '<div><dt>'+f.label+'</dt><dd>'+(f.role?`<a href="${esc(window.AutoCFMAPI.url('/api/example-file'))}?id=${encodeURIComponent(selected.id)}&role=${encodeURIComponent(f.role)}" download>${esc(f.name)}</a><span class="file-download-note">下载</span>`:esc(f.name))+'</dd></div>').join('')+'</dl></div>':'');
+   '<div><dt>'+f.label+'</dt><dd>'+(f.role?`<a href="${esc(window.AutoCFMAPI.exampleFile(selected.id,f.role))}" download>${esc(f.name)}</a><span class="file-download-note">下载</span>`:esc(f.name))+'</dd></div>').join('')+'</dl></div>':'');
  $('#data-file-status').textContent=files.length?'已选 '+files.length+' 份文件':'未添加数据';
  $('#replace-data').hidden=!hasData;
  $('#remove-data').hidden=!files.length;
- $('#restore-example-data').hidden=!selected?.data||exampleChecked;
- $('#data-file-actions').hidden=!files.length&&!selected?.data;
+ const canRestore=!!(selected?.data||selected?.preview_table);
+ $('#restore-example-data').hidden=!canRestore||exampleChecked;
+ $('#data-file-actions').hidden=!files.length&&!canRestore;
  $('#data-replacement').hidden=hasData&&!dataReplacementOpen;
  $('#replace-data').setAttribute('aria-expanded',String(!$('#data-replacement').hidden));
  $('#replace-data').textContent=dataReplacementOpen?'收起上传区':($('#table-file').files.length?'查看字段或替换数据':'替换数据');
@@ -129,6 +139,7 @@ function updateDataFiles(){
  $('#toggle-data-dictionary').textContent=dataDictionaryOpen?'收起变量说明表':($('#dictionary-file').files.length?'查看或替换变量说明表':'＋ 补充变量说明表（可选）');
  $('#remove-data-dictionary').hidden=!$('#dictionary-file').files.length;
  $('#dictionary-settings').hidden=!$('#dictionary-file').files.length;
+ window.IDData?.syncData(files);
 }
 function clearDataTable(){
  tablePreviewSequence.table=(tablePreviewSequence.table||0)+1;
@@ -149,8 +160,9 @@ $('#remove-data').onclick=()=>{
  updateDataFiles();scheduleFilePreview();
 };
 $('#restore-example-data').onclick=()=>{
+ if(selected?.ordinary_files)return restoreOrdinaryData(selected);
  $('#data-file').value='';$('#schema-file').value='';clearDataTable();
- $('#use-example-data').checked=true;dataReplacementOpen=false;
+ $('#use-example-data').checked=true;$('#data-format').value=selected?.preview_table?'table':'npz';dataReplacementOpen=false;
  updateDataFiles();scheduleFilePreview();
 };
 $('#toggle-data-dictionary').onclick=()=>{dataDictionaryOpen=!dataDictionaryOpen;updateDataFiles();};

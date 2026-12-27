@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <defs>
+    <linearGradient id="sheet" x2=".65" y2="1">
+      <stop stop-color="#b5ceff"/>
+      <stop offset=".56" stop-color="#7e92ff"/>
+      <stop offset="1" stop-color="#4d55d9"/>
+    </linearGradient>
+    <linearGradient id="link" x2=".4" y2="1">
+      <stop stop-color="#6870ed"/>
+      <stop offset="1" stop-color="#3638ae"/>
+    </linearGradient>
+  </defs>
+  <rect x="1.2" y="3.7" width="19.5" height="16.4" rx="3" fill="#4145b8"/>
+  <rect x="1.2" y="2.5" width="19.5" height="16.4" rx="3" fill="url(#sheet)" stroke="#616bdc" stroke-width=".7"/>
+  <path d="M2 7.4h18M2 13h16M8 7.4v11m6-11v5.5" fill="none" stroke="#eff4ff" stroke-width="1.35"/>
+  <g transform="rotate(-45 16.5 16.5)" fill="none" stroke-linecap="round">
+    <path id="rings" d="M15 13.6h-2.2a2.9 2.9 0 0 0 0 5.8H15m3 0h2.2a2.9 2.9 0 0 0 0-5.8H18m-4.1 2.9h5.2"/>
+    <use href="#rings" stroke="#f4f6ff" stroke-width="4"/>
+    <use href="#rings" stroke="url(#link)" stroke-width="2.2"/>
+  </g>
+</svg>

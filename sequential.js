@@ -4,6 +4,10 @@
   const $ = id => document.getElementById(id);
   const storageKey = 'autocfm-sequential-fc-pending';
   let totalSteps = 6;
+  const form = $('seq-dgp-form');
+  const world = window.SequentialWorld;
+  let updateTimer, updating = false, revision = 0;
+  let updateStatus = 'ready', needsSync = false, legacySource = null;
   let state = {session: null, round: 0, node: '0', busy: false, pending: null, error: ''};
   let evaluation = null, evaluationError = false, loadingEvaluation = false;
   const number = value => Number(value).toFixed(6);
@@ -27,40 +31,60 @@
   const absoluteStep = round => (state.session?.episode_start || 0) + round;
   const objectName = () => '个体';
   function currentRound() { return state.session?.rounds[state.round - 1]; }
-  function showMessage() {
-    $('seq-message').textContent = state.error || (state.busy ? '正在运行本轮模拟，请稍候…' : '');
+  function showProgress() {
+    const session = state.session;
+    const complete = session?.total_completed_steps ?? 0;
+    $('seq-progress').textContent = state.busy
+      ? (state.pending?.action === 'advance' ? `运行中 ${complete + 1} / ${totalSteps} 轮` : '启动中…')
+      : !session ? '尚未开始' : `已完成 ${complete} / ${totalSteps} 轮`;
+    $('seq-message').textContent = state.error;
     $('seq-message').className = state.error ? 'seq-error' : '';
     $('seq-retry').hidden = !state.error || !state.pending;
     $('seq-retry').disabled = state.busy;
   }
-  function renderControls() {
+  function syncActions() {
+    const session = state.session;
+    const blocked = state.busy || !!state.pending || updateStatus !== 'ready';
+    $('seq-advance').disabled = blocked || !session || session.total_completed_steps >= totalSteps;
+    $('seq-reset').disabled = blocked || !session;
+    $('seq-retry-evaluation').disabled = blocked || loadingEvaluation;
+  }
+  // A pending request changes only the controls. Keep the last complete
+  // timeline, network and comparison visible until the next snapshot is ready.
+  function syncRequestState() {
+    const locked = state.busy || !!state.pending;
+    syncActions();
+    showProgress();
+    $('seq-timeline').inert = state.busy;
+    $('seq-round-budget').readOnly = locked;
+    form.inert = locked;
+    $('online-quick-start').disabled = locked;
+    $('online-quick-start').textContent = state.busy ? '正在启动仿真实验…' : '开始仿真实验 →';
+    $('seq-dgp-generate').disabled = locked;
+  }
+  function renderControls(retuned) {
     const session = state.session;
     totalSteps = session?.total_steps ?? 6;
-    $('seq-advance').disabled = state.busy || !session || session.total_completed_steps >= totalSteps || !!state.pending;
+    syncRequestState();
+    $('online-quick-start-bar').hidden = !!session;
     $('seq-advance').hidden = !session || session.total_completed_steps >= totalSteps;
     $('seq-round-budget-control').hidden = !session || session.total_completed_steps >= totalSteps;
-    $('seq-round-budget').disabled = state.busy || !!state.pending;
-    $('seq-round-budget-label').textContent = `第 ${(session?.total_completed_steps ?? 0) + 1} 轮最多干预多少名个体`;
-    $('seq-reset').disabled = state.busy || !session;
+    $('seq-round-budget-label').textContent = `第 ${(session?.total_completed_steps ?? 0) + 1} 轮`;
     $('seq-reset').hidden = !session;
     if (session) $('seq-advance').setAttribute('aria-label', `推进第 ${session.total_completed_steps + 1} 轮`);
     $('seq-advance').textContent = session ? `运行第 ${session.total_completed_steps + 1} 轮` : '运行下一轮';
-    $('seq-progress').textContent = !session ? '尚未开始' :
-      `已完成 ${session.total_completed_steps} / ${totalSteps} 轮${session.phase === 'complete' ? ' · 已结束，可回看' : ''}`;
-    $('seq-event-key').textContent = session ? '每个蓝点代表本轮接受干预的一名个体。点选已完成轮次，回看分配与得分。' : '开启新的模拟周期后，模型逐轮选择接受干预的个体，再根据模拟反馈继续决策。';
-    renderDgp();
+    world.update(session, state.round, retuned);
     renderTimeline();
-    if (session) $('seq-model-info').textContent = `实际加载：${session.model.path} · ${session.model.device}\nSHA256：${session.model.sha256}\n配置：${JSON.stringify(session.model.model_config)}。候选集 seed=${session.config.seed}，${session.catalog_size} 个候选方案；${session.config.dynamics} 疲劳系数 ${session.config.fatigue_cost}，节点可连续选择。得分单位：${session.config.outcome_unit}。`;
-    showMessage();
+    if (session) $('seq-model-info').textContent = session.supports_recompute
+      ? `本地预览使用模拟候选方案。网络包含 ${session.node_ids.length} 名个体，随机种子为 ${session.config.seed}，得分单位为${session.config.outcome_unit}。`
+      : `实际加载：${session.model.path} · ${session.model.device}\nSHA256：${session.model.sha256}\n配置：${JSON.stringify(session.model.model_config)}。候选集 seed=${session.config.seed}，${session.catalog_size} 个候选方案；${session.config.dynamics} 疲劳系数 ${session.config.fatigue_cost}，节点可连续选择。得分单位：${session.config.outcome_unit}。`;
   }
-  function renderDgp() {
-    for (const input of $('seq-dgp-form').querySelectorAll('input, button, select')) input.disabled = state.busy;
-    if (window.SequentialWorld) window.SequentialWorld.update(state.session, state.round);
-  }
-
   function renderTimeline() {
     const timeline = $('seq-timeline');
     timeline.replaceChildren();
+    timeline.closest('.online-timeline-row').hidden = !state.session;
+    $('seq-event-key').hidden = !state.session;
+    if (!state.session) return;
     const last = state.session?.completed_rounds ?? 0;
     for (let round = 0; round <= totalSteps; round++) {
       const label = round ? `第 ${absoluteStep(round)} 轮` : '起点';
@@ -71,14 +95,18 @@
       const allocation = record?.execution.executed_node_ids;
       const unit = '个';
       const status = round === 0 ? '模拟起点' : round <= last ? '已完成' : round === last + 1 ? '待运行' : '未开始';
-      button.disabled = state.busy || round > last;
+      button.disabled = round > last;
       button.setAttribute('data-status', status);
-      button.setAttribute('aria-label', allocation ? `${label}，已分配 ${allocation.length} ${unit}${objectName()}` : `${label}，${status}`);
+      if (record) {
+        const cap = record.budget == null ? '不设上限' : `上限 ${record.budget} 人`;
+        button.title = `${label}，${cap}，实际干预 ${allocation.length} 人`;
+      }
+      button.setAttribute('aria-label', button.title || `${label}，${status}`);
       button.setAttribute('aria-current', round === state.round ? 'step' : 'false');
       const events = element('span', undefined, 'seq-event-field');
       events.setAttribute('aria-hidden', 'true');
       events.append(...(allocation || []).map(() => element('i', undefined, 'seq-event-dot')));
-      button.append(events, element('span', label, 'seq-round-label'),
+      button.append(events, element('span', label.replaceAll(' ', ''), 'seq-round-label'),
         element('span', allocation ? `${allocation.length} ${unit}` : round ? status : '初始', 'seq-round-count'));
       button.onkeydown = event => {
         const target = {ArrowLeft: round - 1, ArrowRight: round + 1, Home: 0, End: last}[event.key];
@@ -149,145 +177,124 @@
     return node;
   }
   const styles = {
-    PFN: ['PFN', '#1d5fbf', ''],
-    Random: ['Random', '#67727a', '3 5'],
-    'Dyna-Q': ['Dyna-Q', '#c57712', '8 4'],
-    'Q-learning': ['Q-learning', '#b14444', '2 4'],
-    'PPO (From Scratch)': ['PPO', '#26733d', '10 4 2 4'],
+    PFN: ['PFN', '#4f46e5', ''],
+    'Dyna-Q': ['Dyna-Q', '#b96900', '8 4'],
+    'Q-learning': ['Q-learning', '#bd4049', '2 4'],
+    'PPO (From Scratch)': ['PPO', '#047857', '10 4 2 4'],
+    Random: ['Random', '#64748b', '3 5']
   };
-  function renderRegret() {
-    const note = $('seq-regret-note'), target = $('seq-regret-plot');
-    const round = absoluteStep(state.round);
-    target.replaceChildren();
-    if (!round || !evaluation || evaluation.completed_rounds < round) {
-      note.textContent = evaluationError ? '方案差距对照暂未返回，可重试模拟对照。' :
-        loadingEvaluation ? '正在比较方案差距…' : '运行一轮后比较方案差距，越小越好。';
-      return;
-    }
-    if (state.session.config.fatigue_cost !== 0) {
-      note.textContent = '此图适用于零疲劳实验；非零疲劳需另用完整回合最优策略作参照。';
-      return;
-    }
-    const series = evaluation.series.filter(item => item.status === 'complete' && styles[item.method]);
-    if (!series.length) {
-      note.textContent = '当前暂无已完成的策略对照，可重试模拟对照。';
-      return;
-    }
-    note.textContent = '每轮选择与候选最佳方案的平均差距，越小越好；比较时排除随机波动。';
-    // Index is the global interaction count, not the six-step episode position.
-    // R_0 / 0 is undefined: start each curve at the first observed decision.
-    const curves = series.map(item => ({method: item.method,
-      points: item.points.slice(1, round + 1).map((point, index) =>
-        ({step: index + 1, value: point.cumulative_gap / (index + 1)}))}));
-    const maximum = Math.max(0, ...curves.flatMap(item => item.points.map(point => point.value)));
-    const ceiling = maximum > 0 ? maximum * 1.1 : 1;
-    const chartWidth = Math.max(260, Math.round(target.getBoundingClientRect().width));
-    const x = step => 56 + step * (chartWidth - 76) / totalSteps;
-    const y = value => 110 - value / ceiling * 94;
-    const svg = svgNode('svg', {viewBox: `0 0 ${chartWidth} 144`, role: 'img',
-      'aria-label': `截至第 ${round} 步的平均伪遗憾 R_T/T，越低越好，单位为模拟得分`});
-    for (const value of [0, ceiling / 2, ceiling]) {
-      svg.append(svgNode('line', {x1: x(0), x2: x(totalSteps), y1: y(value), y2: y(value), class: 'seq-chart-axis'}));
-      const label = svgNode('text', {x: 48, y: y(value) + 4, 'text-anchor': 'end'});
-      label.textContent = value ? value.toPrecision(2) : '0';
-      svg.append(label);
-    }
-    for (let index = 0; index <= totalSteps; index++) {
-      const step = index;
-      const label = svgNode('text', {x: x(step), y: 134, 'text-anchor': 'middle'});
-      label.textContent = String(step);
-      svg.append(label);
-    }
-    const legend = element('ul', undefined, 'seq-chart-legend');
-    for (const item of curves) {
-      const [label, stroke, dash] = styles[item.method];
-      const lineStyle = {stroke, 'stroke-width': 2, 'stroke-dasharray': dash};
-      svg.append(svgNode('polyline', {...lineStyle, fill: 'none',
-        points: item.points.map(point => `${x(point.step)},${y(point.value)}`).join(' ')}));
-      const last = item.points.at(-1);
-      svg.append(svgNode('circle', {cx: x(last.step), cy: y(last.value), r: 2.5, fill: stroke}));
-      const swatch = svgNode('svg', {viewBox: '0 0 28 8', 'aria-hidden': 'true'});
-      swatch.append(svgNode('line', {...lineStyle, x1: 0, x2: 28, y1: 4, y2: 4}));
-      const entry = element('li');
-      entry.append(swatch, element('span', `${label} ${number(last.value)}`));
-      legend.append(entry);
-    }
-    target.append(svg, legend);
+  function lineStyle(method) {
+    const [, stroke, dash] = styles[method];
+    return {stroke, 'stroke-width': 2, 'stroke-dasharray': dash};
   }
-  function renderEvaluation() {
-    renderRegret();
-    const note = $('seq-evaluation-note'), target = $('seq-evaluation-plot');
-    const round = absoluteStep(state.round);
-    $('seq-baseline-charts').hidden = !round;
-    $('seq-baseline-intro').textContent = round ? `查看各策略截至第 ${round} 轮的模拟表现。` :
-      '完成第一轮后，这里会显示各策略在同一模拟场景中的表现。';
-    target.replaceChildren();
-    $('seq-retry-evaluation').hidden = !evaluationError &&
-      !evaluation?.series.some(item => item.status === 'failed');
-    $('seq-retry-evaluation').disabled = loadingEvaluation;
-    if (!round || !evaluation || evaluation.completed_rounds < round) {
-      note.textContent = evaluationError ? '本次对照暂未返回。已完成的 PFN 轮次仍可回看和继续。' :
-        loadingEvaluation ? '正在计算当前模拟的策略对照…' : '推进一步后对比 PFN、Random、Dyna-Q、Q-learning 和 PPO。';
-      return;
-    }
-    note.textContent = '累计收益是各轮全网平均得分之和。';
-    const series = evaluation.series.filter(item => item.status === 'complete' && styles[item.method]);
-    const values = series.flatMap(item => item.points.slice(0, round + 1)
-      .map(point => point.cumulative_reward));
+  // Both plots use the same round axis, even when browsing earlier decisions.
+  function drawPlot(id, title, curves, round, waiting) {
+    const target = $(id);
+    const width = target.clientWidth, height = target.clientHeight;
+    if (!width || !height) return;
+    const compact = width < 210;
+    const left = compact ? 36 : 48;
+    const x = step => left + step * (width - left - 10) / totalSteps;
+    const values = curves.flatMap(curve => curve.points.map(point => point.value));
     const min = Math.min(0, ...values), max = Math.max(0, ...values);
     const padding = (max - min || 1) * 0.1;
     const floor = min < 0 ? min - padding : 0;
     const ceiling = max > 0 ? max + padding : (min < 0 ? 0 : 1);
-    const chartWidth = Math.max(260, Math.round(target.getBoundingClientRect().width));
-    const x = index => 56 + index * (chartWidth - 76) / totalSteps;
-    const y = value => 156 - (value - floor) / (ceiling - floor) * 132;
-    const svg = svgNode('svg', {viewBox: `0 0 ${chartWidth} 190`, role: 'img',
-      'aria-label': `截至第 ${round} 轮的累计收益，单位为分`});
+    const y = value => height - 26 - (value - floor) / (ceiling - floor) * (height - 41);
+    const svg = svgNode('svg', {viewBox: `0 0 ${width} ${height}`, role: 'img',
+      'aria-label': curves.length ? `截至第 ${round} 轮的${title}，单位为模拟得分` : waiting});
+    function label(text, px, py, anchor) {
+      const node = svgNode('text', {x:px, y:py, 'text-anchor':anchor});
+      node.textContent = text;
+      svg.append(node);
+    }
     for (const value of [floor, (floor + ceiling) / 2, ceiling]) {
-      svg.append(svgNode('line', {x1: x(0), x2: x(totalSteps), y1: y(value), y2: y(value), class: 'seq-chart-axis'}));
-      const label = svgNode('text', {x: 48, y: y(value) + 5, 'text-anchor': 'end'});
-      label.textContent = value ? value.toPrecision(2) : '0';
-      svg.append(label);
+      svg.append(svgNode('line', {x1:x(0), x2:x(totalSteps), y1:y(value), y2:y(value), class:'seq-chart-axis'}));
+      if (curves.length) {
+        const tick = value ? String(Number(value.toPrecision(2))) : '0';
+        label(tick.length > (compact ? 5 : 7) ? value.toExponential(0) : tick, left - 5, y(value) + 4, 'end');
+      }
     }
-    for (let index = 0; index <= totalSteps; index++) {
-      const step = index;
-      const label = svgNode('text', {x: x(step), y: 178, 'text-anchor': 'middle'});
-      label.textContent = String(step);
-      svg.append(label);
+    for (let index = 0; index <= totalSteps; index++) label(index, x(index), height - 6, 'middle');
+    for (const {method, points} of curves) {
+      const style = lineStyle(method);
+      svg.append(svgNode('polyline', {...style, fill:'none',
+        points:points.map(point => `${x(point.step)},${y(point.value)}`).join(' ')}));
+      const last = points.at(-1);
+      svg.append(svgNode('circle', {cx:x(last.step), cy:y(last.value), r:3, fill:style.stroke}));
     }
-    const legend = element('ul', undefined, 'seq-chart-legend');
-    for (const item of series) {
-      const [label, stroke, dash] = styles[item.method];
-      const points = item.points.slice(0, round + 1);
-      const lineStyle = {stroke, 'stroke-width': 2, 'stroke-dasharray': dash};
-      svg.append(svgNode('polyline', {...lineStyle, fill: 'none',
-        points: points.map((point, index) => `${x(index)},${y(point.cumulative_reward)}`).join(' ')}));
-      const swatch = svgNode('svg', {viewBox: '0 0 28 8', 'aria-hidden': 'true'});
-      swatch.append(svgNode('line', {...lineStyle, x1: 0, x2: 28, y1: 4, y2: 4}));
-      const entry = element('li');
-      entry.append(swatch, element('span', `${label} ${number(points.at(-1).cumulative_reward)}`));
-      legend.append(entry);
-    }
-    const interval = evaluation.series.find(item => item.method === 'PPO (From Scratch)')?.protocol?.update_interval ?? 120;
-    const protocolCopy = element('p', `单次冷启动模拟，各方法使用相同初始条件和噪声序列。PFN 使用预训练权重；Dyna-Q、Q-learning 和 PPO 从零开始。PPO 与 PFN 共享网络结构和动作打分公式，两个动作输出层从零初始化，首次更新前对合法动作均匀采样。PPO 每 ${interval} 步更新，本例 ${totalSteps} 步内参数更新 0 次；Q-learning 与 Dyna-Q 的曲线可能重合。`, 'seq-note');
-    const protocol = element('details', undefined, 'seq-baseline-protocol');
-    protocol.id = 'seq-baseline-protocol';
-    protocol.append(element('summary', '查看基线训练与比较口径'), protocolCopy);
-    target.append(element('p', '横轴为模拟轮次，纵轴为累计收益。', 'seq-note'),
-      svg, legend, protocol);
-    for (const item of evaluation.series.filter(item => item.status === 'failed' && styles[item.method])) {
-      target.append(element('p', `${styles[item.method][0]} 本次未完成，可重试。`));
-    }
+    target.replaceChildren(svg);
+    if (!curves.length) target.append(element('span', waiting, 'lab-plot-empty'));
   }
-  async function loadEvaluation() {
+
+  // One legend doubles as a numeric comparison, with matching method order in both plots.
+  function comparisonTable(gaps, rewards, failed) {
+    const table = element('table');
+    table.setAttribute('aria-label','所选轮次的多策略对比');
+    const headings = table.createTHead().insertRow();
+    for (const title of ['策略','平均差距','累计收益']) {
+      const cell = element('th',title);
+      cell.scope = 'col';
+      headings.append(cell);
+    }
+    const body = table.createTBody();
+    for (const [method,[name]] of Object.entries(styles)) {
+      const row = body.insertRow();
+      const header = element('th');
+      header.scope = 'row';
+      const swatch = svgNode('svg', {viewBox:'0 0 20 8', 'aria-hidden':'true'});
+      swatch.append(svgNode('line', {...lineStyle(method), x1:0, x2:20, y1:4, y2:4}));
+      header.append(swatch, name);
+      row.append(header);
+      for (const series of [gaps,rewards]) {
+        const last = series.find(curve => curve.method === method)?.points.at(-1);
+        row.insertCell().textContent = last ? number(last.value) : failed.has(method) ? '未完成' : '—';
+      }
+    }
+    $('seq-comparison-values').replaceChildren(table);
+  }
+  function renderEvaluation() {
+    const round = absoluteStep(state.round);
+    const ready = round > 0 && evaluation && evaluation.completed_rounds >= round;
+    const series = ready ? evaluation.series.filter(item => item.status === 'complete' && styles[item.method]) : [];
+    const failed = new Set(ready ? evaluation.series.filter(item => item.status === 'failed').map(item => item.method) : []);
+    const fatigue = !!state.session?.config.fatigue_cost;
+    // Average pseudo-regret starts at the first observation; R_0 / 0 is undefined.
+    const gaps = fatigue ? [] : series.map(item => ({method:item.method,
+      points:item.points.slice(1, round + 1).map((point,index) =>
+        ({step:index + 1, value:point.cumulative_gap / (index + 1)}))}));
+    const rewards = series.map(item => ({method:item.method,
+      points:item.points.slice(0, round + 1).map((point,step) => ({step,value:point.cumulative_reward}))}));
+    const waiting = !round ? '运行首轮后显示' : loadingEvaluation ? '正在计算…' : '暂无对照结果';
+    const cap = currentRound()?.budget;
+    $('seq-baseline-intro').textContent = round
+      ? `截至第 ${round} 轮 · ${cap == null ? '本轮不限' : `本轮上限 ${cap} 人`}`
+      : '运行后可按轮次回看';
+    $('seq-regret-note').textContent = fatigue ? '非零疲劳需用完整回合最优策略作参照。' : '平均差距越小越好，已排除随机波动。';
+    $('seq-evaluation-note').textContent = evaluationError ? '对照暂未返回，可重试。' : '每轮全网平均得分之和，越高越好。';
+    $('seq-retry-evaluation').hidden = !evaluationError && !failed.size;
+    syncActions();
+    drawPlot('seq-regret-plot','平均伪遗憾 R_T/T',gaps,round,fatigue ? '不适用' : waiting);
+    drawPlot('seq-evaluation-plot','累计收益',rewards,round,waiting);
+    comparisonTable(gaps,rewards,failed);
+    const interval = evaluation?.series.find(item => item.method === 'PPO (From Scratch)')?.protocol?.update_interval ?? 120;
+    $('seq-baseline-protocol').querySelector('p').textContent = state.session?.supports_recompute
+      ? '本地预览使用模拟策略，未加载或训练真实模型。各策略使用相同的逐轮干预上限和得分噪声。差距按每轮候选方案中的最高预期得分计算，单独调整得分波动不会改变预期差距。'
+      : `单次冷启动模拟，各方法使用相同初始条件和噪声序列。PFN 使用预训练权重。Dyna-Q、Q-learning 和 PPO 从零开始。PPO 与 PFN 共享网络结构和动作打分公式，两个动作输出层从零初始化，首次更新前对合法动作均匀采样。PPO 每 ${interval} 步更新，本例 ${totalSteps} 步内参数更新 ${Math.floor(totalSteps/interval)} 次。Q-learning 与 Dyna-Q 的曲线可能重合。`;
+  }
+  async function fetchEvaluation(session) {
+    const response = await api('/api/sequential/evaluation?id=' + encodeURIComponent(session.demo_id));
+    return response.evaluation;
+  }
+  async function retryEvaluation() {
     const session = state.session;
     if (!session?.completed_rounds || loadingEvaluation) return;
     loadingEvaluation = true;
     evaluationError = false;
-    renderEvaluation();
+    syncActions();
     try {
-      const response = await api('/api/sequential/evaluation?id=' + encodeURIComponent(session.demo_id));
-      if (state.session === session) evaluation = response.evaluation;
+      const result = await fetchEvaluation(session);
+      if (state.session === session) evaluation = result;
     } catch {
       if (state.session === session) evaluationError = true;
     } finally {
@@ -297,34 +304,48 @@
       }
     }
   }
+  async function acceptRun(session) {
+    // Stage network and comparison data together. A failed comparison can be
+    // retried independently, without submitting the completed round again.
+    let result = null;
+    if (session.completed_rounds) {
+      try { result = await fetchEvaluation(session); }
+      catch { /* Show the new round with a comparison retry action. */ }
+    }
+    adoptSession(session);
+    evaluation = result;
+    evaluationError = !!session.completed_rounds && !result;
+    state.round = session.completed_rounds;
+  }
   function adoptSession(session) {
     if (state.session?.demo_id !== session?.demo_id) {
       evaluation = null;
       evaluationError = false;
-      loadingEvaluation = false;
     }
     loadingEvaluation = false;
     state = {...state, session, round: Math.min(state.round, session?.completed_rounds || 0),
       node: session?.node_ids.includes(state.node) ? state.node : '0'};
   }
-  function render() {
+  function render(retuned = false) {
     const focus = document.activeElement?.id;
-    renderControls(); renderRound(); renderEvaluation();
+    renderControls(retuned); renderRound(); renderEvaluation();
     if (focus?.startsWith('seq-')) $(focus)?.focus({preventScroll: true});
   }
   async function execute(operation) {
-    if (state.busy) return;
+    if (state.busy || updateStatus !== 'ready') return;
     const focused = document.activeElement?.id;
     state = {...state, busy: true, error: ''};
-    savePending(operation); renderControls();
+    savePending(operation);
+    syncRequestState();
     try {
       const response = await api(`/api/sequential/${operation.action}`, operation.body);
-      if (response.session) {
-        adoptSession(response.session);
-        state = {...state, round: response.session.completed_rounds};
-        loadEvaluation();
-      }
+      if (response.session) await acceptRun(response.session);
       savePending(null);
+      if (operation.action === 'start') {
+        legacySource = null;
+        setUpdateStatus('ready');
+        requestAnimationFrame(fitExperiment);
+      }
     } catch (error) {
       if (error.code === 'INVALID_SIMULATION_INPUT') {
         savePending(null);
@@ -335,31 +356,121 @@
       try {
         const response = await api('/api/sequential');
         if (response.session?.demo_id === operation.body.id) {
-          adoptSession(response.session);
-          loadEvaluation();
+          await acceptRun(response.session);
         }
       } catch { /* Keep the last known snapshot and the retry token. */ }
     } finally {
       state = {...state, busy: false};
       render();
-      if (!state.error && focused && $(focused)?.hidden && document.activeElement === document.body) {
+      if (!state.error && focused && !$(focused)?.getClientRects().length && document.activeElement === document.body) {
         $(state.session?.phase === 'complete' ? `seq-round-${state.round}` : 'seq-advance').focus({preventScroll: true});
       }
     }
   }
   const begin = (parameters = {}) => execute({action: 'start',
     body: {id: crypto.randomUUID().replaceAll('-', ''), ...parameters}});
-  $('seq-dgp-form').onsubmit = event => {
-    event.preventDefault();
-    if (state.busy) return;
-    if (!$('seq-dgp-form').checkValidity()) {
-      $('seq-dgp-form').querySelectorAll('details').forEach(details => { if (details.querySelector(':invalid')) details.open = true; });
-      $('seq-dgp-form').reportValidity(); return;
+  function setUpdateStatus(status, message = '') {
+    updateStatus = status;
+    const feedback = $('sw-draft-status');
+    feedback.dataset.state = status;
+    feedback.textContent = message || (state.session ? '自动更新 · 保留各轮干预上限' : '');
+    $('seq-dgp-generate').hidden = !state.session || status !== 'error';
+    document.querySelector('.online-live').setAttribute('aria-busy', String(status === 'updating'));
+    world.settingsSummary();
+    syncActions();
+  }
+
+  // Older services expose only start/advance. Keep replay private until all
+  // recorded caps and the comparison series have been restored.
+  async function recompute(session, custom) {
+    if (session.supports_recompute) {
+      return api('/api/sequential/recompute', {
+        id: session.demo_id, custom, completed_rounds: session.completed_rounds
+      });
     }
-    const custom = window.SequentialWorld.parameters();
-    return begin({custom, ...(state.session ? {source_from: state.session.demo_id} : {})});
+    const id = crypto.randomUUID().replaceAll('-', '');
+    const started = await api('/api/sequential/start', {
+      id, custom, source_from: legacySource ?? session.demo_id
+    });
+    legacySource = id;
+    let result = started.session;
+    for (const record of session.rounds) {
+      const response = await api('/api/sequential/advance', {
+        id, round: record.round, budget: record.budget
+      });
+      result = response.session;
+    }
+    return {session: result, evaluation: session.completed_rounds ? await fetchEvaluation(result) : null};
+  }
+
+  // At most one server write at a time. While it runs, edits replace the
+  // queued draft; stale responses cannot overwrite controls or flash old data.
+  async function updateEnvironment() {
+    updateTimer = null;
+    if (updating || updateStatus !== 'updating') return;
+    const version = revision;
+    const original = state.session;
+    updating = needsSync = true;
+    try {
+      const result = await recompute(original, world.parameters());
+      if (version !== revision) return;
+      const next = result.session;
+      if (next.completed_rounds !== original.completed_rounds ||
+          original.rounds.some((r, i) => r.budget !== next.rounds[i]?.budget) ||
+          (next.completed_rounds && result.evaluation?.completed_rounds !== next.completed_rounds)) {
+        throw new Error('仿真返回的轮次或上限不一致');
+      }
+      adoptSession(next);
+      evaluation = result.evaluation;
+      evaluationError = false;
+      needsSync = false;
+      setUpdateStatus('ready');
+      render(true);
+    } catch {
+      if (version === revision) setUpdateStatus('error', '更新失败，保留上次结果');
+    } finally {
+      updating = false;
+      if (version !== revision && !updateTimer) updateEnvironment();
+    }
+  }
+
+  function scheduleUpdate(immediate = false) {
+    if (!state.session || state.busy || state.pending) return;
+    revision++;
+    clearTimeout(updateTimer);
+    updateTimer = null;
+    const invalid = form.querySelector('input:invalid');
+    if (invalid) {
+      const horizon = $('seq-dgp-horizon');
+      const message = horizon.validity.rangeUnderflow ? `至少 ${horizon.min} 轮` : '请检查参数';
+      setUpdateStatus('invalid', message);
+      return;
+    }
+    const applied = state.session.environment?.parameters;
+    if (!needsSync && applied && Object.entries(world.parameters()).every(([k,v]) => applied[k] === v)) {
+      setUpdateStatus('ready');
+      return;
+    }
+    setUpdateStatus('updating', '正在更新…');
+    if (immediate) updateEnvironment();
+    else updateTimer = setTimeout(updateEnvironment, 180);
+  }
+
+  form.onsubmit = event => {
+    event.preventDefault();
+    if (state.busy || state.pending) return;
+    if (!form.checkValidity()) {
+      form.closest('details').open = true;
+      form.querySelectorAll('details').forEach(details => { if (details.querySelector(':invalid')) details.open = true; });
+      form.reportValidity(); return;
+    }
+    if (state.session) {
+      if (!updating || updateTimer) scheduleUpdate(true);
+      return;
+    }
+    return begin({custom: world.parameters()});
   };
-  $('seq-retry-evaluation').onclick = loadEvaluation;
+  $('seq-retry-evaluation').onclick = retryEvaluation;
   $('seq-reset').onclick = () => begin({reset_from: state.session.demo_id});
   $('seq-advance').onclick = () => {
     if (!$('seq-round-budget').reportValidity()) return;
@@ -372,9 +483,28 @@
     savePending(null);
     render();
   }
-  const chartResize = new ResizeObserver(() => { if (evaluation) renderEvaluation(); });
+  // Bring the whole working area into view only when part of it would be obscured.
+  function fitExperiment() {
+    const lab = $('online-experiment');
+    if (!lab.getClientRects().length) return;
+    const rect = lab.getBoundingClientRect();
+    const top = document.querySelector('#id-app .topbar').getBoundingClientRect().bottom;
+    if (rect.bottom > window.innerHeight || rect.top < top) {
+      lab.scrollIntoView({block:'start',behavior:'instant'});
+    }
+  }
+  for (const panel of document.querySelectorAll('.online-params-drawer, #seq-dgp-form .os-more')) {
+    // The parameters are open on first paint. Keep the mode selector visible
+    // until the user expands a panel or starts a simulation.
+    panel.addEventListener('toggle', () => {
+      if (panel.open && panel.matches(':focus-within')) fitExperiment();
+    });
+  }
+  const chartResize = new ResizeObserver(() => {
+    if ($('seq-baseline-charts').clientWidth) renderEvaluation();
+  });
   chartResize.observe($('seq-evaluation-plot'));
   chartResize.observe($('seq-regret-plot'));
-  window.SequentialWorld?.install();
+  world.install(scheduleUpdate);
   initialize();
 })();

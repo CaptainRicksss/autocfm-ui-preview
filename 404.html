@@ -1,71 +1,123 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Auto Network Causal Inference · 网络因果推断工作台</title><meta name="autocfm-api-base-url" content=""><meta name="description" content="Auto Network Causal Inference（网络因果推断工作台）聚焦网络干扰场景，连接 ID 识别预处理、iPFN 效应估计与 Policy 策略分配。"><link rel="icon" href="favicon.svg"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="review-view.css"><link rel="stylesheet" href="estimation-view.css"><link rel="stylesheet" href="policy-view.css"><script src="site-shell.js" defer></script><script src="policy-view.js" defer></script><script src="api-client.js" defer></script><script src="static-preview-api.js" defer></script><script src="review-model.js" defer></script><script src="review-view.js" defer></script><script src="vendor/katex/katex.min.js" defer></script><script src="model-math.js" defer></script><script src="symbolic-bounds.js" defer></script><script src="answer-difference.js" defer></script><script src="direct-id-view.js" defer></script><script src="synthetic-paper.js" defer></script><link rel="stylesheet" href="condition-comparison.css"><script src="condition-catalog.js" defer></script><script src="condition-values.js" defer></script><script src="condition-comparison.js" defer></script><link rel="stylesheet" href="run-status.css"><script src="run-status.js" defer></script><script src="id-handoff.js" defer></script><script src="app.js" defer></script><script src="study-input.js" defer></script><script src="input-files.js" defer></script><script src="ate-uncertainty.js" defer></script><script src="estimation-view.js" defer></script><link rel="stylesheet" href="sequential.css"><script src="simulation-preview.js" defer></script><script src="sequential-world.js" defer></script><script src="sequential.js" defer></script><script src="policy-workspace.js" defer></script><script src="offline-simulation.js" defer></script><link rel="stylesheet" href="apple-theme.css"><link rel="stylesheet" href="research-guide.css"><link rel="stylesheet" href="study-input.css"><link rel="stylesheet" href="synthetic-paper.css"><script src="research-guide.js" defer></script><link rel="stylesheet" href="identification-intro.css"><script defer src="identification-intro.js"></script><link rel="stylesheet" href="policy-workspace.css"><link rel="stylesheet" href="offline-simulation.css"><link rel="stylesheet" href="directed-study.css"><script src="directed-mean-plot.js" defer></script><script src="directed-study.js" defer></script><link rel="stylesheet" href="paired-summary.css"><script src="paired-summary-plot.js" defer></script><script src="paired-summary.js" defer></script><link rel="stylesheet" href="workbench-pages.css"><link rel="stylesheet" href="luminous-theme.css"><link rel="stylesheet" href="typography.css"><link rel="stylesheet" href="epoch-theme.css"><script src="research-project.js" defer></script><script src="luminous-ui.js" defer></script></head>
+<html lang="zh-CN"><head><meta charset="utf-8"><base href="/autocfm-ui-preview/"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Auto Network Causal Inference · 网络因果推断工作台</title><meta name="autocfm-api-base-url" content=""><meta name="description" content="Auto Network Causal Inference（网络因果推断工作台）聚焦网络干扰场景，连接 ID 识别预处理、iPFN 效应估计与 Policy 策略分配。"><link rel="icon" href="favicon.svg"><link rel="stylesheet" href="style.css?v=20261227-3"><link rel="stylesheet" href="review-view.css?v=20261227-3"><link rel="stylesheet" href="estimation-view.css?v=20261227-3"><link rel="stylesheet" href="policy-view.css?v=20261227-3"><script src="site-shell.js?v=20261227-3" defer></script><script src="policy-view.js?v=20261227-3" defer></script><script src="api-client.js?v=20261227-3" defer></script><script src="preview-review.js?v=20261227-3" defer></script><script src="preview-simulation.js?v=20261227-3" defer></script><script src="static-preview-api.js?v=20261227-3" defer></script><script src="review-model.js?v=20261227-3" defer></script><script src="review-view.js?v=20261227-3" defer></script><script src="vendor/katex/katex.min.js?v=20261227-3" defer></script><script src="model-math.js?v=20261227-3" defer></script><script src="symbolic-bounds.js?v=20261227-3" defer></script><script src="answer-difference.js?v=20261227-3" defer></script><script src="direct-id-view.js?v=20261227-3" defer></script><script src="synthetic-paper.js?v=20261227-3" defer></script><link rel="stylesheet" href="condition-comparison.css?v=20261227-3"><script src="condition-catalog.js?v=20261227-3" defer></script><script src="condition-values.js?v=20261227-3" defer></script><script src="condition-comparison.js?v=20261227-3" defer></script><link rel="stylesheet" href="run-status.css?v=20261227-3"><script src="run-status.js?v=20261227-3" defer></script><script src="id-handoff.js?v=20261227-3" defer></script><script src="app.js?v=20261227-3" defer></script><script src="study-input.js?v=20261227-3" defer></script><script src="input-files.js?v=20261227-3" defer></script><script src="ate-uncertainty.js?v=20261227-3" defer></script><script src="estimation-view.js?v=20261227-3" defer></script><link rel="stylesheet" href="sequential.css?v=20261227-3"><script src="simulation-preview.js?v=20261227-3" defer></script><script src="sequential-world.js?v=20261227-3" defer></script><script src="sequential.js?v=20261227-3" defer></script><script src="policy-workspace.js?v=20261227-3" defer></script><script src="offline-simulation.js?v=20261227-3" defer></script><link rel="stylesheet" href="apple-theme.css?v=20261227-3"><link rel="stylesheet" href="study-input.css?v=20261227-3"><link rel="stylesheet" href="synthetic-paper.css?v=20261227-3"><link rel="stylesheet" href="identification-intro.css?v=20261227-3"><script defer src="identification-intro.js?v=20261227-3"></script><link rel="stylesheet" href="offline-simulation.css?v=20261227-3"><link rel="stylesheet" href="directed-study.css?v=20261227-3"><script src="directed-mean-plot.js?v=20261227-3" defer></script><script src="directed-study.js?v=20261227-3" defer></script><link rel="stylesheet" href="paired-summary.css?v=20261227-3"><script src="paired-summary-plot.js?v=20261227-3" defer></script><script src="paired-summary.js?v=20261227-3" defer></script><link rel="stylesheet" href="workbench-pages.css?v=20261227-3"><link rel="stylesheet" href="luminous-theme.css?v=20261227-3"><link rel="stylesheet" href="typography.css?v=20261227-3"><link rel="stylesheet" href="epoch-theme.css?v=20261227-3"><script src="research-project.js?v=20261227-3" defer></script><script src="luminous-ui.js?v=20261227-3" defer></script><link rel="stylesheet" href="id-workspace.css?v=20261227-3">
+<link rel="stylesheet" href="id-data.css?v=20261227-3">
+<link rel="stylesheet" href="id-settings.css?v=20261227-3">
+<link rel="stylesheet" href="id-panel.css?v=20261227-3">
+<link rel="stylesheet" href="id-results.css?v=20261227-3">
+<link rel="stylesheet" href="icons.css?v=20261227-3">
+<link rel="stylesheet" href="policy-workspace.css?v=20261227-3">
+<link rel="stylesheet" href="policy-offline-ui.css?v=20261227-3">
+<link rel="stylesheet" href="policy-online-ui.css?v=20261227-3">
+<link rel="stylesheet" href="policy-reference.css?v=20261227-3">
+<link rel="stylesheet" href="estimation-workspace.css?v=20261227-3">
+<link rel="stylesheet" href="home.css?v=20261227-3">
+<script src="home-network.js?v=20261227-3" defer></script>
+<script src="estimation-contrast.js?v=20261227-3" defer></script>
+<script src="estimation-input.js?v=20261227-3" defer></script>
+<script src="estimation-npz.js?v=20261227-3" defer></script>
+<script src="direct-estimation.js?v=20261227-3" defer></script>
+<script src="estimation-example.js?v=20261227-3" defer></script>
+<script src="id-data.js?v=20261227-3" defer></script>
+<script src="id-settings.js?v=20261227-3" defer></script>
+<script src="id-example-results.js?v=20261227-3" defer></script>
+<script src="id-panel.js?v=20261227-3" defer></script>
+<script src="id-workspace.js?v=20261227-3" defer></script>
+</head>
 <body class="catalyst-preview apple-preview" data-site-page="home"><div class="ambient-aurora" aria-hidden="true"><span class="aurora-orb aurora-orb-1"></span><span class="aurora-orb aurora-orb-2"></span><span class="aurora-orb aurora-orb-3"></span></div><div id="brand-intro" class="brand-intro" role="dialog" aria-modal="true" aria-label="Auto Network Causal Inference 开场动画" hidden>
   <div class="brand-intro-glow" aria-hidden="true"></div>
   <div class="brand-intro-center">
     <div class="brand-intro-lockup">
       <svg class="brand-intro-mark" viewBox="0 0 100 100" fill="none" aria-hidden="true">
-        <g class="intro-links" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path class="intro-link-one" pathLength="1" d="M30 29 70 36"/><path class="intro-link-two" pathLength="1" d="m28 33 13 36"/><path class="intro-link-three" pathLength="1" d="M70 42 48 70"/></g>
-        <circle class="intro-node intro-node-one" cx="25" cy="25" r="9"/><circle class="intro-node intro-node-two" cx="78" cy="38" r="9"/><circle class="intro-node intro-node-three" cx="44" cy="78" r="9"/>
+        <g class="intro-links" stroke="currentColor" stroke-width="6" stroke-linecap="round">
+          <path class="intro-link-one" pathLength="1" d="M50 18 16 78"/>
+          <path class="intro-link-two" pathLength="1" d="M16 78H84"/>
+          <path class="intro-link-three" pathLength="1" d="M84 78 50 18"/>
+        </g>
+        <circle class="intro-node intro-node-one" cx="50" cy="18" r="10"/>
+        <circle class="intro-node intro-node-two" cx="16" cy="78" r="10"/>
+        <circle class="intro-node intro-node-three" cx="84" cy="78" r="10"/>
       </svg>
       <p class="brand-intro-word">Auto Network Causal <span>Inference</span></p>
     </div>
     <p class="brand-intro-tagline">网络因果推断工作台 · 面向网络干扰的因果推断</p>
   </div>
   <div class="brand-intro-stages" aria-hidden="true"><span>Identification</span><i>·</i><span>Estimation</span><i>·</i><span>Policy</span></div>
-  <button id="intro-skip" class="intro-skip" type="button">跳过动画 <span aria-hidden="true">↗</span></button>
+  <button id="intro-skip" class="intro-skip" type="button">跳过动画<svg class="id-icon" aria-hidden="true"><use href="assets/brand/home-icons.svg#external"/></svg></button>
 </div>
 <header class="site-header">
-  <a class="site-brand" href="?page=home" data-site-view="home" aria-label="Auto Network Causal Inference 首页"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="8" r="2.5"/><circle cx="10" cy="18" r="2.5"/><path d="m8.5 6.5 7 1M7 8.5l2 7M16.5 10l-5 6"/></svg><span>Auto Network Causal Inference</span></a>
-  <div class="site-header-actions"><a class="site-repository" href="https://github.com/autoCFM/autoCFM_Research" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></div>
+  <a class="site-brand" href="?page=home" data-site-view="home" aria-label="Auto Network Causal Inference 首页"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round" aria-hidden="true">
+    <path d="M12 4 4 18h16Z"/><g fill="currentColor"><circle cx="12" cy="4" r="2"/><circle cx="4" cy="18" r="2"/><circle cx="20" cy="18" r="2"/></g>
+  </svg><span>Auto Network Causal Inference</span></a>
+  <div class="site-header-actions"><a class="site-repository" href="https://github.com/autoCFM/autoCFM_Research" target="_blank" rel="noopener noreferrer"><svg class="id-icon" aria-hidden="true"><use href="assets/brand/home-icons.svg#github"/></svg>GitHub<svg class="id-icon" aria-hidden="true"><use href="assets/brand/home-icons.svg#external"/></svg></a></div>
 </header>
 <main id="site-home" class="site-home" tabindex="-1">
   <section class="home-hero" aria-labelledby="home-title">
-    <canvas id="hero-canvas" class="hero-canvas" aria-hidden="true"></canvas>
+    <canvas class="home-network" aria-hidden="true"></canvas>
     <div class="hero-copy">
-      <p class="hero-eyebrow-pill">AutoCFM · Auto Network Causal Inference</p>
-      <h1 id="home-title">面向网络干扰的<br><span>网络因果推断</span></h1>
-      <div class="hero-actions"><a class="site-cta" href="?page=workbench" data-site-view="workbench">进入工作台 <span aria-hidden="true">→</span></a><a class="site-text-link" href="?page=home#research-flow" data-site-view="home" data-site-anchor="research-flow">了解核心流程 <span aria-hidden="true">↓</span></a></div>
+      <h1 id="home-title">面向网络干扰的<br><span>因果推断</span></h1>
+      <div class="hero-actions">
+        <a class="site-cta" href="?page=workbench" data-site-view="workbench">进入工作台<svg class="id-icon" aria-hidden="true"><use href="assets/brand/home-icons.svg#arrow"/></svg></a>
+        <a class="site-text-link" href="?page=home#research-flow" data-site-view="home" data-site-anchor="research-flow">了解核心流程</a>
+      </div>
     </div>
-    <div id="home-guide-dock" class="home-guide-dock" hidden></div>
+    <div class="hero-graph">
+      <div id="causal-graph" role="group" aria-label="网络干扰下的因果关系。选择节点查看共同原因、直接效应和邻居溢出效应。">
+        <button type="button" data-effect="common" aria-label="共同原因，同时影响个体干预和本人结果"><span>共同原因</span></button>
+        <button type="button" data-effect="both" aria-label="个体干预，可影响本人和邻居的结果"><span>个体干预</span></button>
+        <button type="button" data-effect="direct" aria-label="直接效应，个体干预影响本人结果"><span>直接效应</span></button>
+        <button type="button" data-effect="spill" aria-label="溢出效应，个体干预影响邻居结果"><span>溢出效应</span></button>
+      </div>
+    </div>
   </section>
   <section id="research-flow" class="home-process" aria-labelledby="process-title" tabindex="-1">
-    <div class="home-section-heading" data-reveal><div><h2 id="process-title">从识别条件到最优干预分配</h2></div></div>
+    <h2 id="process-title" data-reveal>从识别条件到最优干预分配</h2>
     <div class="process-columns">
       <article data-reveal>
-        <div class="process-card-top"><div class="process-label"><span>01</span> Identification</div></div>
-        <h3>判断因果效果能否确定</h3>
+        <div class="process-card-top">
+          <i class="id-card-art" data-stage="identification" aria-hidden="true"></i>
+          <div class="process-label">01 Identification</div>
+          <h3>判断因果效果能否确定</h3>
+        </div>
         <p>核对研究问题、网络结构与科学假设，给出可验证的识别公式或上下界，缺少条件时自动引导补充。</p>
         <div class="process-card-actions">
-          <a href="/identification" data-site-view="workbench" data-workbench-route="identification" class="process-primary-link">进入因果识别 <span aria-hidden="true">→</span></a>
-          <button type="button" id="open-identification-intro" class="process-secondary-btn" aria-haspopup="dialog" aria-controls="identification-intro"><span>原理流程图</span><span aria-hidden="true">↗</span></button>
+          <a href="identification/" data-site-view="workbench" data-workbench-route="identification" class="process-primary-link">进入因果识别<svg class="id-icon" aria-hidden="true"><use href="assets/brand/home-icons.svg#arrow"/></svg></a>
+          <button type="button" id="open-identification-intro" class="process-diagram" aria-haspopup="dialog" aria-controls="identification-intro">原理流程图<svg class="id-icon" aria-hidden="true"><use href="assets/brand/home-icons.svg#external"/></svg></button>
         </div>
       </article>
       <article id="estimation-intro" class="process-estimation" data-reveal aria-labelledby="estimation-intro-title" tabindex="-1">
-        <div class="process-card-top"><div class="process-label"><span>02</span> Estimation</div></div>
-        <h3 id="estimation-intro-title">用 iPFN 估计网络效应</h3>
+        <div class="process-card-top">
+          <i class="id-card-art" data-stage="estimation" aria-hidden="true"></i>
+          <div class="process-label">02 Estimation</div>
+          <h3 id="estimation-intro-title">用 iPFN 估计网络效应</h3>
+        </div>
         <p>免单数据集重训练，基于预训练 iPFN 模型精准分离直接效应、邻居溢出效应与局部总效应，并支持多基线对照。</p>
         <div class="process-card-actions">
-          <a href="/estimation" data-site-view="workbench" data-workbench-route="estimation" class="process-primary-link">进入效应估计 <span aria-hidden="true">→</span></a>
-          <a class="process-secondary-link" href="assets/estimation/ipfn-workflow.svg" target="_blank" rel="noopener" aria-label="放大查看 iPFN 预训练与推断流程图（在新标签页打开）">原理流程图 <span aria-hidden="true">↗</span></a>
+          <a href="estimation/" data-site-view="workbench" data-workbench-route="estimation" class="process-primary-link">进入效应估计<svg class="id-icon" aria-hidden="true"><use href="assets/brand/home-icons.svg#arrow"/></svg></a>
+          <a class="process-diagram" href="assets/estimation/ipfn-workflow.svg" target="_blank" rel="noopener" aria-label="放大查看 iPFN 预训练与推断流程图（在新标签页打开）">原理流程图<svg class="id-icon" aria-hidden="true"><use href="assets/brand/home-icons.svg#external"/></svg></a>
         </div>
       </article>
       <article id="policy-intro" data-reveal aria-labelledby="policy-intro-title">
-        <div class="process-card-top"><div class="process-label"><span>03</span> Policy</div></div>
-        <h3 id="policy-intro-title">生成预算内干预方案</h3>
+        <div class="process-card-top">
+          <i class="id-card-art" data-stage="policy" aria-hidden="true"></i>
+          <div class="process-label">03 Policy</div>
+          <h3 id="policy-intro-title">生成预算内干预方案</h3>
+        </div>
         <p>结合全网溢出结构与预算约束，支持静态单次最优分配（Offline）与多轮动态反馈决策（Online）。</p>
         <div class="process-card-actions">
-          <a href="/policy" data-site-view="workbench" data-workbench-route="policy" class="process-primary-link">进入策略决策 <span aria-hidden="true">→</span></a>
-          <a class="process-secondary-link" href="assets/policy/policy-workflow.svg" target="_blank" rel="noopener" aria-label="查看 Policy 决策原理图（新标签页）">原理流程图 <span aria-hidden="true">↗</span></a>
+          <a href="policy/" data-site-view="workbench" data-workbench-route="policy" class="process-primary-link">进入策略决策<svg class="id-icon" aria-hidden="true"><use href="assets/brand/home-icons.svg#arrow"/></svg></a>
+          <a class="process-diagram" href="assets/policy/policy-workflow.svg" target="_blank" rel="noopener" aria-label="查看 Policy 决策原理图（新标签页）">原理流程图<svg class="id-icon" aria-hidden="true"><use href="assets/brand/home-icons.svg#external"/></svg></a>
         </div>
       </article>
     </div>
   </section>
   <section id="home-quickstart" class="home-quickstart" aria-labelledby="home-quickstart-title" hidden>
-    <div class="home-quickstart-head"><div><h2 id="home-quickstart-title">精选研究场景示例</h2></div></div>
+    <h2 id="home-quickstart-title">精选研究场景示例</h2>
     <div id="home-quickstart-grid" class="home-quickstart-grid"></div>
   </section>
-  <footer class="home-footer"><span><b>Auto Network Causal Inference</b> · 网络因果推断工作台</span><div class="home-footer-links"><span>Identification · Estimation · Policy</span><button class="intro-replay" type="button" data-intro-replay>重播开场 <span aria-hidden="true">↻</span></button></div></footer>
+  <footer class="home-footer">
+    <span><b>Auto Network Causal Inference</b> · 网络因果推断工作台</span>
+    <div class="home-footer-links">Identification · Estimation · Policy</div>
+  </footer>
   <dialog id="identification-intro" aria-labelledby="identification-intro-title">
     <div class="id-intro-heading"><div><p class="id-intro-kicker">IDENTIFICATION</p><h2 id="identification-intro-title">因果识别如何工作</h2></div><button class="id-intro-close" type="button" data-id-intro-close aria-label="关闭识别流程" autofocus>×</button></div>
     <div class="id-intro-tabs" role="tablist" aria-label="选择流程图">
@@ -77,315 +129,172 @@
     <p class="id-intro-footnote">这里展示识别模块。识别结果符合交接要求后，可进入 iPFN 效应估计，再用于后续 Policy 分析。</p>
   </dialog>
 </main>
-<div id="site-workbench" class="site-workbench" tabindex="-1" hidden><div class="wb-mobile-bar"><button id="wb-mobile-menu-btn" class="secondary wb-mobile-menu-btn" type="button" aria-expanded="false">☰ 工作台菜单</button><span id="wb-mobile-step-pill" class="wb-mobile-step-pill">01 因果识别</span></div><aside class="app-sidebar" aria-label="工作台导航">
-<a class="brand" href="?page=home" data-site-view="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="8" r="2.5"/><circle cx="10" cy="18" r="2.5"/><path d="m8.5 6.5 7 1M7 8.5l2 7M16.5 10l-5 6"/></svg><span class="brand-word">Auto Network Causal Inference<small>网络因果推断工作台</small></span></a>
-<div class="sidebar-project"><span class="project-avatar" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="8" r="2.5"/><circle cx="10" cy="18" r="2.5"/><path d="m8.5 6.5 7 1M7 8.5l2 7M16.5 10l-5 6"/></svg></span><span><b>网络因果推断工作台</b><small>Auto Network Causal Inference</small></span></div>
-<nav class="sidebar-nav" aria-label="研究步骤"><p class="sidebar-label">研究流程</p>
-<a href="/identification" data-site-view="workbench" data-workbench-route="identification"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14v16H5zM9 8h6M9 12h6M9 16h3"/></svg><span>因果识别</span><small>01</small></a>
-<a href="/estimation" data-site-view="workbench" data-workbench-route="estimation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19h16M7 15V9M12 15V5M17 15v-4"/></svg><span>效应估计</span><small>02</small></a>
-<a href="/policy" data-site-view="workbench" data-workbench-route="policy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h6v5H4zM14 14h6v5h-6zM7 10v7h7M10 7h7v7"/></svg><span>策略决策</span><small>03</small></a>
-<div class="sidebar-divider"></div><p class="sidebar-label">研究资源</p>
-<a id="sidebar-link-examples" href="#example-library" data-site-view="workbench" data-site-anchor="example-library" data-subview-link="examples"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h7l2-3h8v15H3z"/></svg><span>示例与历史结果</span><span id="sidebar-example-count" class="sidebar-badge">13</span></a>
-<a id="sidebar-link-connections" href="#api-settings" data-site-view="workbench" data-site-anchor="api-settings" data-subview-link="connections"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2.5" fill="currentColor" stroke="none"/><circle cx="15" cy="17" r="2.5" fill="currentColor" stroke="none"/></svg><span>模型连接</span><span id="sidebar-conn-dot" class="sidebar-status-dot" aria-hidden="true"></span></a>
-</nav><div class="sidebar-footer"><span class="local-mark" aria-hidden="true"></span><div><b>本地工作台</b><small>Auto Network Causal Inference</small></div><button id="cmdk-trigger" class="cmdk-trigger sidebar-cmdk-btn" type="button" title="快速跳转与搜索示例（⌘K）" aria-label="打开快速跳转菜单"><kbd>⌘K</kbd></button></div>
-</aside><div class="app-content">
-<main id="research-workbench"><ol id="project-progress" class="project-progress" aria-label="研究进度" hidden><li data-progress="identification"><b>01 因果识别</b><span>待分析</span></li><li data-progress="estimation"><b>02 效应估计</b><span>待识别</span></li><li data-progress="policy"><b>03 策略决策</b><span>待估计</span></li></ol><div class="intro"><h1 id="page-title" tabindex="-1">因果识别</h1></div>
-<p id="project-stale" class="project-notice" role="status" hidden>研究问题、数据或识别条件已修改。已有结果保留为历史参考，请重新执行因果识别，再执行效应估计与策略分析。</p>
-<p id="project-message" class="project-notice" role="status" hidden></p>
-<section id="identification-page" data-workbench-page="identification" aria-label="因果识别工作空间">
-
-<div class="study-desc-launcher id-guide-launcher" id="study-desc-launcher" role="button" tabindex="0" aria-haspopup="dialog" aria-controls="study-desc-modal">
-  <div class="study-desc-launcher-copy">
-    <span class="study-desc-launcher-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></span>
-    <div class="study-desc-launcher-text">
-      <strong>研究说明与假设</strong>
-      <span class="study-desc-launcher-sep" aria-hidden="true">·</span>
-      <p>点击了解因果识别如何审查研究开展、数据记录与核心假设</p>
-    </div>
-  </div>
-</div>
-<dialog id="study-desc-modal" class="study-desc-dialog id-guide-dialog" aria-labelledby="id-guide-modal-title">
-  <div class="study-desc-dialog-header">
-    <div>
-      <span class="study-desc-dialog-kicker">CAUSAL IDENTIFICATION · THREE CORE CHECKS</span>
-      <h3 id="id-guide-modal-title">研究说明与假设</h3>
-      <p class="id-guide-modal-subtitle">因果识别围绕以下三项核心功能审查你的研究，用来判断目标因果效应能否从观测数据中唯一确定（点识别）或给出严格上下界（部分识别）。</p>
-    </div>
-    <button id="close-study-desc-modal" class="id-intro-close" type="button" aria-label="关闭研究说明与假设弹窗">×</button>
-  </div>
-  <div class="study-desc-dialog-body id-guide-body">
-    <div class="id-pillar-list">
-      <article class="id-pillar-card">
-        <div class="id-pillar-head">
-          <span class="id-pillar-num">01</span>
-          <div>
-            <h4>研究怎么开展</h4>
-            <p class="id-pillar-role">核查实验设计、处理分配机制与网络干扰结构</p>
+<div id="site-workbench" class="site-workbench" tabindex="-1" hidden>
+  <div id="id-app" class="app-shell" hidden>
+    <aside class="sidebar" id="id-sidebar" aria-label="研究导航">
+      <div class="id-brand-row">
+        <a class="id-brand" href="?page=home" data-site-view="home" title="Auto Network 首页">
+          <i class="id-logo" data-icon="logo"></i><span>Auto Network<small>网络因果推断工作台</small></span>
+        </a>
+        <button class="id-icon-btn" id="id-collapse" aria-controls="id-sidebar" aria-expanded="true" aria-label="收起侧栏" title="收起侧栏"><i data-icon="collapse"></i></button>
+      </div>
+      <nav class="id-nav">
+        <h2>研究流程</h2>
+        <div class="id-steps">
+          <a href="identification/" data-site-view="workbench" data-workbench-route="identification" aria-current="page" title="01 因果识别"><i>01</i><b>因果识别</b><span id="id-stage-1">待分析</span></a>
+          <a href="estimation/" data-site-view="workbench" data-workbench-route="estimation" title="02 效应估计"><i>02</i><b>效应估计</b><span id="id-stage-2">待识别</span></a>
+          <a href="policy/" data-site-view="workbench" data-workbench-route="policy" title="03 策略决策"><i>03</i><b>策略决策</b><span id="id-stage-3">待估计</span></a>
+        </div>
+        <h2>研究资源</h2>
+        <button id="id-examples" title="示例"><i data-icon="stack"></i><b>示例</b><span id="id-total"></span></button>
+        <button data-open="history" title="分析记录" aria-haspopup="dialog"><i data-icon="history"></i><b>分析记录</b></button>
+        <button data-open="model" title="模型连接"><i data-icon="model"></i><b>模型连接</b><em id="id-connected"></em></button>
+        <button id="id-cmd" title="本地工作台 · 快捷命令 (⌘K)"><i data-icon="laptop"></i><b>本地工作台</b><kbd>⌘K</kbd></button>
+      </nav>
+    </aside>
+    <div class="workspace-shell">
+      <header class="topbar">
+        <button class="id-icon-btn" id="id-menu" aria-label="打开导航" aria-controls="id-sidebar" aria-expanded="false"><i data-icon="menu"></i></button>
+        <h1 tabindex="-1" id="id-heading">因果识别</h1>
+        <button data-open="guide" class="id-guide-link" title="为什么要做因果识别" aria-haspopup="dialog"><i data-icon="help"></i><span>为什么要做因果识别</span></button>
+        <button id="policy-help-link" data-open="policy-guide" class="id-guide-link" title="指南与案例" aria-haspopup="dialog" aria-controls="id-policy-guide-dialog" hidden><i data-icon="help"></i><span>指南与案例</span></button>
+        <a class="workspace-repository" href="https://github.com/autoCFM/autoCFM_Research" target="_blank" rel="noopener noreferrer" hidden>GitHub<i data-icon="external"></i></a>
+      </header>
+      <div class="dirty-banner" id="id-stale" role="status" hidden></div>
+      <div class="workspace-body">
+        <section id="identification-page" class="main-pane" role="main" data-workbench-page="identification" aria-label="因果识别工作空间" hidden>
+          <div class="main-inner" id="research-input">
+            <div class="prompt-card">
+              <div class="id-prompt-top">
+                <label for="question">想回答的问题</label>
+                <section id="id-suggestions" aria-label="示例问题" hidden>
+                  <div id="id-quick-list" aria-live="polite" aria-atomic="true"></div>
+                  <button type="button" id="id-next-examples" aria-controls="id-quick-list" aria-label="换一批示例" title="换一批示例"><i class="id-remix ri-refresh" aria-hidden="true"></i>换一批</button>
+                </section>
+                <button type="button" id="id-toggle" class="examples-toggle" aria-controls="id-right" aria-expanded="true"><i data-icon="split"></i><span>收起示例栏</span></button>
+                <div id="id-question-preview" role="tooltip" hidden>
+                  <div class="id-preview-paper"><strong></strong><p></p></div>
+                </div>
+              </div>
+              <input id="synthetic" type="checkbox" hidden>
+              <div class="id-question-box">
+                <textarea id="question" rows="6" placeholder="先写想回答的问题。已有方案可以直接粘贴或上传；其他框只补充尚未说明的内容。"></textarea>
+                <div class="id-composer-footer">
+                  <label class="id-consent"><input id="allow-send" type="checkbox">同意模拟分析本次问题与材料（公开预览不会发送至模型）</label>
+                  <div class="id-send-actions">
+                    <button type="button" id="clear-input"><i data-icon="plus"></i>新建问题</button>
+                    <button type="button" id="start" title="开始分析（⌘ / Ctrl + Enter）">开始分析</button>
+                  </div>
+                </div>
+              </div>
+              <p id="input-message" class="message" role="status"></p>
+              <div id="selected-example" hidden></div>
+              <div id="example-practice" hidden></div>
+            </div>
+            <div class="config-cards-wrap">
+              <div class="config-cards-grid">
+                <div><button class="id-config" data-open="data"><i class="id-card-art" aria-hidden="true"></i><span>未选择</span><b>上传数据</b><small>CSV/Excel 或 NPZ+JSON</small></button></div>
+                <div><button class="id-config" data-open="network"><i class="id-card-art" aria-hidden="true"></i><span>可选</span><b>对象与关系</b><small>对象名单与关系边表</small></button></div>
+                <div><button class="id-config" data-open="docs"><i class="id-card-art" aria-hidden="true"></i><span>可选</span><b>研究说明与附件</b><small>方案文档与高级规格</small></button></div>
+                <div><button class="id-config" data-open="model"><i class="id-card-art" aria-hidden="true"></i><span>未配置密钥</span><b>模型连接</b><small>尚未配置 API Key</small></button></div>
+              </div>
+              <div class="id-file-tools">
+                <div id="upload-receipt" aria-live="polite"></div>
+                <div class="id-submit-actions">
+                  <button id="preview-input"><i data-icon="refresh"></i>重新检查文件</button>
+                  <button id="skip-to-estimation" title="可以先预览效应估计，补齐研究问题和数据后再开始计算。">跳过识别，直接去效应估计 →</button>
+                </div>
+              </div>
+            </div>
           </div>
-        </div>
-        <p class="id-pillar-desc">识别研究对象、时间时期，以及谁接受处理、如何决定分配；当对象之间存在合作或社交等相互影响时，界定网络关系与同伴暴露状态（名单和关系表可按需在下方附件上传）。</p>
-        <div class="id-pillar-example">
-          <span>示例参考</span>
-          <p>100 家门店参加试点。每家店分别抽签，一半机会启用助手。试点前有固定合作关系。本次同伴状态按启用助手的合作店是否严格超过一半区分。</p>
-        </div>
-      </article>
-
-      <article class="id-pillar-card">
-        <div class="id-pillar-head">
-          <span class="id-pillar-num">02</span>
-          <div>
-            <h4>数据记录了什么</h4>
-            <p class="id-pillar-role">核对字段口径、变量编码、时间范围与结果缺失</p>
+          <div class="id-report-area">
+            <section id="idp-results" aria-label="识别结果与审阅" tabindex="-1" hidden></section>
+            <p class="id-disclaimer">Auto Network Causal Inference · 网络因果推断工作台 ｜ 识别、有限样本估计与预测策略分别报告；预测评分不等于真实干预收益。</p>
           </div>
-        </div>
-        <p class="id-pillar-desc">核验观测数据中各列的含义、编码、单位、记录时期与缺失情况，排查未上报或抽样缺失是否引入选择偏差；若提供已知的总体比例或均值，同时核对数据来源。</p>
-        <div class="id-pillar-example">
-          <span>示例参考</span>
-          <p>每行一家门店。启用 = 1，未启用 = 0；结果为试点周经营评分，越高越好。现有 80 家结果，20 家尚未上报，原因不清楚。</p>
-        </div>
-      </article>
-
-      <article class="id-pillar-card">
-        <div class="id-pillar-head">
-          <span class="id-pillar-num">03</span>
-          <div>
-            <h4>采用的假设与其他限制</h4>
-            <p class="id-pillar-role">界定科学前提边界，区分点识别、部分识别与缺条件追问</p>
+        </section>
+        <section id="estimation-page" class="main-pane" role="main" data-workbench-page="estimation" aria-label="效应估计工作空间" hidden>
+          <div id="alternative-estimation"></div>
+          <div id="estimation-section">
+            <div class="estimation-toolbar">
+              <div class="estimation-views" role="group" aria-label="选择估计界面">
+                <button id="estimation-real-button" type="button" aria-pressed="true" aria-controls="estimation-real"><i data-icon="database"></i>真实数据</button>
+                <button id="estimation-synthetic-button" type="button" aria-pressed="false" aria-controls="estimation-synthetic"><i data-icon="chart"></i>展示合成</button>
+              </div>
+              <div id="estimation-example-tools" hidden>
+                <span id="estimation-example-label"></span>
+                <button type="button" id="estimation-example-reset" hidden><i data-icon="refresh"></i>重新体验</button>
+                <button type="button" id="estimation-example-close" hidden>退出示例</button>
+              </div>
+            </div>
+            <section id="estimation-real" class="panel" aria-labelledby="estimation-real-button">
+              <div id="estimation-readiness" class="stage-readiness" data-state="waiting">
+                <div id="estimation-pending" hidden></div>
+                <svg class="estimation-done-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4L19 6"/></svg>
+                <div class="stage-readiness-heading">
+                  <h3 id="estimation-state-title">等待因果识别</h3>
+                  <span id="estimation-state-badge" class="stage-state-badge">尚未完成</span>
+                </div>
+                <p id="estimation-empty" role="status">尚未完成因果识别，请先完成识别。</p>
+                <div id="id-handoff" hidden></div>
+                <dl class="stage-readiness-facts">
+                  <div><dt><i class="id-card-art" data-art="identification-status" aria-hidden="true"></i>识别状态</dt><dd id="estimation-id-status">尚未完成</dd></div>
+                  <div><dt><i class="id-card-art" data-art="identification-result" aria-hidden="true"></i>识别结果</dt><dd id="estimation-result-status">未加载</dd></div>
+                  <div><dt><i class="id-card-art" data-art="estimation-data" aria-hidden="true"></i>估计数据</dt><dd id="estimation-data-status">待关联</dd></div>
+                </dl>
+                <details id="estimation-data-details" hidden>
+                  <summary>查看本次估计的数据与用途</summary>
+                  <div id="estimation-review-slot"></div>
+                  <section id="estimation-example-review" hidden></section>
+                </details>
+                <p id="estimation-click-note" class="muted" hidden>点击“开始效应估计”即采用已关联的数据用于本次估计；可展开查看数据或修改用途选择。</p>
+                <section id="direct-estimation-fields" aria-label="本次估计使用的数据" hidden></section>
+                <div id="estimation-action"><a class="secondary" href="identification/" data-site-view="workbench" data-workbench-route="identification">前往因果识别 →</a></div>
+              </div>
+              <div id="estimation-result"></div>
+              <section id="baseline-controls" class="optional" hidden>
+                <div id="baseline-pending" hidden></div>
+                <h3>Baseline 方法对照</h3>
+                <button id="calculate-baselines" class="primary">计算 baseline</button>
+                <p id="baseline-status" role="status"></p>
+                <div id="baseline-results"></div>
+              </section>
+            </section>
+            <div id="synthetic-metric-guide-slot" class="synthetic-metric-guide-slot" hidden></div>
+            <section id="estimation-synthetic" class="panel" aria-labelledby="estimation-synthetic-button" hidden></section>
+            <section class="estimation-technical-document" aria-labelledby="estimation-technical-title">
+              <div class="estimation-source"><i class="id-card-art" data-art="document" aria-hidden="true"></i><div><h3 id="estimation-technical-title">技术文档与论文支撑</h3><p>iPFN · 网络干扰下的因果效应估计</p></div></div>
+              <div class="tech-doc-actions">
+                <a href="docs/ipfn-estimation.pdf" target="_blank" rel="noopener" aria-label="阅读 iPFN 技术文档 PDF（新标签页）">阅读 PDF<i data-icon="external"></i></a>
+                <a class="tech-doc-arxiv" href="https://arxiv.org/abs/2612.30997" target="_blank" rel="noopener noreferrer" aria-label="查看 arXiv 论文 2612.30997（新标签页）">arXiv:2612.30997<i data-icon="external"></i></a>
+              </div>
+            </section>
           </div>
-        </div>
-        <p class="id-pillar-desc">明确研究采用的识别假设与现实限制；对尚未决定或明确不采用的条件如实标记，仅适用于部分对象或时期的前提须写清适用范围，避免在不成立的假设下输出失真结论。</p>
-        <div class="id-pillar-example">
-          <span>示例参考</span>
-          <p>门店关系在试点期间保持不变；其他因素的影响尚不能排除。某项假设尚未决定时，直接注明。</p>
-        </div>
-      </article>
-    </div>
-
-    <section class="id-assumptions-preview" aria-labelledby="id-assumptions-preview-title">
-      <div class="id-assumptions-preview-head">
-        <h4 id="id-assumptions-preview-title">常用研究假设参考</h4>
-        <span>仅在适用于全部研究对象、时期与安排时成立</span>
-      </div>
-      <div class="id-assumptions-preview-grid">
-        <div class="id-assumption-item">
-          <strong>一致性（Consistency）</strong>
-          <p>实际处理与研究说明一致。每条观测结果对应当时的实际安排，包括会影响本人的其他人的安排。</p>
-        </div>
-        <div class="id-assumption-item">
-          <strong>均值有限（Finite Means）</strong>
-          <p>本次因果比较所涉及的条件平均值均存在，且为有限数值。</p>
-        </div>
-      </div>
-    </section>
-  </div>
-  <div class="study-desc-dialog-footer">
-    <span class="study-desc-dialog-note">提问时可直接将上述背景写入问题对话框，或通过「更多研究附件」上传已有方案文档。</span>
-    <button id="save-study-desc-modal" type="button" class="primary">我知道了</button>
-  </div>
-</dialog>
-<div class="layout rail-collapsed"><section class="panel composer" id="research-input">
-<div class="agent-composer-stage" id="agent-composer-stage">
-  <div class="agent-quick-header">
-    <div class="agent-quick-cases" id="agent-quick-cases" role="group" aria-label="精选完整参考案例"><button id="toggle-examples-rail" class="rail-toggle-btn agent-case-rail-btn" type="button" aria-expanded="false">展开示例栏 (13)</button></div>
-    <button type="button" id="agent-panda-peek" class="agent-panda-peek" title="小因向导 · 点击查看研究说明与假设" aria-label="小因向导，点击查看研究说明与假设">
-      <img src="assets/brand/panda-guide-v4.png" alt="" width="92" height="68" decoding="async">
-    </button>
-  </div>
-  <div class="agent-composer-shell" id="agent-composer-shell">
-    <div class="agent-composer-inner">
-      <div class="agent-composer-top">
-        <div class="agent-identity">
-          <span class="agent-emblem" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.2"/><circle cx="18" cy="8" r="2.2"/><circle cx="10" cy="18" r="2.2"/><path d="m8.2 6.5 7.5 1.1M7 8.2l2.3 7.5M16.4 9.8l-4.9 6.4"/></svg></span>
-          <label for="question" class="agent-prompt-label">想回答的问题</label>
-        </div>
-        <button class="text-button agent-new-btn" id="clear-input" type="button"><svg viewBox="0 0 16 16" width="12.5" height="12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M8 3.2v9.6M3.2 8h9.6"/></svg><span>新建问题</span></button>
-      </div>
-      <div id="selected-example" hidden></div>
-      <div class="agent-prompt-body">
-        <p class="agent-prompt-hint" id="question-hint">说明比较哪两种情况、涉及哪些对象、看哪个指标和时期；已有方案可直接粘贴，或点击上方参考案例一键载入。</p>
-        <p id="input-guidance" class="input-guidance sr-only">先写想回答的问题。已有方案可以直接粘贴或上传；其他框只补充尚未说明的内容。</p>
-        <textarea id="question" rows="4" aria-describedby="question-hint" placeholder="例如：合作门店中超过一半启用助手时，本店启用相比不启用，试点周的评分平均能提高多少？对全部门店取平均，每家权重相同。"></textarea>
-      </div>
-      <div class="agent-inner-footer">
-        <div class="agent-dock-submit">
-          <button type="button" id="agent-send-trigger" class="agent-send-btn" aria-label="快捷提交开始分析">发送</button>
-        </div>
-      </div>
-    </div>
-    <div class="agent-composer-dock">
-      <div class="agent-dock-tools" role="group" aria-label="快捷配置入口">
-        <button type="button" class="agent-tool-pill" data-agent-action="open-upload-data"><span id="agent-data-dot" class="agent-pill-dot" aria-hidden="true"></span><svg viewBox="0 0 16 16" width="13.5" height="13.5" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 10.5V3m0 0L5.2 5.8M8 3l2.8 2.8M3 11.5v1a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-1"/></svg><span>上传数据</span></button>
-        <button type="button" class="agent-tool-pill" data-agent-action="open-api-settings"><span id="agent-conn-dot" class="agent-pill-dot" aria-hidden="true"></span><svg viewBox="0 0 16 16" width="13.5" height="13.5" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 5h11M2.5 11h11"/><circle cx="6" cy="5" r="1.6" fill="currentColor" stroke="none"/><circle cx="10.5" cy="11" r="1.6" fill="currentColor" stroke="none"/></svg><span>模型连接</span></button>
-        <button type="button" class="agent-tool-pill" data-agent-action="open-study-desc"><svg viewBox="0 0 16 16" width="13.5" height="13.5" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 3h9a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1h-9a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M5.5 6.2h5M5.5 8.8h5M5.5 11.2h3"/></svg><span>研究说明</span></button>
-      </div>
-    </div>
-  </div>
-</div>
-<div id="example-practice" hidden></div>
-<details id="data-input" class="optional core-config-card" open><summary><strong class="core-summary-title">上传数据</strong> <span id="data-file-status">未选择文件</span></summary><div id="selected-data-files" hidden></div>
-<div id="data-file-actions" class="data-file-actions"><button id="replace-data" type="button" class="secondary" aria-controls="data-replacement" aria-expanded="false" hidden>替换数据</button><button id="remove-data" type="button" class="text-button" hidden>移除</button><button id="restore-example-data" type="button" class="text-button" hidden>恢复示例文件</button></div>
-<div id="data-replacement" class="data-replacement">
-<p id="data-replacement-hint" class="muted" hidden>选中新文件后，将替换当前数据。</p>
-<label class="data-format-label">文件格式<select id="data-format"><option value="table">CSV／Excel</option><option value="npz">NPZ ＋ JSON（已有该格式时使用）</option></select></label>
-<div id="table-upload">
-<label>数据文件<input id="table-file" type="file" accept=".csv,.tsv,.xlsx"></label>
-<div id="table-mapping" hidden>
-<div class="paired"><label>工作表<select id="table-sheet"></select></label><label>表头在第几行<input id="table-header" type="number" min="1" value="1"></label></div><button id="table-refresh" type="button" class="secondary">更新预览</button><div id="table-preview"></div>
-<label>每行代表什么？<select id="table-layout"><option value="INDIVIDUAL">一个对象及其处理、结果</option><option value="PAIRED_SUMMARIES">一组配对实验，两种方案各有一列结果</option><option value="PAIRED_SUMMARIES_LONG">一张网络，同一配对的两种方案分成两行</option></select></label>
-<div id="paired-summary-mapping" hidden><p>结果须为0到1的比例，各组配对等权；这里不是个人记录。网络内允许相互影响，不同网络之间的影响需在研究说明中明确。</p>
-<label>配对编号列<select id="pair-id"></select></label><div id="pair-wide-fields" class="paired"><label>第一方案结果列<select id="pair-first"></select></label><label>第二方案结果列<select id="pair-second"></select></label></div>
-<div id="pair-long-fields" hidden><div class="paired"><label>方案列<select id="pair-arm"></select></label><label>比例结果列<select id="pair-value"></select></label></div><div class="paired"><label>第一方案在表中的编码<input id="pair-first-code" placeholder="例如：clustered"></label><label>第二方案在表中的编码<input id="pair-second-code" placeholder="例如：random"></label></div></div>
-<div class="paired"><label>第一方案含义<input id="pair-first-label"></label><label>第二方案含义<input id="pair-second-label"></label></div><label>比例结果的定义<input id="pair-outcome" placeholder="例如：每张网络中实际参与者完成注册的比例，不计人工种子"></label></div>
-<div id="individual-table-mapping"><p>请确认处理变量、结果变量和其他特征对应哪些列。试点如何分配处理，仍需在研究方案中说明。</p>
-<div class="paired"><label>对象编号列<select id="map-id"></select></label><label>实际处理列<select id="map-treatment"></select></label><label>结果列<select id="map-outcome"></select></label><label>时期列（可选；本次只读一个时期）<select id="map-period"></select></label></div>
-<label>其他特征列（数值，可多选）<select id="map-features" multiple size="5"></select></label>
-<div class="paired"><label>原表哪个值代表启用<input id="map-on" placeholder="例如：1 或 是"></label><label>哪个值代表未启用<input id="map-off" placeholder="例如：0 或 否"></label></div>
-<label>结果缺失的标记（空白已算缺失；其他标记用英文逗号分隔）<input id="map-missing" placeholder="例如：NA,未回访"></label>
-<div class="paired"><label>处理含义<input id="map-treatment-text" placeholder="例如：试点周是否启用经营助手"></label><label>结果含义、单位<input id="map-outcome-text" placeholder="例如：试点周经营评分，分，越高越好"></label></div>
-<div class="paired"><label>数据对应的时期和对象范围<input id="map-context" placeholder="例如：本周，完整名册内全部门店"></label><label>结果类型<select id="map-kind"><option value="">请选择</option><option value="CONTINUOUS">连续数值／评分</option><option value="BINARY">0/1结果</option><option value="COUNT">次数／人数等非负整数</option></select></label></div>
-<label>谁有结果记录、缺失原因<input id="map-observation" placeholder="例如：只回访部分门店；名单怎样选出尚不清楚"></label>
-<p class="muted">请先处理缺失特征、类别编码、重复编号和多个时期。模型只接收字段说明及记录范围，逐条数值留在本地。</p></div></div></div>
-<div id="npz-upload" hidden><div class="paired"><label>数据文件（NPZ）<input id="data-file" type="file" accept=".npz"></label><label>配套变量说明（JSON）<input id="schema-file" type="file" accept=".json"></label></div></div>
-</div>
-<div class="data-direct-estimation-bar">
-  <span class="data-direct-estimation-hint">已准备好数据或已有明确识别前提，可直接跳过因果识别进入第二步。</span>
-  <button id="skip-to-estimation" type="button" class="secondary skip-id-btn">跳过识别，直接去效应估计 →</button>
-</div>
-<div class="data-dictionary-actions" hidden><button id="toggle-data-dictionary" class="text-button" type="button" aria-controls="data-dictionary" aria-expanded="false">＋ 补充变量说明表（可选）</button><button id="remove-data-dictionary" class="text-button" type="button" hidden>移除说明表</button></div>
-<div id="data-dictionary" class="data-dictionary" hidden>
-<label>字段说明文件<input id="dictionary-file" type="file" accept=".csv,.tsv,.xlsx"></label>
-<div id="dictionary-settings" hidden><div class="paired"><label>工作表<select id="dictionary-sheet"></select></label><label>表头在第几行<input id="dictionary-header" type="number" min="1" value="1"></label></div><button id="dictionary-refresh" class="secondary" type="button">更新预览</button><div id="dictionary-preview"></div></div></div>
-</details>
-<details id="api-settings" class="optional core-config-card"><summary><strong class="core-summary-title">模型连接</strong> <span id="key-status">尚未配置 API Key</span> <span id="connection" class="tag" hidden>正在连接本地服务</span></summary>
-<div class="paired"><label>厂商／服务平台<select id="provider"><option value="longcat">LongCat 官方</option><option value="deepseek">上海财经大学 SUFE · 中转接口</option><option value="openai">GPT（OpenAI 官方）</option></select></label><label>模型<select id="model-id"><option value="LongCat-2.5">LongCat-2.5</option></select></label></div>
-<label id="custom-model-field" hidden>其他模型 ID<input id="custom-model-id" autocomplete="off" placeholder="填写该平台实际可用的模型 ID"></label>
-<div class="paired api-endpoint-pair"><label>服务地址（Base URL）<input id="model-base-url" type="url" autocomplete="off" placeholder="https://服务地址/v1"></label><label>API Key<input id="api-key" type="password" autocomplete="off" placeholder="首次连接或换平台时填写；同平台换模型可沿用"></label></div>
-<p id="provider-note" class="muted"></p><p class="muted"><span id="provider-verification"></span> <a id="provider-docs" target="_blank" rel="noopener noreferrer" hidden>查看厂商接入说明 ↗</a></p>
-<label id="workspace-field" hidden>Claude 工作空间 ID（仅在平台要求时填写）<input id="model-workspace" autocomplete="off" placeholder="工作空间限定的密钥可留空"></label>
-<div id="custom-protocol" class="paired" hidden><label>输出长度参数<select id="output-token-parameter"><option value="max_tokens">max_tokens（常见兼容服务）</option><option value="max_completion_tokens">max_completion_tokens（OpenAI 推理模型）</option></select></label><label>JSON 输出选项<select id="model-json-mode"><option value="true">服务支持 JSON mode</option><option value="false">仅要求模型返回 JSON，由本地严格检查</option></select></label></div>
-<div class="actions"><button id="save-key" class="secondary">保存模型设置</button><label class="file-button">从本地 .txt 文件导入<input id="key-file" type="file" accept=".txt"></label><button id="clear-key" class="text-button">清除密钥</button></div>
-</details>
-<details id="secondary-study-options" class="secondary-options-drawer">
-  <summary>
-    <span class="secondary-drawer-left">
-      <span class="secondary-drawer-title">更多研究附件与次要配置</span>
-    </span>
-    <span class="secondary-drawer-tags" aria-hidden="true"><i>方案文档</i><i>对象关系</i><i>高级规格</i></span>
-    <span class="secondary-drawer-cta" aria-hidden="true">展开配置</span>
-  </summary>
-  <div class="secondary-options-body">
-    <details id="documents-input" class="optional"><summary>方案或其他说明文件 <span>可选</span></summary><div class="upload-grid"><label class="upload"><span class="upload-icon">＋</span><strong>上传方案或其他说明</strong><span>文字方案、报告等</span><small>TXT / MD / JSON / PDF / DOCX / CSV / TSV / XLSX</small><input id="documents" type="file" multiple accept=".txt,.md,.json,.pdf,.docx,.csv,.tsv,.xlsx"></label><div class="upload-info"><b>方案与数据说明</b><p>上传研究说明、因果关系表或已知概率表。这里上传的表格会完整提取文字，供模型读取和复核。用于估计的逐条数值记录请放在上方“上传数据”中。</p><p>单文件 ≤ 8 MB，总计 ≤ 20 MB。</p></div></div><div id="file-list"></div></details>
-    <details id="network-input" class="optional"><summary>对象与关系文件 <span id="network-file-status">未选择文件</span></summary><div id="selected-network-files" hidden></div>
-    <p>上传对象名单及对象之间的关系，如门店合作或人员交流。无向关系最多2000个对象；有向关系最多10000个对象。关系表最多50000行。有向入口目前接分层固定名额随机研究的本人及同伴事件比较，使用通用HT估计器，非PFN。</p>
-    <div class="paired"><label>对象表（有向关系可直接用上方数据表名单）<input id="network-nodes" type="file" accept=".csv,.tsv,.xlsx"></label><label>关系表（每行一对对象编号）<input id="network-edges" type="file" accept=".csv,.tsv,.xlsx"></label></div>
-    <p class="muted">支持 CSV、TSV、单工作表 Excel。编号须一致，Excel 编号请保存为文本。<a href="templates/network_nodes.csv" download>对象表模板</a> · <a href="templates/network_edges.csv" download>关系表模板</a>。对象表使用 node_id（或对象编号），关系表使用 source、target（或对象1、对象2）；带权重或时间的事件表请先明确如何定义本次关系，不会自动删掉这些列。</p>
-    <label>这些关系代表什么、记录于何时？<textarea id="network-description" rows="2" placeholder="例如：source是提名者，target是他提名的人，提名发生在干预前。本题用已记录提名定义同伴状态。或说明无向合作关系的含义和时期。"></textarea></label>
-    <div class="paired"><label>关系是否有方向？<select id="network-kind"><option value="">请选择</option><option value="UNDIRECTED">相互联系，不分方向</option><option value="DIRECTED">有方向，保留谁引用谁</option><option value="UNKNOWN">尚不清楚</option></select></label><label>上述范围的关系是否记录完整？<select id="network-completeness"><option value="UNKNOWN">尚不清楚</option><option value="COMPLETE">完整，未列出的对象对没有该类关系</option><option value="INCOMPLETE">只掌握部分关系</option><option value="RECORDED_EVENT">按记录关系定义同伴状态，不宣称关系已完整</option></select></label></div>
-    <p class="muted">关系表描述谁与谁有联系。试点安排和研究假设请另行说明；对象属性是否用作控制变量，也需明确指定。</p></details>
-    <details id="directed-study"><summary>高级入口 · 已有完整研究规格文件</summary><div class="directed-body"></div></details>
-  </div>
-</details>
-<details id="study-description" class="study-description-compat" hidden aria-hidden="true">
-  <summary id="study-description-title">研究说明 <span id="study-desc-badge">已有方案中的内容不用重复填写</span></summary>
-  <textarea id="study-design" rows="1"></textarea>
-  <textarea id="study-data" rows="1"></textarea>
-  <textarea id="study-conditions" rows="1"></textarea>
-  <details id="id-assumptions">
-    <summary>常用研究假设 <span id="assumptions-status">可选</span></summary>
-    <input type="checkbox" id="assume-consistency">
-    <input type="checkbox" id="assume-finite-means">
-  </details>
-</details>
-<div class="composer-submit-card" id="composer-submit-card">
-  <div class="run-options"><div class="research-use" hidden><span id="research-use-note">研究用途：真实研究</span><details><summary>更改用途</summary><label>本次材料用于<select id="research-use-kind"><option value="external">真实研究</option><option value="synthetic">示例或模拟研究</option></select></label><p>内置示例自动按模拟研究处理。换用自己的真实材料时，请改为真实研究；这项选择不会确认任何科学假设。</p></details><input id="synthetic" type="checkbox" hidden></div><label class="allow-send-label"><input id="allow-send" type="checkbox"><span>同意将本次问题和材料中提取的文字发送给所选 API 服务</span></label></div>
-  <div class="start-row">
-    <div class="start-row-actions">
-      <button id="start" class="primary">开始分析 <span>→</span></button>
-      <button id="preview-input" type="button" class="secondary">重新检查文件</button>
-    </div>
-  </div>
-  <div id="upload-receipt" aria-live="polite"></div>
-  <p id="input-message" class="message" role="status"></p>
-</div>
-</section>
-<aside><details id="example-library" class="example-library" open><summary>示例与历史结果 <span id="example-count">正在载入示例</span></summary><div class="aside-heading"><p>选择示例可载入问题和附件，也可查看之前保存的结果。100 家门店示例包含估计与策略演示。</p></div><details id="project-history"><summary>本项目的分析记录</summary><div id="project-runs"><p class="muted">尚无运行记录</p></div></details><div id="examples"></div><div class="side-note"><span>结果说明</span><dl><dt>可点识别 · POINT</dt><dd>在所列假设下，可用现有信息唯一确定目标。</dd><dt>可确定上下界 · PARTIAL</dt><dd>只能确定范围；是否为最紧界限会单独说明。</dd><dt>需要补充信息</dt><dd>回答页面列出的问题后继续。</dd><dt>当前方法未覆盖</dt><dd>现有方法尚不能处理，不代表已证明不可识别。</dd></dl></div></details></aside></div>
-<section id="workspace" class="panel workspace" hidden><div class="section-head"><h2><span id="workspace-title">正在分析你的问题</span></h2><span id="run-label" class="tag"></span></div><ol id="workflow-status" aria-label="本次研究流程"></ol><ol id="steps" aria-hidden="true"><li>业务读取与核对</li><li>条件审核与识别</li><li>效应估计</li><li>预测策略</li></ol><div id="progress" aria-live="polite"></div><div id="run-error" class="message error" hidden></div><div class="workspace-recovery-actions"><button id="retry-reading" class="secondary" hidden>重新核对（再请求模型）</button><button id="skip-after-error" type="button" class="secondary skip-id-btn" hidden>跳过识别，直接去效应估计 →</button></div><div id="query-select"></div><div id="material-summary"></div>
-<section id="review" hidden><div class="review-heading"><h3 id="review-title"></h3><p>核对并勾选要提交的条目。</p></div><div id="compact-review"></div><p id="review-message" class="message error" role="status"></p><div id="review-issues" class="review-issues" hidden></div><button id="request-recheck" class="primary" hidden>让模型核对这些说明</button><button id="confirm-summary" class="primary" hidden>确认并继续</button><details id="review-details" class="optional"><summary>逐项审阅与提交</summary><div class="paired"><label>审核人<input id="reviewer" placeholder="姓名或研究负责人编号"></label><label>审核依据<input id="review-evidence" placeholder="说明你依据哪些材料作出判断（至少 12 个字符）"></label></div><div id="review-fields"></div><details class="optional"><summary>高级：编辑审核记录</summary><p>可编辑已勾选条目的审核记录。提交时，系统会检查格式及对应材料。</p><textarea id="review-json" rows="10" spellcheck="false"></textarea><label><input id="use-review-json" type="checkbox"> 提交此 JSON 记录</label></details><button class="primary" id="submit-review">提交审核并继续 →</button></details></section>
-<section id="clarification" class="review-issues" hidden><h3>需要补充的信息</h3><div id="clarification-questions"></div><label for="clarification-answer">补充说明</label><textarea id="clarification-answer" rows="3" placeholder="请按实际情况回答。不清楚、没有记录或尚未决定，都可以直接说明。"></textarea><button id="send-clarification" class="primary">补充后继续</button><p id="clarification-message" class="message" role="status"></p></section>
-<div id="id-estimate-return" hidden></div>
-<div id="result"></div>
-
-<div id="downloads"></div><details class="optional"><summary>本次操作记录</summary><ol id="events"></ol></details></section>
-<section class="panel saved" id="saved" hidden><div class="section-head"><h2>历史运行结果 <span id="saved-title"></span></h2><button id="close-saved" class="text-button">收起</button></div><p class="muted">以下是此前保存的结果。修改问题后，请点击“开始分析”重新运行。</p><div id="saved-result"></div></section>
-</section>
-<section id="estimation-page" data-workbench-page="estimation" aria-label="效应估计工作空间" hidden>
-<div id="alternative-estimation"></div>
-<div id="estimation-section">
-<div class="estimation-views" role="group" aria-label="选择估计界面">
-<button id="estimation-real-button" type="button" aria-pressed="true" aria-controls="estimation-real">真实数据</button>
-<button id="estimation-synthetic-button" type="button" aria-pressed="false" aria-controls="estimation-synthetic">展示合成</button>
-</div>
-<section id="estimation-real" class="panel" aria-labelledby="estimation-real-button">
-<div id="estimation-readiness" class="stage-readiness" data-state="waiting">
-<div class="stage-readiness-heading"><h3 id="estimation-state-title">等待因果识别</h3><span id="estimation-state-badge" class="stage-state-badge">尚未完成</span></div>
-<p id="estimation-empty" role="status">尚未完成因果识别，请先完成识别。</p>
-<div id="id-handoff" hidden></div>
-<dl class="stage-readiness-facts"><div><dt>识别状态</dt><dd id="estimation-id-status">尚未完成</dd></div><div><dt>识别结果</dt><dd id="estimation-result-status">未加载</dd></div><div><dt>估计数据</dt><dd id="estimation-data-status">待关联</dd></div></dl>
-<details id="estimation-data-details" hidden><summary>查看本次估计的数据与用途</summary><div id="estimation-review-slot"></div></details>
-<p id="estimation-click-note" class="muted" hidden>点击“开始效应估计”即采用已关联的数据用于本次估计；可展开查看数据或修改用途选择。</p>
-<div id="estimation-action"><a class="secondary" href="/identification" data-site-view="workbench" data-workbench-route="identification">前往因果识别 →</a></div>
-</div>
-<div id="estimation-result"></div>
-<section id="baseline-controls" class="optional" hidden><h3>Baseline 方法对照</h3><button id="calculate-baselines" class="primary">计算 baseline</button><p id="baseline-status" role="status"></p><div id="baseline-results"></div></section>
-</section>
-<div id="synthetic-metric-guide-slot" class="synthetic-metric-guide-slot" hidden></div>
-<section id="estimation-synthetic" class="panel" aria-labelledby="estimation-synthetic-button" hidden></section>
-<section class="estimation-technical-document" aria-labelledby="estimation-technical-title">
-  <div><h3 id="estimation-technical-title">技术文档与论文支撑</h3><p>iPFN · 网络干扰下的因果效应估计</p></div>
-  <div class="tech-doc-actions">
-    <a href="docs/ipfn-estimation.pdf" target="_blank" rel="noopener" aria-label="阅读 iPFN 技术文档 PDF（新标签页）">阅读 PDF <span aria-hidden="true">↗</span></a>
-    <a class="tech-doc-arxiv" href="https://arxiv.org/abs/2612.30997" target="_blank" rel="noopener noreferrer" aria-label="查看 arXiv 论文 2612.30997（新标签页）">arXiv:2612.30997 <span aria-hidden="true">↗</span></a>
-  </div>
-</section>
-</div>
-</section>
-<section id="policy-page" data-workbench-page="policy" aria-label="策略决策工作空间" hidden>
+          <p class="id-disclaimer">Auto Network Causal Inference · 网络因果推断工作台 ｜ 识别、有限样本估计与预测策略分别报告；预测评分不等于真实干预收益。</p>
+        </section>
+        <section id="policy-page" class="main-pane" role="main" data-workbench-page="policy" aria-label="策略决策工作空间" hidden>
+<div class="policy-inner">
 <div id="policy-review-slot"></div>
-<section id="policy-workspace" class="panel">
-<details id="policy-guide-drawer" class="policy-guide-drawer">
-  <summary class="policy-guide-trigger">
-    <span class="policy-guide-pill">指南与案例</span>
-    <span class="policy-guide-desc">为什么网络溢出效应会改变最优分配名单？（3 节点互动案例，按需展开）</span>
-  </summary>
-  <div class="policy-guide-body">
-    <section class="policy-example" aria-labelledby="policy-example-title">
-      <h3 id="policy-example-title">名额给谁，全网平均收益更高？</h3>
-      <p class="policy-objective">在预算内选择干预名单，让全网平均收益尽可能高。</p>
-      <div class="policy-example-toolbar">
-        <span>同一个网络 · 1 个名额 · 两种分配方案</span>
-        <label for="policy-example-spillover"><input id="policy-example-spillover" type="checkbox" role="switch" aria-describedby="policy-example-rule" checked> 干预会影响邻居</label>
-      </div>
-      <p class="policy-example-setup">仿真示意：起始收益均为 0。干预 A，自身收益增加 4；干预 B，自身收益增加 3。</p>
-      <p id="policy-example-rule" class="policy-example-rule"></p>
-      <div id="policy-example-plans" class="policy-example-plans"></div>
-      <div class="policy-example-footer">
-        <div class="policy-example-legend"><span><i class="policy-example-treated"></i>接受干预</span><span><i></i>未接受干预</span><span>连线表示邻居关系</span></div>
-        <p id="policy-example-result" role="status"></p>
-      </div>
-    </section>
-  </div>
+<section id="policy-workspace" aria-label="策略决策">
+<details id="online-mechanism" class="os-mechanism" hidden>
+  <summary>查看模拟机制与 DGP 说明</summary>
+  <div class="os-mechanism-body"></div>
 </details>
-<div class="policy-tabs" role="tablist" aria-label="选择决策方式">
-  <div class="policy-mode-choice" role="presentation">
-    <button id="policy-tab-offline" type="button" role="tab" aria-selected="true" aria-controls="policy-panel-offline" aria-describedby="policy-offline-description">Offline Policy</button>
-    <div id="policy-offline-description" class="policy-mode-description">
+<div class="policy-choice">
+  <div class="policy-choice-heading"><h2>决策方式</h2></div>
+  <div class="policy-options" role="tablist" aria-label="选择决策方式">
+    <button id="policy-tab-offline" type="button" role="tab" aria-selected="true" aria-controls="policy-panel-offline" aria-describedby="policy-offline-description">
+      <i class="id-card-art" aria-hidden="true"></i>
+      <span>离线决策<small>Offline Policy</small></span>
+    </button>
+    <div id="policy-offline-description" class="policy-summary" role="presentation">
       <h3>行动前，拿到完整分配方案</h3>
       <p>适合预算已定、准备集中开展的一次行动。用已有数据决定这次支持谁，把对本人和周围人的影响一起考虑，争取更高的整体收益。</p>
     </div>
-  </div>
-  <div class="policy-mode-choice" role="presentation">
-    <button id="policy-tab-sequential" type="button" role="tab" aria-selected="false" aria-controls="policy-panel-sequential" aria-describedby="policy-online-description" tabindex="-1">Online Policy</button>
-    <div id="policy-online-description" class="policy-mode-description">
+    <button id="policy-tab-sequential" type="button" role="tab" aria-selected="false" aria-controls="policy-panel-sequential" aria-describedby="policy-online-description" tabindex="-1">
+      <i class="id-card-art" aria-hidden="true"></i>
+      <span>在线决策<small>Online Policy</small></span>
+    </button>
+    <div id="policy-online-description" class="policy-summary" role="presentation">
       <h3>让下一轮投入更有依据</h3>
       <p>适合需要持续开展、边做边了解效果的任务。利用前几轮的实际结果调整下一轮支持谁，预算也可逐轮改变，着眼于多轮累计收益。</p>
     </div>
@@ -425,231 +334,286 @@
   </div>
 </template>
 <div id="policy-panel-offline" role="tabpanel" aria-labelledby="policy-tab-offline">
+<div class="policy-source">
+<h2>数据来源</h2>
 <div class="policy-data-views" role="group" aria-label="选择 Offline Policy 数据视图">
-<button id="policy-real-button" type="button" aria-pressed="true" aria-controls="policy-real">真实数据</button>
-<button id="policy-synthetic-button" type="button" aria-pressed="false" aria-controls="policy-synthetic">仿真合成</button>
+<button id="policy-real-button" type="button" aria-pressed="true" aria-controls="policy-real"><i data-icon="database"></i>真实数据</button>
+<button id="policy-synthetic-button" type="button" aria-pressed="false" aria-controls="policy-synthetic"><i data-icon="flask"></i>仿真合成</button>
+</div>
 </div>
 <section id="policy-real" aria-labelledby="policy-real-button">
-<div id="policy-readiness" class="stage-readiness" data-state="waiting"><div class="stage-readiness-heading"><h3 id="policy-state-title">等待效应估计</h3><span id="policy-state-badge" class="stage-state-badge">尚未完成</span></div><p id="policy-offline-empty" role="status">尚未完成效应估计，请先完成估计。</p><dl class="stage-readiness-facts"><div><dt>效应估计</dt><dd id="policy-estimate-status">尚未完成</dd></div><div><dt>研究数据</dt><dd id="policy-data-status">待关联</dd></div></dl><div id="policy-upstream-action"><a class="secondary" href="/estimation" data-site-view="workbench" data-workbench-route="estimation">前往效应估计 →</a></div></div>
-<section id="policy-controls" class="policy-controls" hidden>
-<div class="policy-budget-row"><label for="policy-budget">设置本次预算<input id="policy-budget" type="number" min="0" step="1" inputmode="numeric"></label><button id="prepare-policy" class="primary" type="button">开始策略决策</button></div>
-<p id="policy-message" class="message" role="status"></p></section><div id="policy-result"></div>
+  <div id="policy-readiness" class="stage-readiness" data-state="waiting">
+    <div class="stage-readiness-heading">
+      <h3 id="policy-state-title">等待效应估计</h3>
+      <span id="policy-state-badge" class="stage-state-badge">尚未完成</span>
+    </div>
+    <p id="policy-offline-empty" role="status">尚未完成效应估计，请先完成估计。</p>
+    <dl class="stage-readiness-facts">
+      <div><dt><i class="id-card-art" aria-hidden="true"></i>效应估计</dt><dd id="policy-estimate-status">尚未完成</dd></div>
+      <div><dt><i class="id-card-art" aria-hidden="true"></i>研究数据</dt><dd id="policy-data-status">待关联</dd></div>
+    </dl>
+    <div id="policy-upstream-action" class="policy-actions">
+      <button id="policy-start-hint" type="button" aria-describedby="policy-offline-empty">开始策略决策</button>
+      <a href="identification/" data-site-view="workbench" data-workbench-route="identification" hidden>前往因果识别 →</a>
+    </div>
+    <form id="policy-controls" class="policy-controls" hidden novalidate>
+      <div class="policy-budget-row">
+        <label for="policy-budget">本次干预预算</label>
+        <span id="policy-budget-hint">设置最多干预的个体数，填 0 表示不干预。</span>
+        <input id="policy-budget" aria-describedby="policy-budget-hint policy-message" type="number" min="0" step="1" inputmode="numeric" required>
+        <button id="prepare-policy" class="primary" type="submit">开始策略决策</button>
+      </div>
+      <p id="policy-message" class="message" role="status"></p>
+    </form>
+  </div>
+  <div id="policy-result"></div>
 </section>
 <section id="policy-synthetic" class="simulation-environment" aria-labelledby="policy-synthetic-button" hidden>
 <div class="os-heading"><h3>仿真环境</h3><span id="os-population-summary" class="os-population-summary"></span></div>
-<p class="os-environment-intro">方案收益为全网平均预期得分。</p>
+<p class="os-environment-intro">一次分配的收益是全网个体的平均预期得分。<span id="os-mode-note">PFN 与对照方法共用 64 轮观测数据。</span>首次运行后，调整参数和预算会自动更新结果。</p>
 <details id="policy-simulation-mechanism" class="os-mechanism">
   <summary>查看模拟机制</summary>
+  <div class="os-explanation">
+    <h4>得分怎么来</h4>
+    <p>调整环境，看看每个人的得分怎样变化。各项强度用倍数表示，1 为原值，0 关闭该项，负数反向。得分波动表示相同名单下模拟得分的标准差，不直接改变预期得分。</p>
+    <h4>制定分配方案</h4>
+    <p>固定生成 64 轮独立随机干预，PFN 与对照方法读取同一份观测数据。只修改预算时沿用这份数据，最多干预个体数为 0 时不干预。</p>
+  </div>
   <div class="os-mechanism-body"></div>
 </details>
 <div class="os-environment">
-  <div class="os-explore">
-    <div class="os-map-heading"><h4>关系网络</h4><label><input type="checkbox" id="os-all-links" class="os-all-links"> 全部关系</label></div>
-    <div id="os-network" class="os-network" aria-label="仿真环境中的关系网络"></div>
-    <div class="os-node-picker"><label for="os-node">查看个体</label><select id="os-node" class="os-node" aria-label="查看个体"></select><span id="os-degree" class="os-degree"></span></div>
-    <details class="os-features"><summary>查看个体特征</summary><dl id="os-features" class="os-feature-list"></dl></details>
-    <div class="os-response-heading"><h4>这名个体的预期得分</h4></div>
-    <div id="os-curves" class="os-curves"></div>
-    <details id="os-mean-details" class="os-mean-preview">
-      <summary>查看全体平均响应</summary>
-      <p>假设每个人的干预状态和邻居干预比例都相同，再求预期得分的平均值。</p>
-      <div id="os-mean-curves" class="os-curves"></div>
-    </details><p id="os-preview-status" class="os-status" role="status"></p>
-  </div>
   <form id="os-form" class="os-form">
-    <fieldset id="os-settings" class="os-settings" disabled><legend>得分怎么来</legend>
-      <p class="os-scale-note">各项强度用倍数表示。1 为原值，0 关闭该项，负数反向。固定生成 64 轮独立随机干预，PFN 与对照方法读取同一份观测数据。</p>
-      <label class="os-control" for="os-direct"><span>本人干预强度<small>调整本人接受干预时的基础得分变化。</small></span><input id="os-direct" name="direct" type="number" step="any" value="1" required></label>
-      <label class="os-control" for="os-spillover"><span>邻居干预强度<small>调整邻居干预比例带来的基础得分变化。</small></span><input id="os-spillover" name="spillover" type="number" step="any" value="1" required></label>
-      <label class="os-control" for="os-noise"><span>得分波动<small>同样的名单下，每次模拟得分的波动大小（标准差）。</small></span><input id="os-noise" name="noise" type="number" step="any" min="0" value="0.5" required></label>
-      <details class="os-more"><summary>个体差异与组合影响</summary>
-        <label class="os-control" for="os-baseline"><span>个体基础得分</span><input id="os-baseline" name="baseline" type="number" step="any" value="1" required></label>
-        <label class="os-control" for="os-interaction"><span>本人和邻居干预的叠加</span><input id="os-interaction" name="interaction" type="number" step="any" value="1" required></label>
-        <label class="os-control" for="os-nonlinear"><span>邻居干预的非线性变化</span><input id="os-nonlinear" name="nonlinear" type="number" step="any" value="1" required></label>
-      </details>
-      <label class="os-control os-seed" for="os-seed"><span>随机种子</span><input id="os-seed" name="seed" type="number" step="1" min="0" max="4294967295" value="20261115" required></label>
-      <button type="button" class="os-reset" id="os-reset">恢复默认环境</button>
-      <div class="os-decision-settings"><h4>制定分配方案</h4><label class="os-control" for="os-budget"><span>最多干预个体数</span><input id="os-budget" name="budget" type="number" step="1" min="0" max="100" value="10" required></label><button id="os-run" type="submit">生成数据并运行 →</button></div>
+    <fieldset id="os-settings" class="os-settings" disabled>
+      <legend>得分参数与分配预算</legend>
+      <div class="os-main-controls">
+        <label class="os-control" for="os-direct"><span>本人干预强度<small>调整本人接受干预时的基础得分变化。</small></span><input id="os-direct" name="direct" type="number" step="any" value="1" required></label>
+        <label class="os-control" for="os-spillover"><span>邻居干预强度<small>调整邻居干预比例带来的基础得分变化。</small></span><input id="os-spillover" name="spillover" type="number" step="any" value="1" required></label>
+        <label class="os-control" for="os-noise"><span>得分波动<small>同样的名单下，每次模拟得分的波动大小（标准差）。</small></span><input id="os-noise" name="noise" type="number" step="any" min="0" value="0.5" required></label>
+        <label class="os-control os-seed" for="os-seed"><span>随机种子<small>固定随机种子，便于复现同一环境下的实验。</small></span><input id="os-seed" name="seed" type="number" step="1" min="0" max="4294967295" value="20261115" required></label>
+        <label class="os-control" for="os-budget"><span>最多干预个体数<small>请输入 0 到 100 的整数，填 0 表示不干预。</small></span><input id="os-budget" name="budget" type="number" step="1" min="0" max="100" value="10" required></label>
+        <button id="os-run" type="submit" class="primary">生成数据并运行 →</button>
+        <div id="os-jumps" hidden>
+          <button type="button" id="os-jump-plan" aria-controls="os-result">分配建议</button>
+          <button type="button" id="os-jump-scores" aria-controls="os-result">收益评价</button>
+        </div>
+      </div>
+      <div class="os-toolbar">
+        <details class="os-more">
+          <summary>个体差异与组合影响</summary>
+          <div class="os-extra-controls">
+            <label class="os-control" for="os-baseline"><span>个体基础得分</span><input id="os-baseline" name="baseline" type="number" step="any" value="1" required></label>
+            <label class="os-control" for="os-interaction"><span>本人和邻居干预的叠加</span><input id="os-interaction" name="interaction" type="number" step="any" value="1" required></label>
+            <label class="os-control" for="os-nonlinear"><span>邻居干预的非线性变化</span><input id="os-nonlinear" name="nonlinear" type="number" step="any" value="1" required></label>
+          </div>
+        </details>
+        <div class="os-help">
+          <p id="os-run-status" class="os-status" role="status"></p>
+          <p id="os-preview-status" class="os-status" role="status"></p>
+          <p id="os-scale-note" class="os-scale-note">强度为倍数，1 为原值，0 关闭该项，负数反向。</p>
+        </div>
+        <div class="os-actions">
+          <button type="button" class="os-reset" id="os-reset"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/></svg>恢复默认环境</button>
+        </div>
+      </div>
     </fieldset>
-    <p id="os-run-status" class="os-status" role="status"></p>
   </form>
+  <div class="os-explore">
+    <section class="os-visual" aria-labelledby="os-network-title">
+      <div class="os-map-heading">
+        <h4 id="os-network-title">关系网络</h4>
+        <div class="os-node-picker">
+          <select id="os-node" class="os-node" aria-label="查看个体"></select>
+          <span id="os-degree" class="os-degree"></span>
+        </div>
+        <label><input type="checkbox" id="os-all-links" class="os-all-links"> 全部关系</label>
+      </div>
+      <div id="os-network" class="os-network" aria-label="仿真环境中的关系网络"></div>
+      <div class="os-map-legend"><span>当前个体</span><span>相邻个体</span><span>其他个体</span></div>
+      <details class="os-features"><summary>查看个体特征</summary><dl id="os-features" class="os-feature-list"></dl></details>
+    </section>
+    <section class="os-visual" aria-labelledby="os-score-title">
+      <div class="os-response-heading">
+        <h4 id="os-score-title">个体预期得分</h4>
+        <span class="os-rate">邻居干预比例 <b id="os-curve-rate">50%</b></span>
+      </div>
+      <div id="os-curves" class="os-curves"></div>
+      <details id="os-mean-details" class="os-mean-preview">
+        <summary>查看全体平均响应</summary>
+        <p>假设每个人的干预状态和邻居干预比例都相同，再求预期得分的平均值。</p>
+        <div id="os-mean-curves" class="os-curves"></div>
+      </details>
+    </section>
+  </div>
+  <div id="os-sample" class="os-sample" tabindex="-1" hidden></div>
+  <div id="os-result"></div>
+  <button id="os-change-budget" type="button" aria-controls="policy-page">回到顶部 <span aria-hidden="true">↑</span></button>
 </div>
-<div id="os-sample" class="os-sample" hidden></div>
-<div id="os-result"></div>
 </section>
 </div>
 <div id="policy-panel-sequential" role="tabpanel" aria-labelledby="policy-tab-sequential" hidden>
 <details id="policy-sequential" class="optional" open><summary>Sequential Policy</summary>
 <section id="sequential-demo" class="panel seq-panel store-demo online-dashboard" aria-labelledby="policy-tab-sequential">
-  <!-- Centralized Control Deck (uses <section> to avoid global style.css header{height:88px}) -->
-  <section class="online-control-deck" aria-label="Online Policy 集中控制区">
-    <div class="online-deck-top">
-      <div class="online-deck-title-group">
-        <div class="os-heading"><h3 id="online-environment-title">Online Policy 序贯决策工作台</h3><span id="online-preview-population-summary" class="os-population-summary"></span></div>
-        <p class="os-environment-intro">每轮收益为全网平均观测得分。下方按 2×2 图表矩阵同步展示网络干预态、响应曲线、方案差距与累计收益。</p>
-      </div>
-      <div class="online-deck-meta">
-        <div class="store-trial-result online-inline-stats">
-          <dl>
-            <div><dt>历史干预</dt><dd><span id="store-trial-on">—</span><small>个</small></dd></div>
-            <div><dt>历史未干预</dt><dd><span id="store-trial-off">—</span><small>个</small></dd></div>
-          </dl>
-          <p id="store-data-status" role="status">正在读取示例数据…</p>
+  <!-- A single set of controls drives the three round-dependent views. -->
+  <section id="online-experiment" aria-labelledby="online-environment-title">
+    <details class="online-params-drawer" open>
+      <summary><b><svg class="id-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true"><path d="M4 7h5m4 0h7M4 17h10m4 0h2"/><circle cx="11" cy="7" r="2"/><circle cx="16" cy="17" r="2"/></svg>调整环境参数</b><span id="online-settings-summary"></span></summary>
+      <form id="seq-dgp-form" class="os-form online-params-form" novalidate>
+        <fieldset class="os-settings"><legend class="lab-sr">调整仿真环境与 DGP 参数</legend>
+          <div class="online-params-grid">
+            <label class="os-control" for="seq-dgp-horizon"><span>模拟轮数<small>1–6 轮，不能少于已完成轮数</small></span><input id="seq-dgp-horizon" name="horizon" type="number" min="1" max="6" step="1" value="6" title="1–6 轮，不能少于已完成轮数" required></label>
+            <label class="os-control" for="store-preset"><span>环境预设</span><select id="store-preset"><option value="default">原始设定</option><option value="direct">本人干预更强</option><option value="spillover">邻居干预更强</option><option value="heterogeneity">个体差异更大</option><option value="noise">随机波动更大</option><option value="interaction">叠加与非线性更强</option><option value="custom">自定义</option></select></label>
+            <label class="os-control" for="seq-dgp-direct"><span>本人干预强度<small>本人接受干预的基础变化</small></span><input id="seq-dgp-direct" name="direct" type="number" step="any" value="1" required></label>
+            <label class="os-control" for="seq-dgp-spillover"><span>邻居干预强度<small>邻居干预比例的基础变化</small></span><input id="seq-dgp-spillover" name="spillover" type="number" step="any" value="1" required></label>
+            <label class="os-control" for="seq-dgp-noise"><span>得分波动<small>每次模拟得分的标准差</small></span><input id="seq-dgp-noise" name="noise" type="number" step="any" min="0" value="0.5" required></label>
+            <label class="os-control os-seed" for="seq-dgp-seed"><span>随机种子</span><input id="seq-dgp-seed" name="seed" type="number" step="1" min="0" max="4294967295" value="20261115" required></label>
+          </div>
+          <details class="os-more"><summary>个体差异与组合影响</summary>
+            <div class="online-params-grid">
+              <label class="os-control" for="seq-dgp-baseline"><span>个体基础得分</span><input id="seq-dgp-baseline" name="baseline" type="number" step="any" value="1" required></label>
+              <label class="os-control" for="seq-dgp-interaction"><span>本人和邻居干预的叠加</span><input id="seq-dgp-interaction" name="interaction" type="number" step="any" value="1" required></label>
+              <label class="os-control" for="seq-dgp-nonlinear"><span>邻居干预的非线性变化</span><input id="seq-dgp-nonlinear" name="nonlinear" type="number" step="any" value="1" required></label>
+            </div>
+          </details>
+          <div class="online-form-footer">
+            <p class="os-scale-note">强度为倍数，1 为原值，0 关闭该项，负数反向。</p>
+            <p id="sw-draft-status" class="os-status" role="status" aria-live="polite"></p>
+            <button id="seq-dgp-defaults" type="reset" class="os-reset">恢复默认环境</button>
+            <div class="os-decision-settings"><button id="seq-dgp-generate" type="submit" class="primary" hidden>重试更新</button></div>
+          </div>
+        </fieldset>
+      </form>
+    </details>
+    <section class="online-control-deck" aria-label="在线决策控制区">
+      <div class="lab-heading">
+        <div class="lab-title">
+          <h3 id="online-environment-title">序贯决策工作台</h3>
+          <span id="seq-progress" class="online-progress-pill" role="status">尚未开始</span>
         </div>
-        <span id="seq-progress" class="online-progress-pill" role="status">尚未开始</span>
-      </div>
-    </div>
-
-    <div class="online-command-bar">
-      <div class="online-command-primary">
-        <div id="online-quick-start-bar" class="online-quick-start-bar">
-          <button id="online-quick-start" type="button" class="primary">开始仿真实验 →</button>
-          <span class="online-quick-start-hint">按默认设定立即启动 6 轮序贯决策，或先在下方调整仿真环境与 DGP 参数。</span>
-        </div>
-        <div id="seq-round-budget-control" class="seq-round-budget-control" hidden>
-          <label for="seq-round-budget"><span id="seq-round-budget-label">本轮最多干预多少名个体</span><input id="seq-round-budget" type="number" min="0" max="100" step="1" inputmode="numeric" placeholder="不设上限" aria-describedby="seq-round-budget-help"></label>
-          <p id="seq-round-budget-help" class="seq-note">留空不设上限，0 表示本轮不干预，仅影响待运行轮次。</p>
-        </div>
-        <div id="seq-controls" class="seq-controls">
-          <button id="seq-advance" class="primary" type="button" disabled hidden>推进一步</button>
-          <button id="seq-reset" class="secondary" type="button" disabled hidden>重放当前模拟</button>
-          <button id="seq-retry" class="secondary" hidden>重试未完成请求</button>
+        <div class="online-command-primary">
+          <div id="online-quick-start-bar" class="online-quick-start-bar">
+            <button id="online-quick-start" type="submit" form="seq-dgp-form" class="primary">开始仿真实验 →</button>
+          </div>
+          <div id="seq-round-budget-control" class="seq-round-budget-control" hidden>
+            <label for="seq-round-budget"><span><span id="seq-round-budget-label">本轮</span>干预上限</span><input id="seq-round-budget" type="number" min="0" max="100" step="1" inputmode="numeric" placeholder="不设上限" title="留空不限，0 表示本轮不干预。" aria-describedby="seq-round-budget-help"></label>
+            <p id="seq-round-budget-help" class="seq-note">留空不限，0 表示本轮不干预。</p>
+          </div>
+          <div id="seq-controls" class="seq-controls">
+            <button id="seq-advance" class="primary" type="button" disabled hidden>推进一步</button>
+            <button id="seq-reset" class="secondary" type="button" disabled hidden aria-label="重放当前模拟">重放<span>当前模拟</span></button>
+            <button id="seq-retry" class="secondary" hidden>重试未完成请求</button>
+          </div>
         </div>
       </div>
       <p id="seq-message" role="status" aria-live="polite"></p>
-      <div class="online-timeline-row">
-        <h3 id="seq-timeline-title" class="online-timeline-label">逐轮时间轴</h3>
-        <p class="seq-event-key" id="seq-event-key">每个蓝点代表一个在该轮获得名额的个体。点选轮次回看分配与反馈。</p>
-        <nav id="seq-timeline" class="seq-timeline" aria-label="逐轮安排干预"></nav>
+      <div class="online-timeline-row" hidden>
+        <h4 id="seq-timeline-title" class="lab-sr">逐轮时间轴</h4>
+        <nav id="seq-timeline" class="seq-timeline" aria-labelledby="seq-timeline-title" aria-describedby="seq-event-key"></nav>
       </div>
-    </div>
-
-    <div class="online-deck-drawers">
-      <details class="online-params-drawer">
-        <summary>调整仿真环境与 DGP 参数</summary>
-        <form id="seq-dgp-form" class="os-form online-params-form" novalidate>
-          <fieldset class="os-settings"><legend>得分怎么来</legend>
-            <div class="online-params-grid">
-              <label class="os-control" for="seq-dgp-horizon"><span>模拟轮数<small>1–6 轮</small></span><input id="seq-dgp-horizon" name="horizon" type="number" min="1" max="6" step="1" value="6" required></label>
-              <label class="os-control" for="store-preset"><span>环境预设</span><select id="store-preset"><option value="default">原始设定</option><option value="direct">本人干预更强</option><option value="spillover">邻居干预更强</option><option value="heterogeneity">个体差异更大</option><option value="noise">随机波动更大</option><option value="interaction">叠加与非线性更强</option><option value="custom">自定义</option></select></label>
-              <label class="os-control" for="seq-dgp-direct"><span>本人干预强度<small>本人接受干预的基础变化</small></span><input id="seq-dgp-direct" name="direct" type="number" step="any" value="1" required></label>
-              <label class="os-control" for="seq-dgp-spillover"><span>邻居干预强度<small>邻居干预比例的基础变化</small></span><input id="seq-dgp-spillover" name="spillover" type="number" step="any" value="1" required></label>
-              <label class="os-control" for="seq-dgp-noise"><span>得分波动<small>每次模拟得分的标准差</small></span><input id="seq-dgp-noise" name="noise" type="number" step="any" min="0" value="0.5" required></label>
-              <label class="os-control os-seed" for="seq-dgp-seed"><span>随机种子</span><input id="seq-dgp-seed" name="seed" type="number" step="1" min="0" max="4294967295" value="20261115" required></label>
-            </div>
-            <p class="os-scale-note">各项强度用倍数表示。1 为原值，0 关闭该项，负数反向。</p>
-            <details class="os-more"><summary>个体差异与组合影响</summary>
-              <div class="online-params-grid">
-                <label class="os-control" for="seq-dgp-baseline"><span>个体基础得分</span><input id="seq-dgp-baseline" name="baseline" type="number" step="any" value="1" required></label>
-                <label class="os-control" for="seq-dgp-interaction"><span>本人和邻居干预的叠加</span><input id="seq-dgp-interaction" name="interaction" type="number" step="any" value="1" required></label>
-                <label class="os-control" for="seq-dgp-nonlinear"><span>邻居干预的非线性变化</span><input id="seq-dgp-nonlinear" name="nonlinear" type="number" step="any" value="1" required></label>
-              </div>
-            </details>
-            <div class="online-form-footer">
-              <button id="seq-dgp-defaults" type="reset" class="os-reset">恢复默认环境</button>
-              <div class="os-decision-settings"><button id="seq-dgp-generate" type="submit" class="primary">应用设置并重新开始</button></div>
-            </div>
-          </fieldset>
-          <p id="sw-draft-status" class="os-status" role="status"></p>
-        </form>
-      </details>
-      <details class="os-mechanism">
-        <summary>查看模拟机制与 DGP 说明</summary>
-        <div class="os-mechanism-body"></div>
-      </details>
-      <button id="online-toggle-all-charts" type="button" class="secondary online-charts-toggle-btn" aria-expanded="true">一键收起扩展图表</button>
+      <p class="seq-event-key" id="seq-event-key" hidden>蓝点数表示干预人数。<span>点击已完成的轮次回看。</span></p>
+    </section>
+    <div class="online-live">
+      <section class="sw-stage online-matrix-card" id="sw-stage" aria-labelledby="sw-matrix-card-title">
+        <div class="online-card-header">
+          <h4 id="sw-matrix-card-title">逐轮干预网络状态</h4>
+          <aside class="sw-feedback online-kpi-chip" aria-labelledby="sw-average-label" aria-describedby="sw-feedback-copy">
+            <span id="sw-average-label">历史全网平均得分</span>
+            <div class="sw-feedback-number"><strong id="sw-average" aria-live="polite">—</strong><span>分</span></div>
+          </aside>
+        </div>
+        <p id="sw-feedback-copy" class="online-card-subnote"></p>
+        <div class="lab-network">
+          <div class="lab-map">
+            <div id="sw-network" class="sw-network"><p class="sw-empty">正在载入个体关系网络…</p></div>
+            <div class="sw-legend"><span><i class="sw-dot sw-direct"></i><span id="sw-selected-legend">历史样本接受干预</span></span><span><i class="sw-dot sw-neighbor"></i><span id="sw-related-legend">相邻个体已干预</span></span><span><i class="sw-dot"></i><span id="sw-neutral-legend">状态待展示</span></span></div>
+          </div>
+        </div>
+        <div class="online-card-footer">
+          <div class="store-node-picker"><label for="store-node-select"><span class="lab-sr">查看个体</span><select id="store-node-select"><option value="">等待数据</option></select></label></div>
+          <p id="sw-node-info" class="seq-note" role="status">点选个体，查看它与本轮干预的关系。</p>
+        </div>
+        <details class="lab-map-key"><summary>网络与得分说明</summary>
+        <p id="store-edge-note" class="online-card-subnote">连线展示数据中的网络关系。</p></details>
+      </section>
+      <section class="online-comparison online-matrix-card" aria-labelledby="seq-baseline-title">
+        <div class="online-card-header">
+          <h4 id="seq-baseline-title">多策略对比矩阵</h4>
+          <p class="seq-note" id="seq-baseline-intro" aria-live="polite"></p>
+        </div>
+        <div id="seq-baseline-charts">
+          <section id="seq-regret" class="seq-regret" aria-labelledby="seq-regret-title">
+            <h5 id="seq-regret-title">与候选最佳方案的差距</h5>
+            <div id="seq-regret-plot" class="lab-plot"></div>
+            <p id="seq-regret-note" class="seq-note"></p>
+          </section>
+          <section id="seq-evaluation" class="seq-evaluation" aria-labelledby="seq-evaluation-title">
+            <h5 id="seq-evaluation-title">各策略的累计收益</h5>
+            <div id="seq-evaluation-plot" class="lab-plot"></div>
+            <p id="seq-evaluation-note" class="seq-note"></p>
+            <button id="seq-retry-evaluation" class="secondary" hidden>重试模拟对照</button>
+          </section>
+        </div>
+        <div id="seq-comparison-values" aria-label="各策略截至所选轮次的差距与累计收益"></div>
+        <details id="seq-baseline-protocol" class="seq-baseline-protocol">
+          <summary>查看基线训练与比较口径</summary>
+          <p class="seq-note"></p>
+        </details>
+      </section>
     </div>
   </section>
 
-  <!-- 2x2 Chart Matrix: Row 1 (Network State + Individual Expected Response Curve) -->
-  <div class="online-matrix-grid online-matrix-top">
-    <section class="sw-stage online-matrix-card" id="sw-stage" aria-labelledby="sw-matrix-card-title">
-      <div class="online-card-header">
-        <div>
-          <span class="online-card-index">01 · NETWORK</span>
-          <h4 id="sw-matrix-card-title">逐轮干预网络状态</h4>
-        </div>
-        <aside class="sw-feedback online-kpi-chip" aria-labelledby="sw-average-label">
-          <span id="sw-average-label">全网平均得分</span>
-          <div class="sw-feedback-number"><strong id="sw-average" aria-live="polite">—</strong><span>分</span></div>
-        </aside>
-      </div>
-      <div class="sw-canvas">
-        <div class="sw-network-area">
-          <div id="sw-network" class="sw-network"><p class="sw-empty">正在载入个体关系网络…</p></div>
-          <div class="sw-legend"><span><i class="sw-dot sw-direct"></i><span id="sw-selected-legend">历史样本接受干预</span></span><span><i class="sw-dot sw-neighbor"></i><span id="sw-related-legend">相邻个体已干预</span></span><span><i class="sw-dot"></i><span id="sw-neutral-legend">状态待展示</span></span></div>
-        </div>
-      </div>
-      <div class="online-card-footer">
-        <div class="store-node-picker"><label for="store-node-select">查看个体<select id="store-node-select"><option value="">等待数据</option></select></label></div>
-        <p id="sw-node-info" class="seq-note" role="status">点选个体，查看它与本轮干预的关系。</p>
-      </div>
-      <p id="sw-feedback-copy" class="online-card-subnote">运行一轮后，查看这份名单的全网平均得分。</p>
-      <p id="store-edge-note" class="online-card-subnote">连线展示数据中的网络关系。</p>
-    </section>
-
-    <section id="online-environment" class="simulation-environment online-matrix-card" aria-labelledby="online-response-card-title">
-      <div class="online-card-header">
-        <div>
-          <span class="online-card-index">02 · RESPONSE</span>
-          <h4 id="online-response-card-title">个体预期得分曲线</h4>
-        </div>
-        <div class="os-node-picker online-inline-picker">
-          <label for="online-preview-node">个体</label>
-          <select id="online-preview-node" class="os-node" aria-label="查看个体"></select>
-          <span id="online-preview-degree" class="os-degree"></span>
-        </div>
-      </div>
-      <div class="os-explore online-response-explore">
-        <div id="online-preview-curves" class="os-curves"></div>
-        <p id="online-preview-preview-status" class="os-status" role="status"></p>
-      </div>
-      <p class="online-card-subnote online-response-hint">展示当前选中个体在不同邻居干预比例下的模拟预期得分；可在下方按需展开全体平均响应与环境原始关系拓扑。</p>
-    </section>
-  </div>
-
-  <!-- Adaptive Secondary Diagnostic Charts Strip (Default Expanded for 4-Chart Matrix) -->
-  <div class="online-secondary-charts simulation-environment" aria-label="扩展响应与环境拓扑视图">
-    <details id="online-preview-mean-details" class="os-mean-preview online-expand-card" open>
-      <summary>
-        <span class="online-expand-meta"><span class="online-card-index">02B · POPULATION CURVE</span><span class="online-expand-title">全体平均响应曲线</span></span>
-        <span class="online-expand-cue" aria-hidden="true">收起图表</span>
-      </summary>
-      <div class="online-expand-body">
-        <p class="online-expand-desc">假设每个人的干预状态和邻居干预比例都相同，再求预期得分的平均值。</p>
-        <div id="online-preview-mean-curves" class="os-curves"></div>
-      </div>
-    </details>
-    <details class="online-preview-graph-drawer online-expand-card" open>
-      <summary>
-        <span class="online-expand-meta"><span class="online-card-index">01B · BASE TOPOLOGY</span><span class="online-expand-title">环境原始关系拓扑预览</span></span>
-        <span class="online-expand-cue" aria-hidden="true">收起网络</span>
-      </summary>
-      <div class="online-expand-body">
-        <div class="os-map-heading"><h4>关系网络</h4><label><input type="checkbox" id="online-preview-all-links" class="os-all-links"> 全部关系</label></div>
-        <div id="online-preview-network" class="os-network" aria-label="仿真环境中的关系网络"></div>
-      </div>
-    </details>
-  </div>
-
-  <!-- 2x2 Chart Matrix: Row 2 (Regret + Cumulative Reward Comparison) -->
-  <section class="seq-baseline online-matrix-bottom" aria-labelledby="seq-baseline-title">
-    <div class="online-baseline-head">
-      <h3 id="seq-baseline-title">多策略对比矩阵（Regret &amp; 累计收益）</h3>
-      <p class="seq-note" id="seq-baseline-intro">完成第一轮后，这里会显示各策略在同一模拟场景中的表现。</p>
+  <!-- These views describe the simulation environment, independent of round selection. -->
+  <section class="online-reference" aria-labelledby="online-reference-title">
+    <div class="reference-head">
+      <div><h3 id="online-reference-title">初始环境与响应曲线</h3><span id="online-preview-population-summary" class="os-population-summary"></span></div>
+      <button id="online-toggle-all-charts" type="button" class="secondary online-charts-toggle-btn" aria-expanded="true">收起全部图表</button>
     </div>
-    <div class="seq-round-columns online-matrix-grid" id="seq-baseline-charts" hidden>
-      <section id="seq-regret" class="seq-regret online-matrix-card" aria-labelledby="seq-regret-title">
-        <div class="online-card-header"><div><span class="online-card-index">03 · REGRET</span><h4 id="seq-regret-title">与候选最佳方案的差距</h4></div></div>
-        <p id="seq-regret-note" class="seq-note">运行一轮后比较方案差距，越小越好。</p>
-        <div id="seq-regret-plot"></div>
-      </section>
-      <section id="seq-evaluation" class="seq-evaluation online-matrix-card" aria-labelledby="seq-evaluation-title">
-        <div class="online-card-header"><div><span class="online-card-index">04 · CUMULATIVE REWARD</span><h4 id="seq-evaluation-title">各策略的累计收益</h4></div></div>
-        <p id="seq-evaluation-note">推进一步后对比 PFN、Random、Dyna-Q、Q-learning 和 PPO。</p>
-        <div id="seq-evaluation-plot"></div>
-        <button id="seq-retry-evaluation" class="secondary" hidden>重试模拟对照</button>
-      </section>
+    <div class="store-trial-result online-inline-stats">
+      <dl>
+        <div><dt>历史全网平均得分</dt><dd><span id="store-trial-mean">—</span><small>分</small></dd></div>
+        <div><dt>历史干预</dt><dd><span id="store-trial-on">—</span><small>个</small></dd></div>
+        <div><dt>历史未干预</dt><dd><span id="store-trial-off">—</span><small>个</small></dd></div>
+      </dl>
+      <p id="store-data-status" role="status">正在读取示例数据…</p>
+    </div>
+    <div class="online-secondary-charts simulation-environment">
+      <details class="online-preview-graph-drawer online-expand-card" open>
+        <summary>
+          <span class="online-expand-meta"><span class="online-card-index">01</span><span class="online-expand-title">环境原始关系拓扑预览</span></span>
+          <span class="online-expand-cue" aria-hidden="true">收起网络</span>
+        </summary>
+        <div class="online-expand-body">
+          <div class="os-map-heading"><h4>关系网络</h4><label><input type="checkbox" id="online-preview-all-links" class="os-all-links"> 全部关系</label></div>
+          <div id="online-preview-network" class="os-network" aria-label="仿真环境中的关系网络"></div>
+        </div>
+      </details>
+      <details id="online-environment" class="online-expand-card" open>
+        <summary>
+          <span class="online-expand-meta"><span class="online-card-index">02</span><span class="online-expand-title" id="online-response-card-title">个体预期得分曲线</span></span>
+          <span class="online-expand-cue" aria-hidden="true">收起图表</span>
+        </summary>
+        <div class="online-expand-body">
+            <div class="os-node-picker online-inline-picker">
+              <label for="online-preview-node">个体</label>
+              <select id="online-preview-node" class="os-node" aria-label="查看个体"></select>
+              <span id="online-preview-degree" class="os-degree"></span>
+            </div>
+          <div class="os-explore online-response-explore">
+            <div id="online-preview-curves" class="os-curves"></div>
+            <p id="online-preview-preview-status" class="os-status" role="status"></p>
+          </div>
+          <p class="online-expand-desc">查看所选个体在不同邻居干预比例下的模拟预期得分。</p>
+        </div>
+      </details>
+      <details id="online-preview-mean-details" class="os-mean-preview online-expand-card" open>
+        <summary>
+          <span class="online-expand-meta"><span class="online-card-index">03</span><span class="online-expand-title">全体平均响应曲线</span></span>
+          <span class="online-expand-cue" aria-hidden="true">收起图表</span>
+        </summary>
+        <div class="online-expand-body">
+          <p class="online-expand-desc">假设每个人的干预状态和邻居干预比例都相同，再求预期得分的平均值。</p>
+          <div id="online-preview-mean-curves" class="os-curves"></div>
+        </div>
+      </details>
     </div>
   </section>
 
@@ -672,7 +636,111 @@
   <a href="docs/interference-causal-pfn.pdf" target="_blank" rel="noopener" aria-label="阅读技术文档 PDF（新标签页）">阅读 PDF <span aria-hidden="true">↗</span></a>
 </section>
 </div></section>
-</section>
+<p class="id-disclaimer">Auto Network Causal Inference · 网络因果推断工作台 ｜ 识别、有限样本估计与预测策略分别报告；预测评分不等于真实干预收益。</p>
+</div>
+        </section>
+        <aside class="right-pane is-hidden" id="id-right" aria-label="示例"></aside>
+      </div>
+    </div>
+  </div>
+  <!-- Controls are mounted once into the corresponding dialogs and panel by id-workspace.js. -->
+  <div id="id-fields" hidden>
+<details id="data-input" class="optional core-config-card" open><summary><strong class="core-summary-title">上传数据</strong> <span id="data-file-status">未选择文件</span></summary><div id="selected-data-files" hidden></div>
+<div id="data-file-actions" class="data-file-actions"><button id="replace-data" type="button" class="secondary" aria-controls="data-replacement" aria-expanded="false" hidden>替换数据</button><button id="remove-data" type="button" class="text-button" hidden>移除</button><button id="restore-example-data" type="button" class="text-button" hidden>恢复示例文件</button></div>
+<div id="data-replacement">
+<p id="data-replacement-hint" class="muted" hidden>选中新文件后，将替换当前数据。</p>
+<label class="data-format-label">文件格式<select id="data-format"><option value="table" label="CSV / Excel">CSV／Excel</option><option value="npz" label="NPZ + JSON">NPZ ＋ JSON（已有该格式时使用）</option></select></label>
+<div id="table-upload">
+<label>数据文件<input id="table-file" type="file" accept=".csv,.tsv,.xlsx"></label>
+<div id="table-mapping" hidden>
+<div class="paired"><label>工作表<select id="table-sheet"></select></label><label>表头在第几行<input id="table-header" type="number" min="1" value="1"></label></div><button id="table-refresh" type="button" class="secondary">更新预览</button><div id="table-preview"></div>
+<label>每行代表什么？<select id="table-layout"><option value="INDIVIDUAL">一个对象及其处理、结果</option><option value="PAIRED_SUMMARIES">一组配对实验，两种方案各有一列结果</option><option value="PAIRED_SUMMARIES_LONG">一张网络，同一配对的两种方案分成两行</option></select></label>
+<div id="paired-summary-mapping" hidden><p>结果须为0到1的比例，各组配对等权；这里不是个人记录。网络内允许相互影响，不同网络之间的影响需在研究说明中明确。</p>
+<label>配对编号列<select id="pair-id"></select></label><div id="pair-wide-fields" class="paired"><label>第一方案结果列<select id="pair-first"></select></label><label>第二方案结果列<select id="pair-second"></select></label></div>
+<div id="pair-long-fields" hidden><div class="paired"><label>方案列<select id="pair-arm"></select></label><label>比例结果列<select id="pair-value"></select></label></div><div class="paired"><label>第一方案在表中的编码<input id="pair-first-code" placeholder="例如：clustered"></label><label>第二方案在表中的编码<input id="pair-second-code" placeholder="例如：random"></label></div></div>
+<div class="paired"><label>第一方案含义<input id="pair-first-label"></label><label>第二方案含义<input id="pair-second-label"></label></div><label>比例结果的定义<input id="pair-outcome" placeholder="例如：每张网络中实际参与者完成注册的比例，不计人工种子"></label></div>
+<div id="individual-table-mapping"><p>请确认处理变量、结果变量和其他特征对应哪些列。试点如何分配处理，仍需在研究方案中说明。</p>
+<div class="paired"><label>对象编号列<select id="map-id"></select></label><label>实际处理列<select id="map-treatment"></select></label><label>结果列<select id="map-outcome"></select></label><label>时期列（可选；本次只读一个时期）<select id="map-period"></select></label></div>
+<label>其他特征列（数值，可多选）<select id="map-features" multiple size="5"></select></label>
+<div class="paired"><label>原表哪个值代表启用<input id="map-on" placeholder="例如：1 或 是"></label><label>哪个值代表未启用<input id="map-off" placeholder="例如：0 或 否"></label></div>
+<label>结果缺失的标记（空白已算缺失；其他标记用英文逗号分隔）<input id="map-missing" placeholder="例如：NA,未回访"></label>
+<div class="paired"><label>处理含义<input id="map-treatment-text" placeholder="例如：试点周是否启用经营助手"></label><label>结果含义、单位<input id="map-outcome-text" placeholder="例如：试点周经营评分，分，越高越好"></label></div>
+<div class="paired"><label>数据对应的时期和对象范围<input id="map-context" placeholder="例如：本周，完整名册内全部门店"></label><label>结果类型<select id="map-kind"><option value="">请选择</option><option value="CONTINUOUS">连续数值／评分</option><option value="BINARY">0/1结果</option><option value="COUNT">次数／人数等非负整数</option></select></label></div>
+<label>谁有结果记录、缺失原因<input id="map-observation" placeholder="例如：只回访部分门店；名单怎样选出尚不清楚"></label>
+<p class="muted">请先处理缺失特征、类别编码、重复编号和多个时期。模型只接收字段说明及记录范围，逐条数值留在本地。</p></div></div></div>
+<div id="npz-upload" hidden><div class="paired"><label>数据文件（NPZ）<input id="data-file" type="file" accept=".npz"></label><label>配套变量说明（JSON）<input id="schema-file" type="file" accept=".json"></label></div></div>
+</div>
+<div class="data-dictionary-actions" hidden><button id="toggle-data-dictionary" class="text-button" type="button" aria-controls="data-dictionary" aria-expanded="false">＋ 补充变量说明表（可选）</button><button id="remove-data-dictionary" class="text-button" type="button" hidden>移除说明表</button></div>
+<div id="data-dictionary" class="data-dictionary" hidden>
+<label>字段说明文件<input id="dictionary-file" type="file" accept=".csv,.tsv,.xlsx"></label>
+<div id="dictionary-settings" hidden><div class="paired"><label>工作表<select id="dictionary-sheet"></select></label><label>表头在第几行<input id="dictionary-header" type="number" min="1" value="1"></label></div><button id="dictionary-refresh" class="secondary" type="button">更新预览</button><div id="dictionary-preview"></div></div></div>
+</details>
+<details id="api-settings" class="optional core-config-card"><summary><strong class="core-summary-title">模型连接</strong> <span id="key-status">尚未配置 API Key</span> <span id="connection" class="tag" hidden>正在连接本地服务</span></summary>
+<div class="paired"><label>厂商／服务平台<select id="provider"><option value="openai">OpenAI（GPT 系列）</option></select></label><label>模型<select id="model-id"></select></label></div>
+<label id="custom-model-field" hidden>其他模型 ID<input id="custom-model-id" autocomplete="off" placeholder="填写该平台实际可用的模型 ID"></label>
+<div class="paired api-endpoint-pair"><label>服务地址（Base URL）<input id="model-base-url" type="url" autocomplete="off" placeholder="https://服务地址/v1"></label><label>API Key<input id="api-key" type="password" autocomplete="off" placeholder="首次连接或换平台时填写；同平台换模型可沿用"></label></div>
+<p id="provider-note" class="muted"></p><p class="muted"><span id="provider-verification"></span> <a id="provider-docs" target="_blank" rel="noopener noreferrer" hidden>查看厂商接入说明 ↗</a></p>
+<label id="workspace-field" hidden>Claude 工作空间 ID（仅在平台要求时填写）<input id="model-workspace" autocomplete="off" placeholder="工作空间限定的密钥可留空"></label>
+<div id="custom-protocol" class="paired" hidden><label>输出长度参数<select id="output-token-parameter"><option value="max_tokens">max_tokens（常见兼容服务）</option><option value="max_completion_tokens">max_completion_tokens（OpenAI 推理模型）</option></select></label><label>JSON 输出选项<select id="model-json-mode"><option value="true">服务支持 JSON mode</option><option value="false">仅要求模型返回 JSON，由本地严格检查</option></select></label></div>
+<div class="actions"><button id="save-key" class="secondary">保存模型设置</button><label class="file-button">从本地 .txt 文件导入<input id="key-file" type="file" accept=".txt"></label><button id="clear-key" class="text-button">清除密钥</button></div>
+</details>
+<details id="secondary-study-options" class="secondary-options-drawer">
+  <summary>
+    <span class="secondary-drawer-left">
+      <span class="secondary-drawer-title">更多研究附件与次要配置</span>
+    </span>
+    <span class="secondary-drawer-tags" aria-hidden="true"><i>方案文档</i><i>对象关系</i><i>高级规格</i></span>
+    <span class="secondary-drawer-cta" aria-hidden="true">展开配置</span>
+  </summary>
+  <div class="secondary-options-body">
+    <details id="documents-input" class="optional"><summary>方案或其他说明文件 <span>可选</span></summary><div class="upload-grid"><label class="upload"><span class="upload-icon">＋</span><strong>上传方案或其他说明</strong><span>文字方案、报告等</span><small>TXT / MD / JSON / PDF / DOCX / CSV / TSV / XLSX</small><input id="documents" type="file" multiple accept=".txt,.md,.json,.pdf,.docx,.csv,.tsv,.xlsx"></label><div class="upload-info"><b>方案与数据说明</b><p>上传研究说明、因果关系表或已知概率表。这里上传的表格会完整提取文字，供模型读取和复核。用于估计的逐条数值记录请放在上方“上传数据”中。</p><p>单文件 ≤ 8 MB，总计 ≤ 20 MB。</p></div></div><div id="file-list"></div></details>
+    <details id="network-input" class="optional"><summary>对象与关系文件 <span id="network-file-status">未选择文件</span></summary><div id="selected-network-files" hidden></div>
+    <p>上传对象名单及对象之间的关系，如门店合作或人员交流。无向关系最多2000个对象；有向关系最多10000个对象。关系表最多50000行。有向入口目前接分层固定名额随机研究的本人及同伴事件比较，使用通用HT估计器，非PFN。</p>
+    <div class="paired"><label>对象表（有向关系可直接用上方数据表名单）<input id="network-nodes" type="file" accept=".csv,.tsv,.xlsx"></label><label>关系表（每行一对对象编号）<input id="network-edges" type="file" accept=".csv,.tsv,.xlsx"></label></div>
+    <p class="muted">支持 CSV、TSV、单工作表 Excel。编号须一致，Excel 编号请保存为文本。<a href="templates/network_nodes.csv" download>对象表模板</a> · <a href="templates/network_edges.csv" download>关系表模板</a>。对象表使用 node_id（或对象编号），关系表使用 source、target（或对象1、对象2）；带权重或时间的事件表请先明确如何定义本次关系，不会自动删掉这些列。</p>
+    <label>这些关系代表什么、记录于何时？<textarea id="network-description" rows="2" placeholder="例如：source是提名者，target是他提名的人，提名发生在干预前。本题用已记录提名定义同伴状态。或说明无向合作关系的含义和时期。"></textarea></label>
+    <div class="paired"><label>关系是否有方向？<select id="network-kind"><option value="">请选择</option><option value="UNDIRECTED">相互联系，不分方向</option><option value="DIRECTED">有方向，保留谁引用谁</option><option value="UNKNOWN">尚不清楚</option></select></label><label>上述范围的关系是否记录完整？<select id="network-completeness"><option value="UNKNOWN">尚不清楚</option><option value="COMPLETE">完整，未列出的对象对没有该类关系</option><option value="INCOMPLETE">只掌握部分关系</option><option value="RECORDED_EVENT">按记录关系定义同伴状态，不宣称关系已完整</option></select></label></div>
+    <p class="muted">关系表描述谁与谁有联系。试点安排和研究假设请另行说明；对象属性是否用作控制变量，也需明确指定。</p></details>
+    <details id="directed-study"><summary>高级入口 · 已有完整研究规格文件</summary><div class="directed-body"></div></details>
+  </div>
+</details>
+<details id="study-description" class="study-description-compat" hidden aria-hidden="true">
+  <summary id="study-description-title">研究说明 <span id="study-desc-badge">已有方案中的内容不用重复填写</span></summary>
+  <textarea id="study-design" rows="1"></textarea>
+  <textarea id="study-data" rows="1"></textarea>
+  <textarea id="study-conditions" rows="1"></textarea>
+  <details id="id-assumptions">
+    <summary>常用研究假设 <span id="assumptions-status">可选</span></summary>
+    <input type="checkbox" id="assume-consistency">
+    <input type="checkbox" id="assume-finite-means">
+  </details>
+</details>
+<details id="example-library" class="example-library" open><summary>示例与历史结果 <span id="example-count">正在载入示例</span></summary><details id="project-history"><summary>本项目的分析记录</summary><div id="project-runs"><p class="muted">尚无运行记录</p></div></details><div id="examples"></div><div class="side-note"><span>结果说明</span><dl><dt>可点识别 · POINT</dt><dd>在所列假设下，可用现有信息唯一确定目标。</dd><dt>可确定上下界 · PARTIAL</dt><dd>只能确定范围；是否为最紧界限会单独说明。</dd><dt>需要补充信息</dt><dd>回答页面列出的问题后继续。</dd><dt>当前方法未覆盖</dt><dd>现有方法尚不能处理，不代表已证明不可识别。</dd></dl></div></details>
+<section id="workspace" class="panel workspace" hidden><div class="section-head"><h2><span id="workspace-title">正在分析你的问题</span></h2><span id="run-label" class="tag"></span></div><div id="progress" aria-live="polite"></div><div id="run-error" class="message error" hidden></div><div class="workspace-recovery-actions"><button id="retry-reading" class="secondary" hidden>重新核对（再请求模型）</button><button id="skip-after-error" type="button" class="secondary skip-id-btn" hidden>跳过识别，直接去效应估计 →</button></div><div id="query-select"></div><div id="material-summary"></div>
+<section id="review" hidden><div class="review-heading"><h3 id="review-title"></h3><p>核对并勾选要提交的条目。</p></div><div id="compact-review"></div><p id="review-message" class="message error" role="status"></p><div id="review-issues" class="review-issues" hidden></div><button id="request-recheck" class="primary" hidden>让模型核对这些说明</button><button id="confirm-summary" class="primary" hidden>确认并继续</button><details id="review-details" class="optional"><summary>逐项审阅与提交</summary><div class="paired"><label>审核人<input id="reviewer" placeholder="姓名或研究负责人编号"></label><label>审核依据<input id="review-evidence" placeholder="说明你依据哪些材料作出判断（至少 12 个字符）"></label></div><div id="review-fields"></div><details class="optional"><summary>高级：编辑审核记录</summary><p>可编辑已勾选条目的审核记录。提交时，系统会检查格式及对应材料。</p><textarea id="review-json" rows="10" spellcheck="false"></textarea><label><input id="use-review-json" type="checkbox"> 提交此 JSON 记录</label></details><button class="primary" id="submit-review">提交审核并继续 →</button></details></section>
+<section id="clarification" class="review-issues" hidden><h3>需要补充的信息</h3><div id="clarification-questions"></div><label for="clarification-answer">补充说明</label><textarea id="clarification-answer" rows="3" placeholder="请按实际情况回答。不清楚、没有记录或尚未决定，都可以直接说明。"></textarea><button id="send-clarification" class="primary">补充后继续</button><p id="clarification-message" class="message" role="status"></p></section>
+<div id="id-estimate-return" hidden></div>
+<div id="result"></div>
+
+<div id="downloads"></div><details class="optional"><summary>本次操作记录</summary><ol id="events"></ol></details></section>
+<section class="panel saved" id="saved" hidden><div class="section-head"><h2 id="id-saved-heading">历史结果</h2><span id="saved-title"></span><button id="close-saved" class="text-button">收起结果</button></div><div id="saved-result"></div></section>
+
+  </div>
+<div class="wb-mobile-bar"><button id="wb-mobile-menu-btn" class="secondary wb-mobile-menu-btn" type="button" aria-expanded="false">☰ 工作台菜单</button><span id="wb-mobile-step-pill" class="wb-mobile-step-pill">01 因果识别</span></div><aside class="app-sidebar" aria-label="工作台导航">
+<a class="brand" href="?page=home" data-site-view="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="8" r="2.5"/><circle cx="10" cy="18" r="2.5"/><path d="m8.5 6.5 7 1M7 8.5l2 7M16.5 10l-5 6"/></svg><span class="brand-word">Auto Network Causal Inference<small>网络因果推断工作台</small></span></a>
+<div class="sidebar-project"><span class="project-avatar" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="8" r="2.5"/><circle cx="10" cy="18" r="2.5"/><path d="m8.5 6.5 7 1M7 8.5l2 7M16.5 10l-5 6"/></svg></span><span><b>网络因果推断工作台</b><small>Auto Network Causal Inference</small></span></div>
+<nav class="sidebar-nav" aria-label="研究步骤"><p class="sidebar-label">研究流程</p>
+<a href="identification/" data-site-view="workbench" data-workbench-route="identification"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14v16H5zM9 8h6M9 12h6M9 16h3"/></svg><span>因果识别</span><small>01</small></a>
+<a href="estimation/" data-site-view="workbench" data-workbench-route="estimation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19h16M7 15V9M12 15V5M17 15v-4"/></svg><span>效应估计</span><small>02</small></a>
+<a href="policy/" data-site-view="workbench" data-workbench-route="policy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h6v5H4zM14 14h6v5h-6zM7 10v7h7M10 7h7v7"/></svg><span>策略决策</span><small>03</small></a>
+<div class="sidebar-divider"></div><p class="sidebar-label">研究资源</p>
+<a id="sidebar-link-examples" href="#example-library" data-site-view="workbench" data-site-anchor="example-library" data-subview-link="examples"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h7l2-3h8v15H3z"/></svg><span>示例与历史结果</span><span id="sidebar-example-count" class="sidebar-badge">13</span></a>
+<a id="sidebar-link-connections" href="#api-settings" data-site-view="workbench" data-site-anchor="api-settings" data-subview-link="connections"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2.5" fill="currentColor" stroke="none"/><circle cx="15" cy="17" r="2.5" fill="currentColor" stroke="none"/></svg><span>模型连接</span><span id="sidebar-conn-dot" class="sidebar-status-dot" aria-hidden="true"></span></a>
+</nav><div class="sidebar-footer"><span class="local-mark" aria-hidden="true"></span><div><b>本地工作台</b><small>Auto Network Causal Inference</small></div><button id="cmdk-trigger" class="cmdk-trigger sidebar-cmdk-btn" type="button" title="快速跳转与搜索示例（⌘K）" aria-label="打开快速跳转菜单"><kbd>⌘K</kbd></button></div>
+</aside><div class="app-content">
+<main id="research-workbench"><div class="intro"><h1 id="page-title" tabindex="-1">因果识别</h1></div>
+<p id="project-stale" class="project-notice" role="status" hidden>研究问题、数据或识别条件已修改。已有结果保留为历史参考，请重新执行因果识别，再执行效应估计与策略分析。</p>
+<p id="project-message" class="project-notice" role="status" hidden></p>
 <section id="subview-examples" class="subview-panel" aria-label="示例与历史结果库" hidden>
   <div class="panel subview-card">
     <div class="subview-toolbar">
@@ -697,22 +765,9 @@
     <div id="connections-mount"></div>
   </div>
 </section>
-<nav class="workflow-footer" aria-label="模块导航"><a id="previous-module" class="secondary" href="/identification" data-site-view="workbench" data-workbench-route="identification" hidden>← 返回因果识别</a><a id="next-module" class="primary" href="/estimation" data-site-view="workbench" data-workbench-route="estimation">下一步：进入效应估计 →</a></nav>
-<footer>Auto Network Causal Inference · 网络因果推断工作台 &nbsp;｜&nbsp; 识别、有限样本估计与预测策略分别报告；预测评分不等于真实干预收益。</footer></main></div></div><aside id="research-guide" class="research-guide" aria-label="研究向导" hidden>
-  <section id="guide-panel" class="guide-panel" aria-labelledby="guide-title" hidden>
-    <div class="guide-heading"><div><h2 id="guide-title">研究向导</h2><p>选择要使用的功能。</p></div><button id="guide-close" class="guide-close" type="button" aria-label="关闭研究向导">×</button></div>
-    <nav class="guide-links" aria-label="研究流程快捷入口">
-      <a href="?page=workbench#research-input" data-site-view="workbench" data-site-anchor="research-input"><span aria-hidden="true">01</span><span><b>ID · 识别预处理</b><small>从研究问题、材料与对象关系开始。</small></span></a>
-      <a href="?page=workbench#estimation-section" data-site-view="workbench" data-site-anchor="estimation-section"><span aria-hidden="true">02</span><span><b>Estimation · 效应估计</b><small>识别通过后，查看 iPFN 与方法对照。</small></span></a>
-      <a id="guide-policy-link" href="?page=workbench#policy-workspace" data-site-view="workbench" data-site-anchor="policy-workspace"><span aria-hidden="true">03</span><span><b>Policy · 策略入口</b><small id="guide-policy-copy">模拟演示可独立运行；本次研究的策略需在估计后计算。</small></span></a>
-    </nav>
-    <p class="guide-footnote">分析记录保存在工作台中。</p>
-  </section>
-  <span class="guide-tip" aria-hidden="true">打开研究向导</span>
-  <button id="guide-trigger" class="guide-trigger" type="button" aria-expanded="false" aria-controls="guide-panel" aria-label="打开小因研究向导"><img class="guide-character" src="assets/brand/panda-guide-v4.png" width="720" height="535" alt="" decoding="async"><span class="guide-label">小因 · 研究向导</span></button>
-  <button id="guide-minimize" class="guide-minimize" type="button" aria-label="收起熊猫，保留向导入口" title="收起熊猫">−</button>
-</aside>
-<div id="cmdk-modal" class="cmdk-backdrop" role="dialog" aria-modal="true" aria-label="快速跳转菜单" hidden>
+<nav class="workflow-footer" aria-label="模块导航"><a id="previous-module" class="secondary" href="identification/" data-site-view="workbench" data-workbench-route="identification" hidden>← 返回因果识别</a><a id="next-module" class="primary" href="estimation/" data-site-view="workbench" data-workbench-route="estimation">下一步：进入效应估计 →</a></nav>
+<footer>Auto Network Causal Inference · 网络因果推断工作台 &nbsp;｜&nbsp; 识别、有限样本估计与预测策略分别报告；预测评分不等于真实干预收益。</footer></main></div></div>
+<dialog id="cmdk-modal" class="cmdk-backdrop" aria-label="快速跳转菜单" hidden>
   <div class="cmdk-dialog">
     <div class="cmdk-search-row">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
@@ -721,6 +776,107 @@
     </div>
     <div id="cmdk-list" class="cmdk-list" role="listbox" aria-label="匹配结果"></div>
   </div>
-</div>
+</dialog>
 <div id="lum-toast" class="lum-toast" role="status" aria-live="polite" hidden></div>
+<div id="policy-help-content" hidden>
+  <section id="policy-guide" class="policy-example" aria-labelledby="policy-example-title">
+    <div class="policy-example-toolbar">
+      <div>
+        <h3 id="policy-example-title">名额给谁，全网平均收益更高？</h3>
+        <p class="policy-objective">A、B、C 依次相连。只有一个名额，比较干预 A 和干预 B 的全网收益。</p>
+      </div>
+      <label for="policy-example-spillover">干预会影响邻居<input id="policy-example-spillover" type="checkbox" role="switch" aria-describedby="policy-example-rule" checked></label>
+    </div>
+    <details class="policy-example-notes"><summary>为什么网络溢出效应会改变最优分配名单？</summary>
+    <p class="policy-example-setup">仿真示意：起始收益均为 0。干预 A，自身收益增加 4；干预 B，自身收益增加 3。</p>
+    <p id="policy-example-rule" class="policy-example-rule"></p></details>
+    <div id="policy-example-plans" class="policy-example-plans"></div>
+    <div class="policy-example-footer">
+      <div class="policy-example-legend"><span><i class="policy-example-treated"></i>接受干预</span><span><i></i>未接受干预</span><span>连线表示邻居关系</span></div>
+      <p id="policy-example-result" role="status"></p>
+    </div>
+  </section>
+  <section class="id-assumptions-preview" aria-labelledby="policy-help-modes">
+    <div class="id-assumptions-preview-head"><h4 id="policy-help-modes">如何选择决策方式？</h4></div>
+    <div class="id-assumptions-preview-grid">
+      <div class="id-assumption-item">
+        <strong>离线决策 · 一次确定名单</strong>
+        <p>适合预算已定、集中开展的行动。使用真实数据时先完成效应估计，也可以选择「仿真合成」直接试算。</p>
+      </div>
+      <div class="id-assumption-item">
+        <strong>在线决策 · 根据反馈逐轮调整</strong>
+        <p>适合分多轮开展的行动。在仿真中设置每轮的干预上限，观察前几轮的结果如何影响后续分配。</p>
+      </div>
+    </div>
+  </section>
+</div>
+<dialog id="study-desc-modal" class="study-desc-dialog id-guide-dialog" aria-labelledby="id-guide-modal-title">
+  <div class="study-desc-dialog-header">
+    <div>
+      <h3 id="id-guide-modal-title">为什么要做因果识别</h3>
+    </div>
+    <button id="close-study-desc-modal" class="id-intro-close" type="button" aria-label="关闭帮助弹窗">×</button>
+  </div>
+  <div class="study-desc-dialog-body id-guide-body">
+    <div class="id-pillar-list">
+      <article class="id-pillar-card">
+        <div class="id-pillar-head">
+          <span class="id-pillar-num">01</span>
+          <h4>研究怎么开展</h4>
+        </div>
+        <p class="id-pillar-desc">识别研究对象、时间时期，以及谁接受处理、如何决定分配；当对象之间存在合作或社交等相互影响时，界定网络关系与同伴暴露状态（名单和关系表可按需在下方附件上传）。</p>
+        <div class="id-pillar-example">
+          <span>示例参考</span>
+          <p>100 家门店参加试点。每家店分别抽签，一半机会启用助手。试点前有固定合作关系。本次同伴状态按启用助手的合作店是否严格超过一半区分。</p>
+        </div>
+      </article>
+
+      <article class="id-pillar-card">
+        <div class="id-pillar-head">
+          <span class="id-pillar-num">02</span>
+          <h4>数据记录了什么</h4>
+        </div>
+        <p class="id-pillar-desc">核验观测数据中各列的含义、编码、单位、记录时期与缺失情况，排查未上报或抽样缺失是否引入选择偏差；若提供已知的总体比例或均值，同时核对数据来源。</p>
+        <div class="id-pillar-example">
+          <span>示例参考</span>
+          <p>每行一家门店。启用 = 1，未启用 = 0；结果为试点周经营评分，越高越好。现有 80 家结果，20 家尚未上报，原因不清楚。</p>
+        </div>
+      </article>
+
+      <article class="id-pillar-card">
+        <div class="id-pillar-head">
+          <span class="id-pillar-num">03</span>
+          <h4>采用的假设与其他限制</h4>
+        </div>
+        <p class="id-pillar-desc">明确研究采用的识别假设与现实限制；对尚未决定或明确不采用的条件如实标记，仅适用于部分对象或时期的前提须写清适用范围，避免在不成立的假设下输出失真结论。</p>
+        <div class="id-pillar-example">
+          <span>示例参考</span>
+          <p>门店关系在试点期间保持不变；其他因素的影响尚不能排除。某项假设尚未决定时，直接注明。</p>
+        </div>
+      </article>
+    </div>
+
+    <section class="id-assumptions-preview" aria-labelledby="id-assumptions-preview-title">
+      <div class="id-assumptions-preview-head">
+        <h4 id="id-assumptions-preview-title">常用研究假设参考</h4>
+      </div>
+      <div class="id-assumptions-preview-grid">
+        <div class="id-assumption-item">
+          <strong>一致性（Consistency）</strong>
+          <p>实际处理与研究说明一致。每条观测结果对应当时的实际安排，包括会影响本人的其他人的安排。</p>
+        </div>
+        <div class="id-assumption-item">
+          <strong>均值有限（Finite Means）</strong>
+          <p>本次因果比较所涉及的条件平均值均存在，且为有限数值。</p>
+        </div>
+      </div>
+    </section>
+  </div>
+  <div class="study-desc-dialog-footer">
+    <button id="save-study-desc-modal" type="button" class="primary">我知道了</button>
+  </div>
+</dialog>
+
+<div id="id-shade" aria-hidden="true"></div>
+<div id="id-toast" role="status" hidden></div>
 </body></html>

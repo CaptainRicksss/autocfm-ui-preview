@@ -75,10 +75,6 @@
 .simulation-environment .os-sample { display:flex; flex-wrap:wrap; gap:12px 28px; padding:24px 0; margin-top:24px; border-top:1px solid #e5e5ea; color:#515154; font-size:13px; }
 .simulation-environment .os-sample b { color:var(--os-ink); font-size:18px; margin-right:5px; font-variant-numeric:tabular-nums; }
 .simulation-environment button:focus-visible, .simulation-environment select:focus-visible, .simulation-environment input:focus-visible { outline:2px solid var(--os-blue); outline-offset:3px; }
-#os-result .pv-compact .pv-deck, #os-result .pv-compact .pv-section-heading p,
-#os-result .pv-compact .pv-comparison > .pv-note, #os-result .pv-compact .pv-explorer > .pv-note,
-#os-result .pv-compact .pv-method-story p, #os-result .pv-compact .pv-store-details > p,
-#os-result .pv-compact .pv-network-map > .pv-note { display:none; }
 @media(max-width:900px) { .simulation-environment .os-environment { grid-template-columns:minmax(0,1fr); gap:24px; } .os-form { padding:20px; } }
 @media(max-width:480px) { .simulation-environment h3 { font-size:21px; } .os-network { min-height:220px; } .simulation-environment .os-response-heading { align-items:flex-start; flex-direction:column; } .os-feature-list { grid-template-columns:repeat(3,minmax(0,1fr)); } .simulation-environment .os-control { font-size:13px; } }
 

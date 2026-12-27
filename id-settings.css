@@ -1,0 +1,340 @@
+/* Material and connection forms, and the research guide. */
+.id-dialog :is(#id-docs-body, #id-model-body, .id-guide-body) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 14px;
+}
+.id-dialog :is(#id-docs-body, #id-model-body, .id-guide-body) :is(label, p, h4) {
+  margin: 0;
+  letter-spacing: normal;
+}
+.id-dialog :is(#id-docs-body, #id-model-body, .id-guide-body) label {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  color: var(--text-secondary);
+  font: var(--type-control);
+}
+.id-dialog :is(#id-docs-body, #id-model-body, .id-guide-body) :is(.ids-hint, .muted, .ids-error, small) {
+  color: var(--text-muted);
+  font: var(--type-notes);
+  overflow-wrap: anywhere;
+}
+.id-dialog :is(#id-docs-body, #id-model-body) .ids-error { color: var(--danger-600); }
+.id-dialog :is(#id-docs-body, #id-model-body) :is(.ids-error, #file-list, #provider-note):empty,
+.id-dialog #api-settings p:has(#provider-verification:empty),
+.id-dialog #id-model-body #api-settings [hidden] { display:none !important; }
+
+.id-dialog :is(#id-docs-body, #id-model-footer) input[hidden] { display: none; }
+.id-dialog :is(#id-docs-body, #id-model-footer) .ids-link,
+.id-dialog #id-model-body #provider-docs {
+  background: none;
+  border: 0;
+  box-shadow: none;
+  color: var(--brand-600);
+  min-height: 0;
+  height: auto;
+  width: fit-content;
+  padding: 4px 0;
+  line-height: 18px;
+  font-size: var(--type-body-sm-size);
+  font-weight: var(--type-w-medium);
+  white-space: nowrap;
+  cursor: pointer;
+  text-decoration: none;
+}
+.id-dialog :is(#id-docs-body, #id-model-footer) .ids-link:hover,
+.id-dialog #id-model-body #provider-docs:hover { text-decoration: underline; }
+.id-dialog :is(#id-docs-body, #id-model-footer) .ids-link:focus-visible,
+.id-dialog #id-model-body #ids-key-eye:focus-visible,
+.id-dialog #id-docs-body .ids-upload:focus-visible { box-shadow: var(--focus-ring); }
+
+/* Research attachments and the native advanced file chooser. */
+.id-dialog #id-docs-body .ids-group {
+  min-width: 0;
+  margin: 0;
+  padding: 16px;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-xs);
+}
+.id-dialog #id-docs-body .ids-group > :not(:first-child) { margin-top: 12px; }
+.id-dialog #id-docs-body .ids-group > :is(h4, summary),
+.id-dialog .id-guide-body h4 {
+  color: var(--text-primary);
+  font: var(--type-subtitle);
+}
+.id-dialog #id-docs-body .ids-group > h4 + p { margin-top: 3px; }
+.id-dialog #id-docs-body #directed-study > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--text-primary);
+  font: var(--type-subtitle);
+  cursor: pointer;
+  list-style: none;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+.id-dialog #id-docs-body #directed-study > summary::-webkit-details-marker { display: none; }
+.id-dialog #id-docs-body #directed-study > summary::after {
+  content: '';
+  display: block;
+  flex: none;
+  width: 6px;
+  height: 6px;
+  margin-right: 4px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
+.id-dialog #id-docs-body #directed-study[open] > summary::after { transform: rotate(225deg); }
+.id-dialog #id-docs-body .ids-upload {
+  display: grid;
+  gap: 4px;
+  justify-items: center;
+  width: 100%;
+  height: auto;
+  padding: 16px 12px;
+  white-space: normal;
+  background: var(--bg-subtle);
+  border: 1px dashed var(--border-hover);
+  border-radius: var(--radius-md);
+  color: var(--brand-600);
+  box-shadow: none;
+}
+.id-dialog #id-docs-body .ids-upload:hover {
+  border-color: var(--brand-600);
+  background: var(--brand-50);
+}
+.id-dialog #id-docs-body .ids-upload strong { font: var(--type-control); }
+.id-dialog #file-list:not(:empty) { display: grid; gap: 4px; }
+.id-dialog #file-list .ids-attachment {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 1fr) max-content max-content;
+  gap: 10px;
+  padding: 6px 10px;
+  background: var(--bg-subtle);
+  border-radius: var(--radius-sm);
+  overflow-wrap: anywhere;
+  font: var(--type-control);
+}
+.id-dialog #id-docs-body #directed-study .directed-body { padding: 0; }
+.id-dialog #id-docs-body #directed-study p { font: var(--type-compact); }
+.id-dialog #id-docs-body #directed-study .directed-chooser {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+  margin: 12px 0;
+  padding: 12px;
+  background: var(--bg-subtle);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-default);
+}
+.id-dialog #id-docs-body #directed-study .directed-chooser > label { min-width: 0; margin: 0; }
+.id-dialog #id-docs-body #directed-study .directed-upload { grid-column: 1/-1; max-width: none; }
+.id-dialog #id-docs-body #directed-study .directed-upload input { max-width: 100%; }
+
+/* Model connection. Data fields keep their native names and change handlers. */
+.id-dialog #id-model-body #api-settings { display: grid; gap: 14px; min-width: 0; }
+.id-dialog #id-model-body #api-settings .paired {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 0;
+  justify-items: stretch;
+}
+.id-dialog #id-model-body #api-settings .paired > label {
+  width: 100%;
+  grid-template-columns: minmax(0, 1fr);
+  justify-content: stretch;
+  justify-items: stretch;
+}
+.id-dialog #id-model-body #api-settings :is(input,select) {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 8px 10px;
+  font: var(--type-body);
+  color: var(--text-primary);
+  border: 1px solid var(--border-hover);
+  background-color: var(--bg-surface);
+  border-radius: var(--radius-md);
+  box-shadow: none;
+}
+.id-dialog #id-model-body #api-settings :is(input,select):disabled {
+  background-color: var(--bg-muted);
+  color: var(--text-muted);
+}
+.id-dialog #id-model-body #api-settings :is(input,select):focus {
+  border-color: var(--brand-600);
+  outline: 0;
+  box-shadow: var(--focus-ring);
+}
+#id-model-dialog .ids-status, .id-dialog #id-model-body .ids-key-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+}
+#id-model-dialog .id-dialog-head > div:first-child { flex: none; }
+#id-model-dialog .ids-status { flex: 1; min-width: 0; }
+#id-model-dialog .ids-status :is(#connection, #key-status) {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  white-space: normal;
+  color: var(--text-muted);
+  font: var(--type-label);
+}
+#id-model-dialog .ids-status #key-status {
+  padding: 4px 9px;
+  border-radius: var(--radius-pill);
+  background: var(--warning-50);
+  color: var(--warning-600);
+}
+#id-model-dialog .ids-status #key-status.ids-connected {
+  background: none;
+  padding: 0;
+  color: var(--text-primary);
+  font-weight: var(--type-w-semibold);
+  overflow-wrap: anywhere;
+}
+#id-model-dialog .ids-status #connection::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--warning-600);
+}
+#id-model-dialog .ids-status #connection.ids-connected::before {
+  background: var(--success-600);
+  box-shadow: 0 0 0 3px var(--success-50);
+}
+.id-dialog #id-model-body .ids-model-help {
+  display: grid;
+  gap: 4px;
+  padding: 11px 13px;
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+}
+.id-dialog #id-model-body .ids-model-help p { color: var(--text-secondary); }
+.id-dialog #id-model-body #provider-docs { font-size: var(--type-label-sm-size); padding-block: 0; }
+.id-dialog #id-model-body .ids-key-field { display: grid; min-width: 0; gap: 6px; }
+.id-dialog #id-model-body .api-endpoint-pair { align-items: end; }
+.id-dialog #id-model-body .ids-key-label { min-height: 20px; }
+.id-dialog #id-model-body .ids-model-help:has(#ids-preview-note:not([hidden])) > :first-child {display:none}
+.id-dialog #id-model-body #api-settings .ids-model-picker { align-items: end; }
+@container inline-settings (570px <= width < 880px) {
+  .id-dialog #id-model-body #custom-model-field { grid-column: 1/-1; }
+}
+@container inline-settings (width >= 880px) {
+  .id-dialog #id-model-body #api-settings .paired { gap: 20px; }
+  .id-dialog #id-model-body #api-settings:has(#custom-model-field:not([hidden])) .ids-model-picker {
+    grid-template-columns: repeat(3,minmax(0,1fr));
+  }
+}
+@container inline-settings (width < 570px) {
+  .id-dialog #id-model-body #api-settings .paired { grid-template-columns: minmax(0,1fr); }
+  #id-model-dialog .id-dialog-head { flex-wrap: wrap; }
+  #id-model-dialog .ids-status { order: 1; flex-basis: 100%; }
+}
+.id-dialog #id-model-body .ids-key-wrap { position: relative; }
+.id-dialog #id-model-body #api-settings #api-key { padding-inline-end: 40px; }
+.id-dialog #id-model-body #ids-key-eye {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  right: 4px;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  color: var(--text-muted);
+  background: transparent;
+  border-radius: var(--radius-sm);
+  border: 0;
+  box-shadow: none;
+}
+.id-dialog #id-model-body #ids-key-eye:hover { color: var(--brand-600); background: var(--brand-50); }
+.id-dialog #ids-key-eye[aria-pressed=false] .ids-strike { display: none; }
+.id-dialog #id-model-body #ids-model-error { margin-top: -4px; }
+.id-dialog #id-model-footer { justify-content: flex-start; gap: 14px; }
+.id-dialog #id-model-footer #clear-key { color: var(--danger-600); }
+.id-dialog #id-model-footer #save-key { margin-inline-start: auto; }
+
+/* Shared layout for the identification and policy guides. */
+.id-dialog .id-guide-body .id-pillar-desc {
+  font: var(--type-compact);
+  color: var(--text-primary);
+}
+.id-dialog .id-guide-body .id-pillar-card {
+  padding: 15px 16px;
+  gap: 10px;
+  border: 1px solid var(--border-default);
+  background: var(--bg-surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-xs);
+}
+.id-dialog .id-guide-body .id-pillar-head { align-items: center; gap: 10px; }
+.id-dialog .id-guide-body .id-pillar-num {
+  font: var(--type-index);
+  background: var(--brand-50);
+  border: 1px solid var(--brand-200);
+  color: var(--brand-600);
+  border-radius: var(--radius-md);
+  width: 26px;
+  height: 26px;
+}
+.id-dialog .id-guide-body .id-pillar-example {
+  padding: 9px 12px;
+  border: none;
+  border-left: 2px solid var(--brand-200);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  background: var(--bg-subtle);
+}
+.id-dialog .id-guide-body .id-pillar-example > span {
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--brand-600);
+  font: var(--type-label);
+}
+.id-dialog .id-guide-body .id-pillar-example > p {
+  font: var(--type-notes);
+  color: var(--text-secondary);
+}
+.id-dialog .id-guide-body .id-assumptions-preview {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+}
+.id-dialog .id-guide-body .id-assumption-item { border-color: var(--border-default); background: var(--bg-surface); }
+.id-dialog .id-guide-body .id-assumption-item strong { color: var(--text-primary); }
+.id-dialog .id-guide-body .id-assumption-item p { color: var(--text-secondary); }
+
+@media (max-width: 768px) {
+  .id-dialog #id-model-body #api-settings .paired,
+  .id-dialog .id-guide-body :is(.id-assumptions-preview-grid, .id-pillar-example),
+  .id-dialog #id-docs-body #directed-study :is(.directed-chooser,.directed-targets,.directed-premises) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .id-dialog #id-docs-body .ids-group,
+  .id-dialog .id-guide-body .id-pillar-card { padding: 12px; }
+  .id-dialog #id-docs-body #directed-study .directed-choice { flex-direction: column; }
+  .id-dialog #id-model-footer { gap: 8px; flex-wrap: wrap; }
+  .id-dialog #id-model-footer :is(.ids-link, #save-key) { font-size: var(--type-label-sm-size); }
+  .id-dialog #id-model-footer #save-key { padding-inline: 10px; }
+  .id-dialog :is(#id-guide-footer, #id-policy-guide-footer) { flex-wrap: nowrap; height: auto; min-height: 60px; }
+}

@@ -1,15 +1,42 @@
 /* Display adapters copied from the maintained personal ID page. No browser solving. */
 const DirectIDView = (() => {
 const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[char]));
+function hasOriginal(raw){
+ return typeof raw==='string'?!!raw.trim():!!raw&&Object.keys(raw).length>0;
+}
+// Proof replay can succeed even if the reviewer declined a prerequisite.
+// Keep the proof available for inspection without presenting it as approval.
+function isVerified(result){
+ return result?.independent_replay===true && result.state!=='BLOCKED';
+}
+// A workflow status or a model's proposal cannot establish an identification
+// result. Only classify the mathematical library's independently replayed answer.
+const outcomes = {
+ POINT:{category:'point',title:'可点识别'},
+ PARTIAL:{category:'partial',title:'部分识别'},
+ NONIDENTIFIABLE:{category:'nonidentifiable',title:'不可识别'}
+};
+function conclusion(result){
+ if(!isVerified(result))return null;
+ let state=result.state||result.kind;
+ if(state==='BUNDLE_COMPLETE'){
+  const r=result.direct_verification;
+  const parts=(r?.joint_entry||r?.population_ate||r?.local_targets)?.parts;
+  if(!parts?.length||!parts.every(p=>p.state===parts[0].state))return null;
+  state=parts[0].state;
+ }
+ if(state==='NOT_IDENTIFIED')state='NONIDENTIFIABLE';
+ return Object.hasOwn(outcomes,state)?outcomes[state]:null;
+}
 function modelOriginalHTML(raw){
- if(raw==null||typeof raw==='object'&&!Object.keys(raw).length)return '<p class="muted">本次没有保存模型原答。</p>';
+ if(!hasOriginal(raw))return '<p class="muted model-unavailable">本次没有保存模型原答。</p>';
  const answer=raw.answer??raw;
  // Some unvalidated original replies nest answers beside the network facts.
  // Display them only as model text; never turn this wrapper into approval.
  const answers=Array.isArray(answer)?answer:Array.isArray(answer.answers)?answer.answers:
   Array.isArray(answer.network_facts?.answers)?answer.network_facts.answers:[answer];
  const text=v=>typeof v==='string'||typeof v==='number'?String(v):v&&typeof v==='object'?(v.statement||v.description||v.label||v.name||''):'';
- const status={POINT:'模型认为可点识别',PARTIAL:'模型认为只能确定范围',INCOMPATIBLE:'模型认为资料与条件不能同时成立',NO_USEFUL_ID:'模型认为不能给出有效界限',NEEDS_INPUT:'模型认为需要补充信息',NOT_IDENTIFIED:'模型认为不可识别',NOT_COVERED:'模型认为当前方法未覆盖'};
+ const status={POINT:'模型认为可点识别',PARTIAL:'模型认为部分识别',INCOMPATIBLE:'模型认为资料与条件不能同时成立',NO_USEFUL_ID:'模型认为不能给出有效界限',NEEDS_INPUT:'模型认为需要补充信息',NOT_IDENTIFIED:'模型认为不可识别',NOT_COVERED:'模型认为当前方法未覆盖'};
  const mathTextHTML=value=>typeof ModelMath==='object'?ModelMath.render(value):esc(value);
  const displayValue=(value,depth=0)=>{
   if(value==null)return '';
@@ -242,6 +269,14 @@ function populationFormulaHTML(answer){
  return '<div class="formula"><math display="block">'+content+'</math></div><p class="muted">τ 表示本次指定方向的平均结果差。</p><details class="formula-origin"><summary>查看识别库原始公式</summary><pre>'+esc(source)+'</pre></details>';
 }
 
+function localFormulaLegend(count,{weighted=false,commonWeight}={}) {
+ const row=(symbol,meaning)=>'<div><dt>'+ModelMath.render('\\('+symbol+'\\)')+'</dt><dd>'+meaning+'</dd></div>';
+ const weight=commonWeight==null?'本次采用的对象权重。':
+   '各对象权重相同，<span class="math-label">wᵢ = '+esc(commonWeight)+'</span>。';
+ return '<dl class="local-formula-legend">'+row('V','本次评价的 '+esc(count)+' 个对象。')+
+  (weighted?row('w_i',weight):'')+
+  row('\\mu_i(a,s)','本人状态为 a、同伴状态为 s 时的总体条件均值。其余安排按原分配规则平均。')+'</dl>';
+}
 function localFormula(part) {
  const summary=part.summary||part.native?.summary, terms=summary?.constituent_arms;
  if(!Array.isArray(terms)||!terms.length)return ModelMath.render(summary?.identified_functional||'');
@@ -259,46 +294,68 @@ function localFormula(part) {
   const [a,b]=rational(positive[i].coefficient),[c,d]=rational(negative[i].coefficient);
   return a*d===-c*b&&state(positive[i])===state(positive[0])&&state(negative[i])===state(negative[0]);
  });
- const body=terms.map((t,i)=>{const c=String(t.coefficient),negative=c.startsWith('-'),v=negative?c.slice(1):c,[a,b]=v.split('/');return (negative?'-':i?'+':'')+(v==='1'?'':b?'\\frac{'+a+'}{'+b+'}':a)+'\\mu_{'+(nodes.indexOf(t.node_id)+1)+'}('+t.own_treatment+','+t.exposure_state+')';}).join('');
  const symbol=part.target?.kind==='MEAN'?'\\theta':'\\tau';
- let formula=body, weights='';
+ // Render complete signed terms independently. A long expansion can then
+ // flow across lines and does not exceed the per-expression TeX limit.
+ const expansion='<div class="formula formula-sum">'+terms.map((t,i)=>{
+  const c=String(t.coefficient),negative=c.startsWith('-'),v=negative?c.slice(1):c,[a,b]=v.split('/');
+  const sign=negative?'-':i?'+':'';
+  const weight=v==='1'?'':b?'\\frac{'+a+'}{'+b+'}':a;
+  const term=sign+weight+'\\mu_{'+(nodes.indexOf(t.node_id)+1)+'}('+state(t)+')';
+  return ModelMath.render('\\(\\displaystyle '+(i?'':symbol+'=')+term+'\\)');
+ }).join('')+'</div>';
+ let formula=expansion, commonWeight;
  if(factored){
-  formula='\\sum_{i\\in V} w_i\\left[\\mu_i('+state(positive[0])+')-\\mu_i('+state(negative[0])+')\\right]';
+  formula=ModelMath.render('\\['+symbol+'=\\sum_{i\\in V} w_i\\left[\\mu_i('+state(positive[0])+')-\\mu_i('+state(negative[0])+')\\right]\\]');
   const [a,b]=rational(positive[0].coefficient);
   const equal=positive.every(t=>{const [c,d]=rational(t.coefficient);return a*d===c*b;});
-  weights=equal?'各对象权重相同，wᵢ = '+positive[0].coefficient+'。':'wᵢ 为本次采用的对象权重。';
+  if(equal)commonWeight=positive[0].coefficient;
  }
- return ModelMath.render('\\['+symbol+'='+formula+'\\]')+'<p class="local-formula-legend">V 为本次评价的 '+nodes.length+' 个对象。'+esc(weights)+'μᵢ(a,s) 是本人状态为 a、同伴状态为 s 时的总体条件均值。其余安排按原分配规则平均。</p>'+
-  '<details class="local-formula-detail"><summary>查看展开公式与对象编号</summary>'+ModelMath.render('\\['+symbol+'='+body+'\\]')+'<p>'+nodes.map((n,i)=>(i+1)+'：'+esc(n)).join('；')+'</p></details>';
+ return formula+localFormulaLegend(nodes.length,{weighted:factored,commonWeight})+
+  '<details class="local-formula-detail"><summary>查看展开公式与对象编号</summary>'+expansion+'<p>'+nodes.map((n,i)=>(i+1)+'：'+esc(n)).join('；')+'</p></details>';
 }
 
 function render(result) {
  const r=result.direct_verification, e=r.joint_entry||r.population_ate||r.local_targets||{}, a=r.effective_answer||{};
- const labels={POINT:'可点识别',PARTIAL:'可确定上下界',INCOMPATIBLE:'资料与条件不能同时成立',BUNDLE_COMPLETE:'各问题已完成识别',NONIDENTIFIABLE:'在当前条件下不可点识别',BLOCKED:'本次未继续计算',NEEDS_INPUT:'需要补充信息',UNSUPPORTED:'当前入口尚未核验',READING_RECHECK_REQUIRED:'模型读取仍有分歧'};
+ const labels={INCOMPATIBLE:'资料与条件不能同时成立',BUNDLE_COMPLETE:'请分项查看核验记录',BLOCKED:'本次未继续计算',NEEDS_INPUT:'需要补充信息',UNSUPPORTED:'当前入口尚未核验',READING_RECHECK_REQUIRED:'模型读取仍有分歧'};
  const parts=e.parts||[];
  const target=e.reading?.dag_target?.value||e.reading?.network_target?.value||e.reading?.target?.value;
  const policyTarget=['randomized-full-assignment-means/1','observed-mean-binding/1'].includes(e.projection?.version)?target:null;
  const cert=e.native_result?.certificate;
  const outer=['NETWORK_MEAN_OUTER_BOUND','RESPONSIVE_POLICY_OUTER_BOUND'].includes(cert?.kind);
- if(result.independent_replay===true&&outer)labels.PARTIAL='已核验保守范围';
- const allPoint=result.independent_replay===true&&parts.length>0&&parts.every(p=>p.state==='POINT');
- const verdict=result.state==='BUNDLE_COMPLETE'&&allPoint?(parts.length===1?'可点识别':'全部问题可点识别'):(labels[result.state]||result.state);
- const original=result.original_model_answer||r.draft;
+ const outcome=conclusion(result);
+ const verdict=outcome?.title||labels[result.state]||'暂未完成核验';
+ const original=[result.original_model_answer,r.original_model_answer,r.draft].find(hasOriginal);
  // Compare the displayed first response only. The public replay gate is also required.
- const comparison={...r,draft:original,independent_replay:result.independent_replay===true&&r.independent_replay===true};
- const difference=typeof AnswerDifference==='undefined'?'':AnswerDifference.html(comparison,zh=>zh,esc);
- let html='<article class="result-card direct-id-result">'+(difference||phaseNote(result))+'<div class="direct-id-comparison"><section class="direct-id-model" aria-label="模型原答"><h3>LLM 原答</h3><p class="muted">'+(r.network_update?'这是补充材料前的初答。右侧已按补充内容重新核验。':r.coding_update?'这是补充编码前的初答。右侧已按补充后的材料重新核验。':'模型的首次回答，保留作对照。')+'</p>'+modelOriginalHTML(original);
+ const blocked=result.state==='BLOCKED';
+ const comparison={...r,draft:original,independent_replay:isVerified(result)&&r.independent_replay===true};
+ const difference=blocked||!original||typeof AnswerDifference==='undefined'?'':AnswerDifference.html(comparison,zh=>zh,esc);
+ let html='<article class="result-card direct-id-result">'+(original?difference||phaseNote(result):'')+'<div class="direct-id-comparison">';
+ html+='<section class="direct-id-model" aria-label="模型原答"><h3>LLM 原答</h3>';
+ if(original)html+='<p class="muted">'+(r.network_update?'这是补充材料前的初答。数学库已按补充内容重新核验。':r.coding_update?'这是补充编码前的初答。数学库已按补充后的材料重新核验。':'模型的首次回答，保留作对照。')+'</p>';
+ html+=modelOriginalHTML(original);
  if(result.reading_recovery_count)html+='<details><summary>重新读取后的回答</summary>'+modelOriginalHTML(r.draft)+'</details>';
- html+='</section><section class="direct-id-verified" aria-label="数学库核验"><h3>数学库核验</h3><p class="direct-id-verdict">'+esc(verdict)+'</p>';
+ html+='</section>';
+ const category=outcome?.category||(blocked?'missing':'other');
+ html+='<section class="direct-id-verified" data-category="'+category+'" aria-label="数学库核验"><h3>数学库核验</h3><p class="'+(outcome?'direct-id-verdict':'muted')+(category==='point'?' verified-point':'')+'">'+esc(verdict)+'</p>';
+ if(category==='partial'&&outer)html+='<p>已核验保守范围。</p>';
+ if(category==='nonidentifiable')html+='<p>在当前研究条件下，目标效应无法唯一确定。</p>';
+ if(outcome&&result.state==='BUNDLE_COMPLETE'&&parts.length>1)html+='<p>各问已分别核验。</p>';
  html+=recordTimingNote(r.network_update);
  const code=r.coding_update?.reading?.event_code;
  if(['0','1'].includes(code))html+='<p>按补充说明，所问事件对应编码 <strong>'+code+'</strong>。</p>';
  html+='<p>'+esc(e.message||a.reason||'')+'</p>';
+ if(result.reason_code==='SCIENTIFIC_CONDITION_DECLINED'){
+  const declined=(r.condition_review?.items||[]).filter(i=>r.review_record?.decisions?.[i.code]==='DECLINED');
+  html+='<p>本次不采用该方法所需的条件。这个决定已保留，不会自动改为采用。</p>';
+  if(declined.length)html+='<ul>'+declined.map(i=>'<li>'+esc(i.label)+'</li>').join('')+'</ul>';
+ }
  if(e.reason_code==='RECORDED_TREATMENT_DIFFERS'){
   const evidence=[...new Set((e.input_diagnostics?.[0]?.evidence||[]).map(x=>x.quote).filter(Boolean))];
   if(evidence.length)html+='<details><summary>查看记录依据</summary>'+
    evidence.map(text=>'<blockquote>'+esc(text)+'</blockquote>').join('')+'</details>';
  }
+ if(blocked && result.independent_replay)html+='<details><summary>查看核验记录与公式</summary>';
  if(result.independent_replay){
   html+='<p class="tag">证书独立重放通过</p>';
   if(r.population_ate)html+='<h4>识别公式或界限</h4>'+populationFormulaHTML(a);
@@ -307,6 +364,7 @@ function render(result) {
   if(a.value!=null)html+='<p>根据已知总体信息计算：'+esc(typeof a.value==='object'?JSON.stringify(a.value):a.value)+'</p>';
  }
  if(e.operation==='NETWORK_LOCAL_BUNDLE'||r.local_targets)html+=parts.map((p,i)=>'<section class="local-target-result"><h4>'+(parts.length===1?'本次问题':'问题 '+(i+1))+'</h4><p class="local-target-question">'+esc(p.question)+'</p>'+(parts.length>1?'<p class="local-target-verdict">'+esc(labels[p.state]||p.state)+'</p>':'')+(p.independent_replay||(result.independent_replay&&p.state==='POINT'&&p.native)?localFormula(p):'')+'<p>'+esc(p.message||'')+'</p></section>').join('');
+ if(blocked && result.independent_replay)html+='</details>';
  const adopted=r.review_record?.decisions||{}, items=(r.condition_review?.items||[]).filter(i=>adopted[i.code]==='ADOPTED');
  if(items.length)html+='<details><summary>本次采用的条件</summary><ul>'+items.map(i=>'<li><b>'+esc(i.label)+'</b><p>'+esc(i.quote||i.explanation||'')+'</p></li>').join('')+'</ul><p>结论以这些条件成立为前提；证书不证明现实中的假设成立。</p></details>';
  if(!result.independent_replay)html+='<p>模型回答尚未通过数学库核验，暂不能作为识别结论。</p>';
@@ -314,12 +372,16 @@ function render(result) {
  return html;
 }
 function phaseNote(result){
- return result?.independent_replay?'<p class="comparison-phase">左侧保留模型首次回答；右侧是读取核对及必要条件确认后的数学结果。两者对应不同阶段，请以右侧当前结论为准。</p>':'';
+ return isVerified(result)?'<p class="comparison-phase">模型原答保留作对照。请以核对研究材料、确认必要条件后的数学库结论为准。</p>':'';
 }
-function comparisonHTML(original,verified,result={}) {
- return '<article class="direct-id-result">'+phaseNote(result)+'<div class="direct-id-comparison"><section class="direct-id-model" aria-label="模型原答"><h3>LLM 原答</h3><p class="muted">首次回答</p>'+modelOriginalHTML(original)+'</section><section class="direct-id-verified" aria-label="数学库核验"><h3>数学库核验</h3>'+verified+'</section></div></article>';
+function comparisonHTML(original,verified,result={},question) {
+ const context=question&&!hasOriginal(original)?'<h4>研究问题</h4><p>'+esc(question)+'</p>':'';
+ const category=conclusion(result)?.category||(result.state==='BLOCKED'?'missing':'other');
+ return '<article class="direct-id-result">'+(hasOriginal(original)?phaseNote(result):'')+'<div class="direct-id-comparison">'+
+  '<section class="direct-id-model" aria-label="模型原答"><h3>LLM 原答</h3>'+(hasOriginal(original)?'<p class="muted">首次回答</p>':'')+modelOriginalHTML(original)+context+'</section>'+
+  '<section class="direct-id-verified" data-category="'+category+'" aria-label="数学库核验"><h3>数学库核验</h3>'+verified+'</section></div></article>';
 }
-return {render,modelOriginalHTML,jointCertificateHTML,comparisonHTML};
+return {render,modelOriginalHTML,jointCertificateHTML,comparisonHTML,isVerified,conclusion,localFormulaLegend};
 })();
 
 function recordTimingNote(update){
