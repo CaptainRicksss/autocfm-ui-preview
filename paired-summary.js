@@ -26,8 +26,15 @@
    ${r&&['POINT','PARTIAL'].includes(r.state)?`<details class="paired-comparison"><summary>比较不同条件下的结论</summary><p>只改变均值可比性，原分析保留。</p><p>原分析${r.decisions.mean_comparability==='ACCEPTED'?'采用这项条件；δ=0保留它':'不采用这项条件；δ=0是在本次对照中新增它'}。</p>${window.ConditionCatalog?.html(r.condition_catalog)||''}<p>δ 表示同一种方案的潜在平均结果在原两组间最多相差多少，单位与比例结果一致；不是处理效应的大小，也不是数据估计出来的参数。</p><label>偏差上限 δ<input id="paired-delta" type="number" min="0" max="1" step="0.05" value="0.1"></label><button id="paired-compare" class="secondary">比较精确可比、允许偏差与不要求可比</button><div class="paired-comparison-rows">${v.comparisons.map((c,i)=>`${math(c.formula)}<details class="paired-sample-comparison"><summary>用原样本估计端点和对照曲线</summary>${window.PairedSummaryPlot.curve(c.curve,i)}<p>每行仅是条件情境；δ=0要求均值可比，δ=1不要求均值可比。与原分析的差别在每行标明，样本代入端点不是置信区间。</p><table><thead><tr><th>条件</th><th>样本代入下界</th><th>样本代入上界</th></tr></thead><tbody>${c.rows.map(x=>`<tr><td>${esc(window.ConditionCatalog?.changeLabel(c,x.parameters.delta)||('δ = '+x.parameters.delta))}${!['0','1'].includes(String(x.parameters.delta))?' · δ='+esc(x.parameters.delta):''}</td><td>${fmt(x.lower)}</td><td>${fmt(x.upper)}</td></tr>`).join('')}</tbody></table></details>`).join('')}</div></details>`:''}
    <details><summary>数据、研究说明与本次记录</summary><p>第一方案：${esc(m.first_policy)}；第二方案：${esc(m.second_policy)}。结果：${esc(m.outcome)}。</p>${v.sources.map(s=>`<details><summary>${esc(s.label)}</summary><pre>${esc(s.text)}</pre></details>`).join('')}${v.supplements.map(s=>`<p>${esc(s)}</p>`).join('')}<a href="${esc(api.url(v.download))}" download>下载来源、条件决定、证书与对照</a></details><p class="paired-message" role="status"></p>`;
   window.PairedSummaryPlot.attach(host,v.comparisons);
-  host.querySelector('#paired-clarify')?.addEventListener('click',()=>action('clarify',{id:v.id,input_binding:v.input_binding,text:host.querySelector('#paired-reply').value}));
-  host.querySelector('#paired-confirm')?.addEventListener('click',e=>{e.target.disabled=true;const choices=Object.fromEntries([...host.querySelectorAll('[data-paired-choice]')].map(s=>[s.dataset.pairedChoice,s.value]));action('review',{id:v.id,binding_digest:v.binding_digest,choices});});
+  host.querySelector('#paired-clarify')?.addEventListener('click',()=>{
+   if(window.IDSettings.requireModel())action('clarify',{id:v.id,input_binding:v.input_binding,text:host.querySelector('#paired-reply').value});
+  });
+  host.querySelector('#paired-confirm')?.addEventListener('click',e=>{
+   if(!window.IDSettings.requireModel())return;
+   e.target.disabled=true;
+   const choices=Object.fromEntries([...host.querySelectorAll('[data-paired-choice]')].map(s=>[s.dataset.pairedChoice,s.value]));
+   action('review',{id:v.id,binding_digest:v.binding_digest,choices});
+  });
   host.querySelector('#paired-compare')?.addEventListener('click',async e=>{e.target.disabled=true;await action('compare',{id:v.id,binding_digest:v.binding_digest,deltas:[...new Set(['0',document.getElementById('paired-delta').value,'1'])]});e.target.disabled=false;});
   const estimation=document.getElementById('alternative-estimation');
   if(estimation){estimation.replaceChildren(...host.querySelectorAll('.paired-estimation,.paired-comparison'));const note=document.createElement('p');note.className='paired-message';note.setAttribute('role','status');estimation.append(note);window.AutoCFMProject?.alternative(v,'paired');}

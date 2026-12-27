@@ -7,6 +7,40 @@
   let initialized = false, healthState = null, docsDraft, modelDraft;
   let pendingFiles = [], modelBusy = false;
   const previewMode = () => !!healthState?.preview_example || healthState?.csrf === 'preview-token';
+  function canReuseKey() {
+    const h = healthState, provider = el('provider').value;
+    return !!h?.configured && h.provider === provider &&
+      connectionInput().base_url === (h.model_settings?.base_url || providerCatalog[provider]?.base_url || '').replace(/\/+$/, '');
+  }
+  function modelReady() {
+    return !modelBusy && !providerSettingsDirty && !el('api-key').value.trim() &&
+      canReuseKey() && !!connectionInput().model;
+  }
+
+  // Only an explicit example selection may resume on save. Never auto-submit a study.
+  function requireModel(example = null) {
+    if (modelReady()) return true;
+    if (modelBusy) {
+      window.IDWorkspace.toast('正在保存模型连接，请稍候。');
+      return false;
+    }
+    window.IDWorkspace.openDialog('model');
+    modelDraft.example = example;
+    el('ids-model-request').textContent = example
+      ? '保存模型连接后，将自动载入「' + example.title + '」。'
+      : '请先保存模型连接，再继续因果识别。';
+    const key = el('api-key');
+    const missing = !canReuseKey() && !key.value.trim();
+    if (missing) key.setAttribute('aria-invalid','true');
+    else key.removeAttribute('aria-invalid');
+    (missing ? key : el('save-key')).focus({preventScroll:true});
+    return false;
+  }
+  function dismissRequest() {
+    if (modelDraft) modelDraft.example = null;
+    el('ids-model-request').textContent = '';
+    el('api-key').removeAttribute('aria-invalid');
+  }
   function node(tag, className, text) {
     const element = document.createElement(tag);
     if (className) element.className = className;
@@ -98,12 +132,15 @@
   }
 
   function syncProvider() {
-    const provider = el('provider').value;
     // connectionFields owns the provider fields, hints and documentation link.
     el('ids-preview-note').hidden = !previewMode();
+    const key = el('api-key');
+    key.required = !canReuseKey();
+    key.placeholder = !key.required ? '已保存密钥，留空可沿用' :
+      previewMode() ? '预览请填写 demo，请勿输入真实密钥' : '请输入所选平台的 API Key';
     el('connection').hidden = false;
     el('connection').classList.toggle('ids-connected', el('connection').textContent.includes('已连接'));
-    el('key-status').classList.toggle('ids-connected', !!healthState?.configured && healthState.provider === provider && !providerSettingsDirty);
+    el('key-status').classList.toggle('ids-connected', modelReady());
   }
 
   function setVisible(visible) {
@@ -121,13 +158,19 @@
     status.setAttribute('role', 'status');
     status.append(el('key-status'), el('connection'));
     el('id-model-title').parentElement.after(status);
-    const help = node('p', 'ids-hint', '实时因果识别需要配置模型和密钥。iPFN 效应估计与策略仿真使用本地预训练权重，无需配置 API Key。');
+    const help = node('p', 'ids-hint', '载入示例和进行因果识别需要 API Key。查看历史结果、效应估计和策略决策无需密钥。');
     const preview = node('p', 'ids-hint', '当前为公开预览，连接状态仅在浏览器内模拟，请勿输入真实密钥。');
     preview.id = 'ids-preview-note';
     preview.hidden = true;
     const hint = node('div', 'ids-model-help');
     hint.append(help, preview);
     const key = el('api-key'), label = key.parentElement;
+    // Editing the question abandons any earlier request to replace the draft.
+    el('question').addEventListener('input', dismissRequest);
+    key.addEventListener('input', () => {
+      el('key-status').textContent = key.value.trim() ? '密钥已填写，请保存设置' :
+        providerSettingsDirty ? '连接参数已修改，请重新保存' : modelDraft?.status || '尚未配置 API Key';
+    });
     const endpoints = label.parentElement;
     const eye = node('button');
     eye.type = 'button';
@@ -145,11 +188,15 @@
     const error = node('p', 'ids-error');
     error.id = 'ids-model-error';
     error.setAttribute('role', 'alert');
+    const request = node('p', 'ids-request');
+    request.id = 'ids-model-request';
+    request.setAttribute('role', 'status');
+    key.setAttribute('aria-describedby','ids-model-request ids-model-error ids-preview-note');
     const fields = node('section');
     const picker = el('provider').closest('.paired');
     picker.classList.add('ids-model-picker');
     picker.append(el('custom-model-field'));
-    fields.append(picker,
+    fields.append(request, picker,
       endpoints, el('workspace-field'), el('custom-protocol'),
       el('provider-note'), el('provider-verification').parentElement, error, hint);
     const save = el('save-key'), clear = el('clear-key');
@@ -172,7 +219,9 @@
     });
     fields.addEventListener('input', () => {
       error.textContent = '';
-      el('key-status').classList.remove('ids-connected');
+      key.removeAttribute('aria-invalid');
+      syncProvider();
+      window.IDWorkspace.refresh();
     });
     const importKey = file.onchange;
     file.onchange = async () => {
@@ -182,7 +231,9 @@
         setVisible(false);
         await importKey.call(file);
         if (!draft || draft !== modelDraft || el('provider').value !== provider) key.value = '';
-        el('key-status').classList.remove('ids-connected');
+        key.removeAttribute('aria-invalid');
+        syncProvider();
+        window.IDWorkspace.refresh();
       } catch (e) { error.textContent = e.message; }
       finally { file.value = ''; }
     };
@@ -190,6 +241,12 @@
       const original = button.onclick;
       button.onclick = async () => {
         if (modelBusy) return;
+        if (button === save && !key.value.trim() && !canReuseKey()) {
+          error.textContent = previewMode() ? '请填写演示密钥 demo。' : '请填写 API Key。';
+          key.setAttribute('aria-invalid','true');
+          key.focus();
+          return;
+        }
         if (button === save && el('model-id').value === '__custom__' && !el('custom-model-id').value.trim()) {
           error.textContent = '请填写所选平台已开通的模型 ID。';
           el('custom-model-id').focus();
@@ -212,17 +269,29 @@
           // Clearing a key keeps the editor open. The refreshed health response
           // owns the default model and any pending parameter edits.
           if (button === clear) {
+            dismissRequest();
             if (modelDraft) modelDraft.status = el('key-status').textContent;
             window.IDWorkspace.toast('已清除密钥');
             return;
           }
           if (modelDraft === draft) {
+            const example = draft?.example;
+            dismissRequest();
             modelDraft = null;
             if (body.closest('dialog').open) window.IDWorkspace.closeDialog('save','question');
+            if (example) {
+              // The finally block releases the busy state before the guarded load.
+              queueMicrotask(() => loadExample(example));
+              return;
+            }
           }
           window.IDWorkspace.toast(previewMode() ? '已保存预览设置' : '模型连接已保存到本机内存，尚未测试账号权限。');
         } catch (e) { error.textContent = e.message; }
-        finally { fields.inert = save.disabled = clear.disabled = modelBusy = false; }
+        finally {
+          fields.inert = save.disabled = clear.disabled = modelBusy = false;
+          syncProvider();
+          window.IDWorkspace.refresh();
+        }
       };
     }
   }
@@ -256,12 +325,14 @@
   }
 
   function summary() {
-    const h = healthState, provider = h?.providers?.[h?.provider], ready = !!h?.configured;
+    const h = healthState, provider = h?.providers?.[h?.provider], ready = modelReady();
+    const dirty = providerSettingsDirty || !!el('api-key').value.trim();
     const model = h?.model_settings?.model || provider?.model;
     const platform = provider?.label || h?.provider;
     return {docs: docsDraft?.summary || docsSummary(), model: {
-      status: ready ? '已就绪' : '未配置密钥', ready, model, platform,
-      summary: ready ? [model,platform].filter(Boolean).join(' · ') : '尚未配置 API Key'
+      status: ready ? '已就绪' : dirty ? '待保存' : '必填', ready, model, platform,
+      summary: ready ? [model,platform].filter(Boolean).join(' · ') :
+        dirty ? '请保存模型连接' : '因果识别需配置 API Key'
     }};
   }
 
@@ -292,6 +363,7 @@
       renderFiles();
       docsDraft = null;
     } else if (name === 'model' && modelDraft) {
+      dismissRequest();
       setVisible(false);
       el('api-key').value = el('key-file').value = '';
       providerSettingsDirty = false;
@@ -318,5 +390,7 @@
     if (healthState || savedConnection) syncHealth(healthState || savedConnection);
   }
 
-  window.IDSettings = {init, syncHealth, begin, commit, cancel, summary, resetDocs, maskKey:()=>setVisible(false)};
+  window.IDSettings = {init, syncHealth, begin, commit, cancel, summary, resetDocs,
+    requireModel, canReuseKey, previewMode, dismissRequest,
+    maskKey(){dismissRequest();setVisible(false);}};
 })();

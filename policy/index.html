@@ -1,27 +1,27 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><base href="/autocfm-ui-preview/"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Auto Network Causal Inference · 网络因果推断工作台</title><meta name="autocfm-api-base-url" content=""><meta name="description" content="Auto Network Causal Inference（网络因果推断工作台）聚焦网络干扰场景，连接 ID 识别预处理、iPFN 效应估计与 Policy 策略分配。"><link rel="icon" href="favicon.svg"><link rel="stylesheet" href="style.css?v=20261227-3"><link rel="stylesheet" href="review-view.css?v=20261227-3"><link rel="stylesheet" href="estimation-view.css?v=20261227-3"><link rel="stylesheet" href="policy-view.css?v=20261227-3"><script src="site-shell.js?v=20261227-3" defer></script><script src="policy-view.js?v=20261227-3" defer></script><script src="api-client.js?v=20261227-3" defer></script><script src="preview-review.js?v=20261227-3" defer></script><script src="preview-simulation.js?v=20261227-3" defer></script><script src="static-preview-api.js?v=20261227-3" defer></script><script src="review-model.js?v=20261227-3" defer></script><script src="review-view.js?v=20261227-3" defer></script><script src="vendor/katex/katex.min.js?v=20261227-3" defer></script><script src="model-math.js?v=20261227-3" defer></script><script src="symbolic-bounds.js?v=20261227-3" defer></script><script src="answer-difference.js?v=20261227-3" defer></script><script src="direct-id-view.js?v=20261227-3" defer></script><script src="synthetic-paper.js?v=20261227-3" defer></script><link rel="stylesheet" href="condition-comparison.css?v=20261227-3"><script src="condition-catalog.js?v=20261227-3" defer></script><script src="condition-values.js?v=20261227-3" defer></script><script src="condition-comparison.js?v=20261227-3" defer></script><link rel="stylesheet" href="run-status.css?v=20261227-3"><script src="run-status.js?v=20261227-3" defer></script><script src="id-handoff.js?v=20261227-3" defer></script><script src="app.js?v=20261227-3" defer></script><script src="study-input.js?v=20261227-3" defer></script><script src="input-files.js?v=20261227-3" defer></script><script src="ate-uncertainty.js?v=20261227-3" defer></script><script src="estimation-view.js?v=20261227-3" defer></script><link rel="stylesheet" href="sequential.css?v=20261227-3"><script src="simulation-preview.js?v=20261227-3" defer></script><script src="sequential-world.js?v=20261227-3" defer></script><script src="sequential.js?v=20261227-3" defer></script><script src="policy-workspace.js?v=20261227-3" defer></script><script src="offline-simulation.js?v=20261227-3" defer></script><link rel="stylesheet" href="apple-theme.css?v=20261227-3"><link rel="stylesheet" href="study-input.css?v=20261227-3"><link rel="stylesheet" href="synthetic-paper.css?v=20261227-3"><link rel="stylesheet" href="identification-intro.css?v=20261227-3"><script defer src="identification-intro.js?v=20261227-3"></script><link rel="stylesheet" href="offline-simulation.css?v=20261227-3"><link rel="stylesheet" href="directed-study.css?v=20261227-3"><script src="directed-mean-plot.js?v=20261227-3" defer></script><script src="directed-study.js?v=20261227-3" defer></script><link rel="stylesheet" href="paired-summary.css?v=20261227-3"><script src="paired-summary-plot.js?v=20261227-3" defer></script><script src="paired-summary.js?v=20261227-3" defer></script><link rel="stylesheet" href="workbench-pages.css?v=20261227-3"><link rel="stylesheet" href="luminous-theme.css?v=20261227-3"><link rel="stylesheet" href="typography.css?v=20261227-3"><link rel="stylesheet" href="epoch-theme.css?v=20261227-3"><script src="research-project.js?v=20261227-3" defer></script><script src="luminous-ui.js?v=20261227-3" defer></script><link rel="stylesheet" href="id-workspace.css?v=20261227-3">
-<link rel="stylesheet" href="id-data.css?v=20261227-3">
-<link rel="stylesheet" href="id-settings.css?v=20261227-3">
-<link rel="stylesheet" href="id-panel.css?v=20261227-3">
-<link rel="stylesheet" href="id-results.css?v=20261227-3">
-<link rel="stylesheet" href="icons.css?v=20261227-3">
-<link rel="stylesheet" href="policy-workspace.css?v=20261227-3">
-<link rel="stylesheet" href="policy-offline-ui.css?v=20261227-3">
-<link rel="stylesheet" href="policy-online-ui.css?v=20261227-3">
-<link rel="stylesheet" href="policy-reference.css?v=20261227-3">
-<link rel="stylesheet" href="estimation-workspace.css?v=20261227-3">
-<link rel="stylesheet" href="home.css?v=20261227-3">
-<script src="home-network.js?v=20261227-3" defer></script>
-<script src="estimation-contrast.js?v=20261227-3" defer></script>
-<script src="estimation-input.js?v=20261227-3" defer></script>
-<script src="estimation-npz.js?v=20261227-3" defer></script>
-<script src="direct-estimation.js?v=20261227-3" defer></script>
-<script src="estimation-example.js?v=20261227-3" defer></script>
-<script src="id-data.js?v=20261227-3" defer></script>
-<script src="id-settings.js?v=20261227-3" defer></script>
-<script src="id-example-results.js?v=20261227-3" defer></script>
-<script src="id-panel.js?v=20261227-3" defer></script>
-<script src="id-workspace.js?v=20261227-3" defer></script>
+<html lang="zh-CN"><head><meta charset="utf-8"><base href="/autocfm-ui-preview/"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Auto Network Causal Inference · 网络因果推断工作台</title><meta name="autocfm-api-base-url" content=""><meta name="description" content="Auto Network Causal Inference（网络因果推断工作台）聚焦网络干扰场景，连接 ID 识别预处理、iPFN 效应估计与 Policy 策略分配。"><link rel="icon" href="favicon.svg"><link rel="stylesheet" href="style.css?v=20261227-4"><link rel="stylesheet" href="review-view.css?v=20261227-4"><link rel="stylesheet" href="estimation-view.css?v=20261227-4"><link rel="stylesheet" href="policy-view.css?v=20261227-4"><script src="site-shell.js?v=20261227-4" defer></script><script src="policy-view.js?v=20261227-4" defer></script><script src="api-client.js?v=20261227-4" defer></script><script src="preview-review.js?v=20261227-4" defer></script><script src="preview-simulation.js?v=20261227-4" defer></script><script src="static-preview-api.js?v=20261227-4" defer></script><script src="review-model.js?v=20261227-4" defer></script><script src="review-view.js?v=20261227-4" defer></script><script src="vendor/katex/katex.min.js?v=20261227-4" defer></script><script src="model-math.js?v=20261227-4" defer></script><script src="symbolic-bounds.js?v=20261227-4" defer></script><script src="answer-difference.js?v=20261227-4" defer></script><script src="direct-id-view.js?v=20261227-4" defer></script><script src="synthetic-paper.js?v=20261227-4" defer></script><link rel="stylesheet" href="condition-comparison.css?v=20261227-4"><script src="condition-catalog.js?v=20261227-4" defer></script><script src="condition-values.js?v=20261227-4" defer></script><script src="condition-comparison.js?v=20261227-4" defer></script><link rel="stylesheet" href="run-status.css?v=20261227-4"><script src="run-status.js?v=20261227-4" defer></script><script src="id-handoff.js?v=20261227-4" defer></script><script src="app.js?v=20261227-4" defer></script><script src="study-input.js?v=20261227-4" defer></script><script src="input-files.js?v=20261227-4" defer></script><script src="ate-uncertainty.js?v=20261227-4" defer></script><script src="estimation-view.js?v=20261227-4" defer></script><link rel="stylesheet" href="sequential.css?v=20261227-4"><script src="simulation-preview.js?v=20261227-4" defer></script><script src="sequential-world.js?v=20261227-4" defer></script><script src="sequential.js?v=20261227-4" defer></script><script src="policy-workspace.js?v=20261227-4" defer></script><script src="offline-simulation.js?v=20261227-4" defer></script><link rel="stylesheet" href="apple-theme.css?v=20261227-4"><link rel="stylesheet" href="study-input.css?v=20261227-4"><link rel="stylesheet" href="synthetic-paper.css?v=20261227-4"><link rel="stylesheet" href="identification-intro.css?v=20261227-4"><script defer src="identification-intro.js?v=20261227-4"></script><link rel="stylesheet" href="offline-simulation.css?v=20261227-4"><link rel="stylesheet" href="directed-study.css?v=20261227-4"><script src="directed-mean-plot.js?v=20261227-4" defer></script><script src="directed-study.js?v=20261227-4" defer></script><link rel="stylesheet" href="paired-summary.css?v=20261227-4"><script src="paired-summary-plot.js?v=20261227-4" defer></script><script src="paired-summary.js?v=20261227-4" defer></script><link rel="stylesheet" href="workbench-pages.css?v=20261227-4"><link rel="stylesheet" href="luminous-theme.css?v=20261227-4"><link rel="stylesheet" href="typography.css?v=20261227-4"><link rel="stylesheet" href="epoch-theme.css?v=20261227-4"><script src="research-project.js?v=20261227-4" defer></script><script src="luminous-ui.js?v=20261227-4" defer></script><link rel="stylesheet" href="id-workspace.css?v=20261227-4">
+<link rel="stylesheet" href="id-data.css?v=20261227-4">
+<link rel="stylesheet" href="id-settings.css?v=20261227-4">
+<link rel="stylesheet" href="id-panel.css?v=20261227-4">
+<link rel="stylesheet" href="id-results.css?v=20261227-4">
+<link rel="stylesheet" href="icons.css?v=20261227-4">
+<link rel="stylesheet" href="policy-workspace.css?v=20261227-4">
+<link rel="stylesheet" href="policy-offline-ui.css?v=20261227-4">
+<link rel="stylesheet" href="policy-online-ui.css?v=20261227-4">
+<link rel="stylesheet" href="policy-reference.css?v=20261227-4">
+<link rel="stylesheet" href="estimation-workspace.css?v=20261227-4">
+<link rel="stylesheet" href="home.css?v=20261227-4">
+<script src="home-network.js?v=20261227-4" defer></script>
+<script src="estimation-contrast.js?v=20261227-4" defer></script>
+<script src="estimation-input.js?v=20261227-4" defer></script>
+<script src="estimation-npz.js?v=20261227-4" defer></script>
+<script src="direct-estimation.js?v=20261227-4" defer></script>
+<script src="estimation-example.js?v=20261227-4" defer></script>
+<script src="id-data.js?v=20261227-4" defer></script>
+<script src="id-settings.js?v=20261227-4" defer></script>
+<script src="id-example-results.js?v=20261227-4" defer></script>
+<script src="id-panel.js?v=20261227-4" defer></script>
+<script src="id-workspace.js?v=20261227-4" defer></script>
 </head>
 <body class="catalyst-preview apple-preview" data-site-page="home"><div class="ambient-aurora" aria-hidden="true"><span class="aurora-orb aurora-orb-1"></span><span class="aurora-orb aurora-orb-2"></span><span class="aurora-orb aurora-orb-3"></span></div><div id="brand-intro" class="brand-intro" role="dialog" aria-modal="true" aria-label="Auto Network Causal Inference 开场动画" hidden>
   <div class="brand-intro-glow" aria-hidden="true"></div>
@@ -196,7 +196,7 @@
                 <div><button class="id-config" data-open="data"><i class="id-card-art" aria-hidden="true"></i><span>未选择</span><b>上传数据</b><small>CSV/Excel 或 NPZ+JSON</small></button></div>
                 <div><button class="id-config" data-open="network"><i class="id-card-art" aria-hidden="true"></i><span>可选</span><b>对象与关系</b><small>对象名单与关系边表</small></button></div>
                 <div><button class="id-config" data-open="docs"><i class="id-card-art" aria-hidden="true"></i><span>可选</span><b>研究说明与附件</b><small>方案文档与高级规格</small></button></div>
-                <div><button class="id-config" data-open="model"><i class="id-card-art" aria-hidden="true"></i><span>未配置密钥</span><b>模型连接</b><small>尚未配置 API Key</small></button></div>
+                <div><button class="id-config" data-open="model"><i class="id-card-art" aria-hidden="true"></i><span>必填</span><b>模型连接</b><small>因果识别需配置 API Key</small></button></div>
               </div>
               <div class="id-file-tools">
                 <div id="upload-receipt" aria-live="polite"></div>

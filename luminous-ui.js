@@ -634,7 +634,7 @@
       const featured = window.IDFeatured || examples.find(item=>item.id==='n100');
       const commands = [
         ...Object.entries({data:'上传数据',network:'对象与关系',docs:'研究说明与附件',model:'模型连接'}).map(([key,title])=>({
-          group:'因果识别',title,subtitle:'打开配置',tag:'设置',dialog:key,run:identify(()=>window.IDWorkspace.openDialog(key),key==='model')
+          group:'因果识别',title,subtitle:'打开配置',tag:'设置',dialog:key,run:identify(()=>window.IDWorkspace.openDialog(key))
         })),
         {group:'因果识别',title:'示例',subtitle:['estimation','policy'].includes(window.WorkbenchRouter.page)?'检索示例与历史结果':'展开示例栏',tag:'工作台',run:identify(()=>window.IDWorkspace.openPanel(),true)},
         {group:'因果识别',title:'分析记录',subtitle:'查看本项目的分析记录',tag:'工作台',run:identify(()=>window.IDWorkspace.openDialog('history'),true)},

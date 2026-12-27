@@ -8,7 +8,7 @@
   const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[char]));
   const json = value => esc(JSON.stringify(value, null, 2));
   const titles = {
-    FIELD_REVIEW:'业务字段核对', METHOD_READING_REVIEW:'方法读取核对', PLAN_REVIEW:'目标与方法计划', SCIENCE_REVIEW:'研究假设：请明确作出决定', DATA_ALIGNMENT:'估计数据与研究口径对应', POLICY_PURPOSE:'策略用途与评价范围', MATERIAL_REVIEW:'材料完整性核对', NOTE_REVIEW:'备注与缺项核对', INFORMATION_REVIEW:'总体信息与来源', READING_RECHECK:'选择需要重新读取的内容', READING_CHANGE_REVIEW:'读取变更核对', CONFLICT_REVIEW:'原材料冲突定位', QUERY_SELECTION:'选择本次研究问题', CLARIFICATION:'需要你补充的信息', RESEARCH_USE:'确认本次研究用途', EXTERNAL_DISCLOSURE:'确认本次材料发送范围', INTAKE_STOP_REVIEW:'读取停止原因核对', PROVIDER_INPUT:'配置模型连接', DATA_INPUT:'补充估计数据'
+    FIELD_REVIEW:'业务字段核对', METHOD_READING_REVIEW:'方法读取核对', PLAN_REVIEW:'目标与方法计划', SCIENCE_REVIEW:'研究假设：请明确作出决定', DATA_ALIGNMENT:'估计数据与研究口径对应', POLICY_PURPOSE:'策略用途与评价范围', MATERIAL_REVIEW:'材料完整性核对', NOTE_REVIEW:'备注与缺项核对', INFORMATION_REVIEW:'总体信息与来源', READING_RECHECK:'选择需要重新读取的内容', READING_CHANGE_REVIEW:'读取变更核对', CONFLICT_REVIEW:'原材料冲突定位', QUERY_SELECTION:'选择本次研究问题', CLARIFICATION:'需要你补充的信息', RESEARCH_USE:'确认本次研究用途', EXTERNAL_DISCLOSURE:'确认本次材料发送范围', INTAKE_STOP_REVIEW:'读取停止原因核对', PROVIDER_INPUT:'继续效应估计', DATA_INPUT:'补充估计数据'
   };
   const labels = {PENDING:'待核对', ACCEPTED:'确认采用', REJECTED:'不采用／拒绝', REPRESENTED:'已在事实中保留', OMITTED_ESTIMATION_NOTE:'遗漏的纯记录说明', SOURCE_STATES_MISSING:'原文明示缺失', MATERIAL_GAP:'材料确实缺项', READING_ERROR:'读取有误', NONBLOCKING_COMMENT:'不阻断的说明', DEFER_TO_MATHEMATICS:'交由数学检查', OMITTED_OR_MISREAD:'遗漏或误读', POSSIBLE_DUPLICATION:'可能重复', UNSUPPORTED_ADDITION:'无材料支持的增补', WIRE_FORMAT_ERROR:'结构格式错误', field_role:'字段归属', value_state:'取值与确定程度', source_coverage:'引用完整性', disposition:'本项判断', issue_kind:'复核原因'};
   function select(field, choices, value) {
@@ -177,7 +177,7 @@
     const rows = model.template(request, run.response_template);
     const research = run.research_context || request.context?.research || request.context?.research_context || request.context || {};
     get('#compact-review').innerHTML = `<p>${['SCIENCE_REVIEW','DATA_ALIGNMENT','POLICY_PURPOSE'].includes(request.kind) ? '此阶段需要研究者本人逐项作出决定并签署。' : '请按当前请求逐项核对，未勾选的条目不会提交。'} 默认“待核对”不表示同意。</p>` + sourceHTML(request);
-    get('#review-fields').innerHTML = model.consent(request.kind) ? consentHTML(request, research) : rows.length ? request.items.map((item, index) => itemHTML(request, item, rows[index])).join('') : '<p>请通过上方的模型连接或文件输入提供所需内容，再重试读取。完整请求已保留。</p>';
+    get('#review-fields').innerHTML = model.consent(request.kind) ? consentHTML(request, research) : rows.length ? request.items.map((item, index) => itemHTML(request, item, rows[index])).join('') : '<p>请补充所需内容，再重试读取。完整请求已保留。</p>';
     get('#review-json').closest('details').hidden = model.consent(request.kind) || inputRequest;
     const science = request.kind === 'SCIENCE_REVIEW' && request.items.every(item => item.answer_type === 'NativeDecisionJudgment');
     const alignment = request.kind === 'DATA_ALIGNMENT' && !!request.context?.factual_digest && request.items.length === 5 && request.items.every(item=>item.answer_type==='NativeDecisionJudgment' && alignmentLabels[item.item_id]);

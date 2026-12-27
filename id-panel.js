@@ -168,6 +168,7 @@ window.IDPanel = (() => {
       } else {
         expandedId = null;
         hidePreview();
+        syncSelection();
         loadExample(x);
       }
     };

@@ -25,7 +25,7 @@
     loadBtn.disabled = !select.value || Boolean(current?.busy);
   }
   function shell() {
-    content.innerHTML = `<p>从完整研究文件运行有向提名网络分析。这里直接核验明确的研究规格，无需调用大模型。</p>
+    content.innerHTML = `<p>请先保存模型连接，再载入有向提名网络研究。研究规格由本地程序核验。</p>
       <div class="directed-chooser"><label>本地研究<select id="directed-preset"><option value="">正在载入本地研究…</option></select></label>
       <button id="directed-load" class="secondary" type="button" disabled>载入研究</button>
       <label class="directed-upload">或上传研究文件<input id="directed-upload" type="file" accept=".json"></label></div>
@@ -52,6 +52,7 @@
     };
   }
   async function start(payload) {
+    if (!window.IDSettings.requireModel()) return;
     content.querySelector('.directed-message').textContent = '';
     try {
       if (current?.busy) throw new Error('当前研究仍在计算，请等待完成。');
@@ -128,6 +129,7 @@
     if(follow)follow.onclick=async()=>{
       const text=box.querySelector('#directed-clarification-text').value.trim();
       if(!text)return error(new Error('请填写补充说明。'));
+      if(!window.IDSettings.requireModel())return;
       follow.disabled=true;
       try{await api.request('/api/directed/clarify',{id:v.id,input_binding:v.input_binding,text});await poll(v.id);}
       catch(e){error(e);follow.disabled=false;}
@@ -143,6 +145,7 @@
       caption();
     }
     if (button) button.onclick = async () => {
+      if (!window.IDSettings.requireModel()) return;
       const choices = Object.fromEntries([...box.querySelectorAll('[data-directed-choice]')].map(el => [el.dataset.directedChoice,el.value]));
       button.disabled = true;
       try {

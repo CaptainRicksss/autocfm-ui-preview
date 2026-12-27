@@ -60,11 +60,23 @@
     if(path==='/api/health')return {...await read('preview-health.json'),...preferences};
     if(path==='/api/examples')return structuredClone(await read('examples.json'));
     if(path==='/api/credentials'){
-      preferences.configured=Boolean(body.key?.trim() || (body.reuse_key&&preferences.configured));
-      if(body.settings)preferences.model_settings=body.settings;
-      if(body.provider)preferences.provider=body.provider;
-      return {ok:true,configured:preferences.configured};
+      const {provider,settings}=body;
+      if(!body.key?.trim()&&!body.reuse_key){
+        preferences.configured=false;
+        return {ok:true,configured:false};
+      }
+      if(!settings?.model||!settings.base_url||!(await read('preview-health.json')).providers[provider])
+        throw Error('MODEL_SETTINGS_INVALID');
+      if(!body.key?.trim()&&(!preferences.configured||provider!==preferences.provider||
+          settings.base_url!==preferences.model_settings.base_url))
+        throw Error('切换平台或服务地址后，请重新填写 API Key。');
+      Object.assign(preferences,{configured:true,provider,model_settings:settings});
+      return {ok:true,configured:true};
     }
+    const identification=['/api/start','/api/directed/start','/api/directed/review','/api/directed/clarify'].includes(path)||
+      (path==='/api/action'&&['clarify','review','retry_reading','recheck','retry_review'].includes(body?.action));
+    if(identification&&(!preferences.configured||(body.provider&&body.provider!==preferences.provider)))
+      throw Error('请先保存因果识别的模型连接和 API Key。');
     if(path==='/api/method-likes')return likes(body);
     if(path==='/api/example-policy'||path==='/api/example-estimation'){
       const id=params.get('id');

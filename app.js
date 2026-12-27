@@ -32,7 +32,7 @@ Object.assign(stageNames,{A0:'读取研究问题',FACT:'读取研究安排与资
  READING_RECHECK:'核对读取分歧',READING_CHANGE_REVIEW:'核对重新读取的结果',SCIENCE_REVIEW:'确认研究假设',
  INFORMATION_REVIEW:'核对信息来源',MATERIAL_REVIEW:'核对研究材料',NOTE_REVIEW:'核对材料说明',
  CONFLICT_REVIEW:'核对材料中的分歧',CLARIFICATION:'补充必要信息',DATA_ALIGNMENT:'核对估计数据',
- DATA_INPUT:'准备数据',PROVIDER_INPUT:'配置模型连接',ESTIMATION_ADMISSION:'检查能否继续估计',POLICY_PURPOSE:'确认策略目标'});
+ DATA_INPUT:'准备数据',PROVIDER_INPUT:'继续效应估计',ESTIMATION_ADMISSION:'检查能否继续估计',POLICY_PURPOSE:'确认策略目标'});
 function activityMessage(event){
  const match=String(event?.message||'').match(/^([A-Z][A-Z_0-9]*) · ([A-Z][A-Z_0-9]*)$/);
  if(!match)return event?.message||stageNames[event?.stage]||'流程状态已更新';
@@ -124,7 +124,7 @@ async function health(){
   h.providers=await previewCatalog;
   if(h.provider==='deepseek' && h.model_settings?.base_url===h.providers.sufe.base_url)h.provider='sufe';
  }
- csrf=h.csrf;serviceFeatures=h.features||[];conditionTerms=h.condition_terms||{};coverageInfo=h.coverage_summary||null;syncProviderOptions(h);connectionFields();$('#connection').textContent='本地服务已连接';$('#key-status').textContent=h.configured?'已保存 '+(h.providers[h.provider].label||h.provider)+' · '+(h.model_settings?.model||h.providers[h.provider].model):'尚未配置 API Key';if(!h.configured)$('#api-settings').open=true;window.IDFeatured=h.preview_example;window.IDSettings?.syncHealth(h);return h;}
+ csrf=h.csrf;serviceFeatures=h.features||[];conditionTerms=h.condition_terms||{};coverageInfo=h.coverage_summary||null;syncProviderOptions(h);connectionFields();$('#connection').textContent='公开预览';$('#key-status').textContent=h.configured?'已保存 '+(h.providers[h.provider].label||h.provider)+' · '+(h.model_settings?.model||h.providers[h.provider].model):'尚未配置 API Key';if(!h.configured)$('#api-settings').open=true;window.IDFeatured=h.preview_example;window.IDSettings?.syncHealth(h);return h;}
 function claim(x){if(x===null||x===undefined)return '未提供';if(typeof x==='string')return x==='UNKNOWN'?'原文未提供／保持未知':x;if(x.value!==undefined)return x.value??x.reason??x.state;if(x.reason)return x.reason;if(x.kind&&Object.keys(x).length===1)return x.kind;return JSON.stringify(x,null,2);}
 function selects(options,value,attrs=''){return `<select ${attrs}>${options.map(x=>`<option value="${esc(x)}" ${x===value?'selected':''}>${esc(choiceLabels[x]||x)}</option>`).join('')}</select>`;}
 function renderExamples(){
@@ -145,6 +145,10 @@ function invalidateExampleLoad(){
 }
 async function loadExample(x){
  if(directedBusy||startSubmitting){message('当前研究仍在处理，请等待完成后再载入。',true);return;}
+ if(!window.IDSettings.requireModel(x))return;
+ return populateStudy(x);
+}
+async function populateStudy(x){
  // Commit the new selection before scrolling. A second click (e.g. Skip)
  // must never cancel the selection or pick up the previous study.
  window.AutoCFMProject?.newDraft();
@@ -197,6 +201,7 @@ function clearInput(){
 $('#question').oninput=()=>{inputTouched=true;if(selected)$('#selected-example').innerHTML='<div class="selected">正在修改「'+esc(selected.title)+'」。请一并核对下方研究说明和文件；只提交当前表单内容。</div>';};
 function literatureComparisonHTML(x){const a=x.literature_comparison;if(!a)return '';return `<details class="optional literature-comparison"><summary>改编来源与公式依据：${esc(a.label)}</summary><p>${esc(a.verdict)}</p><ul>${a.checks.map(t=>`<li>${esc(t)}</li>`).join('')}</ul><p class="muted">${esc(a.execution_boundary)}</p></details>`;}
 async function showExample(x){
+ window.IDSettings.dismissRequest();
  if(window.IDWorkspace && !(await window.IDWorkspace.beforeReplace($('#idp-results'))))return;
  $('#saved-title').textContent=x.title;
  $('#saved-result').dataset.exampleId=x.id;
@@ -212,8 +217,30 @@ async function showExample(x){
 async function upload(file,role){const bytes=new Uint8Array(await file.arrayBuffer());let parts=[];for(let i=0;i<bytes.length;i+=32768)parts.push(String.fromCharCode(...bytes.subarray(i,i+32768)));return {name:file.name,role,content:btoa(parts.join(''))};}
 $('#documents').onchange=()=>{$('#file-list').innerHTML=Array.from($('#documents').files).map(f=>`<span class="file-chip">${esc(f.name)} · ${(f.size/1024).toFixed(0)} KB</span>`).join('');};
 $('#key-file').onchange=async()=>{let text=await $('#key-file').files[0]?.text();if(text!==undefined){$('#api-key').value=text.trim();text=null;$('#key-file').value='';$('#key-status').textContent='密钥已导入，请保存模型设置';}};
-$('#save-key').onclick=async()=>{let key=$('#api-key').value.trim();$('#api-key').value='';try{const provider=$('#provider').value,settings=connectionInput(),savedUrl=savedConnection?.model_settings?.base_url||providerCatalog[provider]?.base_url,reuse_key=!key&&savedConnection?.configured&&savedConnection.provider===provider&&settings.base_url===savedUrl;if(!key&&!reuse_key)throw Error('请导入所选服务的 API Key，再保存连接。');await api('/api/credentials',{provider,key,reuse_key:!!reuse_key,settings});key=null;providerSettingsDirty=false;await health();$('#api-settings').open=false;message('模型连接已保存到本机内存；尚未测试账号权限，开始读取时才发出 API 请求。');}catch(e){key=null;message(connectionError(e),true);}};
-$('#clear-key').onclick=async()=>{await api('/api/credentials',{provider:$('#provider').value,key:''});$('#api-key').value='';await health();};
+$('#save-key').onclick=async()=>{
+ if(!savedConnection)throw Error('请等待模型设置加载完成。');
+ const provider=$('#provider').value,settings=connectionInput(),preview=window.IDSettings.previewMode();
+ const key=$('#api-key').value.trim(),reuse_key=!key&&window.IDSettings.canReuseKey();
+ if(!key&&!reuse_key)throw Error('请填写所选服务的 API Key。');
+ if(!settings.model)throw Error('请填写模型 ID。');
+ if(!settings.base_url||!$('#model-base-url').validity.valid)throw Error('请填写有效的模型服务地址。');
+ $('#api-key').value='';
+ try{
+  // A preview needs only a presence flag. Never forward the typed secret.
+  await api('/api/credentials',{provider,key:preview&&key?'demo':key,reuse_key,settings});
+  providerSettingsDirty=false;
+  await health();
+  $('#api-settings').open=false;
+  message(preview?'已保存预览设置。':'模型连接已保存到本机内存，尚未测试账号权限。');
+ }catch(e){throw Error(connectionError(e));}
+};
+$('#clear-key').onclick=async()=>{
+ await api('/api/credentials',{provider:$('#provider').value,key:''});
+ $('#api-key').value='';
+ providerSettingsDirty=false;
+ await health();
+ connectionFields(true);
+};
 $('#clear-input').onclick=clearInput;$('#close-saved').onclick=()=>window.IDPanel.closeSaved();
 $('#provider').onchange=()=>{providerTouched=true;providerSettingsDirty=true;$('#api-key').value='';$('#key-file').value='';connectionFields(true);$('#key-status').textContent='已切换服务，请导入对应密钥并保存';};
 for(const selector of ['#model-id','#custom-model-id','#model-base-url','#model-workspace','#output-token-parameter','#model-json-mode'])$(selector).oninput=()=>{providerSettingsDirty=true;$('#key-status').textContent='连接参数已修改，请重新保存';};
@@ -225,9 +252,8 @@ $('#start').onclick=async()=>{
  window.IDWorkspace?.pending();
  providerTouched=true;
  const provider=$('#provider').value;
- if(providerSettingsDirty){startSubmitting=false;$('#start').disabled=false;const reason='模型连接已修改，请先保存模型设置。';message(reason,true);window.IDWorkspace?.settled(reason);return;}
  try{
- const consentError='请先确认允许将业务文字与提取材料发送给所选模型。';
+ const consentError='请先勾选同意模拟分析。';
  if(!$('#allow-send').checked)throw Error(consentError);
  // Use the same question and study inputs for the receipt, the run and the
  // review, even when the author starts editing again while health is pending.
@@ -235,8 +261,7 @@ $('#start').onclick=async()=>{
  const draft={question:$('#question').value,...inputSelection()};
  const synthetic=$('#synthetic').checked;
  const [h,input]=await Promise.all([health(),buildUploadInput()]);
- if(!h.preview_example&&!h.configured)throw Error('请先配置 API Key。');
- if(!h.preview_example&&h.provider!==provider)throw Error('所选模型与已保存密钥的服务不一致，请先保存所选模型的连接设置。');
+ if(!h.configured||h.provider!==provider||providerSettingsDirty)throw Error('请先保存所选模型的连接设置和 API Key。');
  if(!h.preview_example&&draft.question.trim().length<3)throw Error('请先描述业务问题。');
  await checkUploadInput(input,null,draft);
  if(!$('#allow-send').checked)throw Error(consentError);
@@ -325,6 +350,7 @@ function renderRun(r){
  $('#query-select').innerHTML=r.stage==='SELECT_QUERY'?r.queries.map(q=>`<button class="secondary query-button" data-query="${esc(q.query_id)}">${esc(claim(q.business_goal||q.goal))} →</button>`).join(''):'';
  $('#query-select').onclick=async e=>{
   if(!e.target.dataset.query||querySubmitting||current?.busy)return;
+  if(!window.IDSettings.requireModel())return;
   querySubmitting=true;$('#query-select').querySelectorAll('button').forEach(b=>b.disabled=true);
   try{await api('/api/action',{id:runId,action:'select',payload:{query_id:e.target.dataset.query,request_identity:window.AutoCFMReview.identity(r.public_request)}});await poll();}
   catch(error){$('#run-error').hidden=false;$('#run-error').textContent=error.message;}
@@ -355,6 +381,7 @@ function renderRun(r){
  $('#events').innerHTML=activityEvents(r.events).map(e=>`<li>${new Date(e.time*1000).toLocaleTimeString()} · ${esc(activityMessage(e))}</li>`).join('');
  $('#downloads').innerHTML=`<details class="optional"><summary>下载输入与结果</summary><div class="download-links">${r.downloads.map(n=>`<a href="${esc(window.AutoCFMAPI.url('/api/download'))}?id=${encodeURIComponent(r.id)}&name=${encodeURIComponent(n)}">${esc(n)}.json ↓</a>`).join('')}</div></details>`;
  window.IdentificationStatus?.render(r,async(action,binding)=>{
+  if(action.model_request&&!window.IDSettings.requireModel())return;
   await api('/api/action',{id:r.id,action:action.id,payload:{...(action.payload||{}),feedback_binding:binding}});
   await poll();
  },{moveForms:"identification"});
@@ -748,6 +775,7 @@ $('#policy-budget').oninput=()=>{
  if(policySource(current)?.policy)renderPolicyReadiness(current);
 };
 $('#retry-reading').onclick=async()=>{
+ if(!window.IDSettings.requireModel())return;
  const unknown=current?.error?.code==='EXTERNAL_OUTCOME_UNKNOWN';
  if(unknown&&!window.confirm('上次模型请求是否已完成未知，重试可能重复发送材料并再次计费。确认重试吗？'))return;
  const countBinding=current?.reading_diagnostic?.binding_sha256;
@@ -804,6 +832,7 @@ function errorExplanation(error){
 $('#send-clarification').onclick=async()=>{
  const text=$('#clarification-answer').value.trim();
  if(text.length<3){$('#clarification-message').textContent='请先填写补充说明。';return;}
+ if(!window.IDSettings.requireModel())return;
  try{
   $('#send-clarification').disabled=true;
   await api('/api/action',{id:runId,action:'clarify',payload:{text}});
@@ -823,6 +852,7 @@ function renderPublicReview(r){
   reviewSubmitting=true;
   try{
    if(request.kind==='DATA_ALIGNMENT')return await submitEstimation(r,{action:'review',payload});
+   if(!['POLICY_PURPOSE','ESTIMATION_ADMISSION'].includes(request.kind) && !window.IDSettings.requireModel())return;
    await api('/api/action',{id:r.id,action:'review',payload});
    if(request.kind==='SCIENCE_REVIEW' && current?.id===r.id &&
       (payload.answers.every(a=>a.disposition==='ACCEPTED') || payload.answers.some(a=>a.disposition==='REJECTED'))){
@@ -851,7 +881,7 @@ function renderPublicReview(r){
  const supplementKey=window.AutoCFMReview.key(request);
  if(fields.dataset.supplementKey!==supplementKey){
   fields.dataset.supplementKey=supplementKey;
-  fields.innerHTML=provider?'<p>请在上方“模型连接”保存与本次运行一致的服务、模型和密钥，再继续当前任务。</p><button type="button" class="primary" id="continue-provider">保存模型连接后继续 →</button>':'<p>请在上方数据输入区选择要补充的数值数据与关系文件，并核对字段映射。检查后将数据补充到当前运行。</p><button type="button" class="primary" id="attach-run-data">检查文件并补充到本次运行 →</button>';
+  fields.innerHTML=provider?'<button type="button" class="primary" id="continue-provider">继续效应估计 →</button>':'<p>请在上方数据输入区选择要补充的数值数据与关系文件，并核对字段映射。检查后将数据补充到当前运行。</p><button type="button" class="primary" id="attach-run-data">检查文件并补充到本次运行 →</button>';
  }
  const button=$(provider?'#continue-provider':'#attach-run-data');
  button.disabled=r.busy||reviewSubmitting;
@@ -860,7 +890,7 @@ function renderPublicReview(r){
   reviewSubmitting=true;button.disabled=true;$('#review-message').textContent='';
   try{
    if(!current?.public_request||window.AutoCFMReview.key(current.public_request)!==supplementKey)throw Error('当前请求已变化，请重新检查任务状态。');
-   if(provider){if(providerSettingsDirty)throw Error('请先保存上方模型连接设置。');const h=await health();if(!h.preview_example&&!h.configured)throw Error('请先保存模型连接和密钥。');await api('/api/action',{id:r.id,action:'estimate'});}
+   if(provider)await api('/api/action',{id:r.id,action:'estimate'});
    else{const input=await buildUploadInput(),selection=inputSelection();if(!input.files.some(file=>['data','table_data'].includes(file.role))&&!selection.use_example_data)throw Error('请先选择数值表格或 NPZ 数据，或勾选配套示例数据。');await checkUploadInput(input);await api('/api/action',{id:r.id,action:'attach_data',payload:{...input,...selection}});}
    await poll();
   }catch(error){$('#review-message').textContent=error.message;}
@@ -879,6 +909,7 @@ function readingAuditRetry(r){
 }
 $('#request-recheck').onclick=async()=>{
  if(reviewSubmitting||current?.busy)return;
+ if(!window.IDSettings.requireModel())return;
  try{reviewSubmitting=true;$('#request-recheck').disabled=true;const retry=readingAuditRetry(current);await api('/api/action',{id:runId,action:retry?'retry_review':'recheck',payload:retry?{request_identity:window.AutoCFMReview.identity(current.public_request)}:{}});await poll();}
  catch(error){$('#review-message').textContent=error.message;}
  finally{reviewSubmitting=false;$('#request-recheck').disabled=!!current?.busy;}
@@ -1240,7 +1271,8 @@ async function restoreEstimationExample(){
     new URL(location.href).searchParams.has('estimation'))return;
  const example=[window.IDFeatured,...examples].find(item=>item.id===entry.id);
  if(!example || (!entry.runId&&!history.state.skippedIdentification))return;
- await loadExample(example);
+ // Restoring an estimation tab only reattaches its data. It never starts identification.
+ await populateStudy(example);
  if(selected!==example || window.WorkbenchRouter.page!=='estimation')return;
  if(!entry.runId){renderEstimationAction(null);return;}
  // An approved example must still match a completed review in this server.

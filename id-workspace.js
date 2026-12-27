@@ -234,6 +234,7 @@
     collapse.setAttribute('aria-label',collapse.title);
     el('id-menu').setAttribute('aria-expanded',String(state.left));
     const showExamples=hasExampleRail() && state.right && !state.readingReport;
+    el('id-connected').parentElement.hidden=!hasExampleRail();
     el('id-examples').setAttribute('aria-haspopup',hasExampleRail()?'false':'dialog');
     pane.classList.toggle('is-hidden',!showExamples);
     pane.inert=!showExamples||state.left;
@@ -319,11 +320,12 @@
   function validate(){
     const missing=!el('question').value.trim(), consent=!el('allow-send').checked;
     el('question').setAttribute('aria-invalid',String(missing));
+    if(!missing && !window.IDSettings.requireModel())return false;
     el('allow-send').setAttribute('aria-invalid',String(consent));
     if(!missing&&!consent){foldCard();return true;}
     const target=el(missing?'question':'allow-send');
     target.scrollIntoView({block:'nearest'}); target.focus();
-    toast(missing?'请先填写想回答的问题。':'请先勾选同意发送本次问题和材料。',true);
+    toast(missing?'请先填写想回答的问题。':'请先勾选同意模拟分析。',true);
     return false;
   }
   // An incomplete draft can be previewed. Only wait for an in-flight example

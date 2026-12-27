@@ -233,7 +233,24 @@
 .id-dialog #id-model-body .ids-key-field { display: grid; min-width: 0; gap: 6px; }
 .id-dialog #id-model-body .api-endpoint-pair { align-items: end; }
 .id-dialog #id-model-body .ids-key-label { min-height: 20px; }
-.id-dialog #id-model-body .ids-model-help:has(#ids-preview-note:not([hidden])) > :first-child {display:none}
+.id-dialog #id-model-body #ids-model-request:empty {display:none}
+.id-dialog #id-model-body #ids-model-request {
+  color: var(--brand-700);
+  background: var(--brand-50);
+  font: var(--type-control);
+  border-radius: var(--radius-md);
+  padding: 10px 13px;
+}
+.id-dialog #id-model-body .ids-key-field:has(#api-key:required) label::after {
+  content: '*';
+  margin-left: 3px;
+  color: var(--danger-600);
+}
+.id-dialog #id-model-body .ids-key-label label {display:inline}
+.id-dialog #id-model-body #api-settings #api-key[aria-invalid="true"] {
+  border-color: var(--danger-600);
+  box-shadow: 0 0 0 3px var(--danger-50);
+}
 .id-dialog #id-model-body #api-settings .ids-model-picker { align-items: end; }
 @container inline-settings (570px <= width < 880px) {
   .id-dialog #id-model-body #custom-model-field { grid-column: 1/-1; }
