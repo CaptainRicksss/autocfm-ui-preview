@@ -7,14 +7,18 @@
   let initialized = false, healthState = null, docsDraft, modelDraft;
   let pendingFiles = [], modelBusy = false;
   const previewMode = () => !!healthState?.preview_example || healthState?.csrf === 'preview-token';
+  function refreshConnection() {
+    if (initialized && !modelBusy && !connectionEdited()) return health(true).catch(() => {});
+  }
+  window.addEventListener('pageshow', event => { if (event.persisted) refreshConnection(); });
   function canReuseKey() {
     const h = healthState, provider = el('provider').value;
     return !!h?.configured && h.provider === provider &&
       connectionInput().base_url === (h.model_settings?.base_url || providerCatalog[provider]?.base_url || '').replace(/\/+$/, '');
   }
   function modelReady() {
-    return !modelBusy && !providerSettingsDirty && !el('api-key').value.trim() &&
-      canReuseKey() && !!connectionInput().model;
+    // The connection belongs to the session, not the currently mounted study.
+    return !!healthState?.configured && !modelBusy && !connectionEdited();
   }
 
   // Only an explicit example selection may resume on save. Never auto-submit a study.
@@ -159,7 +163,7 @@
     status.append(el('key-status'), el('connection'));
     el('id-model-title').parentElement.after(status);
     const help = node('p', 'ids-hint', '载入示例和进行因果识别需要 API Key。查看历史结果、效应估计和策略决策无需密钥。');
-    const preview = node('p', 'ids-hint', '当前为公开预览，连接状态仅在浏览器内模拟，请勿输入真实密钥。');
+    const preview = node('p', 'ids-hint', '公开预览请填写 demo，勿输入真实密钥。此浏览器只记住演示平台和预设模型。');
     preview.id = 'ids-preview-note';
     preview.hidden = true;
     const hint = node('div', 'ids-model-help');
@@ -169,7 +173,7 @@
     el('question').addEventListener('input', dismissRequest);
     key.addEventListener('input', () => {
       el('key-status').textContent = key.value.trim() ? '密钥已填写，请保存设置' :
-        providerSettingsDirty ? '连接参数已修改，请重新保存' : modelDraft?.status || '尚未配置 API Key';
+        providerSettingsDirty ? '连接参数已修改，请重新保存' : savedModelLabel(healthState);
     });
     const endpoints = label.parentElement;
     const eye = node('button');
@@ -215,6 +219,7 @@
     el('provider').addEventListener('change', () => {
       setVisible(false);
       syncProvider();
+      window.IDWorkspace.refresh();
       error.textContent = '';
     });
     fields.addEventListener('input', () => {
@@ -270,7 +275,6 @@
           // owns the default model and any pending parameter edits.
           if (button === clear) {
             dismissRequest();
-            if (modelDraft) modelDraft.status = el('key-status').textContent;
             window.IDWorkspace.toast('已清除密钥');
             return;
           }
@@ -299,6 +303,7 @@
   function syncHealth(h) {
     healthState = h;
     if (!initialized) return;
+    if (modelReady()) dismissRequest();
     syncProvider();
     window.IDWorkspace?.refresh();
   }
@@ -326,7 +331,7 @@
 
   function summary() {
     const h = healthState, provider = h?.providers?.[h?.provider], ready = modelReady();
-    const dirty = providerSettingsDirty || !!el('api-key').value.trim();
+    const dirty = connectionEdited();
     const model = h?.model_settings?.model || provider?.model;
     const platform = provider?.label || h?.provider;
     return {docs: docsDraft?.summary || docsSummary(), model: {
@@ -342,7 +347,7 @@
       el('ids-doc-error').textContent = '';
       docsDraft = {summary:docsSummary(), files:[...pendingFiles]};
     } else if (name === 'model') {
-      modelDraft ??= {provider:el('provider').value, touched:providerTouched, status:el('key-status').textContent};
+      modelDraft ??= {provider:el('provider').value};
       setVisible(false);
       syncProvider();
       el('ids-model-error').textContent = '';
@@ -367,9 +372,8 @@
       setVisible(false);
       el('api-key').value = el('key-file').value = '';
       providerSettingsDirty = false;
-      providerTouched = modelDraft.touched;
-      el('provider').value = modelDraft.provider;
-      el('key-status').textContent = modelDraft.status;
+      el('provider').value = healthState?.configured ? healthState.provider : modelDraft.provider;
+      el('key-status').textContent = savedModelLabel(healthState);
       connectionFields(true);
       syncProvider();
       modelDraft = null;
@@ -390,7 +394,7 @@
     if (healthState || savedConnection) syncHealth(healthState || savedConnection);
   }
 
-  window.IDSettings = {init, syncHealth, begin, commit, cancel, summary, resetDocs,
+  window.IDSettings = {init, syncHealth, refreshConnection, begin, commit, cancel, summary, resetDocs,
     requireModel, canReuseKey, previewMode, dismissRequest,
     maskKey(){dismissRequest();setVisible(false);}};
 })();

@@ -1,7 +1,7 @@
 'use strict';
 const $=s=>document.querySelector(s), esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let csrf='', examples=[], selected=null, runId=null, timer=null, current=null, reviewSignature='', reviewSubmitting=false, querySubmitting=false, serviceFeatures=[], conditionTerms={}, coverageInfo=null;
-let startSubmitting=false, policySubmitting=false, policyInputRun='', policyNavigationKey='', inputTouched=false, providerTouched=false;
+let startSubmitting=false, policySubmitting=false, policyInputRun='', policyNavigationKey='', inputTouched=false;
 let providerCatalog={}, savedConnection=null, providerSettingsDirty=false, displayedConnection='';
 let resultViewKey='', pendingBaseline=null, policyResultMarkup='', policyDraftEdited=false;
 let pendingEstimate=null, estimationActionError=null, estimationNavigationKey='';
@@ -83,13 +83,13 @@ function syncProviderOptions(h){
  const html=Object.entries(providers).map(([id,p])=>`<option value="${esc(id)}">${esc(p.label||p.model||id)}</option>`).join('');
  if(select.innerHTML!==html)select.innerHTML=html;
  const configured=h.configured&&providers[h.provider]?h.provider:null;
- select.value=(!providerTouched&&configured) || (providers[prior]?prior:null) || configured || Object.keys(providers)[0] || '';
+ select.value=(!connectionEdited()&&configured) || (providers[prior]?prior:null) || configured || Object.keys(providers)[0] || '';
 }
 function connectionFields(force=false){
  const id=$('#provider').value,p=providerCatalog[id]||{},h=savedConnection||{};
  const config=h.configured&&h.provider===id?{...p,...h.model_settings}:p;
  const signature=id+JSON.stringify(config);
- if(force||(!providerSettingsDirty&&displayedConnection!==signature)){
+ if(force||(!connectionEdited()&&displayedConnection!==signature)){
   const models=p.models||[p.model].filter(Boolean);
   $('#model-id').innerHTML=models.map(m=>`<option value="${esc(m)}">${esc(m)}</option>`).join('')+'<option value="__custom__">其他模型，自行填写…</option>';
   $('#model-id').value=models.includes(config.model)?config.model:'__custom__';
@@ -110,6 +110,22 @@ function connectionInput(){
   ...(id==='claude'?{workspace_id:$('#model-workspace').value.trim()}:{}),
   ...(id==='custom'?{output_token_parameter:$('#output-token-parameter').value,json_mode:$('#model-json-mode').value==='true'}:{})};
 }
+function connectionEdited(){
+ return providerSettingsDirty||!!$('#api-key').value.trim();
+}
+function savedModelLabel(h){
+ const p=h?.providers?.[h.provider];
+ return h?.configured?'已保存 '+(p?.label||h.provider)+' · '+(h.model_settings?.model||p?.model):'尚未配置 API Key';
+}
+function connectionChanged(message){
+ const h=savedConnection,id=$('#provider').value;
+ const saved={workspace_id:'',json_mode:true,output_token_parameter:'max_tokens',...providerCatalog[id],...h?.model_settings};
+ saved.base_url=(saved.base_url||'').replace(/\/+$/,'');
+ providerSettingsDirty=!h?.configured||id!==h.provider||
+  Object.entries(connectionInput()).some(([key,value])=>value!==saved[key]);
+ $('#key-status').textContent=$('#api-key').value.trim()?'密钥已填写，请保存设置':
+  providerSettingsDirty?message:savedModelLabel(h);
+}
 function connectionError(error){
  const labels={MODEL_ID_REQUIRED:'请填写所选平台已开通的模型 ID。',MODEL_BASE_URL_INVALID:'请填写 HTTPS Base URL，不含密钥、查询参数或末尾的 /chat/completions。',PROVIDER_ENDPOINT_MISMATCH:'此地址不属于所选服务。使用中转服务请选择 SUFE 或“其他 OpenAI 兼容服务”。',MODEL_WORKSPACE_INVALID:'请检查 Claude 工作空间 ID。',MODEL_SETTINGS_INVALID:'模型连接参数格式不正确。',PROVIDER_PROTOCOL_MISMATCH:'所选官方接口的协议参数不匹配。',RUN_ALREADY_BUSY:'当前任务正在运行，完成后再修改模型连接。'};
  return labels[error.message]||error.message;
@@ -117,14 +133,21 @@ function connectionError(error){
 // A preview server already running with the legacy three-provider catalog
 // can serve the updated asset without dropping its in-memory study runs.
 let previewCatalog;
-async function health(){
+async function health(background=false){
+ const previous=savedConnection;
  const h=await api('/api/health');
+ if(background && (previous!==savedConnection || connectionEdited()))return;
  if(h.csrf==='preview-token' && h.providers?.deepseek?.label?.includes('SUFE') && !h.providers.sufe){
   previewCatalog ??= api('assets/identification/providers.json').catch(error=>{previewCatalog=null;throw error;});
   h.providers=await previewCatalog;
   if(h.provider==='deepseek' && h.model_settings?.base_url===h.providers.sufe.base_url)h.provider='sufe';
  }
- csrf=h.csrf;serviceFeatures=h.features||[];conditionTerms=h.condition_terms||{};coverageInfo=h.coverage_summary||null;syncProviderOptions(h);connectionFields();$('#connection').textContent='公开预览';$('#key-status').textContent=h.configured?'已保存 '+(h.providers[h.provider].label||h.provider)+' · '+(h.model_settings?.model||h.providers[h.provider].model):'尚未配置 API Key';if(!h.configured)$('#api-settings').open=true;window.IDFeatured=h.preview_example;window.IDSettings?.syncHealth(h);return h;}
+ csrf=h.csrf;serviceFeatures=h.features||[];conditionTerms=h.condition_terms||{};coverageInfo=h.coverage_summary||null;
+ syncProviderOptions(h);connectionFields();$('#connection').textContent='公开预览';
+ if(!connectionEdited())$('#key-status').textContent=savedModelLabel(h);
+ if(!h.configured)$('#api-settings').open=true;
+ window.IDFeatured=h.preview_example;window.IDSettings?.syncHealth(h);return h;
+}
 function claim(x){if(x===null||x===undefined)return '未提供';if(typeof x==='string')return x==='UNKNOWN'?'原文未提供／保持未知':x;if(x.value!==undefined)return x.value??x.reason??x.state;if(x.reason)return x.reason;if(x.kind&&Object.keys(x).length===1)return x.kind;return JSON.stringify(x,null,2);}
 function selects(options,value,attrs=''){return `<select ${attrs}>${options.map(x=>`<option value="${esc(x)}" ${x===value?'selected':''}>${esc(choiceLabels[x]||x)}</option>`).join('')}</select>`;}
 function renderExamples(){
@@ -242,15 +265,14 @@ $('#clear-key').onclick=async()=>{
  connectionFields(true);
 };
 $('#clear-input').onclick=clearInput;$('#close-saved').onclick=()=>window.IDPanel.closeSaved();
-$('#provider').onchange=()=>{providerTouched=true;providerSettingsDirty=true;$('#api-key').value='';$('#key-file').value='';connectionFields(true);$('#key-status').textContent='已切换服务，请导入对应密钥并保存';};
-for(const selector of ['#model-id','#custom-model-id','#model-base-url','#model-workspace','#output-token-parameter','#model-json-mode'])$(selector).oninput=()=>{providerSettingsDirty=true;$('#key-status').textContent='连接参数已修改，请重新保存';};
-$('#model-id').onchange=()=>{$('#custom-model-field').hidden=$('#model-id').value!=='__custom__';providerSettingsDirty=true;$('#key-status').textContent='模型已修改，请保存连接设置';};
+$('#provider').onchange=()=>{$('#api-key').value='';$('#key-file').value='';connectionFields(true);connectionChanged('已切换服务，请导入对应密钥并保存');};
+for(const selector of ['#model-id','#custom-model-id','#model-base-url','#model-workspace','#output-token-parameter','#model-json-mode'])$(selector).oninput=()=>connectionChanged('连接参数已修改，请重新保存');
+$('#model-id').onchange=()=>{$('#custom-model-field').hidden=$('#model-id').value!=='__custom__';connectionChanged('模型已修改，请保存连接设置');};
 $('#start').onclick=async()=>{
  if(startSubmitting||current?.busy||directedBusy)return;
  if(window.IDWorkspace&&!window.IDWorkspace.validate())return;
  startSubmitting=true;$('#start').disabled=true;
  window.IDWorkspace?.pending();
- providerTouched=true;
  const provider=$('#provider').value;
  try{
  const consentError='请先勾选同意模拟分析。';
@@ -1292,7 +1314,7 @@ async function restoreEstimationExample(){
 }
 async function init(){
  try{
-  const h=await health();if(h.configured&&!providerTouched)$('#provider').value=h.provider;
+  const h=await health();
   examples=await api('/api/examples');renderExamples();
   if(h.preview_example){
    window.EstimationExample?.init();
