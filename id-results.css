@@ -165,10 +165,10 @@
   border:0;
   box-shadow:none;
 }
-#idp-results .result-card[data-verified="true"][data-state="POINT"] {
+#idp-results .result-card[data-verdict="POINT"] {
   --verdict-ink:#047857; --verdict-bg:#ecfdf5; --verdict-line:#bcebd9;
 }
-#idp-results .result-card[data-verified="true"][data-state="PARTIAL"] {
+#idp-results .result-card[data-verdict="PARTIAL"] {
   --verdict-ink:#4338ca; --verdict-bg:#f0f3ff; --verdict-line:#d9dffe;
 }
 #idp-results .result-header {

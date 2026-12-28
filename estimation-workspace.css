@@ -221,7 +221,7 @@
   display:flex; flex-direction:column; gap:var(--est-gap); min-width:0;
 }
 #id-app #estimation-result:empty {display:none}
-#id-app #estimation-result .progressive-estimation + .case-estimate:has(.estimation-report-title) {
+#id-app #estimation-result .progressive-estimation + .case-estimate {
   border-top:var(--id-hairline); margin-top:20px; padding-top:18px;
 }
 #id-app #estimation-real .example-model-input {margin:10px 0 0; padding:0; border:0; background:none}
@@ -244,20 +244,6 @@
 #id-app .case-estimate dd strong {
   color:var(--brand-700);font:var(--type-w-semibold) 1.6rem/1.3 var(--type-font-text);font-variant-numeric:tabular-nums;
 }
-#id-app .case-estimate footer {
-  display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin:18px 0 0;padding-top:14px;
-  border-top:var(--id-hairline);font:var(--type-control);
-}
-#id-app .case-estimate footer a {flex:none;color:var(--brand-600);text-decoration:none}
-#id-app .case-estimate details {flex:1;min-width:0;margin:0;padding:0;border:none;background:none}
-#id-app .case-estimate summary {color:var(--text-secondary);font:var(--type-control);cursor:pointer}
-#id-app .case-estimate details h4 {margin:20px 0 6px;font:var(--type-subtitle)}
-#id-app .case-estimate details p {font:var(--type-compact);color:var(--text-secondary);margin:0}
-#id-app .case-estimate .estimate-table-scroll {max-height: min(42vh, 360px); overflow:auto}
-#id-app .case-estimate .estimate-table-scroll thead {position:sticky;top:0;z-index:1}
-#id-app .case-estimate table {width:100%;font:var(--type-compact);margin-top:12px;font-variant-numeric:tabular-nums}
-#id-app .case-estimate :is(th,td) {padding:9px;text-align:left;white-space:nowrap;border-bottom:var(--id-hairline)}
-#id-app .case-estimate th {background:var(--bg-subtle);font:var(--type-control)}
 #idp-results #workspace #id-estimate-return:not([hidden]):has(> a.secondary) {
   order:1;display:flex;justify-content:flex-end;margin:14px 0;padding:0;background:none;border:0;box-shadow:none;
 }
@@ -323,6 +309,12 @@
 }
 #id-app #estimation-real #estimation-result .estimation-report-title h3 {font:var(--type-page)}
 #id-app #estimation-real #estimation-result .estimation-report-title h3::before {width:4px}
+#id-app #estimation-real .progressive-estimation > .estimation-report-title {
+  padding-bottom:16px; border-bottom:var(--id-hairline);
+}
+#id-app #estimation-real .progressive-estimation > .additional-effects-heading {
+  margin:16px 0 0; font:var(--type-section); letter-spacing:normal; color:var(--text-primary);
+}
 #id-app #estimation-real .progressive-estimation .muted {
   font:var(--type-compact); color:var(--text-secondary); margin:8px 0 0; padding:0;
 }

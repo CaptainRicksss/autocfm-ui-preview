@@ -5,37 +5,35 @@ window.EstimationExample = (() => {
   const el = id => document.getElementById(id);
   const sample = {
     file:'n100-estimation', edges:400, treated:53,
+    factual:'4624e2d0e5da4dd1d5f7e9856ed75328f16fb08ecc6b03b01ddfe8c2c8c98ea0',
     digest:'a3188175602e0f68aef7f33b3781bf7e5faa0327556d2c3a691279b91e49c828'
   };
-  const stores = {
-    file:'n100-stores', edges:642, treated:48,
-    digest:'61872c3028d2f4d4158378b594c6dfcb7f14cf78f47712a4b6263855ed227f66'
-  };
+  // The shortcut and the identification handoff use the same factual bundle.
+  // Keep separate route identities so a reviewed or skipped draft survives navigation.
+  const stores = {...sample};
   const stores60 = {
     file:'n60', digest:'13cd4e7ae28c8c078ffa8f8a087ba1d3468cd116afa25d0077649d038504ad0e',
+    factual:'f5728161df5b23cd9d12c05a0513655604b8fabc232c1c8d9d7ce0f151809708',
     title:'60 家门店三效应', study:{nodes:60, edges:120, source:'archive',
       title:'按全部 60 家门店等权计算直接效应、溢出效应和局部总效应。',
       note:'已关联 60 家门店的 20 项特征、120 条合作关系和 30 条回访评分。按示例的固定目标查看 iPFN 估计与方法对照。'}
   };
   let enabled = false, active = null, draft = null;
 
+  let teachingCases = {};
   function sourceFor(example) {
-    if (example?.id === 'n100') return stores;
-    if (example?.id === 'n60') return stores60;
-    if (!example?.preview_estimation) return null;
-    return {file:example.id, title:example.title, study:example.preview_estimation, teaching:true};
+    if (example.id === 'n100' && example.data) return stores;
+    if (example.id === 'n60' && example.data) return stores60;
+    const study = teachingCases[example.id]?.preview_estimation;
+    return study ? {file:example.id, title:example.title, study, teaching:true} : null;
   }
   // Skipping identification is entirely local. Only use the original example
   // while the question, assumptions, files and column mappings still match.
   function rememberDraft(example) {
     const source = enabled && sourceFor(example);
     const question = example.form_question || example.case.business_question;
-    if (!source || el('question').value !== question.replace(/\r\n?/g,'\n') || !window.IDData.summary().data.ready) return;
-    if (source === stores) {
-      const {study_fields, common_assumptions} = studyInputValue();
-      if (Object.entries(example.study_form).some(([key,text]) => study_fields[key] !== text) ||
-          common_assumptions.length || el('documents').files.length) return;
-    }
+    if (!source || el('question').value !== question.replace(/\r\n?/g,'\n') ||
+        (!source.teaching && !window.IDData.summary().data.ready)) return;
     draft = {id:example.id, source, fingerprint:window.AutoCFMProject.fingerprint(), table:el('table-file').files[0]};
   }
   function originalDraft() {
@@ -67,19 +65,11 @@ window.EstimationExample = (() => {
     renderPolicyReadiness(null);
   }
   function sourceForRun(run) {
-    if (run?.estimate || window.AutoCFMProject.isStale()) return null;
-    if (!run) {
-      if (!el('question').value.trim()) return null;
-      // These fixed demonstration contrasts belong to the selected data,
-      // never to an edited question or a replacement table or graph.
-      const {bundled} = window.IDData.source();
-      if (bundled && !el('network-edges').files.length && !el('network-nodes').files.length &&
-          (!bundled.network_files || el('use-example-network').checked)) return sourceFor(bundled);
-      return originalDraft() ? draft.source : null;
-    }
-    // The preview service checks original uploads and confirmation answers.
+    if (window.AutoCFMProject.isStale()) return null;
+    if (!run) return originalDraft() && el('question').value.trim() ? draft.source : null;
     const example = window.IDPanel.previewExample(run);
-    if (example?.id === 'n100' && (run.result || run.attachment_report?.factual_data?.edges !== stores.edges)) return null;
+    if (!example || run.estimate) return null;
+    if (example.id === 'n100' && (run.result || run.attachment_report?.factual_data?.edges !== stores.edges)) return null;
     return sourceFor(example);
   }
   function forRun(run) {
@@ -97,7 +87,7 @@ window.EstimationExample = (() => {
     const view = window.AutoCFMReviewView;
     if (source.study || skipped) {
       const info = source.study;
-      const data = info ? info.note : '使用 100 家门店的经营评分、20 项特征和 642 条合作关系。';
+      const data = info ? info.note : '使用 100 家门店的经营评分、20 项特征和 ' + source.edges + ' 条合作关系。';
       const target = info ? info.title : '合作门店过半启用时，比较本店启用与未启用的平均经营评分。';
       const fields = [{item:{item_id:'data'}, title:source.teaching?'原题资料':'估计数据', text:data},
         {item:{item_id:'target'}, title:source.teaching?'原题目标':'本次目标',text:target}];
@@ -139,14 +129,15 @@ window.EstimationExample = (() => {
       const source = sourceForRun(run);
       if (source) prepare(source,run?.id);
     }
-    el('estimation-example-tools').hidden = !active;
+    el('estimation-example-tools').hidden = !active || !!active.runId;
     el('estimation-example-close').hidden = active?.source !== sample;
     el('estimation-example-reset').hidden = !active?.estimate;
     el('estimation-example-review').hidden = !active || !!active.estimate;
     el('estimation-example-label').textContent = !active ? '' : active.source.study ? active.source.title :
       '合成示例回放 · ' + (active.source === stores ? '100 家门店' : '100 个节点') +
       ' · ' + active.source.edges + ' 条关系';
-    if (active) el('id-stage-2').textContent = active.estimate ? '示例完成' : '示例就绪';
+    if (active?.runId) el('id-stage-2').textContent = active.estimate ? '已完成' : '可开始估计';
+    else if (active) el('id-stage-2').textContent = active.estimate ? '示例完成' : '示例就绪';
     else if (!run) el('id-stage-2').textContent = '待识别';
     return active;
   }
@@ -162,16 +153,17 @@ window.EstimationExample = (() => {
     window.WorkbenchRouter.updateLinks();
   }
   async function allocate(run, budget) {
-    // The two N100 reports use different graphs. Match both the estimation
-    // input and the original data before showing a saved PFN allocation.
+    // Match the estimation input and the original data before showing a saved PFN allocation.
     const replay = forRun(run);
     if (!replay?.estimate) return;
     if (replay.source.study) {
-      const id = replay.report.example_id;
+      const report = replay.report;
+      if (replay !== forRun(run)) return;
+      const id = report.example_id;
       const path = '/api/example-policy?id=' + encodeURIComponent(id) + '&budget=' + budget;
       const policy = await api(path);
       if (replay !== forRun(run)) return;
-      const inputs = replay.report.allocation, ids = new Set(inputs.node_ids);
+      const inputs = report.allocation, ids = new Set(inputs.node_ids);
       const valid = list => Array.isArray(list) && list.length <= budget &&
         new Set(list).size === list.length && list.every(i => ids.has(i));
       if (policy.example_id !== id || policy.state !== 'POLICY_DECIDED' || policy.request?.budget !== budget ||
@@ -181,8 +173,18 @@ window.EstimationExample = (() => {
           !policy.comparison.rows.every(row => valid(row.selected_node_ids))) {
         throw Error('分配结果与当前示例或预算不匹配，请重新运行。');
       }
-      policy.network.demo = inputs;
-      policy.download = window.AutoCFMAPI.policyCSV(policy,replay.report);
+      // The archived store study includes the research service's exact layout.
+      // Validate the live allocation against it before pairing them.
+      const network = report.network;
+      if (network && (network.edge_count !== policy.network.edge_count ||
+          network.node_ids.length !== ids.size || network.positions.length !== ids.size ||
+          network.node_ids.some((node, i) => node !== inputs.node_ids[i] ||
+            network.neighbors[i].length !== policy.network.neighbors[i].length ||
+            network.neighbors[i].some(id => !policy.network.neighbors[i].includes(id))))) {
+        throw Error('示例网络与分配数据不一致，请重新载入。');
+      }
+      policy.network = {...(network ?? policy.network), demo:inputs, archivedLayout:!!network};
+      policy.download = window.AutoCFMAPI.policyCSV(policy,report);
       replay.policy = policy;
       return;
     }
@@ -190,11 +192,13 @@ window.EstimationExample = (() => {
       const response = await fetch('assets/estimation/' + replay.source.file + '-policy.json', {cache:'no-cache'});
       if (!response.ok) throw Error('示例分配结果加载失败，请重试。');
       const data = await response.json();
-      if (replay !== forRun(run)) return;
+      if (replay !== forRun(window.AutoCFMProject.run)) return;
+      const population = replay.report.estimand.population;
       if (data.input_digest !== replay.report.input_digest ||
-          data.factual_sha256 !== replay.report.comparison.factual_sha256 ||
+          data.factual_sha256 !== replay.source.factual ||
           data.network?.edge_count !== replay.source.edges ||
-          data.network.node_ids.length !== replay.report.estimand.population.length) {
+          data.network.node_ids?.length !== population.length ||
+          !population.every((id,i) => id === data.network.node_ids[i])) {
         throw Error('示例分配与本次估计数据不匹配。');
       }
       replay.allocations = data;
@@ -203,24 +207,38 @@ window.EstimationExample = (() => {
     const policy = policies[budget];
     const validList = ids => Array.isArray(ids) && ids.length <= budget &&
       new Set(ids).size === ids.length && ids.every(id => network.node_ids.includes(id));
-    if (policy?.request?.budget !== budget || policy.request.method !== 'pfn' ||
+    if (policy?.state !== 'POLICY_DECIDED' || policy.request?.budget !== budget || policy.request.method !== 'pfn' ||
         policy.comparison?.factual_digest !== replay.report.input_digest ||
         !validList(policy.decision?.selected_node_ids) ||
-        !policy.comparison.rows.every(row => validList(row.selected_node_ids))) {
+        policy.comparison.rows?.length !== 9 || !policy.comparison.rows.every(row => validList(row.selected_node_ids))) {
       throw Error('当前预算没有匹配的示例分配结果。');
     }
     replay.policy = {...policy, network};
   }
+  async function checkStudyFile(source) {
+    if (!source.factual) return;
+    const id = source === stores60 ? 'n60' : 'n100';
+    const response = await fetch(window.AutoCFMAPI.url('/api/example-file?id='+id+'&role=data'));
+    if (!response.ok) throw Error('示例文件暂时无法读取，请重试。');
+    const file = await response.blob();
+    const hash = new Uint8Array(await crypto.subtle.digest('SHA-256', await file.arrayBuffer()));
+    if (Array.from(hash, byte => byte.toString(16).padStart(2,'0')).join('') !== source.factual) {
+      throw Error('示例数据与结果不匹配。');
+    }
+    return file;
+  }
   async function load(source, retry=false) {
+    await checkStudyFile(source);
     // A saved report can acquire additional baselines without its input digest changing.
     const id = encodeURIComponent(source.file);
     const [response, study] = await Promise.all([
-      fetch('assets/estimation/' + id + '.json', {cache:retry ? 'reload' : 'no-cache'}),
+      fetch('assets/estimation/' + id + '.json?v=20261229-2', {cache:retry ? 'reload' : 'no-cache'}),
       source.teaching ? api('/api/example-estimation?id=' + id) : null
     ]);
     if (!response.ok) throw Error('读取示例结果失败，请重试。');
     const report = await response.json();
     if (!report.input_digest || (source.digest && report.input_digest !== source.digest) ||
+        (source.factual && report.comparison?.factual_sha256 !== source.factual) ||
         report.estimand?.population?.length !== (source.study?.nodes ?? 100) ||
         report.comparison?.rows?.[0]?.method_id !== 'current_ipfn') throw Error('示例数据与结果不匹配。');
     if (source.teaching) {
@@ -242,32 +260,17 @@ window.EstimationExample = (() => {
   }
   // The case study's original estimand and data are separate from the
   // illustrative model inputs. In particular, bounds remain bounds.
-  function caseHTML(report, dataOnly=false) {
+  function caseHTML(report) {
     const label = {archive:'存档估计', bounds:'识别区间', synthetic:'合成演示'}[report.source];
-    const url = window.AutoCFMAPI.exampleFile(report.example_id,'preview_table');
-    const plan = report.allocation;
     const difference = report.example_id==='partial_mean_order' ||
       (report.unit==='概率' && report.results.length===1);
     const format = value => report.unit==='分' ? value.toFixed(4)+' 分' :
       (100*value).toFixed(2)+(difference?' 个百分点':'%');
-    const cell = value => value==='' ? '—' : esc(typeof value==='number' ? +value.toFixed(5) : value);
-    const heading = dataOnly ? '' : `
+    return `<article class="case-estimate" data-example-id="${esc(report.example_id)}">
       <div class="estimation-report-title"><h3>原题 · ${esc(report.title)}</h3><span>${label} · ${esc(report.method)}</span></div>
       <p>${esc(report.note)}</p>
       <dl>${report.results.map(item=>`<div><dt>${esc(item.label)}</dt>
-        <dd><strong>${format(item.value)}</strong><span>${esc(item.detail)}</span></dd></div>`).join('')}</dl>`;
-    return `<article class="case-estimate" data-example-id="${esc(report.example_id)}">${heading}
-      <footer><details><summary>查看计算数据（${report.rows.length} 行）</summary>
-        <div class="estimate-table-scroll" tabindex="0" role="region" aria-label="本示例的计算数据">
-        <table><thead><tr>${report.columns.map(c=>'<th scope="col">'+esc(c)+'</th>').join('')}</tr></thead>
-        <tbody>${report.rows.map(row=>'<tr>'+row.map(v=>'<td>'+cell(v)+'</td>').join('')+'</tr>').join('')}</tbody></table>
-        </div>
-        <h4>策略演示数据 · ${plan.node_ids.length} 个对象</h4>
-        <p>${esc(plan.note)}</p>
-        <div class="estimate-table-scroll" tabindex="0" role="region" aria-label="策略演示数据">
-        <table><thead><tr><th scope="col">对象</th><th scope="col">分配依据</th></tr></thead>
-        <tbody>${plan.node_ids.map((id,i)=>'<tr><th scope="row">'+esc(id)+'</th><td>'+esc(plan.profiles[i])+'</td></tr>').join('')}</tbody></table>
-        </div></details><a href="${esc(url)}" download>下载 CSV</a></footer>
+        <dd><strong>${format(item.value)}</strong><span>${esc(item.detail)}</span></dd></div>`).join('')}</dl>
     </article>`;
   }
   // Manual replays can resolve from memory before the browser draws a frame.
@@ -284,7 +287,7 @@ window.EstimationExample = (() => {
     const status = el('estimation-empty');
     if (incomplete) {
       status.className = 'message error';
-      status.textContent = '有数据用途未确认。示例仅支持全部采用后查看原估计结果。';
+      status.textContent = replay.runId ? '请先确认本次估计的数据和用途。' : '有数据用途未确认。示例仅支持全部采用后查看原估计结果。';
       el('estimation-data-details').open = choices.open = true;
       incomplete.focus();
       return;
@@ -318,6 +321,19 @@ window.EstimationExample = (() => {
   async function compare() {
     const replay = active;
     if (!replay?.estimate?.estimate || replay.baseline_busy) return;
+    if (replay.baseline_state === 'COMPLETE' && replay.report.supplement) {
+      const {comparison, supplement} = replay.report;
+      replay.showSupplement = !replay.showSupplement;
+      // Keep the research comparison intact. The table and chart must
+      // always render from the same set of rows.
+      replay.estimate.estimate = replay.showSupplement ? {...replay.report, comparison:{
+        ...comparison, status:supplement.status,
+        rows:comparison.rows.map(row => row.method_id === supplement.row.method_id ? supplement.row : row)
+      }} : replay.report;
+      el('baseline-results').innerHTML = window.baselineComparisonHTML(replay.estimate,false);
+      renderBaselineControls(replay);
+      return;
+    }
     const retry = replay.baseline_retryable;
     replay.baseline_busy = true;
     renderBaselineControls(replay);
@@ -326,7 +342,7 @@ window.EstimationExample = (() => {
       if (active !== replay) return;
       replay.estimate.estimate = report;
       replay.baseline_state = 'COMPLETE';
-      replay.baseline_retryable = report.comparison.rows.some(r => r.method_id === 'causalpfn' && r.state === 'UNAVAILABLE');
+      replay.baseline_retryable = !report.supplement && report.comparison.rows.some(r => r.method_id === 'causalpfn' && r.state === 'UNAVAILABLE');
       replay.baseline_pending_methods = replay.baseline_retryable ? ['CausalPFN'] : [];
       el('baseline-results').innerHTML = window.baselineComparisonHTML(replay.estimate,false);
       replay.baseline_busy = false;
@@ -340,7 +356,8 @@ window.EstimationExample = (() => {
       el('baseline-status').textContent = error.message;
     }
   }
-  function init() {
+  function init(metadata) {
+    teachingCases = metadata;
     enabled = true;
     el('estimation-example-reset').onclick = () => { prepare(active.source,active.runId); refresh(); };
     el('estimation-example-close').onclick = leaveStandalone;

@@ -127,8 +127,10 @@
 
   const advancedTitle = el('directed-study').querySelector('summary').textContent;
   function mountDocs() {
-    // Study fields from a saved example stay in the original hidden container.
-    // The native disclosure owns its preset list and JSON upload handlers.
+    // Use the controls filled by fillStudyInput and read by studyInputValue.
+    const description = el('study-description');
+    description.classList.add('ids-group');
+    el('id-docs-body').append(description);
     mountAttachments();
     const advanced = el('directed-study');
     advanced.classList.add('ids-group');
@@ -324,9 +326,19 @@
   }
 
   function docsSummary() {
-    const count = el('documents').files.length;
-    return {status: count ? '已含 ' + count + ' 份附件' : '可选', badge: count ? count + ' 份' : null,
-      summary: count ? [...el('documents').files].map(file=>file.name).join(' · ') : '方案文档与高级规格', ready: count > 0};
+    const files = [...el('documents').files];
+    const {study_fields,common_assumptions} = studyInputValue();
+    const notes = Object.values(study_fields).filter(value=>value.trim()).length;
+    const parts = [];
+    if (notes) parts.push(notes + ' 项研究说明');
+    if (common_assumptions.length) parts.push(common_assumptions.length + ' 项假设');
+    const ready = !!(parts.length || files.length);
+    return {
+      status: ready ? '已填写' : '可选',
+      badge: files.length ? files.length + ' 份附件' : null,
+      summary: [...parts,...files.map(file=>file.name)].join(' · ') || '研究说明、附件与高级规格',
+      ready
+    };
   }
 
   function summary() {
@@ -345,7 +357,7 @@
     if (name === 'docs') {
       renderFiles();
       el('ids-doc-error').textContent = '';
-      docsDraft = {summary:docsSummary(), files:[...pendingFiles]};
+      docsDraft = {summary:docsSummary(), files:[...pendingFiles], ...studyInputValue()};
     } else if (name === 'model') {
       modelDraft ??= {provider:el('provider').value};
       setVisible(false);
@@ -364,6 +376,10 @@
 
   function cancel(name) {
     if (name === 'docs' && docsDraft) {
+      for (const [key,value] of Object.entries(docsDraft.study_fields)) el('study-'+key).value = value;
+      el('assume-consistency').checked = docsDraft.common_assumptions.includes('consistency');
+      el('assume-finite-means').checked = docsDraft.common_assumptions.includes('finite_means');
+      showAssumptionChoices();
       assignFiles(el('documents'), docsDraft.files);
       renderFiles();
       docsDraft = null;

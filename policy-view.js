@@ -51,8 +51,10 @@
       return [`<line x1="${p.x}" y1="${p.y}" x2="${q.x}" y2="${q.y}" data-pv-source="${esc(p.id)}" data-pv-target="${esc(q.id)}" class="${p.id===selectedNode||q.id===selectedNode?'pv-link-focus':'pv-link'}"/>`];
     })).join('');
     const small = population.demo && ids.length <= 12;
-    const nodes=points.map(p=>`<g tabindex="${p.id===selectedNode?0:-1}" role="button" aria-pressed="${p.id===selectedNode}" aria-label="个体 ${esc(p.id)}，${chosen.has(p.id)?'接受干预':'未接受干预'}" data-pv-node="${esc(p.id)}"><circle cx="${p.x}" cy="${p.y}" r="13" class="pv-node-hit"/><circle cx="${p.x}" cy="${p.y}" r="${small ? (chosen.has(p.id)?9:7) : (chosen.has(p.id)?6.5:4.5)}" class="${chosen.has(p.id)?'pv-node-on':'pv-node-off'}"/>${p.id===selectedNode?`<circle cx="${p.x}" cy="${p.y}" r="${small?13:11}" class="pv-node-focus"/>`:''}<title>个体 ${esc(p.id)}</title></g>`).join('');
-    const label = points.filter(p=>small || p.id===selectedNode).map(p=>
+    // Neighboring store centers can be just 11 SVG units apart.
+    const hitRadius = population.archivedLayout ? 8 : 13;
+    const nodes=points.map(p=>`<g tabindex="${p.id===selectedNode?0:-1}" role="button" aria-pressed="${p.id===selectedNode}" aria-label="个体 ${esc(p.id)}，${chosen.has(p.id)?'接受干预':'未接受干预'}" data-pv-node="${esc(p.id)}"><circle cx="${p.x}" cy="${p.y}" r="${hitRadius}" class="pv-node-hit"/><circle cx="${p.x}" cy="${p.y}" r="${small ? (chosen.has(p.id)?9:7) : (chosen.has(p.id)?6.5:4.5)}" class="${chosen.has(p.id)?'pv-node-on':'pv-node-off'}"/>${p.id===selectedNode?`<circle cx="${p.x}" cy="${p.y}" r="${small?13:11}" class="pv-node-focus"/>`:''}<title>个体 ${esc(p.id)}</title></g>`).join('');
+    const label = population.archivedLayout ? '' : points.filter(p=>small || p.id===selectedNode).map(p=>
       `<text class="pv-node-label${p.id===selectedNode?'':' pv-node-muted'}" x="${p.x}" y="${p.y - (small?21:16)}" text-anchor="middle" aria-hidden="true">${esc(p.id)}</text>`).join('');
     return `<svg class="${small?'pv-small-network':''}" viewBox="0 0 500 416" role="group" aria-label="数据中的 ${ids.length} 名个体、${population.edge_count} 条网络关系">${edges}${nodes}${label}</svg>`;
   }
@@ -73,15 +75,17 @@
     const [title,description]=methods[id] || [id, '按已有分配结果展示名单。'], row=rows.find(r=>r.method===id&&r.status==='complete');
     const selected=row?.selected_node_ids;
     const demo=population?.demo;
+    const useSelectionLabels=demo && !population.archivedLayout;
     const lead=`<div class="pv-method-story"><h5>${esc(row?.title || title)}</h5><p>${esc(row?.description || description)}</p></div>`;
     if(!row)return lead+`<p class="pv-note">${esc(rows.find(r=>r.method===id)?.reason||'这个方法尚未返回名单。')}</p>`;
     if(!population)return lead+`<p>${selected.length} 名个体入选。</p><details><summary>查看完整名单</summary>${people(selected, undefined, false)}</details>`;
-    const node = population.node_ids.find(id => String(id) === selectedNode) ?? selected[0] ?? population.node_ids[0];
+    const initialNode = population.archivedLayout ? population.node_ids[0] : selected[0] ?? population.node_ids[0];
+    const node = population.node_ids.find(id => String(id) === selectedNode) ?? initialNode;
     return `${lead}
       <div class="pv-network-workbench">
-        <div class="pv-network-map">
+        <div class="pv-network-map${population.archivedLayout?' pv-archived-network':''}">
           ${network(population,row,node,allLinks)}
-          <div class="pv-map-legend"><span><i class="pv-swatch-on"></i>${demo?'已入选':'接受干预'}</span><span><i class="pv-swatch-off"></i>${demo?'未入选':'未接受干预'}</span></div>
+          <div class="pv-map-legend"><span><i class="pv-swatch-on"></i>${useSelectionLabels?'已入选':'接受干预'}</span><span><i class="pv-swatch-off"></i>${useSelectionLabels?'未入选':'未接受干预'}</span></div>
           ${demo && !population.edge_count ? '<span class="pv-grid-note">每个点代表一个模拟对象</span>' :
             `<label class="pv-all-links"><input type="checkbox" data-pv-all-links${allLinks?' checked':''}>查看全部 ${population.edge_count} 条网络关系</label>`}
         </div>

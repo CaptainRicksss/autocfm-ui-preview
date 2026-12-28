@@ -5,8 +5,6 @@
   const byId = id => document.getElementById(id);
   const field = id => byId(id).closest('label');
   const file = id => byId(id).files[0];
-  const counts = new WeakMap();
-  const pending = new WeakSet();
   let mounted = false, draft = null;
 
   function node(tag, className, ...children) {
@@ -184,13 +182,6 @@
   function syncData(files) {
     if (!mounted) return;
     const actions = byId('data-file-actions');
-    // study-input.js handles the standard example and upload actions.
-    // Ordinary examples use a cached File instead of the use-example flag.
-    const example = exampleFileCache.get(selected)?.table_data;
-    if (example && file('table-file') !== example) {
-      byId('restore-example-data').hidden = false;
-      actions.hidden = false;
-    }
     actions.closest('.id-upload-status').hidden = !files.length && actions.hidden;
     syncFileNames(byId('data-input'));
     syncRadios('data-format');
@@ -203,16 +194,6 @@
     syncFileNames(root);
     const nodes = file('network-nodes'), edges = file('network-edges');
     root.querySelector('.id-upload-line').hidden = !nodes && !edges;
-    for (const input of [nodes, edges]) {
-      if (!input || counts.has(input) || pending.has(input)) continue;
-      pending.add(input);
-      readLocalTable(input).then(result => {
-        if (!result.error && result.sheets.length === 1) counts.set(input, result.records);
-        notify();
-      }).catch(() => {
-        // Summary counts are optional. The file checker reports import errors.
-      }).finally(() => pending.delete(input));
-    }
   }
 
   // Bundled data is a reference, so it does not populate the file controls.
@@ -220,14 +201,13 @@
   function source() {
     const table = file('table-file'), npz = file('data-file'), schema = file('schema-file');
     const bundled = !table && !npz && !schema && byId('use-example-data')?.checked &&
-      (selected?.data || selected?.preview_table) ? selected : null;
+      selected?.data && selected.data_schema ? selected : null;
     return {table, npz, schema, bundled};
   }
 
   function dataSummary() {
     const {table, npz, schema, bundled} = source();
-    const namedFile = bundled?.preview_table || bundled?.data;
-    const filename = table?.name || npz?.name || schema?.name || namedFile?.split('/').pop();
+    const filename = table?.name || npz?.name || schema?.name || bundled?.data.split('/').pop();
     const layout = {INDIVIDUAL:'单对象表', PAIRED_SUMMARIES:'配对实验', PAIRED_SUMMARIES_LONG:'配对网络'};
     let format = 'NPZ+JSON', issue = '', status = '需检查';
     if (table) {
@@ -249,16 +229,13 @@
       } else if (!npz.size || !schema.size || !/\.npz$/i.test(npz.name) || !/\.json$/i.test(schema.name)) {
         issue = '请上传非空的 NPZ 数据文件和配套的 JSON 变量说明。';
       }
-    } else if (bundled?.preview_table) {
-      format = bundled.preview_estimation?.source==='bounds' ? '总体均值' : '合成演示';
-    } else if (!bundled?.data) {
+    } else if (!bundled) {
       status = '未选择';
       issue = '请先上传估计所需的数据。';
     }
     return {
       status: issue ? status : '已就绪',
-      summary: bundled?.preview_table ? format + ' · ' + filename :
-        filename ? filename + ' · ' + format : 'CSV/Excel 或 NPZ+JSON',
+      summary: filename ? filename + ' · ' + format : 'CSV/Excel 或 NPZ+JSON',
       ready: !issue, issue
     };
   }
@@ -270,15 +247,10 @@
     const example = byId('use-example-network').checked ? selected?.network_files : null;
     const ready = !!((example || edges && (nodes || kind === 'DIRECTED' && table)) && kind && byId('network-description').value.trim());
     const direction = {UNDIRECTED:'无向', DIRECTED:'有向', UNKNOWN:'方向尚不清楚'}[kind];
-    const original = exampleFileCache.get(selected);
-    const bundled = example || (edges && edges === original?.network_edges && nodes === original?.network_nodes);
-    const n = counts.get(nodes) ?? (bundled ? selected?.data_summary?.nodes : null);
-    const e = counts.get(edges) ?? (bundled ? selected?.data_summary?.edges : null);
-    const size = n != null && e != null ? n + '节点 ' + e + '边' :
-      edges?.name || example?.files.find(entry => entry.role === 'network_edges')?.name || nodes?.name;
+    const filename = example?.files.find(entry => entry.role === 'network_edges')?.name || edges?.name || nodes?.name;
     const network = {
       status: ready ? '已配置' : '可选',
-      summary: size ? [direction, size].filter(Boolean).join(' · ') : '对象名单与关系边表',
+      summary: filename ? [direction, filename].filter(Boolean).join(' · ') : '对象名单与关系边表',
       ready
     };
     return {data, network};
@@ -311,8 +283,11 @@
     if (!draft || draft.kind !== kind) return;
     for (const [id, state] of Object.entries(draft.fields)) {
       const el = byId(id);
-      if (state.files) setInputFiles(el, state.files);
-      else if (state.options) el.replaceChildren(...state.options.map(([label, value, selected]) => new Option(label, value, false, selected)));
+      if (state.files) {
+        const transfer = new DataTransfer();
+        state.files.forEach(input=>transfer.items.add(input));
+        el.files = transfer.files;
+      } else if (state.options) el.replaceChildren(...state.options.map(([label, value, selected]) => new Option(label, value, false, selected)));
       else {
         el.value = state.value;
         if (el.type === 'checkbox') el.checked = state.checked;

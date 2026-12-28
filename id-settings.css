@@ -67,7 +67,7 @@
   font: var(--type-subtitle);
 }
 .id-dialog #id-docs-body .ids-group > h4 + p { margin-top: 3px; }
-.id-dialog #id-docs-body #directed-study > summary {
+.id-dialog #id-docs-body :is(#study-description,#directed-study) > summary {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -80,8 +80,8 @@
   border: 0;
   padding: 0;
 }
-.id-dialog #id-docs-body #directed-study > summary::-webkit-details-marker { display: none; }
-.id-dialog #id-docs-body #directed-study > summary::after {
+.id-dialog #id-docs-body :is(#study-description,#directed-study) > summary::-webkit-details-marker { display: none; }
+.id-dialog #id-docs-body :is(#study-description,#directed-study) > summary::after {
   content: '';
   display: block;
   flex: none;
@@ -92,7 +92,35 @@
   border-width: 0 1.5px 1.5px 0;
   transform: rotate(45deg);
 }
-.id-dialog #id-docs-body #directed-study[open] > summary::after { transform: rotate(225deg); }
+.id-dialog #id-docs-body :is(#study-description,#directed-study)[open] > summary::after { transform: rotate(225deg); }
+.id-dialog #id-docs-body #study-description-title span {
+  flex: 1;
+  font: var(--type-notes);
+  color: var(--text-muted);
+}
+.id-dialog #id-docs-body .study-field { display: grid; gap: 6px; margin: 0; }
+.id-dialog #id-docs-body .study-field p,
+.id-dialog #id-docs-body #id-assumptions p {
+  font: var(--type-notes);
+  color: var(--text-secondary);
+}
+.id-dialog #id-docs-body .study-field textarea {
+  width: 100%;
+  min-height: 96px;
+  padding: 10px 12px;
+  color: var(--text-primary);
+  font: var(--type-body);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  resize: vertical;
+}
+.id-dialog #id-docs-body .study-field textarea:focus {
+  border-color: var(--brand-600);
+  box-shadow: var(--focus-ring);
+}
+.id-dialog #id-docs-body #id-assumptions summary { font: var(--type-control); cursor: pointer; }
+.id-dialog #id-docs-body #id-assumptions label { display: flex; align-items: flex-start; margin: 10px 0; cursor: pointer; }
+.id-dialog #id-docs-body #id-assumptions input { flex: none; accent-color: var(--brand-600); }
 .id-dialog #id-docs-body .ids-upload {
   display: grid;
   gap: 4px;

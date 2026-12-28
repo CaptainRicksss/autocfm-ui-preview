@@ -19,10 +19,16 @@ window.IDPanel = (() => {
   };
   const icon = paths => `<svg class="id-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${paths}</svg>`;
   const remix = name => `<i class="id-remix ri-${name}" aria-hidden="true"></i>`;
-  function caseActions(index,title) {
-    return `<div class="idp-actions" role="group" aria-label="${esc(title)}">
+  function hasHistory(item) {
+    return !!(item?.saved || item?.saved_runs?.length);
+  }
+  function caseActions(index,item) {
+    const view = hasHistory(item)
+      ? remix('history') + '查看历史结果'
+      : icon('<path d="M14 3H5v18h14V8l-5-5Zm0 0v5h5M9 12h6M9 16h6"/>') + '看输入材料';
+    return `<div class="idp-actions" role="group" aria-label="${esc(item.title)}">
       <button type="button" class="idp-load" data-case="${index}">${remix('edit')}载入并修改</button>
-      <button type="button" class="idp-history" data-case="${index}">${remix('history')}查看历史结果</button>
+      <button type="button" class="idp-history" data-case="${index}">${view}</button>
     </div>`;
   }
   // Hover only previews the question. A click pins the same panel for actions.
@@ -51,7 +57,7 @@ window.IDPanel = (() => {
     if (pinned) {
       expandedId = null;
       syncSelection();
-      preview.firstElementChild.insertAdjacentHTML('beforeend',caseActions(index,item.title));
+      preview.firstElementChild.insertAdjacentHTML('beforeend',caseActions(index,item));
       button.setAttribute('aria-expanded','true');
     } else button.setAttribute('aria-describedby',preview.id);
     preview.hidden = false;
@@ -288,7 +294,9 @@ window.IDPanel = (() => {
     byId('id-toast').hidden = true;
     savedOpen = true;
     window.IDWorkspace.setReportMode(true);
-    byId('close-saved').textContent = output ? '返回本次分析' : '收起结果';
+    const history = hasHistory(catalog.find(x=>x.id===byId('saved-result').dataset.exampleId));
+    byId('id-saved-heading').textContent = history ? '历史结果' : '输入材料';
+    byId('close-saved').textContent = output ? '返回本次分析' : history ? '收起结果' : '收起材料';
     display();
     byId('close-saved').focus({preventScroll:true});
     reveal();
@@ -325,20 +333,19 @@ window.IDPanel = (() => {
     ].filter(Boolean);
     const source = x.citation && /^https:\/\//.test(x.citation.url) ? `<a href="${esc(x.citation.url)}" target="_blank" rel="noopener noreferrer">${esc(x.citation.label)} ↗</a>` : '';
     return `<div class="idp-preview" id="idp-preview-${index}" hidden>
-      ${caseActions(index,x.title)}
-      ${x.badge && x.badge!==x.description && x.id!=='n100'?`<p>${esc(x.badge)}</p>`:''}
+      ${caseActions(index,x)}
+      ${x.badge && x.badge!==x.description?`<p>${esc(x.badge)}</p>`:''}
       ${details.length?`<p>${esc(details.join(' · '))}</p>`:''}
       <p class="idp-question">${esc(x.form_question||x.case?.business_question)}</p>
       ${x.scope_note||source?`<details><summary>来源与说明</summary><p>${esc(x.scope_note)}</p>${source}</details>`:''}
     </div>`;
   }
   function card(x,index) {
-    const featured = x.id==='n100', keys = categories(x);
-    const title = featured?'100 家门店 AI 助手试点':x.title;
+    const keys = categories(x);
     return `<article class="idp-case" data-categories="${keys.join(' ')}">
       <button type="button" class="idp-expand" data-case="${index}" aria-controls="idp-preview-${index}" aria-expanded="false">
-        <span class="idp-title">${esc(title)}${remix('right')}</span>
-        <span class="idp-meta"><span class="idp-badge" data-kind="${featured?'featured':keys[0]}">${featured?'估计与策略':topics[keys[0]]}</span>
+        <span class="idp-title">${esc(x.title)}${remix('right')}</span>
+        <span class="idp-meta"><span class="idp-badge" data-kind="${keys[0]}">${topics[keys[0]]}</span>
         <span class="idp-description" title="${esc(x.description)}">${esc(x.description)}</span></span>
       </button>
       ${previewHTML(x,index)}
@@ -363,10 +370,17 @@ window.IDPanel = (() => {
   function refresh() {
     if (!root) return;
     // Both lists use one display order. Keep the file library indexes unchanged.
-    catalog = [...examples];
-    if (window.IDFeatured && !catalog.some(x=>x.id===window.IDFeatured.id)) catalog.unshift(window.IDFeatured);
+    const main = examples.filter(x=>x.featured!==false).sort((a,b)=>
+      a.id==='n100' ? -1 : b.id==='n100' ? 1 : (a.display_order??99)-(b.display_order??99));
+    const extra = examples.filter(x=>x.featured===false);
+    catalog = [...main,...extra];
     byId('id-total').textContent = catalog.length || '';
-    byId('idp-list').innerHTML = catalog.map(card).join('') || '<p class="muted">正在载入示例</p>';
+    const additional = extra.length ? `<details class="examples-extra">
+      <summary>基础例子与缺条件追问（${extra.length} 项）</summary>
+      <p class="muted">缺条件例子用于演示追问，预期不会直接给出识别公式。历史记录不保证本次模型读取成功。</p>
+      ${extra.map((x,i)=>card(x,main.length+i)).join('')}
+    </details>` : '';
+    byId('idp-list').innerHTML = main.map(card).join('') + additional || '<p class="muted">正在载入示例</p>';
     renderSuggestions();
     filter();
     syncSelection();
@@ -375,6 +389,13 @@ window.IDPanel = (() => {
     const rows = byId('idp-list').querySelectorAll('.idp-case');
     byId('idp-filters').querySelectorAll('button').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.topic===topic)));
     rows.forEach(row => {row.hidden = topic!=='all' && !row.dataset.categories.split(' ').includes(topic);});
+    const extra = byId('idp-list').querySelector('.examples-extra');
+    if (extra) {
+      const count = extra.querySelectorAll('.idp-case:not([hidden])').length;
+      extra.hidden = !count;
+      extra.querySelector('summary').textContent = `基础例子与缺条件追问（${count} 项）`;
+      if (topic!=='all' && count) extra.open = true;
+    }
     byId('idp-count').textContent = catalog.length ? [...rows].filter(row=>!row.hidden).length : '';
   }
   function syncSelection() {

@@ -108,7 +108,6 @@
   border:0; border-top:var(--ate-split); background:white; color:var(--text-primary); box-shadow:none;
 }
 #estimation-real .ate-interval-heading {margin-bottom:14px}
-#estimation-real .ate-interval-heading span {display:block; margin-top:8px; font:var(--type-compact); color:var(--text-secondary)}
 #estimation-real .ate-tabs {display:none}
 #estimation-real .ate-matrix {
   grid-row:3; display:grid; grid-template-columns:minmax(160px,16%) repeat(3,minmax(0,1fr)) minmax(252px,24%);

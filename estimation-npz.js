@@ -101,16 +101,21 @@
       throw Error('observed_indices 需要是非空的整数索引数组。');
     }
     if (outcomes.length !== (partial ? indices.length : rows.length)) throw Error('结果数组长度与观测名单不一致。');
-    // Observed values follow the index vector's order, not sorted node order.
+    // The table aligns outcomes by node, but the estimator also needs the
+    // archive's original order of observations to reproduce its input digest.
+    const observed = indices ? [] : null;
     for (let j = 0; j < (indices?.length ?? rows.length); j++) {
       const i = indices ? indices.at(j) : j;
       if (i < 0 || i >= rows.length || rows[i][2] !== '') throw Error('observed_indices 中的对象索引越界或重复。');
+      observed?.push(i);
       rows[i][2] = outcomes.at(partial ? j : i);
     }
     // Retain valid observed rows even if this network cannot be modelled.
     const data = {headers:['对象编号','处理','结果'], rows};
-    try { data.modelInput = await modelInput(load, ids, rows); }
-    catch (error) { data.modelIssue = error.message; }
+    try {
+      data.modelInput = await modelInput(load, ids, rows);
+      if (observed) data.modelInput.observed_indices = observed;
+    } catch (error) { data.modelIssue = error.message; }
     return data;
   };
 })();

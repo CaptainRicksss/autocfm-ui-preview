@@ -521,6 +521,22 @@
     & .pv-allocation-record { margin: 0; }
   }
 }
+/* Match the research allocation map for the archived 60-store study. */
+#policy-page #policy-result .pv-archived-network {
+  --pv-blue: #0071e3;
+  --pv-ink: #1d1d1f;
+  --pv-muted: #6e6e73;
+  display: block;
+  color: var(--pv-ink);
+  & > svg {
+    width: 100%; max-height: 420px; background: #f5f5f7;
+    border: 0; border-radius: 16px !important;
+  }
+  & .pv-node-focus { pointer-events: none; }
+  & .pv-map-legend { gap: 24px; }
+  & .pv-all-links { min-height: 44px; color: var(--pv-ink); }
+  & .pv-all-links input { accent-color: var(--pv-blue); }
+}
 @container allocation (width < 680px) {
   #policy-page :is(#os-result, #policy-result) {
     & .pv-network-workbench { grid-template-columns: 1fr; gap: 12px; }

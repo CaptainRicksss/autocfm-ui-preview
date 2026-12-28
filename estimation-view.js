@@ -101,7 +101,9 @@
     const byMethod = new Map((e.comparison?.rows || []).map(row => [row.method_id, row]));
     return [primaryRow(e), ...methods.map(method_id => byMethod.get(method_id) || {method_id,state:'NOT_RUN'})];
   }
-  let selectedNode = null, nodeSelectionKey = '', currentITE = null;
+  // The primary result and method comparison can inspect different objects.
+  // Each selector keeps the report and rows that rendered its own table.
+  const itePanels = new Map();
   // One server record per user and method, shared across reports and tables.
   const comparedMethods = [...new Set(['current_ipfn', ...iteMethods, ...ateMethods])];
   let votes = null, likeError = '', refreshTimer, readingLikes = false, voteVersion = 0;
@@ -128,7 +130,7 @@
     if (!votes) return '正在获取各方法的累计赞数…';
     const total = comparedMethods.filter(id => votes[id].liked).length;
     return '你已赞 <span class="baseline-like-total">' + total +
-      '</span> 个方法。公开预览仅在本浏览器记录点赞。同一方法在 ITE 和 ATE 中只计一次，再次点击可取消。';
+      '</span> 个方法。同一方法在 ITE 和 ATE 中只计一次，再次点击可取消。';
   }
   function updateLikes() {
     const note = baselineResults.querySelector('.baseline-like-note');
@@ -318,8 +320,7 @@
   function effectHeadings() {
     return effects.map(s => '<th scope="col" title="' + esc(s.subtitle) + '">' + esc(s.label) + '</th>').join('');
   }
-  function nodeControlHTML(ids, primary) {
-    const id = primary ? 'ipfn-ite-node' : 'ite-node';
+  function nodeControlHTML(ids, id, selectedNode) {
     const index = ids.indexOf(selectedNode);
     const step = (n,label,disabled) => '<button type="button" data-node-step="'+n+'" aria-controls="'+id+
       '" aria-label="'+label+'" title="'+label+'"'+(disabled?' disabled':'')+'><span>'+label+'</span></button>';
@@ -331,21 +332,23 @@
   function individualComparisonHTML(e, primary=false) {
     const ids = e.estimand?.population || [];
     const rows = primary ? [primaryRow(e)] : paperRows(e, iteMethods);
+    const id = primary ? 'ipfn-ite-node' : 'ite-node';
     const key = JSON.stringify([e.input_digest,e.data_sha256,e.identification_binding_sha256,e.estimand]);
-    if (key !== nodeSelectionKey || !ids.includes(selectedNode)) selectedNode = ids[0];
-    nodeSelectionKey = key; currentITE = e;
+    const previous = itePanels.get(id);
+    const node = previous?.key === key && ids.includes(previous.node) ? previous.node : ids[0];
+    itePanels.set(id, {key, node, report:e, primary, rows});
     const warmed = warmedRuntime(e) || (!singleRuntime(e) && warmedReceipt(rows[0]));
     const timing = warmed ? '预热 1 次后，记录全部节点计算 1 次的耗时。' : '时间对应本次全部节点的计算。';
     let html = '<section id="' + (primary ? 'ipfn-ite' : 'ite-baselines') + '" class="effect-baseline-panel"><h4>A. 个体效应（ITE）</h4>' +
       '<p class="muted">' + (primary ? '选择评价节点查看个体效应。' : '各方法比较同一个节点的效应，可切换评价节点。') + timing + '</p>';
     if (!ids.length || new Set(ids).size !== ids.length) return html + '<p>本次评价节点尚未完整提供。</p></section>';
-    html += nodeControlHTML(ids, primary);
+    html += nodeControlHTML(ids, id, node);
     html += '<div class="estimate-table-scroll" tabindex="0" role="region" aria-label="ITE 个体效应方法对比">' +
-      individualTableHTML(e, primary, rows) + '</div>';
+      individualTableHTML(e, primary, rows, node) + '</div>';
     return html + (primary ? iteEffectGuideHTML(e) :
       methodReferencesHTML(rows, 'ite')) + '</section>';
   }
-  function individualTableHTML(e, primary, rows) {
+  function individualTableHTML(e, primary, rows, selectedNode) {
     const ids = e.estimand.population;
     const showLikes = !primary;
     return (
@@ -366,24 +369,17 @@
       ).join('') + '</tbody></table>');
   }
   function changeNode(event) {
-    if (!['ipfn-ite-node','ite-node'].includes(event.target?.id) || !currentITE) return;
-    const e = currentITE;
-    const node = e.estimand.population.find(id => String(id) === event.target.value);
-    if (node === undefined) return;
-    selectedNode = node;
-    // Only the selected node and table values change. Keep focus, the
-    // calculation guide and the comparison's horizontal scroll position.
-    for (const primary of [true,false]) {
-      const panel = document.querySelector(primary ? '#ipfn-ite' : '#ite-baselines');
-      if (!panel) continue;
-      const rows = primary ? [primaryRow(e)] : paperRows(e, iteMethods);
-      const control = panel.querySelector('select');
-      if (!control) continue;
-      control.value = String(node);
-      panel.querySelector('[data-node-step="-1"]').disabled = control.selectedIndex === 0;
-      panel.querySelector('[data-node-step="1"]').disabled = control.selectedIndex === control.length-1;
-      panel.querySelector('.estimate-table-scroll').innerHTML = individualTableHTML(e,primary,rows);
-    }
+    const control = event.target;
+    const state = itePanels.get(control.id);
+    if (!state) return;
+    const node = state.report.estimand.population[control.selectedIndex];
+    if (node === undefined || String(node) !== control.value) return;
+    state.node = node;
+    const panel = control.closest('.effect-baseline-panel');
+    panel.querySelector('[data-node-step="-1"]').disabled = control.selectedIndex === 0;
+    panel.querySelector('[data-node-step="1"]').disabled = control.selectedIndex === control.length-1;
+    panel.querySelector('.estimate-table-scroll').innerHTML =
+      individualTableHTML(state.report, state.primary, state.rows, node);
   }
   function stepNode(event) {
     const button = event.target.closest('[data-node-step]');
@@ -476,8 +472,9 @@
     const e = estimate?.estimate;
     if (!Array.isArray(e?.effect_results)) return legacyEstimationHTML(estimate);
     return '<article class="result-card progressive-estimation">' +
-      '<div class="estimation-report-title"><h3>模型效应估计</h3><span>' +
-      (e.model_input ? 'iPFN · 模拟数据' : 'Estimation · iPFN 已完成') + '</span></div><p class="muted">' +
+      '<div class="estimation-report-title"><h3>Estimation · iPFN 已完成</h3>' +
+      (e.model_input ? '<span>iPFN · 模拟数据</span>' : '') + '</div>' +
+      '<h4 class="additional-effects-heading">模型效应估计</h4><p class="muted">' +
       (e.model_input ? '模型按本例的模拟输入比较自身参与和邻居参与过半的影响。原题结果保留在下方。' :
         'ITE 看单个对象，ATE 按本次指定的权重对所有评价对象求平均。') +
       (estimate.skipped ? '本次跳过了因果识别，模型估计未经识别校验。' : '识别结论仅适用于本次已审核的问题。') + '</p>' +
@@ -516,7 +513,9 @@
     let html = '<div class="progressive-estimation estimation-comparison">';
     if (e.model_input) html += '<p class="muted">所有方法均使用本例的同一份模拟输入与评价名单。</p>';
     if (retrying && !baselineBusy) html += '<p role="status">正在补算，下方保留上次的结果。</p>';
-    if (!retrying && missing.length) html += '<p role="status">'+esc(missing.join('、'))+' 有缺项，已保留其他结果。</p>';
+    if (!retrying && missing.length && !(e.supplement && missing.length === 1 && missing[0] === labels.causalpfn)) {
+      html += '<p role="status">'+esc(missing.join('、'))+' 有缺项，已保留其他结果。</p>';
+    }
     html += '<p class="muted baseline-like-note" aria-live="polite" aria-atomic="true">' + likeNoteHTML() + '</p>';
     html += individualComparisonHTML(e, false);
     html += '<section id="ate-baselines" class="effect-baseline-panel"><h4>B. 平均效应（ATE）</h4>' +

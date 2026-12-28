@@ -157,8 +157,7 @@ async function checkUploadInput(input,generation=null,draft=null){
  const value=await api('/api/input-preview',{...input,...study});
  const r=value.receipt, data=value.factual_data, map=value.table_import;
  if(generation!==null&&generation!==filePreviewGeneration)return value;
- const example=study.use_example_data && selected?.id===study.example_id && selected?.preview_estimation;
- const sources=example ? [{label:example.title,text:example.note},...value.sources] : value.sources;
+ const sources=value.sources;
  $('#upload-receipt').innerHTML=`<p><b>${r.ready?'文件读取完成':'文件需要修改'}</b></p>`+
   r.files.map(f=>`<p>${esc(f.name)}：${Number.isInteger(f.characters)?f.characters+' 字符':'已完成本地读取'}${f.notes.length?'；'+esc(f.notes.join('；')):''}</p>`).join('')+
   (data?`<p>数据：${data.nodes} 个对象，${data.observed} 条结果，${data.features} 项特征。按对象编号对齐；数值在本地处理。</p>`:'')+

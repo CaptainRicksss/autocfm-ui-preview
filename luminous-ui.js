@@ -398,7 +398,7 @@
 
           const specs = document.createElement('div');
           specs.className = 'home-featured-specs';
-          ['网络干扰', '直接 / 溢出 / 总效应', '含完整历史核验'].forEach(label => {
+          [featuredCard.querySelector('.tag')?.textContent.trim()].filter(Boolean).forEach(label => {
             const chip = document.createElement('span');
             chip.textContent = label;
             specs.append(chip);
@@ -412,7 +412,7 @@
           const viewBtn = document.createElement('button');
           viewBtn.type = 'button';
           viewBtn.className = 'text-button';
-          viewBtn.textContent = '查看历史核验结果';
+          viewBtn.textContent = featuredCard.querySelector('button[data-view]').textContent;
           viewBtn.addEventListener('click', () => {
             window.WorkbenchRouter?.navigate('identification');
             setSubview(null);
@@ -480,8 +480,6 @@
       if (galleryGrid) {
         const q = (gallerySearch?.value || '').trim().toLowerCase();
         galleryGrid.innerHTML = '';
-        // The preview may deliver the 100-store case separately from the file library.
-        // Include it here as in the sidebar, without changing any file-library indexes.
         const entries = cards.map(card => {
           const load = card.querySelector('button[data-load]');
           const view = card.querySelector('button[data-view]');
@@ -495,16 +493,6 @@
             view: () => view?.click()
           };
         });
-        const featured = window.IDFeatured;
-        if (featured && !examples.some(item => item.id === featured.id)) {
-          entries.unshift({
-            rawText: [featured.title, featured.badge, featured.description].join(' '),
-            titleText: featured.title, badgeText: featured.badge, descText: featured.description,
-            viewLabel: '查看历史结果',
-            load: () => loadExample(featured),
-            view: () => showExample(featured)
-          });
-        }
         entries.forEach(({rawText,badgeText,titleText,descText,viewLabel,load,view}) => {
           if (galleryFilter !== 'all' && !classifyExample(rawText).includes(galleryFilter)) return;
           if (q && !rawText.toLowerCase().includes(q)) return;
@@ -631,7 +619,6 @@
         if (page!=='identification' && !(shared && ['estimation','policy'].includes(page))) window.WorkbenchRouter.navigate('identification');
         action();
       };
-      const featured = window.IDFeatured || examples.find(item=>item.id==='n100');
       const commands = [
         ...Object.entries({data:'上传数据',network:'对象与关系',docs:'研究说明与附件',model:'模型连接'}).map(([key,title])=>({
           group:'因果识别',title,subtitle:'打开配置',tag:'设置',dialog:key,run:identify(()=>window.IDWorkspace.openDialog(key))
@@ -639,7 +626,6 @@
         {group:'因果识别',title:'示例',subtitle:['estimation','policy'].includes(window.WorkbenchRouter.page)?'检索示例与历史结果':'展开示例栏',tag:'工作台',run:identify(()=>window.IDWorkspace.openPanel(),true)},
         {group:'因果识别',title:'分析记录',subtitle:'查看本项目的分析记录',tag:'工作台',run:identify(()=>window.IDWorkspace.openDialog('history'),true)},
         {group:'因果识别',title:'识别结果与审阅',subtitle:'定位到主区结果',tag:'工作台',run:identify(()=>window.IDPanel.reveal())},
-        ...(featured?[{group:'内置研究示例',title:'100 家门店 AI 助手试点',subtitle:'载入试点材料与网络数据',tag:'示例',run:identify(()=>loadExample(featured))}]:[]),
         {
           group: '研究流程',
           title: '产品介绍（首页）',
@@ -719,7 +705,7 @@
         {
           group: '研究资源与设置',
           title: '示例与历史结果库（全屏浏览）',
-          subtitle: '按分类检索全部 13 个研究示例并一键载入工作台',
+          subtitle: '按分类检索研究示例并载入工作台',
           tag: '资源',
           run: () => {
             if (document.body.dataset.sitePage !== 'workbench') window.WorkbenchRouter?.navigate('identification');
@@ -904,34 +890,7 @@
   /* ------------------------------------------------------------------------
      7. Upload-Stage Estimation Jump & Detached Synthetic Metric Guide Card
      ------------------------------------------------------------------------ */
-  function initDirectBypassAndDgp() {
-    const goToEstimation = async () => {
-      if (pendingExampleFiles) {
-        const generation = exampleLoadGeneration;
-        showToast('正在载入示例数据，完成后将进入效应估计');
-        try { await pendingExampleFiles; } catch { return; } // loadExample shows the error.
-        if (generation !== exampleLoadGeneration || window.WorkbenchRouter.page !== 'identification') return;
-      }
-      setSubview(null);
-      if (window.WorkbenchRouter?.navigate('estimation',{skipIdentification:true}) === false) return;
-      byId('estimation-real-button')?.click();
-      if (byId('estimation-id-status').textContent==='已跳过') window.IDWorkspace.toast('已跳过因果识别，直接进入效应估计');
-    };
-
-    byId('skip-to-estimation')?.addEventListener('click', goToEstimation);
-    byId('skip-after-error')?.addEventListener('click', goToEstimation);
-
-    // Reveal recovery skip button automatically if #run-error becomes visible
-    const runError = byId('run-error');
-    const skipAfterError = byId('skip-after-error');
-    if (runError && skipAfterError) {
-      const syncErr = () => {
-        skipAfterError.hidden = runError.hidden || !runError.textContent.trim();
-      };
-      new MutationObserver(syncErr).observe(runError, { attributes: true, childList: true, characterData: true, subtree: true });
-      syncErr();
-    }
-
+  function initSyntheticGuide() {
     // Detach "评价指标与计算公式" (.sp-metric-guide) out of synthetic charts into its own standalone card
     const estSynth = byId('estimation-synthetic');
     const metricSlot = byId('synthetic-metric-guide-slot');
@@ -959,5 +918,5 @@
   initExampleEnhancements();
   initPolicyEnhancements();
   initCommandPalette();
-  initDirectBypassAndDgp();
+  initSyntheticGuide();
 })();

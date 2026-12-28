@@ -1,5 +1,5 @@
 /* Browser-only simulations for the static workbench.
-   The graph, curves and seeded comparisons follow preview_server.py.
+   The 8800 demo supplies the historical trial, layout and response curves.
    No model calls, visitor data uploads or remote state. */
 (() => {
   'use strict';
@@ -262,7 +262,7 @@
   let graphPromise;
   function loadGraph() {
     if (!graphPromise) {
-      graphPromise = fetch(new URL('preview-n100.json', document.baseURI))
+      graphPromise = fetch(new URL('preview-n100.json?v=20261229-2', document.baseURI))
         .then(response => {
           if (!response.ok) throw Error('示例网络载入失败，请稍后重试。');
           return response.json();
@@ -357,14 +357,10 @@
     return Number(value.toFixed(6));
   }
   function expectedScore(data, i, z, g, env) {
-    const [b, d, s, h, c] = data.lin[i];
-    return (
-      env.baseline * 0.2 * Math.tanh(b) +
-      env.direct * (0.5 + Math.tanh(d)) * z +
-      env.spillover * (0.5 + Math.tanh(s)) * g +
-      env.interaction * Math.tanh(h) * z * g +
-      env.nonlinear * Math.tanh(c) * g * g
-    );
+    // Components of the built-in simulation's response at unit scale.
+    const [b, d, s, h, c] = data.response[i];
+    return env.baseline * b + env.direct * d * z + env.spillover * s * g
+      + env.interaction * h * z * g + env.nonlinear * c * g * g;
   }
 
   function evaluateAllocation(data, chosenSet, env) {
@@ -418,7 +414,7 @@
     };
   }
   function buildPreview(data, env) {
-    const exposures = Array.from({ length: 21 }, (_, k) => Number((k / 20).toFixed(4)));
+    const exposures = Array.from({ length: 41 }, (_, k) => k * 0.025);
     const n = data.node_ids.length;
     const untreated = new Array(n);
     const treated = new Array(n);
@@ -429,8 +425,8 @@
       const tRow = new Array(exposures.length);
       for (let k = 0; k < exposures.length; k++) {
         const g = exposures[k];
-        const uv = Number(expectedScore(data, i, 0, g, env).toFixed(5));
-        const tv = Number(expectedScore(data, i, 1, g, env).toFixed(5));
+        const uv = expectedScore(data, i, 0, g, env);
+        const tv = expectedScore(data, i, 1, g, env);
         if (!Number.isFinite(uv) || !Number.isFinite(tv)) throw Error("请缩小响应强度。");
         uRow[k] = uv;
         tRow[k] = tv;
@@ -441,8 +437,8 @@
       treated[i] = tRow;
     }
     for (let k = 0; k < exposures.length; k++) {
-      meanU[k] = Number((meanU[k] / n).toFixed(5));
-      meanT[k] = Number((meanT[k] / n).toFixed(5));
+      meanU[k] = meanU[k] / n;
+      meanT[k] = meanT[k] / n;
     }
     return {
       population: {
@@ -643,7 +639,7 @@
       case '/api/sequential': return {session:state.seq_sessions.get(state.seq_latest_id)||null};
       case '/api/sequential/context': {
         const {node_ids,neighbors,edges,treatment,outcomes} = await loadGraph();
-        return {context:{node_ids,neighbors,edges,feature_count:20,treatment,outcomes:outcomes.map(round)}};
+        return {context:{node_ids,neighbors,edges,feature_count:20,treatment,outcomes}};
       }
       case '/api/sequential/preview': {
         const env = {...DEFAULTS, ...body.custom};

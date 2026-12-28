@@ -23,7 +23,7 @@
     const direct = row?.paper_effects?.direct;
     const reuse = effect === 'total' && ['non-interference', 'causalpfn'].includes(row?.method_id) &&
       direct?.state === 'ESTIMATED' && finite(direct.estimate);
-    const notApplicable = row?.method_id === 'causalpfn' && effect === 'spillover';
+    const notApplicable = row?.method_id === 'causalpfn' && direct?.state === 'ESTIMATED' && effect === 'spillover';
     const supported = row?.method_id !== 'causalpfn' || effect === 'direct' || reuse;
     const value = supported ? (reuse ? direct : row?.paper_effects?.[effect]) : null;
     const point = value?.state === 'ESTIMATED' && finite(value.estimate) ? value.estimate : null;
@@ -106,8 +106,7 @@
       return `<div class="ate-variance" data-effect="${effects[j][0]}"><strong>${effects[j][1]}</strong>${cells}</div>`;
     }).join('');
     return `<figure class="ate-interval-figure" data-current-figure="ate-uncertainty" data-view="direct" aria-labelledby="ate-intervals-title">
-      <div class="ate-interval-heading"><h4 id="ate-intervals-title">ATE 点估计与不确定性</h4>
-        <span>颜色区分估计方法，浅色横线表示 95% 区间。各效应使用相同横轴刻度，选择数据点可查看估计值、区间与方差。</span></div>
+      <div class="ate-interval-heading"><h4 id="ate-intervals-title">ATE 点估计与不确定性</h4></div>
       <div class="ate-tabs" role="group" aria-label="选择查看的效应">${tabs}</div>
       <div class="ate-matrix">
         <div class="ate-names"><strong class="ate-col-heading">估计方法</strong>${names}</div>

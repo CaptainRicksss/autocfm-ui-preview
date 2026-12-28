@@ -1,27 +1,27 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><base href="/autocfm-ui-preview/"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Auto Network Causal Inference · 网络因果推断工作台</title><meta name="autocfm-api-base-url" content=""><meta name="description" content="Auto Network Causal Inference（网络因果推断工作台）聚焦网络干扰场景，连接 ID 识别预处理、iPFN 效应估计与 Policy 策略分配。"><link rel="icon" href="favicon.svg"><link rel="stylesheet" href="style.css?v=20261227-4"><link rel="stylesheet" href="review-view.css?v=20261227-4"><link rel="stylesheet" href="estimation-view.css?v=20261227-4"><link rel="stylesheet" href="policy-view.css?v=20261227-4"><script src="site-shell.js?v=20261227-4" defer></script><script src="policy-view.js?v=20261227-4" defer></script><script src="api-client.js?v=20261227-4" defer></script><script src="preview-review.js?v=20261227-4" defer></script><script src="preview-simulation.js?v=20261227-4" defer></script><script src="static-preview-api.js?v=20261229-1" defer></script><script src="review-model.js?v=20261227-4" defer></script><script src="review-view.js?v=20261227-4" defer></script><script src="vendor/katex/katex.min.js?v=20261227-4" defer></script><script src="model-math.js?v=20261227-4" defer></script><script src="symbolic-bounds.js?v=20261227-4" defer></script><script src="answer-difference.js?v=20261227-4" defer></script><script src="direct-id-view.js?v=20261227-4" defer></script><script src="synthetic-paper.js?v=20261227-4" defer></script><link rel="stylesheet" href="condition-comparison.css?v=20261227-4"><script src="condition-catalog.js?v=20261227-4" defer></script><script src="condition-values.js?v=20261227-4" defer></script><script src="condition-comparison.js?v=20261227-4" defer></script><link rel="stylesheet" href="run-status.css?v=20261227-4"><script src="run-status.js?v=20261227-4" defer></script><script src="id-handoff.js?v=20261227-4" defer></script><script src="app.js?v=20261229-1" defer></script><script src="study-input.js?v=20261227-4" defer></script><script src="input-files.js?v=20261227-4" defer></script><script src="ate-uncertainty.js?v=20261227-4" defer></script><script src="estimation-view.js?v=20261227-4" defer></script><link rel="stylesheet" href="sequential.css?v=20261227-4"><script src="simulation-preview.js?v=20261227-4" defer></script><script src="sequential-world.js?v=20261227-4" defer></script><script src="sequential.js?v=20261227-4" defer></script><script src="policy-workspace.js?v=20261227-4" defer></script><script src="offline-simulation.js?v=20261227-4" defer></script><link rel="stylesheet" href="apple-theme.css?v=20261227-4"><link rel="stylesheet" href="study-input.css?v=20261227-4"><link rel="stylesheet" href="synthetic-paper.css?v=20261227-4"><link rel="stylesheet" href="identification-intro.css?v=20261227-4"><script defer src="identification-intro.js?v=20261227-4"></script><link rel="stylesheet" href="offline-simulation.css?v=20261227-4"><link rel="stylesheet" href="directed-study.css?v=20261227-4"><script src="directed-mean-plot.js?v=20261227-4" defer></script><script src="directed-study.js?v=20261227-4" defer></script><link rel="stylesheet" href="paired-summary.css?v=20261227-4"><script src="paired-summary-plot.js?v=20261227-4" defer></script><script src="paired-summary.js?v=20261227-4" defer></script><link rel="stylesheet" href="workbench-pages.css?v=20261227-4"><link rel="stylesheet" href="luminous-theme.css?v=20261227-4"><link rel="stylesheet" href="typography.css?v=20261227-4"><link rel="stylesheet" href="epoch-theme.css?v=20261227-4"><script src="research-project.js?v=20261227-4" defer></script><script src="luminous-ui.js?v=20261227-4" defer></script><link rel="stylesheet" href="id-workspace.css?v=20261227-4">
+<html lang="zh-CN"><head><meta charset="utf-8"><base href="/autocfm-ui-preview/"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Auto Network Causal Inference · 网络因果推断工作台</title><meta name="autocfm-api-base-url" content=""><meta name="description" content="Auto Network Causal Inference（网络因果推断工作台）聚焦网络干扰场景，连接 ID 识别预处理、iPFN 效应估计与 Policy 策略分配。"><link rel="icon" href="favicon.svg"><link rel="stylesheet" href="style.css?v=20261227-4"><link rel="stylesheet" href="review-view.css?v=20261227-4"><link rel="stylesheet" href="estimation-view.css?v=20261229-2"><link rel="stylesheet" href="policy-view.css?v=20261227-4"><script src="site-shell.js?v=20261227-4" defer></script><script src="policy-view.js?v=20261229-2" defer></script><script src="api-client.js?v=20261227-4" defer></script><script src="preview-review.js?v=20261229-2" defer></script><script src="preview-simulation.js?v=20261229-2" defer></script><script src="static-preview-api.js?v=20261229-2" defer></script><script src="review-model.js?v=20261227-4" defer></script><script src="review-view.js?v=20261227-4" defer></script><script src="vendor/katex/katex.min.js?v=20261227-4" defer></script><script src="model-math.js?v=20261227-4" defer></script><script src="symbolic-bounds.js?v=20261227-4" defer></script><script src="answer-difference.js?v=20261227-4" defer></script><script src="direct-id-view.js?v=20261229-2" defer></script><script src="synthetic-paper.js?v=20261227-4" defer></script><link rel="stylesheet" href="condition-comparison.css?v=20261227-4"><script src="condition-catalog.js?v=20261227-4" defer></script><script src="condition-values.js?v=20261227-4" defer></script><script src="condition-comparison.js?v=20261229-2" defer></script><link rel="stylesheet" href="run-status.css?v=20261227-4"><script src="run-status.js?v=20261227-4" defer></script><script src="id-handoff.js?v=20261227-4" defer></script><script src="app.js?v=20261229-2" defer></script><script src="study-input.js?v=20261229-2" defer></script><script src="input-files.js?v=20261229-2" defer></script><script src="ate-uncertainty.js?v=20261229-2" defer></script><script src="estimation-view.js?v=20261229-2" defer></script><link rel="stylesheet" href="sequential.css?v=20261227-4"><script src="simulation-preview.js?v=20261227-4" defer></script><script src="sequential-world.js?v=20261227-4" defer></script><script src="sequential.js?v=20261229-2" defer></script><script src="policy-workspace.js?v=20261227-4" defer></script><script src="offline-simulation.js?v=20261227-4" defer></script><link rel="stylesheet" href="apple-theme.css?v=20261227-4"><link rel="stylesheet" href="study-input.css?v=20261227-4"><link rel="stylesheet" href="synthetic-paper.css?v=20261227-4"><link rel="stylesheet" href="identification-intro.css?v=20261227-4"><script defer src="identification-intro.js?v=20261227-4"></script><link rel="stylesheet" href="offline-simulation.css?v=20261227-4"><link rel="stylesheet" href="directed-study.css?v=20261227-4"><script src="directed-mean-plot.js?v=20261227-4" defer></script><script src="directed-study.js?v=20261227-4" defer></script><link rel="stylesheet" href="paired-summary.css?v=20261227-4"><script src="paired-summary-plot.js?v=20261227-4" defer></script><script src="paired-summary.js?v=20261227-4" defer></script><link rel="stylesheet" href="workbench-pages.css?v=20261227-4"><link rel="stylesheet" href="luminous-theme.css?v=20261227-4"><link rel="stylesheet" href="typography.css?v=20261227-4"><link rel="stylesheet" href="epoch-theme.css?v=20261227-4"><script src="research-project.js?v=20261227-4" defer></script><script src="luminous-ui.js?v=20261229-2" defer></script><link rel="stylesheet" href="id-workspace.css?v=20261229-2">
 <link rel="stylesheet" href="id-data.css?v=20261227-4">
-<link rel="stylesheet" href="id-settings.css?v=20261227-4">
+<link rel="stylesheet" href="id-settings.css?v=20261229-2">
 <link rel="stylesheet" href="id-panel.css?v=20261227-4">
-<link rel="stylesheet" href="id-results.css?v=20261227-4">
+<link rel="stylesheet" href="id-results.css?v=20261229-2">
 <link rel="stylesheet" href="icons.css?v=20261227-4">
 <link rel="stylesheet" href="policy-workspace.css?v=20261227-4">
-<link rel="stylesheet" href="policy-offline-ui.css?v=20261227-4">
+<link rel="stylesheet" href="policy-offline-ui.css?v=20261229-2">
 <link rel="stylesheet" href="policy-online-ui.css?v=20261227-4">
 <link rel="stylesheet" href="policy-reference.css?v=20261227-4">
-<link rel="stylesheet" href="estimation-workspace.css?v=20261227-4">
+<link rel="stylesheet" href="estimation-workspace.css?v=20261229-2">
 <link rel="stylesheet" href="home.css?v=20261227-4">
 <script src="home-network.js?v=20261227-4" defer></script>
 <script src="estimation-contrast.js?v=20261227-4" defer></script>
 <script src="estimation-input.js?v=20261227-4" defer></script>
-<script src="estimation-npz.js?v=20261227-4" defer></script>
+<script src="estimation-npz.js?v=20261229-2" defer></script>
 <script src="direct-estimation.js?v=20261227-4" defer></script>
-<script src="estimation-example.js?v=20261227-4" defer></script>
-<script src="id-data.js?v=20261227-4" defer></script>
-<script src="id-settings.js?v=20261229-1" defer></script>
-<script src="id-example-results.js?v=20261227-4" defer></script>
-<script src="id-panel.js?v=20261227-4" defer></script>
-<script src="id-workspace.js?v=20261227-4" defer></script>
+<script src="estimation-example.js?v=20261229-2" defer></script>
+<script src="id-data.js?v=20261229-2" defer></script>
+<script src="id-settings.js?v=20261229-2" defer></script>
+<script src="id-example-results.js?v=20261229-2" defer></script>
+<script src="id-panel.js?v=20261229-2" defer></script>
+<script src="id-workspace.js?v=20261229-2" defer></script>
 </head>
 <body class="catalyst-preview apple-preview" data-site-page="home"><div class="ambient-aurora" aria-hidden="true"><span class="aurora-orb aurora-orb-1"></span><span class="aurora-orb aurora-orb-2"></span><span class="aurora-orb aurora-orb-3"></span></div><div id="brand-intro" class="brand-intro" role="dialog" aria-modal="true" aria-label="Auto Network Causal Inference 开场动画" hidden>
   <div class="brand-intro-glow" aria-hidden="true"></div>
@@ -180,7 +180,7 @@
               <div class="id-question-box">
                 <textarea id="question" rows="6" placeholder="先写想回答的问题。已有方案可以直接粘贴或上传；其他框只补充尚未说明的内容。"></textarea>
                 <div class="id-composer-footer">
-                  <label class="id-consent"><input id="allow-send" type="checkbox">同意模拟分析本次问题与材料（公开预览不会发送至模型）</label>
+                  <label class="id-consent"><input id="allow-send" type="checkbox">同意将本次问题和材料中提取的文字发送给所选 API 服务</label>
                   <div class="id-send-actions">
                     <button type="button" id="clear-input"><i data-icon="plus"></i>新建问题</button>
                     <button type="button" id="start" title="开始分析（⌘ / Ctrl + Enter）">开始分析</button>
@@ -202,7 +202,7 @@
                 <div id="upload-receipt" aria-live="polite"></div>
                 <div class="id-submit-actions">
                   <button id="preview-input"><i data-icon="refresh"></i>重新检查文件</button>
-                  <button id="skip-to-estimation" title="可以先预览效应估计，补齐研究问题和数据后再开始计算。">跳过识别，直接去效应估计 →</button>
+                  <button type="button" id="skip-to-estimation">跳过识别，直接去效应估计 →</button>
                 </div>
               </div>
             </div>
@@ -704,16 +704,17 @@
     <details id="directed-study"><summary>高级入口 · 已有完整研究规格文件</summary><div class="directed-body"></div></details>
   </div>
 </details>
-<details id="study-description" class="study-description-compat" hidden aria-hidden="true">
-  <summary id="study-description-title">研究说明 <span id="study-desc-badge">已有方案中的内容不用重复填写</span></summary>
-  <textarea id="study-design" rows="1"></textarea>
-  <textarea id="study-data" rows="1"></textarea>
-  <textarea id="study-conditions" rows="1"></textarea>
-  <details id="id-assumptions">
-    <summary>常用研究假设 <span id="assumptions-status">可选</span></summary>
-    <input type="checkbox" id="assume-consistency">
-    <input type="checkbox" id="assume-finite-means">
-  </details>
+<details id="study-description" class="study-description" open><summary id="study-description-title">研究说明 <span>已有方案中的内容不用重复填写</span></summary>
+<div class="study-field"><label for="study-design">研究怎么开展</label><p id="design-hint">说明研究对象、时期，以及谁接受处理、如何决定。对象之间有相互影响时，请说明关系；名单和关系表可在下方上传。</p><textarea id="study-design" rows="5" aria-describedby="design-hint" placeholder="例如：100家门店参加试点。每家店分别抽签，一半机会启用助手。试点前有固定合作关系。本次同伴状态按启用助手的合作店是否严格超过一半区分。"></textarea></div>
+<div class="study-field"><label for="study-data">数据记录了什么</label><p id="data-hint">说明各列的含义、编码、单位、记录时期和缺失情况。若提供已知的总体比例或均值，也请注明来源。</p><textarea id="study-data" rows="4" aria-describedby="data-hint" placeholder="例如：每行一家门店。启用=1，未启用=0；结果为试点周经营评分，越高越好。现有80家结果，20家尚未上报，原因不清楚。"></textarea></div>
+<div class="study-field"><label for="study-conditions">采用的假设与其他限制</label><p id="conditions-hint">写明采用哪些假设、有哪些限制。尚未决定或明确不采用的条件也请注明；只适用于部分对象或时期时，写清范围。</p><textarea id="study-conditions" rows="4" aria-describedby="conditions-hint" placeholder="例如：门店关系在试点期间保持不变；其他因素的影响尚不能排除。某项假设尚未决定时，直接注明。"></textarea></div>
+<details class="optional common-assumptions" id="id-assumptions">
+<summary><b data-copy-en="Study assumptions">常用研究假设</b> <span id="assumptions-status">可选</span></summary>
+<p data-copy-en="Select only what applies throughout this study. Leave a box blank if unsure. Describe any exceptions in the study notes.">只勾选适用于本次全部研究对象、时期和安排的前提。未勾选表示尚未表态。有例外请写在研究说明里。</p>
+<label><input type="checkbox" id="assume-consistency"> <span data-copy-en="The treatment matches the study description. Each result corresponds to the actual assignments, including those of others when relevant.">实际处理与研究说明一致。每条结果对应当时的实际安排，包括会影响本人的其他人的安排。</span></label>
+<label><input type="checkbox" id="assume-finite-means"> <span data-copy-en="The averages I want to compare exist and are finite.">这次比较涉及的平均值都存在，且是有限数值。</span></label>
+<p data-copy-en="If your notes already say this, you can leave it unchecked.">材料中已经写明的前提不用再勾选。</p>
+</details>
 </details>
 <details id="example-library" class="example-library" open><summary>示例与历史结果 <span id="example-count">正在载入示例</span></summary><details id="project-history"><summary>本项目的分析记录</summary><div id="project-runs"><p class="muted">尚无运行记录</p></div></details><div id="examples"></div><div class="side-note"><span>结果说明</span><dl><dt>可点识别 · POINT</dt><dd>在所列假设下，可用现有信息唯一确定目标。</dd><dt>可确定上下界 · PARTIAL</dt><dd>只能确定范围；是否为最紧界限会单独说明。</dd><dt>需要补充信息</dt><dd>回答页面列出的问题后继续。</dd><dt>当前方法未覆盖</dt><dd>现有方法尚不能处理，不代表已证明不可识别。</dd></dl></div></details>
 <section id="workspace" class="panel workspace" hidden><div class="section-head"><h2><span id="workspace-title">正在分析你的问题</span></h2><span id="run-label" class="tag"></span></div><div id="progress" aria-live="polite"></div><div id="run-error" class="message error" hidden></div><div class="workspace-recovery-actions"><button id="retry-reading" class="secondary" hidden>重新核对（再请求模型）</button><button id="skip-after-error" type="button" class="secondary skip-id-btn" hidden>跳过识别，直接去效应估计 →</button></div><div id="query-select"></div><div id="material-summary"></div>

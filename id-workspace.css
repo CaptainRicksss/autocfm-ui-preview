@@ -104,7 +104,7 @@ body[data-site-page="workbench"] #site-workbench {
 }
 #id-app :is(.sidebar,.topbar,.main-inner,.estimation-toolbar) :is(button,a):not(:where(.id-dialog *)):hover,.id-dialog .id-icon-btn:hover { color:var(--brand-600); background:var(--bg-muted) }
 #id-app :is(button,input,a,select,textarea):focus-visible,.id-dialog :is(button,input,a,select,textarea,summary):focus-visible { outline:2px solid var(--brand-600);outline-offset:2px }
-#id-app[hidden], #id-app [hidden], .id-dialog [hidden], #id-fields, #id-app #selected-example { display:none!important }
+#id-app[hidden], #id-app [hidden], .id-dialog [hidden], #id-fields { display:none!important }
 #id-app i[data-icon],.id-dialog i[data-icon] { display:inline-flex; flex-shrink:0; align-items:center; justify-content:center; font-style:normal }
 #id-app button:disabled,.id-dialog button:disabled { cursor:wait; opacity:.6 }
 #id-app { display:flex; height:100vh; height:100dvh; width:100vw; overflow:hidden; background:var(--bg-app); }
@@ -171,7 +171,7 @@ body[data-site-page="workbench"] #site-workbench {
 #id-app .main-inner #id-next-examples:hover {background:var(--brand-50)}
 #id-app #id-quick-list {display:flex;min-width:0;gap:8px;white-space:nowrap}
 #id-app #id-quick-list button {
-  text-align:left; font:var(--type-control);
+  min-width:0;text-align:left; font:var(--type-control);
   gap:7px; padding:6px 12px; min-height:32px; background:var(--bg-subtle);
   border:var(--id-hairline); border-radius:var(--radius-md);
 }
@@ -305,7 +305,10 @@ body[data-site-page="workbench"] #site-workbench {
 #id-app .main-inner #skip-to-estimation:hover {color:var(--brand-700);text-decoration:underline}
 #id-app .main-inner #preview-input:hover {border-color:var(--brand-200)}
 #id-app .id-disclaimer { margin:16px 0 0;text-align:center; color:var(--text-muted); font:var(--type-notes); text-wrap:balance }
-#id-app #input-message:empty,#id-app #upload-receipt:empty,#id-app #input-message:not(.error) {display:none}
+#id-app #input-message:empty,#id-app #upload-receipt:empty {display:none}
+#id-app #input-message,#id-app #selected-example .selected {
+  color:var(--text-secondary);font:var(--type-notes);margin:10px 0 0;padding:0;border:0;background:none;
+}
 #id-app #input-message.error { color:var(--danger-600);margin-top:10px }
 #id-app #upload-receipt:not(:empty),#id-app #example-practice:not(:empty) { padding:10px; margin-top:10px; max-height:200px; border-radius:var(--radius-md); background:var(--bg-subtle); color:var(--text-secondary);font-size:var(--type-label-sm-size);overflow:auto; overflow-wrap:anywhere }
 #id-app #upload-receipt:not(:empty) {margin:0 0 10px}

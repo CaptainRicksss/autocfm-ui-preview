@@ -45,20 +45,10 @@ function resetStudyInput(){
  }
  updateFileStatus();
 }
-// Older bundled examples keep the editable material in case.sources.
-function studyFormFromSources(sources=[]){
- const form={design:[],data:[],conditions:[]};
- for(const {source_id:id,label,text} of sources){
-  if(!text)continue;
-  const field=['science','model','sufficiency','bounds','orders','complete_model'].includes(id)?'conditions':
-   ['variables','network','information','features','sample','population'].includes(id)||label==='data_dictionary.md'?'data':'design';
-  form[field].push(label?label+'\n'+text:text);
- }
- return Object.fromEntries(Object.entries(form).map(([field,parts])=>[field,parts.join('\n\n')]));
-}
 function fillStudyInput(example){
  resetStudyInput();
- const form=example.study_form||studyFormFromSources(example.case?.sources);
+ const form=example.study_form;
+ if(!form)throw Error('示例尚未提供统一表单，请刷新页面或更新服务。');
  for(const key of ['design','data','conditions'])$('#study-'+key).value=form[key]||'';
  $('#study-description').open=false;
  $('#study-description-title').innerHTML='研究说明 <span>已载入研究安排、数据含义和条件；展开查看或修改</span>';
@@ -66,7 +56,7 @@ function fillStudyInput(example){
  const network=example.network_files;
  const networkHTML=network?'<div class="loaded-file-card"><label><input id="use-example-network" type="checkbox" checked> 使用示例关系文件</label><p>'+network.files.map(f=>link(f.role,f.name)).join(' · ')+'</p><p class="muted">下载后可修改，用本栏的上传按钮替换。</p></div>':'<input id="use-example-network" type="checkbox" hidden>';
  $('#selected-network-files').innerHTML=networkHTML;$('#selected-network-files').hidden=!network;
- $('#use-example-data').checked=!!(example.data||example.preview_table);
+ $('#use-example-data').checked=!!example.data;
  if(example.data)$('#data-format').value='npz';
  if(network){const d=network.declaration;$('#network-kind').value=d.kind;$('#network-completeness').value=d.completeness;$('#network-description').value=d.description;}
  else{$('#network-kind').value='';$('#network-completeness').value='UNKNOWN';$('#network-description').value='';}
@@ -109,7 +99,7 @@ function updateDataFiles(){
  const exampleChecked=!!$('#use-example-data')?.checked;
  const files=[];
  if(exampleChecked){
-  for(const [role,label] of [['data','数据'],['data_schema','变量说明'],['preview_table',selected?.preview_estimation?.source==='bounds'?'总体条件均值':'合成演示数据']])if(selected?.[role])files.push({label,name:selected[role].split('/').pop(),role});
+  for(const [role,label] of [['data','数据'],['data_schema','变量说明']])if(selected?.[role])files.push({label,name:selected[role].split('/').pop(),role});
  }else{
   for(const [id,label] of [['table-file','数据'],['data-file','数据'],['schema-file','变量说明']])
    for(const f of $('#'+id).files)files.push({label,name:f.name});
@@ -124,7 +114,7 @@ function updateDataFiles(){
  $('#data-file-status').textContent=files.length?'已选 '+files.length+' 份文件':'未添加数据';
  $('#replace-data').hidden=!hasData;
  $('#remove-data').hidden=!files.length;
- const canRestore=!!(selected?.data||selected?.preview_table);
+ const canRestore=!!selected?.data;
  $('#restore-example-data').hidden=!canRestore||exampleChecked;
  $('#data-file-actions').hidden=!files.length&&!canRestore;
  $('#data-replacement').hidden=hasData&&!dataReplacementOpen;
@@ -162,7 +152,7 @@ $('#remove-data').onclick=()=>{
 $('#restore-example-data').onclick=()=>{
  if(selected?.ordinary_files)return restoreOrdinaryData(selected);
  $('#data-file').value='';$('#schema-file').value='';clearDataTable();
- $('#use-example-data').checked=true;$('#data-format').value=selected?.preview_table?'table':'npz';dataReplacementOpen=false;
+ $('#use-example-data').checked=true;$('#data-format').value='npz';dataReplacementOpen=false;
  updateDataFiles();scheduleFilePreview();
 };
 $('#toggle-data-dictionary').onclick=()=>{dataDictionaryOpen=!dataDictionaryOpen;updateDataFiles();};

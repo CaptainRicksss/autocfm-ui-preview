@@ -10,6 +10,14 @@ const IDExampleResults = (() => {
 
   // Transcription of the supplied 100-store illustration, not a model response
   // for the current draft. No synthetic certificate or run object is created.
+function localFormulaLegend(count,{weighted=false,commonWeight}={}) {
+ const row=(symbol,meaning)=>'<div><dt>'+ModelMath.render('\\('+symbol+'\\)')+'</dt><dd>'+meaning+'</dd></div>';
+ const weight=commonWeight==null?'本次采用的对象权重。':
+   '各对象权重相同，<span class="math-label">wᵢ = '+esc(commonWeight)+'</span>。';
+ return '<dl class="local-formula-legend">'+row('V','本次评价的 '+esc(count)+' 个对象。')+
+  (weighted?row('w_i',weight):'')+
+  row('\\mu_i(a,s)','本人状态为 a、同伴状态为 s 时的总体条件均值。其余安排按原分配规则平均。')+'</dl>';
+}
   function shopIllustration(conditions) {
     const intro = [
       '令 \\(A_i\\) 为本店启用指标，',
@@ -43,7 +51,7 @@ const IDExampleResults = (() => {
       : rules;
     const verified =
       '<section class="local-target-result"><h4>本次问题</h4>' + text(shopQuestion) + displayMath(formula) +
-      DirectIDView.localFormulaLegend(100,{weighted:true,commonWeight:'1/100'}) +
+      localFormulaLegend(100,{weighted:true,commonWeight:'1/100'}) +
       detail('查看展开公式与对象编号', displayMath(expanded) + text('i 对应门店名单中的编号 0 至 99，每家门店的权重均为 1/100。')) +
       '</section>' + detail('本次采用的条件', adopted);
     return {category:'point', title:'可点识别', model, verified,

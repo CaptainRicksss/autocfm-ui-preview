@@ -3,7 +3,7 @@
    of the stored progress records. */
 (() => {
   'use strict';
-  const storageKey = 'autocfm.review.v1:' + new URL('.', document.baseURI).pathname;
+  const storageKey = 'autocfm.review.v2:' + new URL('.', document.baseURI).pathname;
   const status = {READING:'RUNNING', CLARIFICATION:'NEEDS_INPUT', REVIEW_REQUIRED:'NEEDS_CONFIRMATION', RESULT:'COMPLETED'};
   const token = () => Array.from(crypto.getRandomValues(new Uint8Array(16)), n => n.toString(16).padStart(2,'0')).join('');
   const now = () => Date.now() / 1000;
@@ -25,7 +25,7 @@
     return run;
   }
   function catalogue() {
-    if (!fixtures) fixtures = fetch(new URL('preview-review.json', document.baseURI), {mode:'same-origin'})
+    if (!fixtures) fixtures = fetch(new URL('preview-review.json?v=20261229-2', document.baseURI), {mode:'same-origin'})
       .then(response => {
         if (!response.ok) throw Error('未能读取示例条件，请刷新后重试。');
         return response.json();

@@ -8,7 +8,7 @@
   const world = window.SequentialWorld;
   let updateTimer, updating = false, revision = 0;
   let updateStatus = 'ready', needsSync = false, legacySource = null;
-  let state = {session: null, round: 0, node: '0', busy: false, pending: null, error: ''};
+  let state = {session: null, round: 0, node: null, busy: false, pending: null, error: ''};
   let evaluation = null, evaluationError = false, loadingEvaluation = false;
   const number = value => Number(value).toFixed(6);
   function element(tag, text, className) {
@@ -134,6 +134,7 @@
     addPhase('读入信息', record && round > 1 ? `已收到 ${round - 1} 轮反馈` : `查看${object}关系`,
       record && round === 1 ? '第一轮使用场景关系与个体特征，历史反馈从这一轮开始积累。' : '模型参考个体之间的关系和已经收到的反馈。');
     const executed = record?.execution.executed_node_ids;
+    const focused = executed?.includes(state.node) ? state.node : executed?.[0];
     let allocationDetail = `模型从候选方案中选择一组${object}。`;
     if (executed?.length) {
       const list = element('div', undefined, 'seq-allocation-list');
@@ -144,7 +145,7 @@
         button.id = `seq-allocated-${id}`;
         button.type = 'button';
         button.setAttribute('aria-label', `查看${object} ${id} 的模拟结果`);
-        button.setAttribute('aria-pressed', String(state.node === id));
+        button.setAttribute('aria-pressed', String(focused === id));
         button.onclick = () => { state = {...state, node: id}; render(); };
         list.append(button);
       }
@@ -158,11 +159,11 @@
       '本次模拟已结束。可点击时间轴回看每次分配。' :
       '本轮得分会作为下一轮决策的参考。', 'seq-feedback-link'));
     if (record) {
-      if (executed.includes(state.node)) {
-        const neighbors = state.session.neighbors[Number(state.node)];
+      if (focused != null) {
+        const neighbors = state.session.neighbors[state.session.node_ids.indexOf(focused)];
         const related = neighbors.filter(id => executed.includes(id)).length;
         const relationship = neighbors.length ? `关联${object}中有 ${related} / ${neighbors.length} 获得名额。` : `此${object}在模拟中没有关联${object}。`;
-        container.append(element('p', `${object} ${state.node} 本轮模拟结果 ${number(record.feedback.outcomes[state.node])}。${relationship}`, 'seq-allocation-focus'));
+        container.append(element('p', `${object} ${focused} 本轮模拟结果 ${number(record.feedback.outcomes[focused])}。${relationship}`, 'seq-allocation-focus'));
       }
       const details = element('details', undefined, 'seq-round-record');
       details.append(element('summary', '查看推荐与得分明细'),
@@ -324,7 +325,7 @@
     }
     loadingEvaluation = false;
     state = {...state, session, round: Math.min(state.round, session?.completed_rounds || 0),
-      node: session?.node_ids.includes(state.node) ? state.node : '0'};
+      node: session?.completed_rounds && session.node_ids.includes(state.node) ? state.node : null};
   }
   function render(retuned = false) {
     const focus = document.activeElement?.id;

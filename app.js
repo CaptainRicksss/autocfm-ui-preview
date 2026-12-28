@@ -22,7 +22,7 @@ $('#calculate-baselines').onclick=async()=>{
  }
  if(pendingBaseline===submission&&runId===submission.id)await poll();
 };
-const names={POINT:'可点识别',PARTIAL:'部分识别',NEEDS_INPUT:'需要补充信息',CHECK_BLOCKED:'审核未通过',REVIEW_REQUIRED:'等待研究者审核',READING_RECHECK_REQUIRED:'读取需要复核',UNSUPPORTED:'当前方法未覆盖',ADAPTER_NOT_CONNECTED:'此类问题暂未接通',NO_ADAPTER:'估计目标未接通',ESTIMATED:'估计已完成',FAILED:'本次执行未完成'};
+const names={POINT:'可点识别',PARTIAL:'可确定上下界',NEEDS_INPUT:'需要补充信息',CHECK_BLOCKED:'审核未通过',REVIEW_REQUIRED:'等待研究者审核',READING_RECHECK_REQUIRED:'读取需要复核',UNSUPPORTED:'当前方法未覆盖',ADAPTER_NOT_CONNECTED:'此类问题暂未接通',NO_ADAPTER:'估计目标未接通',ESTIMATED:'估计已完成',FAILED:'本次执行未完成'};
 const stageNames={PREPARING:'整理输入',READING:'读取业务',SELECT_QUERY:'选择问题',REVIEW_REQUIRED:'等待核对',READING_FACTS:'读取事实',IDENTIFYING:'计算并验证识别结果',ESTIMATING:'效应估计',RESULT:'执行结束',STOPPED:'本次分析已停止'};
 Object.assign(stageNames,{PREPARING_POLICY:'准备策略确认',POLICY_PREPARING:'准备策略确认',POLICY_OPTIMIZING:'计算策略',POLICY:'计算策略'});
 Object.assign(stageNames,{DIRECT_DRAFT:'模型起草识别答案',DIRECT_READ:'核对原文与研究目标',DIRECT_AUDIT:'后台复核材料与条件',IDENTIFICATION:'数学库识别与证书核验'});
@@ -130,18 +130,10 @@ function connectionError(error){
  const labels={MODEL_ID_REQUIRED:'请填写所选平台已开通的模型 ID。',MODEL_BASE_URL_INVALID:'请填写 HTTPS Base URL，不含密钥、查询参数或末尾的 /chat/completions。',PROVIDER_ENDPOINT_MISMATCH:'此地址不属于所选服务。使用中转服务请选择 SUFE 或“其他 OpenAI 兼容服务”。',MODEL_WORKSPACE_INVALID:'请检查 Claude 工作空间 ID。',MODEL_SETTINGS_INVALID:'模型连接参数格式不正确。',PROVIDER_PROTOCOL_MISMATCH:'所选官方接口的协议参数不匹配。',RUN_ALREADY_BUSY:'当前任务正在运行，完成后再修改模型连接。'};
  return labels[error.message]||error.message;
 }
-// A preview server already running with the legacy three-provider catalog
-// can serve the updated asset without dropping its in-memory study runs.
-let previewCatalog;
 async function health(background=false){
  const previous=savedConnection;
  const h=await api('/api/health');
  if(background && (previous!==savedConnection || connectionEdited()))return;
- if(h.csrf==='preview-token' && h.providers?.deepseek?.label?.includes('SUFE') && !h.providers.sufe){
-  previewCatalog ??= api('assets/identification/providers.json').catch(error=>{previewCatalog=null;throw error;});
-  h.providers=await previewCatalog;
-  if(h.provider==='deepseek' && h.model_settings?.base_url===h.providers.sufe.base_url)h.provider='sufe';
- }
  csrf=h.csrf;serviceFeatures=h.features||[];conditionTerms=h.condition_terms||{};coverageInfo=h.coverage_summary||null;
  syncProviderOptions(h);connectionFields();$('#connection').textContent='公开预览';
  if(!connectionEdited())$('#key-status').textContent=savedModelLabel(h);
@@ -152,7 +144,7 @@ function claim(x){if(x===null||x===undefined)return '未提供';if(typeof x==='s
 function selects(options,value,attrs=''){return `<select ${attrs}>${options.map(x=>`<option value="${esc(x)}" ${x===value?'selected':''}>${esc(choiceLabels[x]||x)}</option>`).join('')}</select>`;}
 function renderExamples(){
  $('#example-count').textContent=`${examples.length} 个示例 · 栏内滚动`;
- const card=(x,i)=>`<article class="example"><span class="tag">${esc(x.badge)}</span><h3>${esc(x.title)}</h3><p>${esc(x.description)}</p>${(x.scope_note||x.citation)?`<details class="example-source"><summary>来源与说明</summary>`:''}${x.scope_note?`<p class="muted">${esc(x.scope_note)}</p>`:''}${x.citation&&/^https:\/\//.test(x.citation.url)?`<p><a href="${esc(x.citation.url)}" target="_blank" rel="noopener noreferrer">${esc(x.citation.label)}</a></p>`:''}${(x.scope_note||x.citation)?'</details>':''}<div class="example-actions"><button class="text-button" data-load="${i}">载入并修改 →</button><button class="text-button" data-view="${i}">查看历史结果</button></div></article>`;
+ const card=(x,i)=>`<article class="example"><span class="tag">${esc(x.badge)}</span><h3>${esc(x.title)}</h3><p>${esc(x.description)}</p>${(x.scope_note||x.citation)?`<details class="example-source"><summary>来源与说明</summary>`:''}${x.scope_note?`<p class="muted">${esc(x.scope_note)}</p>`:''}${x.citation&&/^https:\/\//.test(x.citation.url)?`<p><a href="${esc(x.citation.url)}" target="_blank" rel="noopener noreferrer">${esc(x.citation.label)}</a></p>`:''}${(x.scope_note||x.citation)?'</details>':''}<div class="example-actions"><button class="text-button" data-load="${i}">载入并修改 →</button><button class="text-button" data-view="${i}">${x.saved||x.saved_runs?.length?'查看历史结果':'看输入材料'}</button></div></article>`;
  const main=examples.map((x,i)=>({x,i})).filter(({x})=>x.featured!==false).sort((a,b)=>(a.x.id==='n100'?-1:b.x.id==='n100'?1:(a.x.display_order??99)-(b.x.display_order??99)));
  const extra=examples.map((x,i)=>({x,i})).filter(({x})=>x.featured===false);
  $('#examples').innerHTML=main.map(({x,i})=>card(x,i)).join('')+(extra.length?`<details class="examples-extra"><summary>基础例子与缺条件追问（${extra.length} 项）</summary><p class="muted">缺条件例子用于演示追问，预期不会直接给出识别公式。历史记录不保证本次模型读取成功。</p>${extra.map(({x,i})=>card(x,i)).join('')}</details>`:'');
@@ -167,13 +159,17 @@ function invalidateExampleLoad(){
  return ++exampleLoadGeneration;
 }
 async function loadExample(x){
- if(directedBusy||startSubmitting){message('当前研究仍在处理，请等待完成后再载入。',true);return;}
+ if(current?.busy||directedBusy||startSubmitting){window.IDWorkspace.toast('当前研究仍在处理，请等待完成后再载入。');return;}
+ // A different tab may have saved the connection since this page opened.
+ if(!savedConnection?.configured && !connectionEdited()){
+  const generation=invalidateExampleLoad();
+  await window.IDSettings.refreshConnection();
+  if(generation!==exampleLoadGeneration || current?.busy || directedBusy || startSubmitting)return;
+ }
  if(!window.IDSettings.requireModel(x))return;
  return populateStudy(x);
 }
 async function populateStudy(x){
- // Commit the new selection before scrolling. A second click (e.g. Skip)
- // must never cancel the selection or pick up the previous study.
  window.AutoCFMProject?.newDraft();
  const generation=invalidateExampleLoad();
  window.IDSettings?.resetDocs();
@@ -196,12 +192,12 @@ async function populateStudy(x){
    await pendingExampleFiles;
    if(generation!==exampleLoadGeneration)return;
   }
-  window.EstimationExample?.rememberDraft(x);
   message('');
  }catch(e){if(generation===exampleLoadGeneration)message('示例文件未载入完整：'+e.message,true);}
  finally{
   if(generation===exampleLoadGeneration){
    pendingExampleFiles=null;
+   window.EstimationExample.rememberDraft(x);
    $('#start').disabled=$('#allow-send').disabled=false;
    window.AutoCFMProject?.changed();
    window.IDWorkspace?.selectionChanged(true);
@@ -209,7 +205,7 @@ async function populateStudy(x){
  }
 }
 function clearInput(){
- if(directedBusy||startSubmitting){message('当前研究仍在处理，请等待完成后再新建。',true);return;}
+ if(current?.busy||directedBusy||startSubmitting){window.IDWorkspace.toast('当前研究仍在处理，请等待完成后再新建。');return;}
  window.AutoCFMProject?.newDraft();
  window.IDSettings?.resetDocs();
  invalidateExampleLoad();$('#start').disabled=false;
@@ -228,13 +224,8 @@ async function showExample(x){
  if(window.IDWorkspace && !(await window.IDWorkspace.beforeReplace($('#idp-results'))))return;
  $('#saved-title').textContent=x.title;
  $('#saved-result').dataset.exampleId=x.id;
- const files=(x.ordinary_files||[]).map(f=>`<a href="${esc(window.AutoCFMAPI.exampleFile(x.id,f.role))}" download>${esc(f.name)}</a>`).join(' · ');
- $('#saved-result').innerHTML=IDExampleResults.render(x)+literatureComparisonHTML(x)+clarificationPracticeHTML(x)
-  +(files?`<details><summary>示例数据与附件</summary><p>${files}</p></details>`:'');
- if(!window.IDFeatured)(x.saved_runs||[]).forEach(({result},saved_index)=>{
-  const section=$('#saved-result').querySelector(`[data-saved-analysis="${saved_index}"]`);
-  if(section)window.ConditionComparisonUI?.attach(section,{example_id:x.id,saved_index},result);
- });
+ const body=x.saved_runs?.length?`<details class="optional"><summary>历史运行说明</summary><p>${esc(x.verification_note)}</p></details>`+x.saved_runs.map((r,i)=>`<div data-saved-analysis="${i}"><h3>${esc(r.title)}</h3>`+resultHTML(r.result,null)+'</div>').join(''):x.saved?resultHTML(x.saved,null):`<p>${esc(x.case.business_question)}</p><p class="muted">${esc(x.verification_note||'该示例用于现场重新读取。')}</p>`;
+ $('#saved-result').innerHTML=literatureComparisonHTML(x)+body+clarificationPracticeHTML(x);
  window.IDPanel.showSaved();
 }
 async function upload(file,role){const bytes=new Uint8Array(await file.arrayBuffer());let parts=[];for(let i=0;i<bytes.length;i+=32768)parts.push(String.fromCharCode(...bytes.subarray(i,i+32768)));return {name:file.name,role,content:btoa(parts.join(''))};}
@@ -275,7 +266,7 @@ $('#start').onclick=async()=>{
  window.IDWorkspace?.pending();
  const provider=$('#provider').value;
  try{
- const consentError='请先勾选同意模拟分析。';
+ const consentError='请先确认允许将业务文字与提取材料发送给所选模型。';
  if(!$('#allow-send').checked)throw Error(consentError);
  // Use the same question and study inputs for the receipt, the run and the
  // review, even when the author starts editing again while health is pending.
@@ -284,7 +275,7 @@ $('#start').onclick=async()=>{
  const synthetic=$('#synthetic').checked;
  const [h,input]=await Promise.all([health(),buildUploadInput()]);
  if(!h.configured||h.provider!==provider||providerSettingsDirty)throw Error('请先保存所选模型的连接设置和 API Key。');
- if(!h.preview_example&&draft.question.trim().length<3)throw Error('请先描述业务问题。');
+ if(draft.question.trim().length<3)throw Error('请先描述业务问题。');
  await checkUploadInput(input,null,draft);
  if(!$('#allow-send').checked)throw Error(consentError);
  const response=await api('/api/start',{provider,...input,...draft,synthetic,allow_send:true,automatic_review:true});
@@ -412,8 +403,8 @@ function renderRun(r){
 }
 function renderEstimationTables(r){
  $('#estimation-result').innerHTML=r.estimate?estimationHTML(r.estimate):'';
- if(r.exampleReplay && r.source.study && r.estimate?.estimate){
-  $('#estimation-result').insertAdjacentHTML('beforeend',window.EstimationExample.caseHTML(r.report.original || r.report,!r.report.original));
+ if(r.exampleReplay && r.estimate?.estimate && r.report?.original){
+  $('#estimation-result').insertAdjacentHTML('beforeend',window.EstimationExample.caseHTML(r.report.original));
  }
  $('#baseline-results').innerHTML=typeof window.baselineComparisonHTML==='function'?window.baselineComparisonHTML(r.estimate,r.baseline_busy):'';
 }
@@ -698,8 +689,14 @@ function renderBaselineControls(r){
  baselineProgress(busy);
  $('#baseline-results').setAttribute('aria-busy',String(busy));
  button.setAttribute('aria-busy',String(busy));
+ if(r.exampleReplay && r.baseline_state==='COMPLETE' && r.report?.supplement && !busy){
+  button.disabled=!!r.busy;
+  button.textContent=r.showSupplement?'返回原始对照':'查看 CausalPFN 补算结果';
+  status.textContent=r.showSupplement?'CausalPFN 使用本地官方权重补算，其他方法沿用原始结果。':'原始运行缺少 CausalPFN 权重，表格和图表仅显示原始结果。';
+  return;
+ }
  button.disabled=!primaryReady||r.busy||busy||(r.baseline_state==='COMPLETE'&&!r.baseline_retryable);
- button.textContent=busy?'计算中…':r.baseline_state==='FAILED'?'重试 baseline':r.baseline_retryable?'补算 baseline':'计算 baseline';
+ button.textContent=busy?'计算中…':r.baseline_state==='FAILED'?'重试 baseline':r.baseline_retryable?'补算 baseline':r.exampleReplay&&r.runId?'查看 Baseline 对照':'计算 baseline';
  const pendingMethods=(r.baseline_pending_methods||[]).join('、');
  if(busy){
   const activity=submission?.reconnecting?'连接暂时中断，正在重新获取对照进度。':
@@ -709,9 +706,11 @@ function renderBaselineControls(r){
   return;
  }
  if(r.baseline_state==='FAILED')status.textContent='Baseline 计算中断，可点击重试。'+(r.baseline_error||'');
+ else if(r.showSupplement)status.textContent='CausalPFN 使用本地官方权重补算，其他方法沿用原始结果。';
  else if(r.baseline_retryable)status.textContent=pendingMethods?'可补算 '+pendingMethods+' 的缺失项。':'可补算缺失的估计、方差或耗时。';
  else if(r.baseline_state==='COMPLETE' && r.report?.example_id==='n60')status.textContent='已完成 9 种 Baseline 方法对照。部分方法仅提供点估计，详见下方不确定性图表。';
  else if(r.baseline_state==='COMPLETE' && r.estimate?.estimate?.comparison?.status==='PARTIAL')status.textContent='已完成对照。部分效应或方差在当前数据下不可估计。';
+ else if(r.exampleReplay && r.runId)status.textContent='使用同一份门店数据的存档结果与本次估计进行对照。';
  else status.textContent=r.baseline_state==='COMPLETE'?'Baseline 对照已完成，结果见下方。':'点击后将计算本次数据的 ITE 和 ATE 方法对照。';
 }
 function renderPolicy(r){
@@ -962,34 +961,8 @@ function peerText(kind,state){
  if(kind==='EXACT_TREATED_NEIGHBOR_COUNT')return `恰好 ${state} 名相邻对象接受处理`;
  return '同伴状态 '+state;
 }
-// Keep each factor in native MathML. The browser can break long expressions
-// between factors or additive terms without splitting a fraction or subscript.
-function displayFormula(parts){
- const groups=Array.isArray(parts)?parts:[parts];
- return '<div class="formula">'+groups.map(body=>'<math display="block"><mrow>'+body+'</mrow></math>').join('')+'</div>';
-}
-function indexedMath(symbol){return '<msub><mi>'+esc(symbol)+'</mi><mi>i</mi></msub>';}
-function numberMath(x){
- const s=String(x);
- if(/^-?\d+\/\d+$/.test(s))return '<mfrac>'+s.split('/').map(v=>'<mn>'+esc(v)+'</mn>').join('')+'</mfrac>';
- return /^-?\d+(\.\d+)?$/.test(s)?'<mn>'+esc(s)+'</mn>':mathText(s);
-}
-function expectation(own,peer,policy,stratum=''){
- const eq='<mo lspace="0.13em" rspace="0.13em">=</mo>',comma='<mo>,</mo>';
- const value=x=>x==='aᵢ'?indexedMath('a'):x==='gᵢ(a)'?indexedMath('g')+'<mo>(</mo><mi>a</mi><mo>)</mo>':numberMath(x);
- const conditions=policy!==undefined
-  ? ['<mi>T</mi>'+eq+'<mrow><mo>(</mo>'+policy.map(numberMath).join(comma)+'<mo>)</mo></mrow>']
-  : [indexedMath('T')+eq+value(own),indexedMath('S')+eq+value(peer)];
- if(stratum)conditions.push(stratum+eq+'<mi>c</mi>');
- conditions.push('<mi>W</mi>');
- return '<mrow><mi>𝔼</mi><mo>[</mo><msubsup><mi>Y</mi><mi>i</mi><mtext>obs</mtext></msubsup><mo>∣</mo>'+conditions.join(comma)+'<mo>]</mo></mrow>';
-}
-function expectationDifference(t,stratum=''){
- const term=pair=>expectation(pair[0],pair[1],undefined,stratum);
- const layout=stratum?'expectation-pair adjusted':'expectation-pair';
- return '<mo>(</mo><mtable class="'+layout+'"><mtr><mtd></mtd><mtd>'+term(t.first)+'</mtd></mtr>'+
-  '<mtr><mtd><mo>−</mo></mtd><mtd>'+term(t.second)+'</mtd></mtr></mtable><mo>)</mo>';
-}
+function expectation(own,peer,policy){const condition=policy!==undefined?`T = (${policy.join(', ')})`:`Tᵢ = ${own}, Sᵢ = ${peer}`;return `<mi mathvariant="double-struck">E</mi><mo>[</mo><msubsup><mi>Y</mi><mi>i</mi><mtext>obs</mtext></msubsup><mo>∣</mo>${mathText(condition+', W')}<mo>]</mo>`;}
+function numberMath(x){const s=String(x);return /^-?\d+\/\d+$/.test(s)?'<mfrac>'+s.split('/').map(v=>'<mn>'+esc(v)+'</mn>').join('')+'</mfrac>':mathText(s);}
 function dagSymbols(f){
  if(f.operation==='CLASSICAL_FRONTDOOR')return [
   {variable:f.free_values.intervention_value.variable,symbol:'X',value:'x',role:'处理'},
@@ -1008,28 +981,22 @@ function symbolLegend(f){
 function dagFormula(f){
  const symbols=dagSymbols(f),alias=new Map(symbols.map(s=>[s.variable,s.value]));
  const variable=x=>{if(!alias.has(x))throw Error('Unbound certified variable');return alias.get(x);};
- const value=v=>{
-  const intervention=/^do\((.+)\)$/.exec(v);
-  if(intervention)return '<mi>do</mi><mo>(</mo><mi>'+esc(intervention[1])+'</mi><mo>)</mo>';
-  return /^z\d+$/.test(v)?'<msub><mi>z</mi><mn>'+v.slice(1)+'</mn></msub>':'<mi>'+esc(v)+'</mi>';
- };
- const tuple=values=>values.map(value).join('<mo>,</mo>');
- const P=(out,given=[])=>'<mrow><mi>P</mi><mo>(</mo>'+tuple(out)+(given.length?'<mo>∣</mo>'+tuple(given):'')+'<mo>)</mo></mrow>';
- const sum=(v,body)=>'<munder><mo>∑</mo><mrow>'+tuple(v)+'</mrow></munder>'+body;
+ const P=(out,given=[])=>'<mrow><mi>P</mi><mo stretchy="false">(</mo>'+mathText(out.join(', '))+(given.length?'<mo stretchy="false">∣</mo>'+mathText(given.join(', ')):'')+'<mo stretchy="false">)</mo></mrow>';
+ const sum=(v,body)=>'<munder><mo>∑</mo>'+mathText(v)+'</munder>'+body;
  if(['BACKDOOR_ADJUSTMENT','COVARIATE_ADJUSTMENT'].includes(f.operation)){
   const body=P(f.conditional.outcomes.map(variable),f.conditional.given.map(variable))+(f.sum_over.length?P(f.marginal.variables.map(variable)):'');
-  return [P([variable(f.outcome)],['do('+variable(f.treatment)+')'])+'<mo>=</mo>',f.sum_over.length?sum(f.sum_over.map(variable),body):body];
+  return P([variable(f.outcome)],['do('+variable(f.treatment)+')'])+'<mo>=</mo>'+(f.sum_over.length?sum(f.sum_over.map(variable).join(', '),body):body);
  }
  if(f.operation==='CLASSICAL_FRONTDOOR'){
   const roles={intervention_value:'x',outcome_value:'y',mediator_value:'m',treatment_marginal_value:'x′'};
   const val=x=>{variable(x.variable);if(!roles[x.value_role])throw Error('Unbound certified value role');return roles[x.value_role];};
   function expr(e){
-   if(e.operation==='SUM'){variable(e.bind.variable);return sum([roles[e.bind.role]],'<mo>[</mo>'+expr(e.summand)+'<mo>]</mo>');}
+   if(e.operation==='SUM'){variable(e.bind.variable);return sum(roles[e.bind.role],'<mo>[</mo>'+expr(e.summand)+'<mo>]</mo>');}
    if(e.operation==='PRODUCT')return e.factors.map(expr).join('<mo>·</mo>');
    if(['CONDITIONAL_PROBABILITY','PROBABILITY'].includes(e.operation))return P(e.outcomes.map(val),(e.given||[]).map(val));
    throw Error('Unsupported certified expression');
   }
-  return [P([variable(f.free_values.outcome_value.variable)],['do('+variable(f.free_values.intervention_value.variable)+')'])+'<mo>=</mo>',expr(f.expression)];
+  return P([variable(f.free_values.outcome_value.variable)],['do('+variable(f.free_values.intervention_value.variable)+')'])+'<mo>=</mo>'+expr(f.expression);
  }
  return '';
 }
@@ -1047,7 +1014,7 @@ function boundAffine(e){
 function boundFormulaHTML(c){
  const f=c.bound_formula,t=c.target||{},symbol=t.kind?.includes('CONTRAST')?'Δ':'θ';
  const interval=(lower,upper)=>'<mi>'+symbol+'</mi>'+(c.kind==='POINT'?'<mo>=</mo>'+lower:'<mo>∈</mo><mo>[</mo><mrow>'+lower+'</mrow><mo>,</mo><mrow>'+upper+'</mrow><mo>]</mo>');
- const math=displayFormula;
+ const math=body=>'<div class="formula"><math display="block"><mrow>'+body+'</mrow></math></div>';
  const row=(label,expression)=>'<mtr><mtd columnalign="right"><mi>'+label+'</mi><mo>(</mo><mi>b</mi><mo>)</mo><mo>=</mo></mtd><mtd columnalign="left"><mrow>'+expression+'</mrow></mtd></mtr>';
  const bounds='<mtable rowspacing="0.7em">'+row('L',boundAffine(f.lower))+row('U',boundAffine(f.upper))+'</mtable>';
  let html=c.kind==='POINT'?math(interval(boundAffine(f.lower),boundAffine(f.upper))):math(bounds)+'<p>识别范围为 <math><mi>'+symbol+'</mi><mo>∈</mo><mo>[</mo><mi>L</mi><mo>(</mo><mi>b</mi><mo>)</mo><mo>,</mo><mi>U</mi><mo>(</mo><mi>b</mi><mo>)</mo><mo>]</mo></math>。</p>';
@@ -1069,16 +1036,16 @@ function formulaHTML(result){const c=result.mathematical_claim||{},t=c.target||{
  else if(c.kind==='POINT'&&t.kind==='FIXED_FULL_ASSIGNMENT_POLICY_MEAN'&&result.certificate?.route?.startsWith('R1B_'))content='<mi>θ</mi><mo>=</mo><munder><mo>∑</mo><mrow><mi>i</mi><mo>∈</mo><mi>V</mi></mrow></munder><msub><mi>w</mi><mi>i</mi></msub>'+expectation(null,null,t.assignment);
  else if(c.kind==='POINT'&&t.kind==='FIXED_FULL_ASSIGNMENT_POLICY_CONTRAST'&&cert.terms?.length)content='<mi>Δ</mi><mo>=</mo>'+cert.terms.map(x=>'<mo>(</mo>'+numberMath(x.coefficient)+'<mo>)</mo>'+mathText(x.observable)).join('<mo>+</mo>');
  else if(c.kind==='POINT'&&['R3_EXPOSURE_ADJUSTED_EFFECTS','R3_NODEWISE_EXPOSURE_ADJUSTED_EFFECTS'].includes(cert.route)){
-  const variable=cert.route==='R3_EXPOSURE_ADJUSTED_EFFECTS'?'<mi>B</mi>':indexedMath('C');
-  const weight='<mrow><mi>P</mi><mo>(</mo>'+variable+'<mo>=</mo><mi>c</mi><mo>∣</mo><mi>W</mi><mo>)</mo></mrow>';
-  content=['<mi>τ</mi><mo>=</mo>'+sum+'<munder><mo>∑</mo><mi>c</mi></munder>'+weight,expectationDifference(t,variable)];
+  const variable=cert.route==='R3_EXPOSURE_ADJUSTED_EFFECTS'?'B':'Cᵢ';
+  const mean=a=>'<mi mathvariant="double-struck">E</mi><mo>[</mo>'+mathText('Yᵢ obs')+'<mo>∣</mo>'+mathText(`Tᵢ=${a[0]}, Sᵢ=${a[1]}, ${variable}=c, W`)+'<mo>]</mo>';
+  content='<mi>τ</mi><mo>=</mo>'+sum+'<munder><mo>∑</mo><mi>c</mi></munder>'+mathText(`P(${variable}=c ∣ W)`)+'<mo>[</mo>'+mean(t.first)+'<mo>−</mo>'+mean(t.second)+'<mo>]</mo>';
  }
  else if(c.kind==='POINT'&&t.kind==='SINGLE_ARM_MEAN')content='<mi>θ</mi><mo>=</mo>'+expectation(t.first[0],t.first[1]);
- else if(c.kind==='POINT'&&t.kind==='FINITE_POLICY_MEAN')content=t.policies.map((p,i)=>(i?'<mo>+</mo>':'<mi>θ</mi><mo>=</mo>')+numberMath(p.weight)+'<mo>·</mo><mo>(</mo>'+sum+expectation(null,null,p.assignment)+'<mo>)</mo>');
- else if(c.kind==='POINT'&&['DIRECT_EFFECT','SPILLOVER_EFFECT','LOCAL_TOTAL_EFFECT'].includes(t.kind)&&t.first&&t.second)content=['<mi>τ</mi><mo>=</mo>'+sum,expectationDifference(t)];
+ else if(c.kind==='POINT'&&t.kind==='FINITE_POLICY_MEAN')content='<mi>θ</mi><mo>=</mo>'+t.policies.map(p=>numberMath(p.weight)+'<mo>·</mo><mo>(</mo>'+sum+expectation(null,null,p.assignment)+'<mo>)</mo>').join('<mo>+</mo>');
+ else if(c.kind==='POINT'&&['DIRECT_EFFECT','SPILLOVER_EFFECT','LOCAL_TOTAL_EFFECT'].includes(t.kind)&&t.first&&t.second)content='<mi>τ</mi><mo>=</mo><munder><mo>∑</mo><mrow><mi>i</mi><mo>∈</mo><mi>V</mi></mrow></munder><msub><mi>w</mi><mi>i</mi></msub><mo>(</mo>'+'<mtable columnalign="left"><mtr><mtd>'+expectation(t.first[0],t.first[1])+'</mtd></mtr><mtr><mtd><mo>−</mo>'+expectation(t.second[0],t.second[1])+'</mtd></mtr></mtable><mo>)</mo>';
  else if(!content&&typeof c.expression==='string')content=mathText(c.expression);
  const f=c.functional,legend=f?symbolLegend(f):'';
- return content?displayFormula(content)+legend+'<details class="formula-origin muted"><summary>公式来源</summary><p>按本次识别库返回的目标、公式和证书展示。</p></details>':'';
+ return content?`<div class="formula"><math display="block"><mrow>${content}</mrow></math></div>${legend}<details class="formula-origin muted"><summary>公式来源</summary><p>按本次识别库返回的目标、公式和证书展示。</p></details>`:'';
 }
 function populationHTML(t){const nodes=t.evaluation_population||t.population||(t.unit_weights?(t.node_order||[]).filter((n,i)=>!['0','0/1'].includes(String(t.unit_weights[i]))):t.node_order)||[];const names=esc(nodes.join('、'));return nodes.length>8?`<details><summary>${nodes.length} 个评价对象（展开名单）</summary><p>${names}</p></details>`:`<p>${names}</p>`;}
 function comparisonText(t){
@@ -1187,17 +1154,13 @@ function estimationHTML(estimate){
 }
 function resultHTML(result,estimate,options={}){
  if(result.direct_verification)return DirectIDView.render(result)+estimationHTML(estimate);
- const state=result.state||result.kind,outcome=DirectIDView.conclusion(result),good=!!outcome,claimData=result.mathematical_claim;
- const stop=good?null:stopExplanation(result),title=outcome?.title||stop?.title||names[state]||state;
- let html=`<article class="result-card ${good?'':'blocked'}" data-state="${esc(state)}" data-verified="${result.independent_replay===true}"><div class="result-header"><h3>${esc(title)}</h3><span class="tag">${esc(result.independent_replay?'证书独立重放通过':good?'请核对验证记录':'未生成认证结论')}</span></div>`;
- if(options.inComparison&&good&&!options.showOutcome)html=`<article class="result-card" data-state="${esc(state)}">`;
- else if(good){
-  const summary=outcome.category==='point'?'在所列假设下，目标可以由可用的总体信息唯一确定。':
-   outcome.category==='partial'?'在所列假设下，可以确定目标的上下界。':'在当前研究条件下，目标效应无法唯一确定。';
-  html=`<article class="result-card" data-state="${esc(state)}" data-verified="true">`+IDExampleResults.verdict(outcome.category,title,summary,'证书独立重放通过');
- }
- if(claimData){const t=claimData.target||{},formula=formulaHTML(result);html+=`${formula?'<h4>识别公式</h4>'+formula:''}${formulaHelpHTML(t,claimData)}<details class="result-background"><summary>本题的比较、结果和研究范围</summary><div class="result-facts"><div><b>关注的结果与背景</b><p>${esc(t.outcome||t.kind||'见数学目标')}</p><p class="muted">${esc(t.context||'')}</p>${t.treatment?`<p class="muted">处理含义：${esc(t.treatment)}</p>`:''}</div><div><b>评价对象与比较</b>${populationHTML(t)}<p>${esc(comparisonText(t))}</p></div></div></details>`;if(state==='POINT'&&!claimData.bound_formula)html+='<p class="muted">估计阶段再用数据计算效果大小。</p>';}
+ const state=result.state||result.kind,good=['POINT','PARTIAL'].includes(state),claimData=result.mathematical_claim;
+ const stop=good?null:stopExplanation(result),title=stop?.title||names[state]||state;
+ let html=`<article class="result-card ${good?'':'blocked'}" data-verdict="${result.independent_replay===true?esc(state):''}"><div class="result-header"><h3>${esc(title)}</h3><span class="tag">${esc(result.independent_replay?'证书独立重放通过':good?'请核对验证记录':'未生成认证结论')}</span></div>`;
+ if(result.independent_replay===true&&state==='POINT')html+='<p class="identification-conclusion">在下列假设下，本题目标可以由可用的总体信息唯一确定。下面的公式供后续估计使用。</p>';
+ if(claimData){const t=claimData.target||{};html+=`<h4>识别公式</h4>${formulaHTML(result)}${formulaHelpHTML(t,claimData)}<details class="result-background"><summary>本题的比较、结果和研究范围</summary><div class="result-facts"><div><b>关注的结果与背景</b><p>${esc(t.outcome||t.kind||'见数学目标')}</p><p class="muted">${esc(t.context||'')}</p>${t.treatment?`<p class="muted">处理含义：${esc(t.treatment)}</p>`:''}</div><div><b>评价对象与比较</b>${populationHTML(t)}<p>${esc(comparisonText(t))}</p></div></div></details>`;if(state==='POINT'&&!claimData.bound_formula)html+='<p class="muted">估计阶段再用数据计算效果大小。</p>';}
  if(['EXACT_IDENTIFIED_INTERVAL','PARAMETRIC_IDENTIFIED_INTERVAL'].includes(claimData?.representation))html+=`<p>${claimData.sharp===true?'在所列假设下，这是最紧的上下界（sharp bounds）。':'是否为最紧的上下界，请查看验证记录。'}${claimData.informative===false?'现有信息没有进一步缩小预先给定的范围。':''}</p>`;
+ if(stop)html+=`<p><b>当前情况：</b>${esc(stop.message)}</p><p class="stop-next"><b>接下来：</b>${esc(stop.next)}</p>`;
  if(stop && result.preview_declined?.length)html+='<p><b>本次不采用</b>　'+esc(result.preview_declined.join('、'))+'</p>';
  if(stop)html+=`<p><b>当前情况：</b>${esc(stop.message)}</p><p class="stop-next"><b>接下来：</b>${esc(stop.next)}</p>`;
  html+=methodScopeHTML(result);
@@ -1206,12 +1169,10 @@ function resultHTML(result,estimate,options={}){
  if(choices.length)html+='<p class="muted">'+choices.map(c=>esc(choiceLabels[c.condition]?('本次'+(c.status==='NOT_ADOPTED'?'不采用':'尚未决定是否采用')+choiceLabels[c.condition]+'；所用方法不需要这项假设。'):c.condition)).join('；')+'</p>';
  const questions=stop?.kind==='reading'||options.questionsInForm?[]:result.clarification_questions||[];if(questions.length)html+='<div class="stop-questions"><b>读取记录中还需核对</b><ul>'+[...new Set(questions.map(q=>clarificationText(q,result)))].map(q=>`<li>${esc(q)}</li>`).join('')+'</ul></div>';
  html+=restrictionDetailsHTML(result);
- const conditions=resultConditionsHTML(result);
- html+=options.inComparison&&conditions?`<details><summary>本次采用的条件</summary>${conditions}</details>`:conditions;
+ html+=resultConditionsHTML(result);
  if(!good)html+='<p class="muted">'+(state==='NEEDS_INPUT'?'不清楚或尚未决定的内容，请注明。':'本次停止不代表已证明不可识别。')+'</p>';
  html+=`<details><summary>${good?'查看公式与验证记录':'查看停止原因与原始记录'}</summary><pre>${esc(JSON.stringify(result,null,2))}</pre></details></article>`;
- if(!options.inComparison&&(result.original_model_answer||good||result.reason_code==='SCIENTIFIC_CONDITION_DECLINED'))
-  html=DirectIDView.comparisonHTML(result.original_model_answer,html,result,options.submittedQuestion);
+ if(result.original_model_answer)html=DirectIDView.comparisonHTML(result.original_model_answer,html,result);
  return html+estimationHTML(estimate);
 }
 function clarificationPracticeHTML(x){const p=x.clarification_practice;return p?`<details class="optional"><summary>${esc(p.title)}</summary><p>${esc(p.answer)}</p><p class="muted">${esc(p.note)}</p></details>`:'';}
@@ -1291,7 +1252,7 @@ async function restoreEstimationExample(){
  const entry=history.state?.previewStudy;
  if(!entry || inputTouched || window.WorkbenchRouter.page!=='estimation' ||
     new URL(location.href).searchParams.has('estimation'))return;
- const example=[window.IDFeatured,...examples].find(item=>item.id===entry.id);
+ const example=examples.find(item=>item.id===entry.id);
  if(!example || (!entry.runId&&!history.state.skippedIdentification))return;
  // Restoring an estimation tab only reattaches its data. It never starts identification.
  await populateStudy(example);
@@ -1317,7 +1278,7 @@ async function init(){
   const h=await health();
   examples=await api('/api/examples');renderExamples();
   if(h.preview_example){
-   window.EstimationExample?.init();
+   window.EstimationExample?.init(Object.fromEntries(examples.filter(x=>x.preview_estimation).map(x=>[x.id,x])));
    await restoreEstimationExample();
   }
   if(new URL(location.href).searchParams.get('estimation')==='synthetic')await selectEstimationView('synthetic');

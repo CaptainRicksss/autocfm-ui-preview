@@ -2,7 +2,7 @@
 (() => {
   'use strict';
   const asset = file => new URL(file, document.baseURI).href;
-  const files = {"n100:table_data": "preview-files/stores_100.csv", "n100:network_nodes": "preview-files/store_roster.csv", "n100:network_edges": "preview-files/store_links.csv", "n60:data": "preview-files/ipfn_N60_m30_seed331029_f0_m0_r0.npz", "n60:data_schema": "preview-files/data_schema.json", "lit_seed_policy:network_nodes": "preview-files/objects.csv", "lit_seed_policy:network_edges": "preview-files/relationships.csv", "lit_observational_peers:network_nodes": "preview-files/objects.csv", "lit_observational_peers:network_edges": "preview-files/relationships.csv", "lit_seed_alternative:network_nodes": "preview-files/objects.csv", "lit_seed_alternative:network_edges": "preview-files/relationships.csv", "customer_support_clarification:network_nodes": "preview-files/employees.csv", "customer_support_clarification:network_edges": "preview-files/collaboration.csv", "n60:preview_table": "preview-files/n60.csv", "lit_vaccine:preview_table": "preview-files/lit_vaccine.csv", "lit_school:preview_table": "preview-files/lit_school.csv", "lit_seed_policy:preview_table": "preview-files/lit_seed_policy.csv", "lit_observational_peers:preview_table": "preview-files/lit_observational_peers.csv", "partial_policy:preview_table": "preview-files/partial_policy.csv", "partial_mean_order:preview_table": "preview-files/partial_mean_order.csv", "dag_backdoor:preview_table": "preview-files/dag_backdoor.csv", "dag_frontdoor:preview_table": "preview-files/dag_frontdoor.csv", "lit_seed_alternative:preview_table": "preview-files/lit_seed_alternative.csv", "lit_school_clarification:preview_table": "preview-files/lit_school_clarification.csv", "lit_training_adjustment:preview_table": "preview-files/lit_training_adjustment.csv", "customer_support_clarification:preview_table": "preview-files/customer_support_clarification.csv"};
+  const files = {"n100:network_nodes": "preview-files/n100_estimation/store_roster.csv", "n100:network_edges": "preview-files/n100_estimation/store_links.csv", "n60:data": "preview-files/ipfn_N60_m30_seed331029_f0_m0_r0.npz", "n60:data_schema": "preview-files/data_schema.json", "lit_seed_policy:network_nodes": "preview-files/objects.csv", "lit_seed_policy:network_edges": "preview-files/relationships.csv", "lit_observational_peers:network_nodes": "preview-files/objects.csv", "lit_observational_peers:network_edges": "preview-files/relationships.csv", "lit_seed_alternative:network_nodes": "preview-files/objects.csv", "lit_seed_alternative:network_edges": "preview-files/relationships.csv", "customer_support_clarification:network_nodes": "preview-files/employees.csv", "customer_support_clarification:network_edges": "preview-files/collaboration.csv", "n60:preview_table": "preview-files/n60.csv", "lit_vaccine:preview_table": "preview-files/lit_vaccine.csv", "lit_school:preview_table": "preview-files/lit_school.csv", "lit_seed_policy:preview_table": "preview-files/lit_seed_policy.csv", "lit_observational_peers:preview_table": "preview-files/lit_observational_peers.csv", "partial_policy:preview_table": "preview-files/partial_policy.csv", "partial_mean_order:preview_table": "preview-files/partial_mean_order.csv", "dag_backdoor:preview_table": "preview-files/dag_backdoor.csv", "dag_frontdoor:preview_table": "preview-files/dag_frontdoor.csv", "lit_seed_alternative:preview_table": "preview-files/lit_seed_alternative.csv", "lit_school_clarification:preview_table": "preview-files/lit_school_clarification.csv", "lit_training_adjustment:preview_table": "preview-files/lit_training_adjustment.csv", "customer_support_clarification:preview_table": "preview-files/customer_support_clarification.csv", "n100:data": "preview-files/n100_estimation/data.npz", "n100:data_schema": "preview-files/n100_estimation/data_schema.json", "n60:network_nodes": "preview-files/network-examples/n60/objects.csv", "n60:network_edges": "preview-files/network-examples/n60/relationships.csv", "lit_vaccine:network_nodes": "preview-files/network-examples/lit_vaccine/objects.csv", "lit_vaccine:network_edges": "preview-files/network-examples/lit_vaccine/relationships.csv", "lit_school:network_nodes": "preview-files/network-examples/lit_school/objects.csv", "lit_school:network_edges": "preview-files/network-examples/lit_school/relationships.csv", "partial_policy:network_nodes": "preview-files/network-examples/partial_policy/objects.csv", "partial_policy:network_edges": "preview-files/network-examples/partial_policy/relationships.csv", "partial_mean_order:network_nodes": "preview-files/network-examples/partial_mean_order/objects.csv", "partial_mean_order:network_edges": "preview-files/network-examples/partial_mean_order/relationships.csv", "lit_school_clarification:network_nodes": "preview-files/network-examples/lit_school/objects.csv", "lit_school_clarification:network_edges": "preview-files/network-examples/lit_school/relationships.csv"};
   const methods = ["current_ipfn", "kernel-old", "kernel-new", "hinet", "hypersci", "tnet", "f-z2", "lin-z2", "causalpfn", "non-interference"];
   const modelKey = 'autocfm.preview-model.v1:' + new URL('.', document.baseURI).pathname;
   let preferences;
@@ -11,6 +11,11 @@
   function restoreModel(providers) {
     try {
       const saved = JSON.parse(localStorage.getItem(modelKey));
+      // Preserve the selected platform when upgrading the public catalogue.
+      if (saved && !saved.catalog) {
+        const aliases = {sufe:'deepseek', deepseek:'deepseek_official', zhipu:'glm'};
+        if (Object.hasOwn(aliases, saved.provider)) saved.provider = aliases[saved.provider];
+      }
       if (typeof saved?.provider === 'string' && Object.hasOwn(providers,saved.provider)) {
         const p = providers[saved.provider];
         const model = p.models?.includes(saved.model) ? saved.model : p.model;
@@ -26,7 +31,7 @@
   });
   const pending = new Map();
   function read(file) {
-    if (!pending.has(file)) pending.set(file, fetch(asset(file)).then(r => {
+    if (!pending.has(file)) pending.set(file, fetch(asset(file+'?v=20261229-2')).then(r => {
       if (!r.ok) throw Error('无法读取预览资料。请刷新重试。');
       return r.json();
     }).catch(e => {pending.delete(file);throw e;}));
@@ -83,7 +88,10 @@
       preferences ??= restoreModel(info.providers);
       if(path==='/api/health')return {...info,...preferences};
     }
-    if(path==='/api/examples')return structuredClone(await read('examples.json'));
+    if(path==='/api/examples'){
+      const health=await read('preview-health.json');
+      return structuredClone([health.preview_example,...await read('examples.json')]);
+    }
     if(path==='/api/credentials'){
       const {provider,settings}=body;
       if(!body.key?.trim()&&!body.reuse_key){
@@ -100,7 +108,7 @@
       Object.assign(preferences,{configured:true,provider,model_settings:settings});
       const catalog = providers[provider];
       const model = catalog.models?.includes(settings.model) ? settings.model : catalog.model;
-      try { localStorage.setItem(modelKey,JSON.stringify({provider,model})); } catch {}
+      try { localStorage.setItem(modelKey,JSON.stringify({provider,model,catalog:2})); } catch {}
       return {ok:true,configured:true};
     }
     if(identification&&(!preferences.configured||(body.provider&&body.provider!==preferences.provider)))

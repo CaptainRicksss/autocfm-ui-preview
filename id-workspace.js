@@ -305,6 +305,7 @@
     label.textContent=state.pending||run?.busy?'分析中…':dirty?'需重跑':verified?'已核验':run?.review_kind==='science'?'待确认':run?.public_request?'待审阅':run?.user_question?'待补充':'待分析';
     label.classList.toggle('stale',dirty);
     label.classList.toggle('ready',!dirty&&verified);
+    if(!dirty && !run?.busy && run?.result?.state==='BLOCKED')label.textContent='未完成';
     if(run?.preview&&run.stage==='RESULT'&&!dirty&&!verified)label.textContent=run.preview_accepted?'演示完成':'未完成';
     if(!dirty && !run?.busy && run?.result?.state==='BLOCKED')label.textContent='未完成';
     el('id-stage-2').textContent=stages[1]; el('id-stage-3').textContent=stages[2];
@@ -318,18 +319,19 @@
     if(notice.hasAttribute('data-validation'))notice.hidden=true;
   }
   function validate(){
-    const missing=!el('question').value.trim(), consent=!el('allow-send').checked;
+    const missing=el('question').value.trim().length<3, consent=!el('allow-send').checked;
     el('question').setAttribute('aria-invalid',String(missing));
-    if(!missing && !window.IDSettings.requireModel())return false;
     el('allow-send').setAttribute('aria-invalid',String(consent));
-    if(!missing&&!consent){foldCard();return true;}
-    const target=el(missing?'question':'allow-send');
-    target.scrollIntoView({block:'nearest'}); target.focus();
-    toast(missing?'请先填写想回答的问题。':'请先勾选同意模拟分析。',true);
-    return false;
+    if(missing || consent){
+      const target=el(missing?'question':'allow-send');
+      target.scrollIntoView({block:'nearest'}); target.focus();
+      toast(missing?'请先描述业务问题。':'请先确认允许将业务文字与提取材料发送给所选模型。',true);
+      return false;
+    }
+    if(!window.IDSettings.requireModel())return false;
+    foldCard();
+    return true;
   }
-  // An incomplete draft can be previewed. Only wait for an in-flight example
-  // so that navigation never picks up the previous study's files.
   function canEnterEstimation(skipIdentification=false){
     if(pendingExampleFiles){
       toast('示例数据正在载入，请稍候。');
@@ -347,6 +349,16 @@
       project.newDraft({keepExample:true});
     }
     return true;
+  }
+  async function goToEstimation(){
+    if(pendingExampleFiles){
+      const generation=exampleLoadGeneration;
+      try { await pendingExampleFiles; } catch { return; }
+      if(generation!==exampleLoadGeneration || !hasExampleRail())return;
+    }
+    if(!window.WorkbenchRouter.navigate('estimation',{skipIdentification:true}))return;
+    el('estimation-real-button').click();
+    el('estimation-page').scrollTop=0;
   }
   function pending(){
     state.pending=true;
@@ -366,7 +378,7 @@
     if(floatingRail.matches&&state.right)closePanel();
     refresh();
     const error=el('input-message').classList.contains('error');
-    if(!error)toast(loaded?'已载入「'+selected.title+'」':'已新建空白研究问题');
+    if(!error&&!loaded)toast('已新建空白研究问题');
   }
   function bind(){
     el('id-stale').textContent=el('project-stale').textContent;
@@ -391,6 +403,11 @@
       else openDialog(key);
     };
     el('preview-input').addEventListener('click',foldCard,true);
+    el('skip-to-estimation').onclick=el('skip-after-error').onclick=goToEstimation;
+    const error=el('run-error');
+    const syncRecovery=()=>{el('skip-after-error').hidden=error.hidden || !error.textContent.trim();};
+    new MutationObserver(syncRecovery).observe(error,{attributeFilter:['hidden'],childList:true,subtree:true,characterData:true});
+    syncRecovery();
     app.addEventListener('click',event=>{
       if(!hasExampleRail() || event.target.closest('button,a,input,textarea,select,label,summary,[role="button"],[contenteditable]'))return;
       clearPromptValidation();
