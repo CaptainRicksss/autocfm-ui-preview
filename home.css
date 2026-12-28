@@ -218,34 +218,8 @@ body.apple-preview[data-site-page="home"] .site-header {
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
-#causal-graph [data-effect] span {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, calc(var(--diameter) / 2 + 6px));
-  color: var(--text-secondary);
-  background: #fffe;
-  border-radius: 4px;
-  padding: 1px 4px;
-  white-space: nowrap;
-  font: var(--type-action);
-  letter-spacing: .02em;
-  opacity: 0;
-  pointer-events: none;
-}
-#causal-graph :is([data-effect="common"],[data-effect="direct"]) span {
-  transform: translate(-50%, calc(-100% - var(--diameter) / 2 - 6px));
-}
-#causal-graph [data-effect="both"] span { color: var(--brand-700); }
-#causal-graph [data-effect="direct"] span { color: #305eb8; }
-#causal-graph [data-effect="spill"] span { color: #117775; }
-#causal-graph .is-tracing span { opacity: 1; }
-@container (max-width: 500px) {
-  #causal-graph [data-effect] span { font: var(--type-label); }
-}
-@media (prefers-reduced-motion: no-preference) {
-  #causal-graph [data-effect] span { transition: opacity .2s ease; }
-}
+/* Older cached preview pages may still include the node captions. */
+#causal-graph [data-effect] > span { display: none; }
 
 /* Three workflow entry points */
 #site-home :is(.home-process,.home-quickstart) {
