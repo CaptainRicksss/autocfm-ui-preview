@@ -3018,13 +3018,6 @@ body[data-site-page="workbench"] .research-guide.is-compact .guide-minimize {
   color: var(--lum-ink-3);
 }
 
-.apple-preview #preview-input {
-  min-height: 32px;
-  padding: 5px 14px;
-  font-size: 12px;
-  color: var(--lum-ink-2) !important;
-}
-
 /* 7. Policy Mode Choice Cards: Click-Anywhere Cursor & Crisp Feedback */
 #policy-workspace .policy-mode-choice {
   cursor: pointer;

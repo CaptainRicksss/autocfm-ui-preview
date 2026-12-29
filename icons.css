@@ -25,7 +25,7 @@
   stroke-width: 1.8;
 }
 .id-logo .id-icon { stroke-width: 1.75; }
-.id-guide-link, .examples-toggle, #id-next-examples, #clear-input, #preview-input,
+.id-guide-link, .examples-toggle, #id-next-examples, #clear-input,
 #id-right .idp-title {
   --icon-size: var(--icon-inline);
 }

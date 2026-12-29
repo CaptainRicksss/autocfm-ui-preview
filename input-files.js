@@ -117,8 +117,9 @@ async function buildUploadInput(){
  const all=[...docs,...nodes,...edges,...d,...t,...npz,...schema];
  if(all.length>10||docs.length+d.length>8)throw Error('最多10份文件，其中普通材料与字段说明合计最多8份。');
  if(all.reduce((n,f)=>n+f.size,0)>20*1024*1024||all.some(f=>f.size>8*1024*1024))throw Error('单文件最多8MB，总计20MB。');
- const files=await Promise.all([...docs.map(f=>upload(f,'document')),...nodes.map(f=>upload(f,'network_nodes')),...edges.map(f=>upload(f,'network_edges')),...npz.map(f=>upload(f,'data')),...schema.map(f=>upload(f,'data_schema')),...t.map(f=>upload(f,'table_data'))]);
- for(const f of d)files.push({...await upload(f,'data_dictionary'),sheet:$('#dictionary-sheet').value||null,header_row:Number($('#dictionary-header').value)});
+ // Capture the mapping alongside the question and purpose, before reading
+ // files asynchronously. Later edits belong to the next submission.
+ const dictionary={sheet:$('#dictionary-sheet').value||null,header_row:Number($('#dictionary-header').value)};
  let network;
  if(nodes.length||edges.length||selected?.network_files&&$('#use-example-network')?.checked){
   if((nodes.length||edges.length)&&(!edges.length||(!nodes.length&&!($('#network-kind').value==='DIRECTED'&&t.length))))throw Error('请上传关系表及完整对象名单；有向关系可直接使用数据表中的名单。');
@@ -134,6 +135,8 @@ async function buildUploadInput(){
  }
  if(t.length&&$('#table-layout').value==='PAIRED_SUMMARIES')table_mapping={layout:'PAIRED_SUMMARIES',sheet:$('#table-sheet').value||null,header_row:Number($('#table-header').value),pair_column:$('#pair-id').value,first_outcome_column:$('#pair-first').value,second_outcome_column:$('#pair-second').value,first_policy:$('#pair-first-label').value,second_policy:$('#pair-second-label').value,outcome:$('#pair-outcome').value};
  if(t.length&&$('#table-layout').value==='PAIRED_SUMMARIES_LONG')table_mapping={layout:'PAIRED_SUMMARIES_LONG',sheet:$('#table-sheet').value||null,header_row:Number($('#table-header').value),pair_column:$('#pair-id').value,arm_column:$('#pair-arm').value,outcome_column:$('#pair-value').value,first_value:$('#pair-first-code').value,second_value:$('#pair-second-code').value,first_policy:$('#pair-first-label').value,second_policy:$('#pair-second-label').value,outcome:$('#pair-outcome').value};
+ const files=await Promise.all([...docs.map(f=>upload(f,'document')),...nodes.map(f=>upload(f,'network_nodes')),...edges.map(f=>upload(f,'network_edges')),...npz.map(f=>upload(f,'data')),...schema.map(f=>upload(f,'data_schema')),...t.map(f=>upload(f,'table_data'))]);
+ for(const f of d)files.push({...await upload(f,'data_dictionary'),...dictionary});
  return {files,share_table_rows:true,...(network?{network}:{}),...(table_mapping?{table_mapping}:{})};
 }
 function setTableLayout(){const value=$('#table-layout').value,paired=value.startsWith('PAIRED_SUMMARIES');$('#paired-summary-mapping').hidden=!paired;$('#individual-table-mapping').hidden=paired;$('#pair-wide-fields').hidden=value==='PAIRED_SUMMARIES_LONG';$('#pair-long-fields').hidden=value!=='PAIRED_SUMMARIES_LONG';}
@@ -160,7 +163,7 @@ async function checkUploadInput(input,generation=null,draft=null){
  const sources=value.sources;
  $('#upload-receipt').innerHTML=`<p><b>${r.ready?'文件读取完成':'文件需要修改'}</b></p>`+
   r.files.map(f=>`<p>${esc(f.name)}：${Number.isInteger(f.characters)?f.characters+' 字符':'已完成本地读取'}${f.notes.length?'；'+esc(f.notes.join('；')):''}</p>`).join('')+
-  (data?`<p>数据：${data.nodes} 个对象，${data.observed} 条结果，${data.features} 项特征。按对象编号对齐；数值在本地处理。</p>`:'')+
+  (data?`<p>数据：${data.nodes} 个对象，${data.observed} 条结果，${data.features} 项特征。${data.relation_information==='NOT_SUPPLIED'?'可先进行识别。估计网络效应前请补充完整对象表和关系表。':'按对象编号对齐；数值在本地处理。'}</p>`:'')+
   (value.paired_summary?`<p>${value.paired_summary.pairs} 组配对实验，${value.paired_summary.networks} 张网络的结果汇总；保留原配对，未生成个人记录。</p>`:'')+
   (value.network?`<p>关系文件：${networkSize(value.network,'nodes')} 个对象，${networkSize(value.network,'edges')} 对联系。已读取完整文件${data?'，并与数值数据核对':''}。</p>`:'')+
   (map?`<p>启用编码 ${esc(map.mapping.treated_value)} → 1；未启用编码 ${esc(map.mapping.untreated_value)} → 0。未选入的列：${esc(map.unused_columns.join('、')||'无')}；其他工作表：${esc(map.other_sheets.join('、')||'无')}。</p>`:'')+
@@ -169,11 +172,6 @@ async function checkUploadInput(input,generation=null,draft=null){
  if(!r.ready)throw Error('部分附件未能完整读取。请查看提示，提供文字版或拆分文件后重试；本次未调用模型。');
  return value;
 }
-$('#preview-input').onclick=async()=>{
- $('#preview-input').disabled=true;
- try{await checkUploadInput(await buildUploadInput());message('本地文件检查完成，没有调用模型。');}
- catch(e){message(e.message,true);}finally{$('#preview-input').disabled=false;}
-};
 function scheduleFilePreview(){
  if(window.IDData?.editing)return;
  const generation=++filePreviewGeneration;clearTimeout(filePreviewTimer);

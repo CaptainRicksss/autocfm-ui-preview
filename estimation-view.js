@@ -2,7 +2,7 @@
 (() => {
   'use strict';
   const legacyEstimationHTML = window.estimationHTML;
-  const effects = [
+  const paperEffects = [
     {id:'direct', label:'直接效应', subtitle:'邻居参与比例不超过一半时，本人从未参与到参与的变化'},
     {id:'spillover', label:'溢出效应', subtitle:'本人已参与时，邻居参与比例从不超过一半到超过一半的变化'},
     {id:'total', label:'局部总效应', subtitle:'本人从未参与到参与，邻居参与比例同时从不超过一半到超过一半的变化'}
@@ -36,12 +36,37 @@
   const seconds = x => finite(x) && x > 0 ?
     (x < 1 ? (x * 1000).toPrecision(3) + ' ms' : x.toFixed(3) + ' s') : '—';
   const pending = e => ['BASELINES_RUNNING','RUNTIME_RUNNING'].includes(e.completion);
-  // Keep the same three contrasts for every question. CausalPFN only fits direct.
-  const effectResult = (row,id) => {
-    if (row?.method_id === 'causalpfn') return id === 'spillover' ? null : row.paper_effects?.direct;
-    return row?.paper_effects?.[id];
+  const formula = pair => Array.isArray(pair?.first) && Array.isArray(pair.second)
+    ? pair.first.join('') + ' − ' + pair.second.join('') : '';
+  // Keep the three table/figure slots stable. A reviewed question can select
+  // another ordered pair for one slot, with its paper result retained below.
+  function effectsFor(e) {
+    const target = e.estimand, key = target?.identified_effect;
+    if (!key) return paperEffects;
+    const [t,s] = target.first, [u,v] = target.second;
+    const id = s === v ? 'direct' : t === u ? 'spillover' : 'total';
+    const r = e.effect_results.find(item => item.effect_id === key);
+    const label = id === 'direct' ? (s ? '高暴露' : '低暴露')+'直接效应' :
+      id === 'spillover' ? (t ? '参与时' : '未参与时')+'溢出效应' :
+      t === s && u === v ? '局部总效应' : '联合对比';
+    const subtitle = '本人参与状态从 '+u+' 到 '+t+'，邻居参与过半状态从 '+v+' 到 '+s;
+    return paperEffects.map(spec => {
+      if (spec.id !== id) return {...spec, reviewed:true};
+      const saved = e.effect_results.find(item => item.effect_id === id);
+      return {...spec, reviewed:true, target:true, label, subtitle, formula:formula(target),
+        key:r && formula(r) === formula(target) ? key : 'unavailable',
+        reference:key === 'selected' ? {...spec, reviewed:true, formula:formula(saved)} : null};
+    });
+  }
+  function targetNote(effects) {
+    const target = effects.find(s=>s.target);
+    return target ? '本次识别目标为'+esc(target.label)+'（'+esc(target.formula)+'）。其余结果仅供参考。' : '';
+  }
+  const effectResult = (row,spec) => {
+    if (!spec.reviewed && row?.method_id === 'causalpfn') return spec.id === 'spillover' ? null : row.paper_effects?.direct;
+    return row?.paper_effects?.[spec.key || spec.id];
   };
-  const effectValue = (row,id) => value(effectResult(row,id));
+  const effectValue = (row,spec) => value(effectResult(row,spec));
   const limitation = {
     OBSERVED_TREATMENT_GROUP_MISSING:'有结局记录的节点中，需同时包含处理组和对照组',
     NETWORK_TREATMENT_GROUP_MISSING:'全网需同时包含处理组和对照组',
@@ -53,9 +78,10 @@
     'Classical baseline requires the full equal-weight population':'旧版未计算该人群，点击补算即可重新估计',
     'Paper contrast is not estimable on these observations':'当前观测不足以估计该效应'
   };
-  const effectReason = (row,id) => {
-    const r = effectResult(row,id);
-    if(row?.method_id==='causalpfn'&&id==='spillover')return 'CausalPFN 不单独估计溢出效应';
+  const effectReason = (row,spec) => {
+    const r = effectResult(row,spec);
+    if (row?.method_id === 'causalpfn' && r?.state === 'NOT_APPLICABLE') return 'CausalPFN 仅支持 S=0 时的直接效应';
+    if(row?.method_id==='causalpfn'&&spec.id==='spillover')return 'CausalPFN 不单独估计溢出效应';
     const reason = r?.reason || row?.reason;
     if (Object.hasOwn(limitation,reason)) return limitation[reason];
     if (r?.state === 'NOT_APPLICABLE' || row?.state === 'NOT_APPLICABLE') return '不适用';
@@ -285,14 +311,15 @@
   }
   function iteEffectGuideHTML(e) {
     if (e.estimand?.exposure !== 'STRICT_MAJORITY_TIES_LOW') return '';
+    const effects = effectsFor(e);
     const key = '第一位表示本人是否参与，第二位表示邻居参与比例是否超过一半。';
     return '<details class="ite-effect-guide"><summary>查看效应计算方式</summary><p>' + key +
       '1 表示是，0 表示否。恰好一半归入 0。每个两位数代表该情形下的预测结果。</p><dl>' + effects.map(s => {
         const pair = e.effect_results.find(r => r.effect_id === s.id);
-        const formula = Array.isArray(pair?.first) && Array.isArray(pair.second)
-          ? pair.first.join('') + ' − ' + pair.second.join('') : '';
-        return '<dt>' + esc(s.label) + '</dt><dd>' + esc(formula) + '　' + esc(s.subtitle) + '</dd>';
-      }).join('') + '</dl><p>局部总效应 = 直接效应（10 − 00）+ 溢出效应（11 − 10）。</p></details>';
+        return '<dt>' + esc(s.label) + '</dt><dd>' + esc(s.formula || formula(pair)) + '　' + esc(s.subtitle) +
+          (s.reference ? '<br>参考 '+esc(s.reference.formula)+'　'+esc(s.reference.subtitle) : '') + '</dd>';
+      }).join('') + '</dl><p>'+(effects.some(s=>s.reference)?'参考口径下，':'')+
+        '局部总效应 = 直接效应（10 − 00）+ 溢出效应（11 − 10）。</p></details>';
   }
   function citedMethodHTML(row, scope) {
     const name = row.diagnostics?.target_weighted
@@ -317,8 +344,18 @@
           esc(title) + '</a>. ' + esc(publication) + '</div></li>';
       }).join('') + '</ol></div>';
   }
-  function effectHeadings() {
-    return effects.map(s => '<th scope="col" title="' + esc(s.subtitle) + '">' + esc(s.label) + '</th>').join('');
+  function effectHeadings(effects) {
+    return effects.map(s => '<th scope="col" title="' + esc(s.subtitle) + '">' + esc(s.label) +
+      (s.target ? '<small>识别目标 '+esc(s.formula)+'</small>' : '') + '</th>').join('');
+  }
+  function referenceHTML(spec, number, uncertainty) {
+    if (!spec.reference || !finite(number)) return '';
+    const interval = uncertainty?.interval;
+    const detail = uncertainty?.state === 'AVAILABLE' && finite(uncertainty.variance)
+      ? '方差 '+estimateNumber(uncertainty.variance) +
+        (interval?.level === .95 && finite(interval.lower) && finite(interval.upper)
+          ? '，95% 区间 ['+estimateNumber(interval.lower)+', '+estimateNumber(interval.upper)+']' : '') : '';
+    return '<small'+(detail ? ' title="'+esc(detail)+'"' : '')+'>参考 '+esc(spec.reference.formula)+'　'+estimateNumber(number)+'</small>';
   }
   function nodeControlHTML(ids, id, selectedNode) {
     const index = ids.indexOf(selectedNode);
@@ -349,23 +386,25 @@
       methodReferencesHTML(rows, 'ite')) + '</section>';
   }
   function individualTableHTML(e, primary, rows, selectedNode) {
+    const effects = effectsFor(e);
     const ids = e.estimand.population;
     const showLikes = !primary;
     return (
       '<table class="estimate-table"><caption><span>本次运行 · 节点 ' + esc(selectedNode) + ' 的 ITE</span></caption>' +
       '<thead><tr><th scope="col">方法</th>' +
-      effectHeadings() +
+      effectHeadings(effects) +
       '<th scope="col">时间</th>' + (showLikes ? likeHeading : '') + '</tr></thead><tbody>' + rows.map(row =>
         '<tr><th scope="row">' + citedMethodHTML(row, primary ? null : 'ite') + '</th>' +
         (row.state === 'NOT_RUN' ? '<td colspan="'+(effects.length+1)+'">未计算</td>' :
         !row.paper_effects && Object.hasOwn(limitation,row.reason) ? '<td colspan="'+(effects.length+1)+'">'+esc(limitation[row.reason])+'</td>' : effects.map(s => {
-          const map = nodeValues(row,s.id,ids);
-          const reason = effectResult(row,s.id)?.state === 'ESTIMATED'
-            ? '逐节点结果未提供或节点对应不完整' : effectReason(row,s.id);
+          const map = nodeValues(row,s,ids);
+          const reference = s.reference && nodeValues(row,s.reference,ids)?.get(selectedNode);
+          const reason = effectResult(row,s)?.state === 'ESTIMATED'
+            ? '逐节点结果未提供或节点对应不完整' : effectReason(row,s);
           return '<td class="estimate-number"' + (map ? '' : ' title="' + esc(reason) + '"') +
-            '>' + (map ? estimateNumber(map.get(selectedNode)) : '—') + '</td>';
+            '>' + (map ? estimateNumber(map.get(selectedNode)) : '—') + referenceHTML(s,reference) + '</td>';
         }).join('') + '<td class="estimate-number">' + timingHTML(e,row) + '</td>') +
-        (showLikes ? likeCellHTML(row, effects.some(s => nodeValues(row,s.id,ids))) : '') + '</tr>'
+        (showLikes ? likeCellHTML(row, effects.some(s => nodeValues(row,s,ids))) : '') + '</tr>'
       ).join('') + '</tbody></table>');
   }
   function changeNode(event) {
@@ -410,39 +449,47 @@
   const posteriorDescription = 'iPFN 后验可信区间，取模型后验分布的 2.5% 至 97.5% 分位数';
   function primaryATEHTML(e) {
     const regional = e.branch === 'regional_ensemble';
-    const rows = effects.map(spec => {
-      const result = e.effect_results.find(r => r.effect_id === spec.id);
+    const rows = effectsFor(e).map(spec => {
+      const result = e.effect_results.find(r => r.effect_id === (spec.key || spec.id));
+      const reference = spec.reference && e.effect_results.find(r => r.effect_id === spec.id);
       const interval = !regional && finite(result?.estimate) ? intervalText(result.credible_interval) : '';
-      return {id:spec.id, label:spec.label, estimate:estimateNumber(result?.estimate), interval};
+      return {...spec, referenceValue:reference?.estimate, estimate:estimateNumber(result?.estimate), interval,
+        referenceInterval:intervalText(reference?.credible_interval)};
     });
     return (regional ? '<p class="muted">本次使用 iPFN 小网络集成模型，仅提供点估计。</p>' : '') +
       '<div class="estimate-table-scroll" tabindex="0" role="region" aria-label="iPFN 平均效应">' +
       '<table class="estimate-table"><caption><span>iPFN · 评价对象的平均效应</span></caption>' +
       '<thead><tr><th scope="col">效应</th><th scope="col">平均效应估计</th>' +
       (regional ? '' : '<th scope="col" title="'+posteriorDescription+'">'+posteriorLabel+'</th>') +
-      '</tr></thead><tbody>' + rows.map(row => '<tr data-effect="'+row.id+'"><th scope="row">'+esc(row.label)+'</th>' +
-        '<td class="estimate-number">'+(row.estimate ?? '—')+'</td>' +
-        (regional ? '' : '<td class="estimate-number"'+(row.interval ? '' : ' title="本次后验区间不可用"')+'>'+(row.interval || '—')+'</td>') +
+      '</tr></thead><tbody>' + rows.map(row => '<tr data-effect="'+row.id+'"><th scope="row">'+esc(row.label)+
+        (row.target ? '<small>识别目标 '+esc(row.formula)+'</small>' : '')+'</th>' +
+        '<td class="estimate-number">'+(row.estimate ?? '—')+referenceHTML(row,row.referenceValue)+'</td>' +
+        (regional ? '' : '<td class="estimate-number"'+(row.interval ? '' : ' title="本次后验区间不可用"')+'>'+(row.interval || '—')+
+          (row.referenceInterval ? '<small>参考 '+row.referenceInterval+'</small>' : '')+'</td>') +
         '</tr>').join('') + '</tbody></table></div>';
   }
   function comparisonHTML(e) {
     const rows = paperRows(e, ateMethods);
+    const effects = effectsFor(e);
     return '<div class="estimate-table-scroll" tabindex="0" role="region" aria-label="ATE 平均效应方法对比">' +
       '<table class="estimate-table"><caption><span>本次运行 · ATE 平均效应</span></caption>' +
-      '<thead><tr><th scope="col">方法</th>' + effectHeadings() +
+      '<thead><tr><th scope="col">方法</th>' + effectHeadings(effects) +
       likeHeading + '</tr></thead><tbody>' + rows.map(row =>
         '<tr><th scope="row">' + citedMethodHTML(row, 'ate') + '</th>' +
         (row.state === 'NOT_RUN' ? '<td colspan="'+effects.length+'">未计算</td>' :
         !row.paper_effects && Object.hasOwn(limitation,row.reason) ? '<td colspan="'+effects.length+'">'+esc(limitation[row.reason])+'</td>' : effects.map(s => {
-          if (row.method_id === 'causalpfn' && s.id === 'spillover') {
-            return '<td class="estimate-number estimate-na" title="'+esc(effectReason(row,s.id))+'">不适用</td>';
+          const reference = s.reference && effectResult(row,s.reference);
+          const extra = referenceHTML(s,value(reference),reference?.uncertainty);
+          if (row.method_id === 'causalpfn' && (s.id === 'spillover' || effectResult(row,s)?.state === 'NOT_APPLICABLE')) {
+            return '<td class="estimate-number estimate-na" title="'+esc(effectReason(row,s))+'">不适用'+extra+'</td>';
           }
-          const v = effectValue(row,s.id);
-          const note = v === null ? effectReason(row,s.id) :
+          const v = effectValue(row,s);
+          const note = v === null ? effectReason(row,s) :
             row.method_id === 'causalpfn' && s.id === 'total' ? '按无干扰假设沿用直接效应' : '';
           return '<td class="estimate-number"' + (note ? ' title="' + esc(note) + '"' : '') +
-            '>' + (v === null ? '—' : estimateNumber(v)) + '</td>';
-        }).join('')) + likeCellHTML(row, effects.some(s => effectValue(row,s.id) !== null)) + '</tr>'
+            '>' + (v === null ? '—' : estimateNumber(v)) + extra + '</td>';
+        }).join('')) + likeCellHTML(row, effects.some(s => effectValue(row,s) !== null ||
+          (s.reference && effectValue(row,s.reference) !== null))) + '</tr>'
       ).join('') + '</tbody></table></div>';
   }
   function intervalText(interval) {
@@ -477,7 +524,8 @@
       '<h4 class="additional-effects-heading">模型效应估计</h4><p class="muted">' +
       (e.model_input ? '模型按本例的模拟输入比较自身参与和邻居参与过半的影响。原题结果保留在下方。' :
         'ITE 看单个对象，ATE 按本次指定的权重对所有评价对象求平均。') +
-      (estimate.skipped ? '本次跳过了因果识别，模型估计未经识别校验。' : '识别结论仅适用于本次已审核的问题。') + '</p>' +
+      (estimate.skipped ? '本次跳过了因果识别，模型估计未经识别校验。' : '识别结论仅适用于本次已审核的问题。') +
+      targetNote(effectsFor(e)) + '</p>' +
       modelInputHTML(e) +
       individualComparisonHTML(e, true) +
       '<section id="ipfn-ate" class="effect-baseline-panel"><h4>B. 平均效应（ATE）</h4>' +
@@ -497,16 +545,17 @@
     if (running && !retrying) return baselineBusy ? '' : '<p role="status">正在计算 baseline，全部方法完成后显示对比。</p>';
     if (stopped) return '<p role="status">对照计算已停止。'+esc(estimate.reason_code || '')+'</p>';
     const ids=e.estimand?.population || [];
+    const effects = effectsFor(e);
     const missing=[], unsupported=[];
     const sparse = rows.filter(row=>effects.some(s=>
-      effectResult(row,s.id)?.uncertainty?.reason==='SPARSE_OBSERVATION_DESIGN_UNSUPPORTED'));
+      effectResult(row,s)?.uncertainty?.reason==='SPARSE_OBSERVATION_DESIGN_UNSUPPORTED'));
     for (const method of new Set([...iteMethods,...ateMethods])) {
       const row=rows.find(item=>item.method_id===method);
-      const required=method==='causalpfn'?['direct']:effects.map(s=>s.id);
-      const absent=required.filter(id=>effectValue(row,id)===null ||
-        (iteMethods.includes(method) && !nodeValues(row,id,ids)));
+      const required=method==='causalpfn'?[paperEffects[0]]:effects;
+      const absent=required.filter(spec=>effectValue(row,spec)===null ||
+        (iteMethods.includes(method) && !nodeValues(row,spec,ids)));
       if (absent.length && ateMethods.includes(method) &&
-          absent.every(id=>effectResult(row,id)?.reason==='empty_target_arm')) {
+          absent.every(spec=>effectResult(row,spec)?.reason==='empty_target_arm')) {
         unsupported.push(labels[method]);
       } else if (absent.length) missing.push(labels[method]);
     }
@@ -519,12 +568,14 @@
     html += '<p class="muted baseline-like-note" aria-live="polite" aria-atomic="true">' + likeNoteHTML() + '</p>';
     html += individualComparisonHTML(e, false);
     html += '<section id="ate-baselines" class="effect-baseline-panel"><h4>B. 平均效应（ATE）</h4>' +
-      '<p class="muted">各方法使用同一份评价名单。CausalPFN 仅估计 S=0 时的直接效应，不单独估计溢出效应，其局部总效应按无干扰假设沿用直接效应。</p>' +
+      '<p class="muted">各方法使用同一份评价名单。'+targetNote(effects)+
+      (e.estimand?.identified_effect ? 'CausalPFN 仅估计 S=0 时的直接效应（10 − 00 或反向），不适用的目标保留低暴露参考。' :
+        'CausalPFN 仅估计 S=0 时的直接效应，不单独估计溢出效应，其局部总效应按无干扰假设沿用直接效应。')+'</p>' +
       (unsupported.length ? '<p class="muted ate-unsupported">'+esc(unsupported.join('、'))+
         ' 标为「—」的效应缺少相应的自身处理与邻居暴露组合，当前数据无法估计。</p>' : '') +
       comparisonHTML(e) + methodReferencesHTML(paperRows(e, ateMethods), 'ate') +
       (sparse.length ? '<p class="muted">仅部分对象有观测结果，'+esc(sparse.map(methodLabel).join('、'))+' 不支持该情形下的方差估计，图中仅显示点估计。</p>' : '') +
-      window.ateUncertaintyHTML(paperRows(e, ateMethods)) + '</section>';
+      window.ateUncertaintyHTML(paperRows(e, ateMethods), effects) + '</section>';
     return html + '</div>';
   };
 })();

@@ -598,14 +598,26 @@
   padding-bottom:14px;margin-bottom:16px;border-bottom:var(--result-line);
 }
 #idp-results #review .science-study-scope {
-  padding:14px 16px;margin:0;background:var(--bg-subtle);border:var(--result-line);border-radius:var(--radius-md);
+  padding:0;margin:0;background:var(--bg-subtle);border:var(--result-line);border-radius:var(--radius-md);
 }
+#idp-results #review details.science-study-scope > summary {
+  min-height:44px;padding:10px 14px 10px 10px;gap:8px;border-radius:inherit;
+  color:var(--text-primary);overflow-wrap:anywhere;
+}
+#idp-results #review .science-study-scope summary span {font:inherit;color:inherit;margin:0}
+#idp-results #review .science-study-scope summary > span:first-child {text-wrap:balance}
+#idp-results #review .science-study-scope > summary:hover {background:var(--brand-50);color:var(--brand-700)}
+#idp-results #review .science-study-scope > summary::before,
+#idp-results #review .science-study-scope .science-scope-toggle {color:var(--brand-600)}
+#idp-results #review .science-study-scope .science-scope-toggle {margin-left:auto;flex:none}
+#idp-results .science-scope-toggle::after {content:"展开"}
+#idp-results .science-study-scope[open] .science-scope-toggle::after {content:"收起"}
 #idp-results #review .science-scope-item {
   grid-template-columns:128px minmax(0,1fr);gap:4px 18px;align-items:baseline;
+  margin:0 15px;padding:13px 0;border-top:var(--result-line);overflow-wrap:anywhere;
 }
-#idp-results .science-scope-item + .science-scope-item {margin-top:10px}
-#idp-results #review .science-scope-item b {font:var(--type-control);color:var(--text-secondary)}
-#idp-results #review .science-scope-item p {font:var(--type-body);color:var(--text-primary);white-space:pre-line}
+#idp-results #review .science-scope-item b {font:var(--type-subtitle);color:var(--text-primary)}
+#idp-results #review .science-scope-item p {font:var(--type-body);line-height:1.75;color:var(--text-secondary);white-space:pre-line}
 #idp-results #review .science-conditions-heading {font:var(--type-subtitle);margin:18px 0 10px}
 #idp-results #review .science-grid {
   display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0 0;max-width:none;

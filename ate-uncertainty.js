@@ -8,7 +8,7 @@
     ['lin-z2','Lin (Lin-z2)'], ['kernel-old','Kernel prior'], ['kernel-new','Calibrated kernel'],
     ['non-interference','无干扰 OLS']
   ];
-  const effects = [['direct','直接效应'], ['spillover','溢出效应'], ['total','局部总效应']];
+  const paperEffects = [{id:'direct',label:'直接效应'}, {id:'spillover',label:'溢出效应'}, {id:'total',label:'局部总效应'}];
   const sources = new Map([
     ['MODEL_POSTERIOR_VARIANCE', {variance:'后验方差', interval:'后验可信区间', intervalKind:'MODEL_POSTERIOR_CREDIBLE'}],
     ['MODEL_POSTERIOR_VARIANCE_INDEPENDENT_MARGINALS', {variance:'近似后验方差', interval:'近似后验可信区间', intervalKind:'MODEL_POSTERIOR_CREDIBLE_INDEPENDENT_MARGINALS'}],
@@ -19,13 +19,15 @@
     if (v === 0) return '0';
     return Math.abs(v) < .0001 || Math.abs(v) >= 10000 ? v.toExponential(2) : v.toFixed(4);
   };
-  function result(row, effect) {
+  function result(row, spec) {
+    const effect = spec.id;
     const direct = row?.paper_effects?.direct;
-    const reuse = effect === 'total' && ['non-interference', 'causalpfn'].includes(row?.method_id) &&
+    const reuse = !spec.reviewed && effect === 'total' && ['non-interference', 'causalpfn'].includes(row?.method_id) &&
       direct?.state === 'ESTIMATED' && finite(direct.estimate);
-    const notApplicable = row?.method_id === 'causalpfn' && direct?.state === 'ESTIMATED' && effect === 'spillover';
     const supported = row?.method_id !== 'causalpfn' || effect === 'direct' || reuse;
-    const value = supported ? (reuse ? direct : row?.paper_effects?.[effect]) : null;
+    const value = supported ? (reuse ? direct : row?.paper_effects?.[spec.key || effect]) : null;
+    const notApplicable = row?.method_id === 'causalpfn' && direct?.state === 'ESTIMATED' &&
+      (!supported || value?.state === 'NOT_APPLICABLE');
     const point = value?.state === 'ESTIMATED' && finite(value.estimate) ? value.estimate : null;
     const u = value?.uncertainty;
     const structural = row?.method_id === 'non-interference' && effect === 'spillover' && point === 0;
@@ -33,7 +35,7 @@
     const variance = source && finite(u.variance) && u.variance >= 0 ? u.variance : null;
     const ci = source && u.interval?.kind === source.intervalKind && u.interval.level === .95 &&
       finite(u.interval.lower) && finite(u.interval.upper) && u.interval.lower <= u.interval.upper ? u.interval : null;
-    return {point, variance, ci, reuse, structural, source, notApplicable};
+    return {point, variance, ci, reuse, structural, source, notApplicable, reviewed:spec.reviewed};
   }
   function axis(values) {
     let lo = Math.min(0, ...values), hi = Math.max(0, ...values);
@@ -76,7 +78,8 @@
     return {axis:axisHTML, mark};
   }
   function describe(r,label,effect) {
-    if (r.notApplicable) return label+' · '+effect+' · 不适用，CausalPFN 不单独估计溢出效应';
+    if (r.notApplicable) return label+' · '+effect+(r.reviewed
+      ? ' · 不适用，CausalPFN 仅估计 S=0 时的直接效应' : ' · 不适用，CausalPFN 不单独估计溢出效应');
     const estimate = typeof window.estimateNumber === 'function' ? window.estimateNumber : number;
     return [
       label, effect, r.point === null ? '未估计' : estimate(r.point),
@@ -85,9 +88,14 @@
       r.reuse ? '按无干扰设定沿用直接效应' : ''
     ].filter(Boolean).join(' · ');
   }
-  window.ateUncertaintyHTML = rows => {
+  window.ateUncertaintyHTML = (rows, specs=paperEffects) => {
     const byMethod = new Map(rows.map(row => [row.method_id,row]));
-    const panels = effects.map(([effect]) => methods.map(([id]) => result(byMethod.get(id),effect)));
+    const effects = specs.map(spec=>{
+      const short = spec.id === 'direct' ? '直接' : spec.id === 'spillover' ? '溢出' :
+        spec.label === '联合对比' ? '联合' : '总效应';
+      return [spec.id, spec.target ? short+' '+spec.formula.replaceAll(' ','') : spec.label];
+    });
+    const panels = specs.map(spec => methods.map(([id]) => result(byMethod.get(id),spec)));
     const scale = plot(panels.flat());
     if (!scale) return '';
     const names = methods.map(([id,label]) => `<span data-series="${id}">${id==='current_ipfn'?'<b class="ipfn-label">iPFN</b>':escape(label)}</span>`).join('');
@@ -95,7 +103,12 @@
     const plots = panels.map((panel,j) => {
       const [effect,name] = effects[j];
       const marks = panel.map((r,i) => {
-        const [id,label] = methods[i], detail = describe(r,label,name);
+        const [id,label] = methods[i], spec = specs[j];
+        let detail = describe(r,label,spec.target ? spec.label+'（识别目标 '+spec.formula+'）' : name);
+        if (spec.reference) {
+          const ref = result(byMethod.get(id),spec.reference);
+          if (ref.point !== null) detail += '。'+describe(ref,'参考',spec.reference.formula);
+        }
         return `<button type="button" class="ate-track" data-series="${id}" aria-label="${escape(detail)}" aria-pressed="false">
           ${scale.mark(r,{id,effect,detail})}</button>`;
       }).join('');

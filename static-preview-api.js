@@ -31,7 +31,7 @@
   });
   const pending = new Map();
   function read(file) {
-    if (!pending.has(file)) pending.set(file, fetch(asset(file+'?v=20261229-2')).then(r => {
+    if (!pending.has(file)) pending.set(file, fetch(asset(file+'?v=20261230-1')).then(r => {
       if (!r.ok) throw Error('无法读取预览资料。请刷新重试。');
       return r.json();
     }).catch(e => {pending.delete(file);throw e;}));
@@ -56,27 +56,32 @@
     return {methods:Object.fromEntries(methods.map(m=>[m,{liked:votes.has(m),count:Number(votes.has(m))}]))};
   }
   async function policy(id,budget) {
-    const {network,meta,budgets}=await read('preview-data/'+id+'-budgets.json');
-    if(!Number.isInteger(budget)||!budgets[budget])throw Error('预算超出示例范围。');
-    const rows=budgets[budget].map(([idx,metric,indices])=>{
+    const {network,meta,budgets,input_digest,initial_value,lower_is_better}=await read('preview-data/'+id+'-budgets.json');
+    if(!Number.isInteger(budget)||budget<0||!Array.isArray(budgets[budget]))throw Error('预算超出示例范围。');
+    const rows=window.PolicyView.exampleRows(budgets[budget].map(([idx,metric,indices,predicted_value,objective_gain])=>{
+      if(!meta[idx] || !Array.isArray(indices) || indices.length>budget || new Set(indices).size!==indices.length ||
+          !indices.every(i=>Number.isInteger(i)&&i>=0&&i<network.node_ids.length) ||
+          !Number.isFinite(predicted_value)||!Number.isFinite(objective_gain))throw Error('示例名单或评分不完整。');
       const [method,title,description]=meta[idx];
-      return {method,title,description,status:'complete',metric,selected_node_ids:indices.map(i=>network.node_ids[i])};
-    });
+      return {method,title,description,status:'complete',metric,predicted_value,objective_gain,
+        selected_node_ids:indices.map(i=>network.node_ids[i])};
+    }));
+    if(!rows || !Number.isFinite(initial_value))throw Error('示例方法对照不完整，请刷新重试。');
     const chosen=rows[0].selected_node_ids;
-    return {example_id:id, state:'POLICY_DECIDED',request:{budget,method:rows[0].method},
-      decision:{budget_mode:'at_most',budget_used:chosen.length,selected_node_ids:chosen},
-      network:structuredClone(network),comparison:{rows}};
+    return {example_id:id,input_digest,state:'POLICY_DECIDED',request:{budget,method:'pfn'},
+      decision:{method:'factual_pfn',factual_digest:input_digest,budget_mode:'at_most',budget_used:chosen.length,selected_node_ids:chosen},
+      network:structuredClone(network),comparison:{rows,score_kind:'current_ipfn_prediction',
+        factual_digest:input_digest,initial_value,lower_is_better}};
   }
-  let download;
-  function policyCSV(policy,report) {
-    const rows=policy.comparison.rows, groups=rows.map(r=>new Set(r.selected_node_ids)), a=report.allocation;
-    const records=[['演示案例','预算上限','对象','演示资料',...rows.map(row=>row.title)],
-      ...a.node_ids.map((id,i)=>[report.original?.title||report.title||report.example_id,policy.request.budget,id,a.profiles[i],
-        ...groups.map(g=>g.has(id)?'入选':'未入选')])];
-    const csv=records.map(line=>line.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\r\n');
-    if(download) URL.revokeObjectURL(download);
-    download=URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv;charset=utf-8'}));
-    return download;
+  function policyDownload(inputs, policy) {
+    const plans = policy.comparison.rows;
+    const groups = plans.map(plan => new Set(plan.selected_node_ids));
+    const rows = [['演示案例','预算上限','对象','演示资料',...plans.map(plan => plan.title)]];
+    inputs.node_ids.forEach((id,i) => rows.push([inputs.title, policy.request.budget, id, inputs.profiles[i],
+      ...groups.map(group => group.has(id) ? '入选' : '未入选')]));
+    const cell = value => '"' + String(value).replaceAll('"','""') + '"';
+    const csv = rows.map(row => row.map(cell).join(',')).join('\r\n') + '\r\n';
+    return 'data:text/csv;charset=utf-8,' + encodeURIComponent('\uFEFF' + csv);
   }
   async function request(raw,body) {
     if(raw==='assets/identification/providers.json')return read(raw);
@@ -116,8 +121,8 @@
     if(path==='/api/method-likes')return likes(body);
     if(path==='/api/example-policy'||path==='/api/example-estimation'){
       const id=params.get('id');
-      if(!/^[a-z0-9_]+$/.test(id)||!files[id+':preview_table'])throw Error('未找到示例。');
-      return path.endsWith('-policy')?policy(id,Number(params.get('budget'))):read('preview-data/'+id+'.json');
+      if(!/^[a-z0-9_]+$/.test(id)||!(files[id+':preview_table']||(id==='n100'&&path==='/api/example-policy')))throw Error('未找到示例。');
+      return path.endsWith('-policy')?policy(id,Number(params.get('budget')||NaN)):read('preview-data/'+id+'.json');
     }
     if(/^\/api\/(directed|offline-simulation|sequential)(\/|$)/.test(path))return window.PreviewSimulation.request(raw,body);
     if(['/api/input-preview','/api/table-preview','/api/run','/api/start','/api/action'].includes(path))
@@ -130,5 +135,5 @@
     if(pathname.startsWith('/api/directed/'))return window.PreviewSimulation.url(raw);
     return asset(raw.replace(/^\//,''));
   }
-  window.AutoCFMAPI={request,url,exampleFile,policyCSV,clearToken(){}};
+  window.AutoCFMAPI={request,url,exampleFile,policyDownload,clearToken(){}};
 })();

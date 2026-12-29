@@ -402,7 +402,6 @@
       if(button===cards[key] && state.dialog===key)closeDialog('fold','card');
       else openDialog(key);
     };
-    el('preview-input').addEventListener('click',foldCard,true);
     el('skip-to-estimation').onclick=el('skip-after-error').onclick=goToEstimation;
     const error=el('run-error');
     const syncRecovery=()=>{el('skip-after-error').hidden=error.hidden || !error.textContent.trim();};

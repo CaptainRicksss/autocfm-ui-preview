@@ -611,7 +611,7 @@ function renderPolicyReadiness(run){
    $('#policy-state-badge').textContent='合成演示';
    const study=r.source.study;
    $('#policy-data-status').textContent='已关联 · '+study.nodes+' 个对象'+(study.edges?' · '+study.edges+' 条关系':'');
-   $('#policy-offline-empty').textContent=r.source.title+'。'+(complete?'可切换分配方案、查看入选对象，或调整预算后重新运行。':'设置预算，生成本例的分配名单并比较三种方案。');
+   $('#policy-offline-empty').textContent=r.source.title+'。可按预算查看冻结 PFN 和 8 种对照方法预先计算的名单，实际入选人数可能少于上限。';
   }else if(ready){
    $('#policy-state-badge').textContent='示例试算';
    $('#policy-data-status').textContent='已关联 · '+r.source.edges+' 条关系';
@@ -778,6 +778,7 @@ $('#policy-controls').onsubmit=async event=>{
    $('#policy-budget').readOnly=true;
    await window.EstimationExample.allocate(current,payload.budget);
    if(replay!==policySource(current)||!replay.policy)return;
+   policyResultMarkup=null;
    renderPolicyReadiness(current);
    if($('#policy-result').getClientRects().length)$('#policy-result').scrollIntoView({
     block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});

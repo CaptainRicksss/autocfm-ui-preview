@@ -153,67 +153,32 @@ window.EstimationExample = (() => {
     window.WorkbenchRouter.updateLinks();
   }
   async function allocate(run, budget) {
-    // Match the estimation input and the original data before showing a saved PFN allocation.
     const replay = forRun(run);
     if (!replay?.estimate) return;
-    if (replay.source.study) {
-      const report = replay.report;
-      if (replay !== forRun(run)) return;
-      const id = report.example_id;
-      const path = '/api/example-policy?id=' + encodeURIComponent(id) + '&budget=' + budget;
-      const policy = await api(path);
-      if (replay !== forRun(run)) return;
-      const inputs = report.allocation, ids = new Set(inputs.node_ids);
-      const valid = list => Array.isArray(list) && list.length <= budget &&
-        new Set(list).size === list.length && list.every(i => ids.has(i));
-      if (policy.example_id !== id || policy.state !== 'POLICY_DECIDED' || policy.request?.budget !== budget ||
-          policy.network?.node_ids?.length !== ids.size ||
-          !policy.network.node_ids.every((node,i) => node === inputs.node_ids[i]) ||
-          !valid(policy.decision?.selected_node_ids) || policy.comparison?.rows?.length !== 3 ||
-          !policy.comparison.rows.every(row => valid(row.selected_node_ids))) {
-        throw Error('分配结果与当前示例或预算不匹配，请重新运行。');
-      }
-      // The archived store study includes the research service's exact layout.
-      // Validate the live allocation against it before pairing them.
-      const network = report.network;
-      if (network && (network.edge_count !== policy.network.edge_count ||
-          network.node_ids.length !== ids.size || network.positions.length !== ids.size ||
-          network.node_ids.some((node, i) => node !== inputs.node_ids[i] ||
-            network.neighbors[i].length !== policy.network.neighbors[i].length ||
-            network.neighbors[i].some(id => !policy.network.neighbors[i].includes(id))))) {
+    const {source, report} = replay;
+    const id = source.study ? source.file : 'n100';
+    const policy = await api('/api/example-policy?id=' + encodeURIComponent(id) + '&budget=' + budget);
+    if (replay !== forRun(window.AutoCFMProject.run) || replay.report !== report) return;
+    const network = policy.network, ids = report.estimand.population;
+    if (policy.example_id !== id || policy.state !== 'POLICY_DECIDED' ||
+        policy.request?.budget !== budget || policy.request.method !== 'pfn' ||
+        policy.input_digest !== report.input_digest ||
+        network?.edge_count !== (source.study?.edges ?? source.edges) ||
+        network.node_ids?.length !== ids.length || network.positions?.length !== ids.length ||
+        network.neighbors?.length !== ids.length || ids.some((node,i) => node !== network.node_ids[i])) {
+      throw Error('分配结果与当前示例或预算不匹配，请重新运行。');
+    }
+    if (source.study) {
+      const archived = report.network;
+      if (archived && (archived.edge_count !== network.edge_count || archived.node_ids.length !== ids.length ||
+          archived.node_ids.some((node,i) => node !== ids[i] || archived.neighbors[i].length !== network.neighbors[i].length ||
+            archived.neighbors[i].some(id => !network.neighbors[i].includes(id))))) {
         throw Error('示例网络与分配数据不一致，请重新载入。');
       }
-      policy.network = {...(network ?? policy.network), demo:inputs, archivedLayout:!!network};
-      policy.download = window.AutoCFMAPI.policyCSV(policy,report);
-      replay.policy = policy;
-      return;
+      policy.network = {...network, demo:report.allocation, archivedLayout:source === stores60};
+      policy.download = window.AutoCFMAPI.policyDownload(report.allocation,policy);
     }
-    if (!replay.allocations) {
-      const response = await fetch('assets/estimation/' + replay.source.file + '-policy.json', {cache:'no-cache'});
-      if (!response.ok) throw Error('示例分配结果加载失败，请重试。');
-      const data = await response.json();
-      if (replay !== forRun(window.AutoCFMProject.run)) return;
-      const population = replay.report.estimand.population;
-      if (data.input_digest !== replay.report.input_digest ||
-          data.factual_sha256 !== replay.source.factual ||
-          data.network?.edge_count !== replay.source.edges ||
-          data.network.node_ids?.length !== population.length ||
-          !population.every((id,i) => id === data.network.node_ids[i])) {
-        throw Error('示例分配与本次估计数据不匹配。');
-      }
-      replay.allocations = data;
-    }
-    const {network, policies} = replay.allocations;
-    const policy = policies[budget];
-    const validList = ids => Array.isArray(ids) && ids.length <= budget &&
-      new Set(ids).size === ids.length && ids.every(id => network.node_ids.includes(id));
-    if (policy?.state !== 'POLICY_DECIDED' || policy.request?.budget !== budget || policy.request.method !== 'pfn' ||
-        policy.comparison?.factual_digest !== replay.report.input_digest ||
-        !validList(policy.decision?.selected_node_ids) ||
-        policy.comparison.rows?.length !== 9 || !policy.comparison.rows.every(row => validList(row.selected_node_ids))) {
-      throw Error('当前预算没有匹配的示例分配结果。');
-    }
-    replay.policy = {...policy, network};
+    replay.policy = policy;
   }
   async function checkStudyFile(source) {
     if (!source.factual) return;
@@ -232,7 +197,7 @@ window.EstimationExample = (() => {
     // A saved report can acquire additional baselines without its input digest changing.
     const id = encodeURIComponent(source.file);
     const [response, study] = await Promise.all([
-      fetch('assets/estimation/' + id + '.json?v=20261229-2', {cache:retry ? 'reload' : 'no-cache'}),
+      fetch('assets/estimation/' + id + '.json?v=20261230-1', {cache:retry ? 'reload' : 'no-cache'}),
       source.teaching ? api('/api/example-estimation?id=' + id) : null
     ]);
     if (!response.ok) throw Error('读取示例结果失败，请重试。');

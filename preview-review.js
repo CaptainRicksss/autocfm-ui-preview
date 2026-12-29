@@ -25,7 +25,7 @@
     return run;
   }
   function catalogue() {
-    if (!fixtures) fixtures = fetch(new URL('preview-review.json?v=20261229-2', document.baseURI), {mode:'same-origin'})
+    if (!fixtures) fixtures = fetch(new URL('preview-review.json?v=20261230-1', document.baseURI), {mode:'same-origin'})
       .then(response => {
         if (!response.ok) throw Error('未能读取示例条件，请刷新后重试。');
         return response.json();
@@ -87,7 +87,7 @@
     const declined = Object.values(run.decisions).includes('REJECTED');
     response.preview_accepted = !declined;
     if (declined) {
-      const labels = {targets:'评价对象与比较方式'};
+      const labels = {targets:'评价对象与比较方式',information:'资料范围'};
       response.status = 'BLOCKED';
       response.result = {state:'BLOCKED', reason_code:'SCIENTIFIC_CONDITION_DECLINED', independent_replay:false,
         preview_decisions:{...run.decisions},preview_declined:requestFor(run,data).items

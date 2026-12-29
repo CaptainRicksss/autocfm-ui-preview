@@ -8,7 +8,7 @@
   const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[char]));
   const json = value => esc(JSON.stringify(value, null, 2));
   const titles = {
-    FIELD_REVIEW:'业务字段核对', METHOD_READING_REVIEW:'方法读取核对', PLAN_REVIEW:'目标与方法计划', SCIENCE_REVIEW:'研究假设：请明确作出决定', DATA_ALIGNMENT:'估计数据与研究口径对应', POLICY_PURPOSE:'策略用途与评价范围', MATERIAL_REVIEW:'材料完整性核对', NOTE_REVIEW:'备注与缺项核对', INFORMATION_REVIEW:'总体信息与来源', READING_RECHECK:'选择需要重新读取的内容', READING_CHANGE_REVIEW:'读取变更核对', CONFLICT_REVIEW:'原材料冲突定位', QUERY_SELECTION:'选择本次研究问题', CLARIFICATION:'需要你补充的信息', RESEARCH_USE:'确认本次研究用途', EXTERNAL_DISCLOSURE:'确认本次材料发送范围', INTAKE_STOP_REVIEW:'读取停止原因核对', PROVIDER_INPUT:'继续效应估计', DATA_INPUT:'补充估计数据'
+    FIELD_REVIEW:'业务字段核对', METHOD_READING_REVIEW:'方法读取核对', PLAN_REVIEW:'目标与方法计划', SCIENCE_REVIEW:'研究假设：请明确作出决定', DATA_ALIGNMENT:'估计数据与研究口径对应', POLICY_PURPOSE:'策略用途与评价范围', MATERIAL_REVIEW:'材料完整性核对', NOTE_REVIEW:'备注与缺项核对', INFORMATION_REVIEW:'总体信息与来源', READING_RECHECK:'选择需要重新读取的内容', READING_CHANGE_REVIEW:'读取变更核对', CONFLICT_REVIEW:'原材料冲突定位', QUERY_SELECTION:'选择本次研究问题', CLARIFICATION:'需要你补充的信息', RESEARCH_USE:'确认本次研究用途', EXTERNAL_DISCLOSURE:'确认本次材料发送范围', INTAKE_STOP_REVIEW:'读取停止原因核对', PROVIDER_INPUT:'恢复模型连接', DATA_INPUT:'补充估计数据'
   };
   const labels = {PENDING:'待核对', ACCEPTED:'确认采用', REJECTED:'不采用／拒绝', REPRESENTED:'已在事实中保留', OMITTED_ESTIMATION_NOTE:'遗漏的纯记录说明', SOURCE_STATES_MISSING:'原文明示缺失', MATERIAL_GAP:'材料确实缺项', READING_ERROR:'读取有误', NONBLOCKING_COMMENT:'不阻断的说明', DEFER_TO_MATHEMATICS:'交由数学检查', OMITTED_OR_MISREAD:'遗漏或误读', POSSIBLE_DUPLICATION:'可能重复', UNSUPPORTED_ADDITION:'无材料支持的增补', WIRE_FORMAT_ERROR:'结构格式错误', field_role:'字段归属', value_state:'取值与确定程度', source_coverage:'引用完整性', disposition:'本项判断', issue_kind:'复核原因'};
   function select(field, choices, value) {
@@ -50,7 +50,11 @@
     if (request.kind === 'RESEARCH_USE') return `<label>研究用途<select id="typed-research-mode" disabled><option value="synthetic_research"${research.mode === 'synthetic_research' ? ' selected' : ''}>合成／半合成研究与教学</option><option value="external_research"${research.mode !== 'synthetic_research' ? ' selected' : ''}>外部研究</option></select></label><label>材料来源与模拟部分的声明<textarea id="typed-source-statement" rows="3" readonly>${esc(research.source_statement || '')}</textarea></label><label class="typed-explicit-consent"><input id="typed-consent" type="checkbox"> 我已核对上述研究用途和来源声明，明确确认本次用途。</label>`;
     return `<div class="review-highlights"><article><h4>将发送的材料</h4><p>模型服务：${esc(request.descriptor?.label || request.descriptor?.name || request.descriptor?.provider || '见完整目标')}</p><p>地址：${esc(request.descriptor?.endpoint || request.scope?.endpoint || '见完整请求')}</p><p>数据类别：${esc((request.data_categories || []).join('、'))}</p><pre>${json(request.scope || {})}</pre></article></div><label class="typed-explicit-consent"><input id="typed-consent" type="checkbox"> 我已核对本次服务地址、材料范围和数据类别，同意将这些材料发送给该服务。</label>`;
   }
-  function scienceHTML(request, terms={}) {
+  function scienceHTML(request, terms={}, run={}) {
+    const scopeKeys=new Set(['targets','information','outcome_domain','known_assignment_law','a4_operator_scope_and_provenance']);
+    const additional={information:'资料范围',outcome_domain:'结果的取值范围',known_assignment_law:'完整原分配律及其参数',
+      a4_operator_scope_and_provenance:'局部臂总体算子、来源与覆盖范围',bounds:'结果界限及适用范围',
+      complete_model:'本次采用的模型与限制是否完整',orders:'结果的次序限制'};
     const plainLabels={full_vector_randomization:'随机分配',consistency:'结果与实际安排一致',
       fixed_pretreatment_network:'关系在处理前确定',finite_conditional_first_moments:'所需平均结果存在且有限'};
     const brief={full_vector_randomization:'整份处理安排与各对象在各种安排下可能出现的结果独立。',
@@ -60,21 +64,21 @@
     const entries = request.items.map(item => {
       const canonical={randomization:'full_vector_randomization',fixed_network:'fixed_pretreatment_network',finite_means:'finite_conditional_first_moments'}[item.label]||item.label;
       const term = terms[canonical] || terms[item.label] || {};
-      const title = ({targets:'评价对象与比较方式',information:'资料范围'}[item.label]) || plainLabels[canonical] || item.details?.display_label || term.label || item.label;
-      const meaning = item.details?.quote || item.details?.statement || term.explanation?.meaning || term.text || '';
-      return {item,title,meaning,brief:item.details?.quote||item.details?.statement||brief[canonical]||meaning};
+      const detail = item.details || {};
+      const title = ({targets:'评价对象与比较方式',information:'资料范围'}[item.label]) || plainLabels[canonical] ||
+        detail.display_label || detail.label || term.label || additional[item.label] || item.label;
+      const source = detail.quote || detail.statement;
+      const meaning = source || detail.explanation || term.explanation?.meaning || term.text || '';
+      return {item,title,meaning,brief:source||brief[canonical]||meaning};
     });
     const pending=entries.filter(e=>e.item.details?.requires_choice===true);
     const known=entries.filter(e=>e.item.details?.requires_choice!==true);
-    // Older services may still request additional decisions. Keep their
-    // original IDs and source text available in the individual choices.
-    const additional=new Set(['information','outcome_domain','known_assignment_law','a4_operator_scope_and_provenance','bounds','complete_model','orders']);
-    const targets=[], study=[], exposure=[];
+    const scope=[], study=[], exposure=[];
     for(const entry of known){
       const key=entry.item.label;
-      if(key==='targets')targets.push(entry);
+      if(scopeKeys.has(key))scope.push(entry);
       else if(key==='sufficiency')exposure.push(entry);
-      else if(!additional.has(key))study.push(entry);
+      else study.push(entry);
     }
     const needsChoice=pending.length ? '<h4 class="science-conditions-heading">需要你决定的假设</h4>'+
       pending.map(({item,title,meaning})=>{
@@ -82,29 +86,46 @@
         const targets=[...new Set((detail.required_scopes||[]).flatMap(s=>s.target_indices||[]))];
         const scopeText=targets.length?'（第 '+targets.map(i=>Number(i)+1).join('、')+' 问）':'';
         return '<label class="decision-choice" data-explicit-decision data-science-id="'+esc(item.item_id)+'"><span><b>'+
-          esc(title+scopeText)+'</b><br>'+esc(detail.explanation||meaning)+'</span>'+decisionSelect()+'</label>';
+          esc(title+scopeText)+'</b><br>'+[...new Set([detail.explanation,meaning].filter(Boolean))].map(esc).join('<br>')+'</span>'+decisionSelect()+'</label>';
       }).join('') : '';
-    const scopeHTML=targets.length?'<div class="science-study-scope">'+targets.map(e=>
-      '<div class="science-scope-item"><b>'+esc(e.title)+'</b><p>'+esc(e.meaning)+'</p></div>'
-    ).join('')+'</div>':'';
+    const data=run.attachment_report?.factual_data;
+    const counts=data ? [[data.nodes??data.node_count,'个对象'],[data.observed??data.observed_outcome_count,'条结果记录'],[data.features??data.feature_count,'项特征']]
+      .filter(([n])=>Number.isInteger(n)&&n>=0).map(([n,unit])=>n+' '+unit).join('、') : '';
+    const scopeLabels=scope.map(e=>'<span data-scope-label="'+esc(e.item.item_id)+'">'+esc(e.title)+'</span>').join(' · ');
+    const scopeHTML=scope.length?'<details class="science-study-scope"><summary><span>'+scopeLabels+
+      '</span><span class="science-scope-toggle" aria-hidden="true"></span></summary>'+scope.map(e=>{
+      const records=counts && ['information','a4_operator_scope_and_provenance'].includes(e.item.label) ? '文件记录：'+counts+'。\n' : '';
+      return '<div class="science-scope-item"><b>'+esc(e.title)+'</b><p data-science-summary="'+esc(e.item.item_id)+'">'+esc(records+e.meaning)+'</p></div>';
+    }).join('')+'</details>':'';
     function card(title,rows){
       if(!rows.length)return '';
       const body=rows.map(e=>{
-        const label=rows.length>1 || !e.brief ? '<b>'+esc(e.title)+'</b> ' : '';
-        return '<p>'+label+esc(e.brief)+'</p>';
+        const label=rows.length>1 || !e.brief || additional[e.item.label] ? '<b>'+esc(e.title)+'</b> ' : '';
+        return '<p data-science-summary="'+esc(e.item.item_id)+'">'+label+esc(e.brief)+'</p>';
       }).join('');
       return '<article class="science-card" role="listitem"><h4>'+title+'</h4>'+body+'</article>';
     }
     const cards=card('研究拟采用的条件',study)+card('暴露充分性',exposure);
     const assumptions=cards?'<div class="science-grid" role="list">'+cards+'</div>':'';
-    const extra=known.some(e=>additional.has(e.item.label));
+    const extra=entries.some(e=>additional[e.item.label]);
     const decisions=choiceHTML(known,'decision-options',extra?sourceHTML(request):'');
     return scopeHTML+needsChoice+assumptions+'<div class="review-decision-row"><div id="primary-decision"></div>'+decisions+'</div>';
   }
   function decisionSelect() {
     return '<select data-science-choice><option value="">请选择</option><option value="ACCEPTED">本次采用</option><option value="REJECTED">本次不采用</option><option value="PENDING">尚未决定</option></select>';
   }
-  function scienceChoices(request,rows,expanded) {
+  function hasVisibleSummary(row) {
+    if (!row.textContent.trim() || row.closest('[hidden]')) return false;
+    const panel=row.closest('details');
+    // Only read-only scope notes have a compact, always-visible item label.
+    // Required decisions and assumptions must still be visible in full.
+    if (panel && !panel.matches('.science-study-scope')) return false;
+    const visible=panel && !panel.open
+      ? [...panel.querySelectorAll(':scope > summary [data-scope-label]')].find(label=>label.dataset.scopeLabel===row.dataset.scienceSummary)
+      : row;
+    return !!visible?.textContent.trim() && !visible.closest('[hidden]') && visible.checkVisibility?.({visibilityProperty:true})!==false;
+  }
+  function scienceChoices(request,rows,expanded,shown) {
     const decisions={};
     for (const item of request.items) {
       const value=rows[item.item_id];
@@ -112,6 +133,8 @@
       // when the user closes the adjustment panel.
       if (item.details?.requires_choice===true && !value)
         throw Error('请先选择是否采用「'+(item.details.label||item.label)+'」。');
+      if (!value && !expanded && shown && (!shown.has(item.item_id) || !Object.hasOwn(rows,item.item_id)))
+        throw Error('有审核内容未完整展示，请重新核对或展开逐项选择。');
       decisions[item.item_id]=value || (expanded ? '' : 'ACCEPTED');
     }
     return decisions;
@@ -188,7 +211,7 @@
       get('#review-details').hidden = true;
     }
     if (compactDecision) {
-      get('#compact-review').innerHTML = science ? scienceHTML(request, run.condition_terms) : alignmentHTML(request) + sourceHTML(request);
+      get('#compact-review').innerHTML = science ? scienceHTML(request, run.condition_terms, run) : alignmentHTML(request) + sourceHTML(request);
       get('#review-title').textContent = science ? '确认本次研究' : '确认估计所用数据';
       get('#review .review-heading p').textContent = science ? '请核对本次比较，并决定是否采用研究假设。' : '编号和关系已检查；请确认数据的含义与用途。';
       get('#review-details').open = false;
@@ -242,7 +265,11 @@
           const expanded=get('#decision-options').open;
           const rows=Object.fromEntries([...get('#compact-review').querySelectorAll('[data-science-id]')]
             .map(item=>[item.dataset.scienceId,item.querySelector('[data-science-choice]').value]));
-          const decisions=science ? scienceChoices(request,rows,expanded)
+          // Only a visible summary can authorize the collapsed confirmation.
+          const shown=science && new Set([...get('#compact-review').querySelectorAll('[data-science-summary]')]
+            .filter(hasVisibleSummary)
+            .map(row=>row.dataset.scienceSummary));
+          const decisions=science ? scienceChoices(request,rows,expanded,shown)
             : expanded ? rows : Object.fromEntries(request.items.map(item=>[item.item_id,'ACCEPTED']));
           answers=scienceAnswers(request,decisions);
         } else answers=readRows();

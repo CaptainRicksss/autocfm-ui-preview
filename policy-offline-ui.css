@@ -419,12 +419,6 @@
   & .pv-demo-head a:hover { text-decoration: underline; }
   & :is(.pv-demo-note, .pv-profile, .pv-grid-note) { color: var(--text-secondary); font: var(--type-compact); }
   & .pv-demo-note, & .pv-profile { margin: 6px 0 0; }
-  & .pv-demo .pv-method-tabs button {
-    display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; justify-content: space-between;
-    min-height: 56px; padding: 10px 16px;
-  }
-  & .pv-demo .pv-method-tabs strong { font: var(--type-section); color: var(--text-primary); }
-  & .pv-demo .pv-method-tabs button[aria-pressed="true"] strong { color: var(--brand-700); }
   & .pv-demo .pv-store-details dl { margin-top: 12px; }
   & .pv-demo .pv-small-network {
     & .pv-node-muted { fill: var(--text-secondary); font-weight: var(--type-w-regular); }

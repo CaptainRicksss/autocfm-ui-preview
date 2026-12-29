@@ -300,10 +300,8 @@ body[data-site-page="workbench"] #site-workbench {
   #id-app .config-cards-grid {grid-template-columns:1fr}
 }
 #id-app .id-submit-actions {display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-#id-app .main-inner #preview-input {padding:7px 11px;border:var(--id-hairline);background:var(--bg-surface);font-size:var(--type-body-sm-size)}
 #id-app .main-inner #skip-to-estimation {margin-left:auto;font-size:var(--type-body-sm-size);padding:7px 0;color:var(--brand-600);background:none}
 #id-app .main-inner #skip-to-estimation:hover {color:var(--brand-700);text-decoration:underline}
-#id-app .main-inner #preview-input:hover {border-color:var(--brand-200)}
 #id-app .id-disclaimer { margin:16px 0 0;text-align:center; color:var(--text-muted); font:var(--type-notes); text-wrap:balance }
 #id-app #input-message:empty,#id-app #upload-receipt:empty {display:none}
 #id-app #input-message,#id-app #selected-example .selected {
@@ -479,7 +477,6 @@ body .id-dialog-body { min-height:0;flex:1 1 auto;padding:20px 24px;overflow:aut
   #id-app .topbar .id-guide-link::before {display:none}
   #id-app .id-prompt-top {gap:9px}
   #id-app .main-inner #skip-to-estimation {font-size:var(--type-label-sm-size); padding-left:8px}
-  #id-app .main-inner #preview-input {font-size:var(--type-label-sm-size);padding:7px}
   #id-app .id-submit-actions {gap:7px}
   #id-app .id-disclaimer {font-size:11px}
 }

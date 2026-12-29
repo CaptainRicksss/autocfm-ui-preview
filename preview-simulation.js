@@ -262,7 +262,7 @@
   let graphPromise;
   function loadGraph() {
     if (!graphPromise) {
-      graphPromise = fetch(new URL('preview-n100.json?v=20261229-2', document.baseURI))
+      graphPromise = fetch(new URL('preview-n100.json?v=20261230-1', document.baseURI))
         .then(response => {
           if (!response.ok) throw Error('示例网络载入失败，请稍后重试。');
           return response.json();

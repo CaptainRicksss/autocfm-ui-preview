@@ -20,6 +20,15 @@
     catalog_exact: ['簇降维后，按评分直接排序', '对簇降维后的完整分配候选，按所用响应估计计算的全网平均收益直接排序，选择最高分方案。'],
     random: ['随机分配', '在预算上限内随机选择一份干预名单。'],
   };
+  // The service groups catalog_exact with Majority-Ridge. Use the N100 tab
+  // order for all examples and their CSVs, independent of response order.
+  const exampleMethods = Object.keys(methods).filter(id=>id!=='greedy' && id!=='local_swap');
+  function exampleRows(rows) {
+    if (!Array.isArray(rows) || rows.length!==exampleMethods.length) return null;
+    const byMethod = new Map(rows.map(row=>[row?.method,row]));
+    if (!exampleMethods.every(id=>byMethod.has(id))) return null;
+    return exampleMethods.map(id=>({...byMethod.get(id),title:names[id]}));
+  }
   function people(ids, selectedNode, interactive = true) {
     if (!ids.length) return '<p>本次不干预</p>';
     if (!interactive) return `<p>${ids.map(esc).join('、')}</p>`;
@@ -76,7 +85,9 @@
     const selected=row?.selected_node_ids;
     const demo=population?.demo;
     const useSelectionLabels=demo && !population.archivedLayout;
-    const lead=`<div class="pv-method-story"><h5>${esc(row?.title || title)}</h5><p>${esc(row?.description || description)}</p></div>`;
+    const score=finite(row?.predicted_value) ? ' 全网预测均值 '+num(row.predicted_value)+
+      (finite(row.objective_gain)?'，相对零干预的增益 '+(row.objective_gain>0?'+':'')+num(row.objective_gain):'')+'。' : '';
+    const lead=`<div class="pv-method-story"><h5>${esc(title)}</h5><p>${esc(row?.description || description)}${demo?'':score}</p></div>`;
     if(!row)return lead+`<p class="pv-note">${esc(rows.find(r=>r.method===id)?.reason||'这个方法尚未返回名单。')}</p>`;
     if(!population)return lead+`<p>${selected.length} 名个体入选。</p><details><summary>查看完整名单</summary>${people(selected, undefined, false)}</details>`;
     const initialNode = population.archivedLayout ? population.node_ids[0] : selected[0] ?? population.node_ids[0];
@@ -101,34 +112,41 @@
         ${people(selected,node)}
       </details>`;
   }
-  function explorer(policy, population, view = {}, evaluation) {
+  function explorer(policy, population, view = {}, evaluation, simulation) {
     const demo = population?.demo;
-    const rows = demo ? policy.comparison.rows : (policy.comparison?.rows || []).filter(row=>methods[row.method]).map(({method, status, selected_node_ids, reason}) =>
-      ({method, status, selected_node_ids, reason}));
+    // Compare all rosters on the same prediction surface, never a method's
+    // internal estimator value or simulated outcomes.
+    const scored=!demo && !simulation && policy.comparison?.score_kind==='current_ipfn_prediction';
+    const rows = demo ? policy.comparison.rows : (policy.comparison?.rows || []).filter(row=>Object.hasOwn(methods,row.method)).map(row=>{
+      const {method,status,selected_node_ids,reason}=row;
+      if (status!=='complete'||!Array.isArray(selected_node_ids)) return {method,status:'failed',reason};
+      return {method,status,selected_node_ids,...(scored?{predicted_value:row.predicted_value,objective_gain:row.objective_gain}:{})};
+    });
     const primary = policy.request?.method || 'pfn';
     if (!rows.some(row => row.method === primary)) {
-      rows.push({method:primary, status:'complete', selected_node_ids:policy.decision.selected_node_ids});
+      rows.push({method:primary, status:'complete', selected_node_ids:policy.decision.selected_node_ids,
+        ...(scored?{predicted_value:policy.decision.predicted_value,objective_gain:policy.decision.objective_gain}:{})});
     }
     if (evaluation) for (const row of rows) {
       row.node_outcomes = evaluation?.rows?.find(item => item.method === row.method)?.node_outcomes;
     }
     const method = rows.some(row => row.method === view.method) ? view.method : primary;
     const data = {rows, population};
-    if (demo) return `<section class="pv-explorer pv-demo" data-pv-explorer>
-      <div class="pv-demo-head"><h4>方案对照 <span>· ${esc(demo.metric)}</span></h4>
+    const heading=demo?`<div class="pv-demo-head"><h4>方案对照 <span>· ${esc(demo.metric)}</span></h4>
         <a href="${esc(policy.download)}" download="${esc(policy.example_id)}-policy-${policy.request.budget}.csv">下载分配名单</a></div>
-      <p class="pv-demo-note">${esc(demo.note)}</p>
-      <div class="pv-method-tabs" role="group" aria-label="查看已计算的分配方案">
-        ${rows.map(row=>`<button type="button" data-pv-method="${esc(row.method)}" aria-pressed="${row.method===method}">
-          <span>${esc(row.title)}</span><strong>${esc(row.metric)}</strong></button>`).join('')}
-      </div>
-      <div data-pv-method-content>${methodContent(method,rows,population,view.node,view.links ?? population.node_ids.length <= 12)}</div>
-      <script type="application/json" data-pv-method-data>${record(data)}</script>
-    </section>`;
-    return `<section class="pv-explorer" data-pv-explorer>
-      <h4>查看推荐名单</h4>
-      <div class="pv-method-tabs" role="group" aria-label="查看已计算的分配方案">${Object.keys(methods).filter(id=>rows.some(row=>row.method===id)).map(id=>`<button type="button" data-pv-method="${id}" aria-pressed="${id===method}">${esc(names[id])}</button>`).join('')}</div>
-      <div data-pv-method-content>${methodContent(method,rows,population,view.node,view.links)}</div>
+      <p class="pv-demo-note">${esc(demo.note)}</p>`:
+      '<h4>查看推荐名单'+(scored?' · 本次 iPFN 全网预测均值'+
+        (finite(policy.comparison.initial_value)?'（零干预 '+num(policy.comparison.initial_value)+'）':''):'')+'</h4>';
+    const tabs=Object.keys(methods).filter(id=>rows.some(row=>row.method===id)).map(id=>{
+      const row=rows.find(row=>row.method===id);
+      const suffix=scored?' · '+(row.status==='complete'?num(row.predicted_value):'暂不可用'):'';
+      return `<button type="button" data-pv-method="${id}" aria-pressed="${id===method}">${esc(names[id])}${suffix}</button>`;
+    });
+    const links=view.links ?? (!!demo && population.node_ids.length <= 12);
+    return `<section class="pv-explorer${demo?' pv-demo':''}" data-pv-explorer>
+      ${heading}
+      <div class="pv-method-tabs" role="group" aria-label="查看已计算的分配方案">${tabs.join('')}</div>
+      <div data-pv-method-content>${methodContent(method,rows,population,view.node,links)}</div>
       <script type="application/json" data-pv-method-data>${record(data)}</script>
     </section>`;
   }
@@ -141,7 +159,7 @@
     return `<article class="pv-root pv-result">
       <div class="pv-title-row"><h3>本次分配建议</h3>${simulation?'<span class="pv-update"></span>':population?.demo?'<span class="pv-demo-tag">合成演示</span>':''}</div>
       <dl class="pv-kpis"><div><dt>${population?.demo?'当前方案入选数':esc(names[policy.request?.method] || 'PFN')+' 推荐个体'} / 预算上限</dt><dd><span data-pv-count>${decision.selected_node_ids.length}</span> <small>/ ${esc(policy.request?.budget??'—')}</small></dd></div></dl>
-      ${explorer(policy, population, view, evaluation)}
+      ${explorer(policy, population, view, evaluation, simulation)}
       ${simulation?comparison(policy.comparison, !!population):''}</article>`;
   }
   // Keep the current exploration independent of the newly computed allocation.
@@ -233,7 +251,10 @@
     const current = explorer.querySelector('[data-pv-method][aria-pressed="true"]').dataset.pvMethod;
     const picker = explorer.querySelector('[data-pv-store-select]');
     const links = explorer.querySelector('[data-pv-all-links]')?.checked ?? explorer.dataset.pvShowAllLinks === 'true';
-    node ??= picker?.value ?? explorer.dataset.pvSelectedStore;
+    // A tab change follows the new roster's first store unless the user
+    // has explicitly selected a store to compare across methods.
+    if (method == null || population?.demo || !explorer.closest('#policy-result')) node ??= picker?.value;
+    node ??= explorer.dataset.pvSelectedStore;
     method ??= current;
     if (node != null) explorer.dataset.pvSelectedStore = node;
     explorer.dataset.pvShowAllLinks = String(links);
@@ -306,5 +327,5 @@
     root.querySelectorAll('[data-pv-left]').forEach(node=>{node.style.left=`${Number(node.dataset.pvLeft)}%`;if(node.dataset.pvWidth!==undefined)node.style.width=`${Number(node.dataset.pvWidth)}%`;});
   }
   new MutationObserver(changes=>{for(const change of changes)for(const node of change.addedNodes)if(node.nodeType===1)mount(node);}).observe(document.documentElement,{childList:true,subtree:true});
-  window.PolicyView=Object.freeze({result,mount,networkKeyTarget,updateSimulation});
+  window.PolicyView=Object.freeze({result,mount,networkKeyTarget,updateSimulation,exampleRows});
 })();

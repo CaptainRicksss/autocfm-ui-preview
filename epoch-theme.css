@@ -4375,12 +4375,6 @@ body.apple-preview,
   font-size: 13px;
 }
 
-.apple-preview #preview-input {
-  margin: 6px 0 10px;
-  min-height: 36px;
-  padding: 6px 14px;
-}
-
 .apple-preview .composer .research-use {
   display: flex;
   flex-wrap: wrap;
@@ -6895,8 +6889,7 @@ dialog.study-desc-dialog::backdrop {
   gap: 10px;
 }
 
-.apple-preview .composer-submit-card #start,
-.apple-preview .composer-submit-card #preview-input {
+.apple-preview .composer-submit-card #start {
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
