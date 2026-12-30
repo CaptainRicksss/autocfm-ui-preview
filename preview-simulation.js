@@ -164,6 +164,7 @@
   function reviewDirectedRun(payload) {
     const doc = state.directed_runs.get(payload?.id);
     if (!doc) throw new Error('没有找到当前会话的有向研究记录。');
+    if (doc.state==='CANCELLED') throw Error('演示已中止。');
     if (payload?.binding_digest !== doc.binding_digest) throw new Error('确认版本已过期，请刷新当前研究。');
     const choices = payload?.choices || {};
     const decisions = {};
@@ -620,6 +621,12 @@
     const id = searchParams.get('id');
     switch (path) {
       case '/api/directed/studies': return Object.values(DIRECTED_PRESETS).map(({id,title})=>({id,title}));
+      case '/api/stop': {
+        const run=state.directed_runs.get(body.id);
+        if (!run) throw Error('没有找到当前会话的有向研究记录。');
+        if (run.state==='NEEDS_CONFIRMATION') run.state='CANCELLED';
+        return {id:run.id,stopped:run.state==='CANCELLED'};
+      }
       case '/api/directed/start': return startDirectedRun(body);
       case '/api/directed/run': return viewDirectedRun(id);
       case '/api/directed/review': return reviewDirectedRun(body);

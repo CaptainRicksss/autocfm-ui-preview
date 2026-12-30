@@ -28,7 +28,7 @@
   }
   & .online-inline-stats dl { margin: 0; }
   & .online-inline-stats :is(dt, small, p) { margin: 0; font: var(--type-notes); color: var(--text-muted); }
-  & .online-inline-stats dd { margin: 0; font: var(--type-section); color: var(--text-primary); }
+  & .online-inline-stats dd { margin: 0; font: var(--type-section); color: var(--brand-700); }
   & .online-inline-stats small { margin-left: 3px; }
 
   & .online-secondary-charts {

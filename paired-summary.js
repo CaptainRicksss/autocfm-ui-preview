@@ -9,7 +9,14 @@
  const status={READING:'读取与核对中',READING_ERROR:'读取未通过核对',NEEDS_INPUT:'需要补充信息',NEEDS_CONFIRMATION:'确认本次条件',RUNNING:'计算中',POINT:'可点识别',PARTIAL:'部分识别',BLOCKED:'分析已停止',UNSUPPORTED:'当前入口不支持',FAILED:'未完成',INTERRUPTED:'已中断'};
  function create(){if(host)return;host=document.createElement('section');host.id='paired-summary-result';host.className='paired-summary-result';document.getElementById('workspace').before(host);}
  function msg(error){const el=document.body.dataset.workbenchPage==='estimation'?document.querySelector('#alternative-estimation .paired-message'):host.querySelector('.paired-message');if(el)el.textContent=error.message||String(error);}
- async function action(path,payload){try{await api.request('/api/paired/'+path,payload);await poll(current.id);}catch(e){msg(e);}}
+ async function action(path,payload){
+  const run=current;
+  if(!run||run.id!==payload.id)return;
+  try{
+   await api.request('/api/paired/'+path,payload);
+   if(current===run)await poll(run.id);
+  }catch(e){if(current===run)msg(e);}
+ }
  function render(v){const r=v.result,m=v.mapping;const choice=i=>v.decisions[i.key]||(i.candidate?.state==='REJECTED'?'REJECTED':'ACCEPTED');
   host.innerHTML=`<div class="paired-result-heading"><h2>${esc(v.title)}</h2><span class="tag">${esc(status[v.state]||v.state)}</span></div><p>${esc(v.question)}</p>
    <p class="muted">${v.pairs} 组配对 · ${v.networks} 张网络 · ${v.model_calls} 次模型请求 · ${v.mode==='external_research'?'真实研究':'模拟研究'}</p>
@@ -39,6 +46,19 @@
   const estimation=document.getElementById('alternative-estimation');
   if(estimation){estimation.replaceChildren(...host.querySelectorAll('.paired-estimation,.paired-comparison'));const note=document.createElement('p');note.className='paired-message';note.setAttribute('role','status');estimation.append(note);window.AutoCFMProject?.alternative(v,'paired');}
  }
- async function poll(id){clearTimeout(timer);try{current=await api.request('/api/paired/run?id='+encodeURIComponent(id));document.dispatchEvent(new CustomEvent('directed-busy',{detail:current.busy}));render(current);if(current.busy)timer=setTimeout(()=>poll(id),1500);}catch(e){msg(e);}}
- window.AutoCFMPaired={hide(){clearTimeout(timer);document.getElementById('alternative-estimation')?.replaceChildren();if(host)host.hidden=true;},async show(id){create();host.hidden=false;await poll(id);host.scrollIntoView({block:'start',behavior:'smooth'});}};
+ async function poll(id){
+  const hash='#paired-run='+id;
+  if(window.AutoCFMProject?.isCurrent(hash)===false)return;
+  clearTimeout(timer);
+  try{
+   const run=await api.request('/api/paired/run?id='+encodeURIComponent(id));
+   if(window.AutoCFMProject?.isCurrent(hash)===false)return;
+   if(run.state==='CANCELLED')return analysisStopped();
+   current=run;
+   document.dispatchEvent(new CustomEvent('directed-busy',{detail:current.busy}));
+   render(current);
+   if(current.busy)timer=setTimeout(()=>poll(id),1500);
+  }catch(e){if(window.AutoCFMProject?.isCurrent(hash)!==false)msg(e);}
+ }
+ window.AutoCFMPaired={hide(){clearTimeout(timer);current=null;document.getElementById('alternative-estimation')?.replaceChildren();if(host)host.hidden=true;},async show(id){create();host.hidden=false;await poll(id);if(current?.id===id&&!host.hidden)host.scrollIntoView({block:'start',behavior:'smooth'});}};
 })();

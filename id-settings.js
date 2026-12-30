@@ -18,21 +18,19 @@
   }
   function modelReady() {
     // The connection belongs to the session, not the currently mounted study.
-    return !!healthState?.configured && !modelBusy && !connectionEdited();
+    return !modelBusy && !connectionEdited() && canReuseKey() && !!connectionInput().model;
   }
 
-  // Only an explicit example selection may resume on save. Never auto-submit a study.
-  function requireModel(example = null) {
+  function requireModel() {
     if (modelReady()) return true;
     if (modelBusy) {
       window.IDWorkspace.toast('正在保存模型连接，请稍候。');
       return false;
     }
     window.IDWorkspace.openDialog('model');
-    modelDraft.example = example;
-    el('ids-model-request').textContent = example
-      ? '保存模型连接后，将自动载入「' + example.title + '」。'
-      : '请先保存模型连接，再继续因果识别。';
+    el('ids-model-request').textContent = previewMode()
+      ? '请先选择模型并保存演示密钥 demo，再继续因果识别。'
+      : '请先选择模型并保存 API Key，再继续因果识别。';
     const key = el('api-key');
     const missing = !canReuseKey() && !key.value.trim();
     if (missing) key.setAttribute('aria-invalid','true');
@@ -41,7 +39,6 @@
     return false;
   }
   function dismissRequest() {
-    if (modelDraft) modelDraft.example = null;
     el('ids-model-request').textContent = '';
     el('api-key').removeAttribute('aria-invalid');
   }
@@ -164,14 +161,13 @@
     status.setAttribute('role', 'status');
     status.append(el('key-status'), el('connection'));
     el('id-model-title').parentElement.after(status);
-    const help = node('p', 'ids-hint', '载入示例和进行因果识别需要 API Key。查看历史结果、效应估计和策略决策无需密钥。');
+    const help = node('p', 'ids-hint', '开始因果识别时需要 API Key。载入示例、查看历史结果、效应估计和策略决策无需密钥。');
     const preview = node('p', 'ids-hint', '公开预览请填写 demo，勿输入真实密钥。此浏览器只记住演示平台和预设模型。');
     preview.id = 'ids-preview-note';
     preview.hidden = true;
     const hint = node('div', 'ids-model-help');
     hint.append(help, preview);
     const key = el('api-key'), label = key.parentElement;
-    // Editing the question abandons any earlier request to replace the draft.
     el('question').addEventListener('input', dismissRequest);
     key.addEventListener('input', () => {
       el('key-status').textContent = key.value.trim() ? '密钥已填写，请保存设置' :
@@ -281,15 +277,9 @@
             return;
           }
           if (modelDraft === draft) {
-            const example = draft?.example;
             dismissRequest();
             modelDraft = null;
             if (body.closest('dialog').open) window.IDWorkspace.closeDialog('save','question');
-            if (example) {
-              // The finally block releases the busy state before the guarded load.
-              queueMicrotask(() => loadExample(example));
-              return;
-            }
           }
           window.IDWorkspace.toast(previewMode() ? '已保存预览设置' : '模型连接已保存到本机内存，尚未测试账号权限。');
         } catch (e) { error.textContent = e.message; }

@@ -105,7 +105,7 @@
 #id-app #estimation-data-details .data-use-summary dt {font-weight:var(--type-w-semibold)}
 #id-app #estimation-action:empty {display:none}
 #id-app #estimation-action:not(:empty) {display:flex; align-items:center; justify-content:flex-end; gap:10px; margin-top:18px}
-#id-app #estimation-page :where(#estimation-action > *, .tech-doc-actions a, .workflow-footer a, #calculate-baselines) {
+#id-app #estimation-page :where(#estimation-action > *, .tech-doc-actions a, .workflow-footer a, #next-module, #calculate-baselines) {
   display:inline-flex; align-items:center; justify-content:center; gap:6px;
   min-height:36px; height:auto; width:auto; flex:none; padding:7px 12px; border-radius:var(--radius-md);
   background:var(--bg-surface); color:var(--text-secondary); border:var(--id-hairline);
@@ -115,11 +115,13 @@
 #id-app #estimation-page :is(.tech-doc-actions a,.workflow-footer a):hover {
   color:var(--brand-600); border-color:var(--brand-200); background:var(--brand-50);
 }
-#id-app #estimation-page #estimation-action > * {
+#id-app #estimation-page #estimation-action > *,
+#id-app #estimation-page .workflow-footer #next-module {
   color:white!important; background:var(--brand-600)!important; border-color:var(--brand-600)!important;
   font:var(--type-action); margin:0; padding-inline:18px; box-shadow:none!important;
 }
-#id-app #estimation-page #estimation-action > :not(:disabled,.hint-only):hover {background:var(--brand-700)!important}
+#id-app #estimation-page #estimation-action > :not(:disabled,.hint-only):hover,
+#id-app #estimation-page .workflow-footer #next-module:hover {background:var(--brand-700)!important}
 #id-app #estimation-page #estimation-action > button:is(:disabled,.hint-only):not([aria-busy=true]) {
   color:var(--text-muted)!important; background:var(--bg-muted)!important; border-color:var(--border-default)!important;
   cursor:not-allowed; opacity:1;
@@ -138,11 +140,7 @@
   padding:0!important; margin:var(--est-gap) 0 0!important; border:none!important; box-shadow:none!important; background:none!important;
 }
 #id-app #estimation-page .workflow-footer a {min-height:36px!important; padding:7px 11px!important; font:var(--type-control)}
-#id-app #estimation-page .workflow-footer #next-module {
-  color:var(--brand-600)!important; background:none!important; border:0!important; margin-left:auto;
-  padding-inline:0!important; box-shadow:none!important;
-}
-#id-app #estimation-page .workflow-footer #next-module:hover {color:var(--brand-700)!important;text-decoration:underline!important}
+#id-app #estimation-page .workflow-footer #next-module {min-width:140px;margin-left:auto}
 
 /* The check and title signal completion. The three facts share the card surface. */
 #id-app .estimation-done-icon {display:none}

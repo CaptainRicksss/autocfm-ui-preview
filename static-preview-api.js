@@ -91,7 +91,7 @@
     if(path==='/api/health'||path==='/api/credentials'||identification){
       const info=await read('preview-health.json');
       preferences ??= restoreModel(info.providers);
-      if(path==='/api/health')return {...info,...preferences};
+      if(path==='/api/health')return {...info,...preferences,features:[...(info.features||[]),'stop_identification']};
     }
     if(path==='/api/examples'){
       const health=await read('preview-health.json');
@@ -125,7 +125,8 @@
       return path.endsWith('-policy')?policy(id,Number(params.get('budget')||NaN)):read('preview-data/'+id+'.json');
     }
     if(/^\/api\/(directed|offline-simulation|sequential)(\/|$)/.test(path))return window.PreviewSimulation.request(raw,body);
-    if(['/api/input-preview','/api/table-preview','/api/run','/api/start','/api/action'].includes(path))
+    if(path==='/api/stop'&&body?.route==='directed')return window.PreviewSimulation.request(raw,body);
+    if(['/api/input-preview','/api/table-preview','/api/run','/api/start','/api/stop','/api/action'].includes(path))
       return window.PreviewReview.request(raw,body);
     throw Error('公开预览只演示内置案例。自定义数据计算需连接研究服务。');
   }

@@ -75,7 +75,7 @@ Object.assign(labels,{
  context_same_fixed_pretreatment_background_without_added_selection:'固定背景对应，未增加新的筛选条件'
 });
 const methodNames={R1B_FULL_ASSIGNMENT:'完整分配识别',R1A_COMPOSITION:'局部效应组合识别',R2_MEAN_SUFFICIENCY:'均值充分性识别'};
-async function api(path,body){return window.AutoCFMAPI.request(path,body);}
+async function api(path,body,options){return window.AutoCFMAPI.request(path,body,options);}
 function message(text,error=false){$('#input-message').textContent=text;$('#input-message').className='message'+(error?' error':'');}
 function syncProviderOptions(h){
  const select=$('#provider'), providers=h.providers||{}, prior=select.value;
@@ -130,11 +130,13 @@ function connectionError(error){
  const labels={MODEL_ID_REQUIRED:'请填写所选平台已开通的模型 ID。',MODEL_BASE_URL_INVALID:'请填写 HTTPS Base URL，不含密钥、查询参数或末尾的 /chat/completions。',PROVIDER_ENDPOINT_MISMATCH:'此地址不属于所选服务。使用中转服务请选择 SUFE 或“其他 OpenAI 兼容服务”。',MODEL_WORKSPACE_INVALID:'请检查 Claude 工作空间 ID。',MODEL_SETTINGS_INVALID:'模型连接参数格式不正确。',PROVIDER_PROTOCOL_MISMATCH:'所选官方接口的协议参数不匹配。',RUN_ALREADY_BUSY:'当前任务正在运行，完成后再修改模型连接。'};
  return labels[error.message]||error.message;
 }
-async function health(background=false){
+async function health(background=false,options){
  const previous=savedConnection;
- const h=await api('/api/health');
+ const h=await api('/api/health',undefined,options);
  if(background && (previous!==savedConnection || connectionEdited()))return;
- csrf=h.csrf;serviceFeatures=h.features||[];conditionTerms=h.condition_terms||{};coverageInfo=h.coverage_summary||null;
+ csrf=h.csrf;serviceFeatures=h.features||[];
+ if(analysisTask)showAnalysisStop(analysisTask);
+ conditionTerms=h.condition_terms||{};coverageInfo=h.coverage_summary||null;
  syncProviderOptions(h);connectionFields();$('#connection').textContent='公开预览';
  if(!connectionEdited())$('#key-status').textContent=savedModelLabel(h);
  if(!h.configured)$('#api-settings').open=true;
@@ -144,7 +146,7 @@ function claim(x){if(x===null||x===undefined)return '未提供';if(typeof x==='s
 function selects(options,value,attrs=''){return `<select ${attrs}>${options.map(x=>`<option value="${esc(x)}" ${x===value?'selected':''}>${esc(choiceLabels[x]||x)}</option>`).join('')}</select>`;}
 function renderExamples(){
  $('#example-count').textContent=`${examples.length} 个示例 · 栏内滚动`;
- const card=(x,i)=>`<article class="example"><span class="tag">${esc(x.badge)}</span><h3>${esc(x.title)}</h3><p>${esc(x.description)}</p>${(x.scope_note||x.citation)?`<details class="example-source"><summary>来源与说明</summary>`:''}${x.scope_note?`<p class="muted">${esc(x.scope_note)}</p>`:''}${x.citation&&/^https:\/\//.test(x.citation.url)?`<p><a href="${esc(x.citation.url)}" target="_blank" rel="noopener noreferrer">${esc(x.citation.label)}</a></p>`:''}${(x.scope_note||x.citation)?'</details>':''}<div class="example-actions"><button class="text-button" data-load="${i}">载入并修改 →</button><button class="text-button" data-view="${i}">${x.saved||x.saved_runs?.length?'查看历史结果':'看输入材料'}</button></div></article>`;
+ const card=(x,i)=>`<article class="example"><span class="tag">${esc(x.badge)}</span><h3>${esc(x.title)}</h3><p>${esc(x.description)}</p>${(x.scope_note||x.citation)?`<details class="example-source"><summary>来源与说明</summary>`:''}${x.scope_note?`<p class="muted">${esc(x.scope_note)}</p>`:''}${x.citation&&/^https:\/\//.test(x.citation.url)?`<p><a href="${esc(x.citation.url)}" target="_blank" rel="noopener noreferrer">${esc(x.citation.label)}</a></p>`:''}${(x.scope_note||x.citation)?'</details>':''}<div class="example-actions"><button class="text-button" data-load="${i}">载入并修改 →</button><button class="text-button" data-view="${i}">查看历史结果</button></div></article>`;
  const main=examples.map((x,i)=>({x,i})).filter(({x})=>x.featured!==false).sort((a,b)=>(a.x.id==='n100'?-1:b.x.id==='n100'?1:(a.x.display_order??99)-(b.x.display_order??99)));
  const extra=examples.map((x,i)=>({x,i})).filter(({x})=>x.featured===false);
  $('#examples').innerHTML=main.map(({x,i})=>card(x,i)).join('')+(extra.length?`<details class="examples-extra"><summary>基础例子与缺条件追问（${extra.length} 项）</summary><p class="muted">缺条件例子用于演示追问，预期不会直接给出识别公式。历史记录不保证本次模型读取成功。</p>${extra.map(({x,i})=>card(x,i)).join('')}</details>`:'');
@@ -153,6 +155,19 @@ function renderExamples(){
 }
 function exampleNotice(x){const data=x.data_summary||x;return `<div class="selected">已载入「${esc(x.title)}」，可在下方修改。${data.nodes?`<br>${esc(data.nodes)} 个节点 · ${esc(data.observed??'未说明')} 个结果记录 · ${esc(data.features??'未说明')} 项特征 · 合成示例数据。`:''}修改后请重新分析。</div>`;}
 let exampleLoadGeneration=0, pendingExampleFiles=null;
+function analysisBusy(){
+ return !!(pendingExampleFiles||startSubmitting||current?.busy||directedBusy);
+}
+function canStartAnalysis(){
+ return !analysisBusy()&&!!$('#question').value.trim();
+}
+function syncAnalysisStart(){
+ const busy=analysisBusy(), empty=!$('#question').value.trim();
+ $('#start').disabled=busy||empty;
+ $('#start-control').toggleAttribute('data-empty',empty&&!busy);
+}
+$('#question').addEventListener('input',syncAnalysisStart);
+window.addEventListener('pageshow',syncAnalysisStart);
 function invalidateExampleLoad(){
  pendingExampleFiles=null;
  $('#allow-send').disabled=false;
@@ -160,13 +175,6 @@ function invalidateExampleLoad(){
 }
 async function loadExample(x){
  if(current?.busy||directedBusy||startSubmitting){window.IDWorkspace.toast('当前研究仍在处理，请等待完成后再载入。');return;}
- // A different tab may have saved the connection since this page opened.
- if(!savedConnection?.configured && !connectionEdited()){
-  const generation=invalidateExampleLoad();
-  await window.IDSettings.refreshConnection();
-  if(generation!==exampleLoadGeneration || current?.busy || directedBusy || startSubmitting)return;
- }
- if(!window.IDSettings.requireModel(x))return;
  return populateStudy(x);
 }
 async function populateStudy(x){
@@ -186,9 +194,10 @@ async function populateStudy(x){
  else question.focus();
  try{
   if(x.ordinary_files){
-   $('#start').disabled=$('#allow-send').disabled=true;
+   $('#allow-send').disabled=true;
    message('正在载入示例文件…');
    pendingExampleFiles=loadOrdinaryExampleFiles(x,()=>generation===exampleLoadGeneration);
+   syncAnalysisStart();
    await pendingExampleFiles;
    if(generation!==exampleLoadGeneration)return;
   }
@@ -198,7 +207,8 @@ async function populateStudy(x){
   if(generation===exampleLoadGeneration){
    pendingExampleFiles=null;
    window.EstimationExample.rememberDraft(x);
-   $('#start').disabled=$('#allow-send').disabled=false;
+   $('#allow-send').disabled=false;
+   syncAnalysisStart();
    window.AutoCFMProject?.changed();
    window.IDWorkspace?.selectionChanged(true);
   }
@@ -208,10 +218,10 @@ function clearInput(){
  if(current?.busy||directedBusy||startSubmitting){window.IDWorkspace.toast('当前研究仍在处理，请等待完成后再新建。');return;}
  window.AutoCFMProject?.newDraft();
  window.IDSettings?.resetDocs();
- invalidateExampleLoad();$('#start').disabled=false;
+ invalidateExampleLoad();
  window.AutoCFMDirected?.hide();
  window.AutoCFMPaired?.hide();
- resetTableInputs();inputTouched=true;selected=null;$('#question').value='';resetStudyInput();
+ resetTableInputs();inputTouched=true;selected=null;$('#question').value='';syncAnalysisStart();resetStudyInput();
  for(const id of ['documents','data-file','schema-file','network-nodes','network-edges'])$('#'+id).value='';
  $('#network-description').value='';$('#network-kind').value='';$('#network-completeness').value='UNKNOWN';
  $('#file-list').innerHTML='';$('#selected-example').hidden=true;$('#example-practice').hidden=true;$('#example-practice').innerHTML='';
@@ -224,8 +234,12 @@ async function showExample(x){
  if(window.IDWorkspace && !(await window.IDWorkspace.beforeReplace($('#idp-results'))))return;
  $('#saved-title').textContent=x.title;
  $('#saved-result').dataset.exampleId=x.id;
- const body=x.saved_runs?.length?`<details class="optional"><summary>历史运行说明</summary><p>${esc(x.verification_note)}</p></details>`+x.saved_runs.map((r,i)=>`<div data-saved-analysis="${i}"><h3>${esc(r.title)}</h3>`+resultHTML(r.result,null)+'</div>').join(''):x.saved?resultHTML(x.saved,null):`<p>${esc(x.case.business_question)}</p><p class="muted">${esc(x.verification_note||'该示例用于现场重新读取。')}</p>`;
- $('#saved-result').innerHTML=literatureComparisonHTML(x)+body+clarificationPracticeHTML(x);
+ const files=(x.ordinary_files||[]).map(f=>{
+  const url=window.AutoCFMAPI.url('/api/example-file?'+new URLSearchParams({id:x.id,role:f.role}));
+  return `<a href="${esc(url)}" download>${esc(f.name)}</a>`;
+ }).join(' · ');
+ $('#saved-result').innerHTML=IDExampleResults.render(x)+literatureComparisonHTML(x)+clarificationPracticeHTML(x)
+  +(files?`<details><summary>示例数据与附件</summary><p>${files}</p></details>`:'');
  window.IDPanel.showSaved();
 }
 async function upload(file,role){const bytes=new Uint8Array(await file.arrayBuffer());let parts=[];for(let i=0;i<bytes.length;i+=32768)parts.push(String.fromCharCode(...bytes.subarray(i,i+32768)));return {name:file.name,role,content:btoa(parts.join(''))};}
@@ -259,10 +273,94 @@ $('#clear-input').onclick=clearInput;$('#close-saved').onclick=()=>window.IDPane
 $('#provider').onchange=()=>{$('#api-key').value='';$('#key-file').value='';connectionFields(true);connectionChanged('已切换服务，请导入对应密钥并保存');};
 for(const selector of ['#model-id','#custom-model-id','#model-base-url','#model-workspace','#output-token-parameter','#model-json-mode'])$(selector).oninput=()=>connectionChanged('连接参数已修改，请重新保存');
 $('#model-id').onchange=()=>{$('#custom-model-field').hidden=$('#model-id').value!=='__custom__';connectionChanged('模型已修改，请保存连接设置');};
+// Keep a pending stop attached to its own start, even before the server assigns an ID.
+let analysisTask=null, checkingConnection=false;
+function showAnalysisStop(task){
+ analysisTask=task;
+ const button=$('#stop-analysis');
+ button.hidden=!task;
+ const unsupported=task?.sent&&!serviceFeatures.includes('stop_identification');
+ button.disabled=!!task?.stopping||!!unsupported;
+ button.title=unsupported?'当前研究服务尚未启用中止功能。':'';
+ button.textContent=task?.stopping?'中止中…':'中止分析';
+}
+function syncAnalysisStop(run){
+ if(analysisTask&&!analysisTask.id)return;
+ const route=run?._route||'research';
+ const waiting=['NEEDS_CONFIRMATION','NEEDS_INPUT','NEEDS_SELECTION'].includes(run?.status||run?.state);
+ const downstream=['POINT','PARTIAL'].includes(run?.result?.state)||run?.estimates||run?.estimate||run?.policy||
+  run?.feedback?.progress?.downstream||
+  /^(ESTIMATION|POLICY|DATA_|EVIDENCE_REPLAY)/.test(run?.stage)||
+  ['DATA_ALIGNMENT','DATA_INPUT','POLICY_PURPOSE'].includes(run?.public_request?.kind);
+ if(!run?.id||downstream||!(run.busy||waiting||run.public_request||run.user_question))return showAnalysisStop(null);
+ if(analysisTask?.id!==run.id||analysisTask.route!==route)showAnalysisStop({id:run.id,route,sent:true});
+}
+function analysisStopped(){
+ showAnalysisStop(null);
+ window.AutoCFMProject.newDraft({keepExample:true,cancelled:true});
+ document.dispatchEvent(new CustomEvent('directed-busy',{detail:false}));
+ window.IDWorkspace.settled();
+ syncAnalysisStart();
+ const text=$('#question').value.trim()?'分析已中止，已保留当前输入。':'本次分析已中止。';
+ message(text);
+ window.IDWorkspace.toast(text);
+}
+async function stopAnalysis(task){
+ task.stopping=true;
+ showAnalysisStop(task);
+ // A start already sent must be acknowledged before we can stop the right job.
+ if(!task.sent)task.preflight.abort();
+ if(!task.id)return;
+ try{
+  const response=await api('/api/stop',{id:task.id,route:task.route});
+  if(analysisTask!==task)return;
+  if(response?.id!==task.id||typeof response.stopped!=='boolean')throw Error();
+  if(response.stopped){
+   analysisStopped();
+   return;
+  }
+  showAnalysisStop(null);
+  window.IDWorkspace.toast('任务已结束或已进入后续步骤，正在更新结果。');
+  if(task.route==='research')await poll();
+  else await (task.route==='directed'?window.AutoCFMDirected:window.AutoCFMPaired).show(task.id);
+ }catch(error){
+  if(analysisTask!==task)return;
+  task.stopping=false;
+  showAnalysisStop(task);
+  const text=error.status===404?'当前服务未找到任务或尚未启用中止功能。':'未能确认中止，请检查任务状态后重试。';
+  message(text,true);
+  window.IDWorkspace.toast(text);
+ }
+}
+$('#stop-analysis').onclick=()=>{
+ if(!analysisTask||analysisTask.stopping)return;
+ $('#allow-send').checked=false;
+ stopAnalysis(analysisTask);
+};
+function stopBeforeSubmit(task){
+ if(!task.stopping||task.sent)return false;
+ showAnalysisStop(null);
+ $('#allow-send').checked=false;
+ window.IDWorkspace.settled();
+ const previous=window.AutoCFMProject.run;
+ if(previous)window.IDPanel.update(previous);
+ else window.IDPanel.reset();
+ message('分析已中止，未发送分析请求。');
+ window.IDWorkspace.toast('分析已中止，未发送分析请求。');
+ return true;
+}
 $('#start').onclick=async()=>{
- if(startSubmitting||current?.busy||directedBusy)return;
+ if(!canStartAnalysis()||checkingConnection||analysisTask?.stopping)return;
+ if(!savedConnection?.configured&&!connectionEdited()&&$('#allow-send').checked&&$('#question').value.trim().length>=3){
+  const generation=exampleLoadGeneration;
+  checkingConnection=true;
+  try{await window.IDSettings.refreshConnection();}finally{checkingConnection=false;}
+  if(generation!==exampleLoadGeneration||!canStartAnalysis())return;
+ }
  if(window.IDWorkspace&&!window.IDWorkspace.validate())return;
- startSubmitting=true;$('#start').disabled=true;
+ startSubmitting=true;syncAnalysisStart();
+ const task={sent:false,stopping:false,preflight:new AbortController()};
+ showAnalysisStop(task);
  window.IDWorkspace?.pending();
  const provider=$('#provider').value;
  try{
@@ -273,28 +371,65 @@ $('#start').onclick=async()=>{
  const submitted=window.AutoCFMProject?.inputs();
  const draft={question:$('#question').value,...inputSelection()};
  const synthetic=$('#synthetic').checked;
- const [h,input]=await Promise.all([health(),buildUploadInput()]);
- if(!h.configured||h.provider!==provider||providerSettingsDirty)throw Error('请先保存所选模型的连接设置和 API Key。');
+ const options={signal:task.preflight.signal};
+ const [h,input]=await Promise.all([health(false,options),buildUploadInput()]);
+ if(stopBeforeSubmit(task))return;
+ if(!h.configured||h.provider!==provider||connectionEdited()){
+  window.IDSettings.requireModel();
+  throw Error('请先保存所选模型的连接设置和 API Key。');
+ }
  if(draft.question.trim().length<3)throw Error('请先描述业务问题。');
- await checkUploadInput(input,null,draft);
+ await checkUploadInput(input,null,draft,options);
+ if(stopBeforeSubmit(task))return;
  if(!$('#allow-send').checked)throw Error(consentError);
+ task.sent=true;
+ showAnalysisStop(task);
  const response=await api('/api/start',{provider,...input,...draft,synthetic,allow_send:true,automatic_review:true});
  if(!response?.id)throw Error('未收到分析任务编号，请检查服务连接。');
  window.IDWorkspace?.settled();
- if(response.route==='paired'){clearTimeout(timer);runId=null;current=null;$('#workspace').hidden=true;$('#saved').hidden=true;window.AutoCFMDirected?.hide();window.AutoCFMProject?.started('#paired-run='+response.id,submitted);await window.AutoCFMPaired.show(response.id);message('已开始读取配对实验及研究说明。');return;}
+ const route=['paired','directed'].includes(response.route)?response.route:'research';
+ const hash=(route==='research'?'#run=':'#'+route+'-run=')+response.id;
+ clearTimeout(timer);
  window.AutoCFMPaired?.hide();
- if(response.route==='directed'){clearTimeout(timer);runId=null;current=null;$('#workspace').hidden=true;$('#saved').hidden=true;window.AutoCFMProject?.started('#directed-run='+response.id,submitted);await window.AutoCFMDirected.show(response.id);message('已开始读取本次问题和文件；如需补充，会在结果区提问。');return;}
  window.AutoCFMDirected?.hide();
- runId=response.id;current={id:runId,busy:true};window.AutoCFMProject?.started('#run='+runId,submitted);reviewSignature='';$('#workspace').hidden=false;$('#saved').hidden=true;message('已开始分析。上方输入框的后续修改不影响本次运行。');await poll();
- }catch(e){message(e.message,true);window.IDWorkspace?.settled(e.message);}finally{startSubmitting=false;$('#start').disabled=!!current?.busy||directedBusy;}
+ runId=route==='research'?response.id:null;
+ current=runId?{id:runId,busy:true}:null;
+ reviewSignature='';
+ $('#workspace').hidden=!runId;
+ $('#saved').hidden=true;
+ window.AutoCFMProject.started(hash,submitted);
+ Object.assign(task,{id:response.id,route});
+ if(task.stopping)stopAnalysis(task);
+ else message(route==='paired'?'已开始读取配对实验及研究说明。':route==='directed'?'已开始读取本次问题和文件；如需补充，会在结果区提问。':'已开始分析。上方输入框的后续修改不影响本次运行。');
+ // Polling owns the busy state once the task has an ID. A slow first read
+ // must not keep a cancelled task's submission lock across the next start.
+ if(route==='research')return poll();
+ document.dispatchEvent(new CustomEvent('directed-busy',{detail:true}));
+ return (route==='paired'?window.AutoCFMPaired:window.AutoCFMDirected).show(task.id);
+ }catch(e){
+  if(stopBeforeSubmit(task))return;
+  if(task.stopping&&!task.id){
+   const text='未收到任务编号，无法确认是否已中止。请先在分析记录中核对状态。';
+   message(text,true);
+   window.IDWorkspace.settled(text);
+   return;
+  }
+  message(e.message,true);window.IDWorkspace?.settled(e.message);
+ }finally{
+  startSubmitting=false;
+  if(!task.id){showAnalysisStop(null);syncAnalysisStop(window.AutoCFMProject.run);}
+  syncAnalysisStart();
+ }
 };
 async function poll(){
  clearTimeout(timer);
  const requestedRun=runId;
+ if(!requestedRun)return;
  const baseline=pendingBaseline?.id===requestedRun?pendingBaseline:null;
  try{
   const run=await api('/api/run?id='+encodeURIComponent(requestedRun));
   if(runId!==requestedRun)return;
+  if(run.status==='CANCELLED')return analysisStopped();
   if(baseline&&baseline===pendingBaseline){
    if(run.baseline_busy)baseline.reconnecting=false;
    else pendingBaseline=null;
@@ -311,7 +446,7 @@ async function poll(){
    if(pendingEstimate?.id===requestedRun)pendingEstimate=null;
    window.IdentificationStatus?.unavailable();
    $('#run-error').hidden=true;
-   if(current)current={...current,busy:false};$('#start').disabled=false;
+   if(current)current={...current,busy:false};syncAnalysisStart();
    window.AutoCFMProject?.unavailable();return;
   }
   window.IdentificationStatus?.disconnected();
@@ -345,8 +480,14 @@ function normalizeRun(run){
  const kinds={SCIENCE_REVIEW:'science',DATA_ALIGNMENT:'data',POLICY_PURPOSE:'policy',INFORMATION_REVIEW:'information'};
  return {...run,id:run.id||run.public_request?.run_id,queries:run.queries||[],events:run.events||[],downloads:run.downloads||[],review_kind:run.public_request?(kinds[run.public_request.kind]||'public'):null};
 }
+// A late response must not clear another study’s inputs or poll its run.
+function ownsRunAction(run){
+ return !!run?.id&&run.id===runId&&current?.id===run.id&&!analysisTask?.stopping;
+}
 function renderRun(r){
- $('#start').disabled=startSubmitting||r.busy;
+ if(reviewSubmitting&&reviewSubmitting.id!==r.id)reviewSubmitting=false;
+ if(querySubmitting&&querySubmitting.id!==r.id)querySubmitting=false;
+ syncAnalysisStart();
  const backgroundReview=['FIELD_REVIEW','READING_RECHECK','READING_CHANGE_REVIEW','METHOD_READING_REVIEW','MATERIAL_REVIEW','NOTE_REVIEW','PLAN_REVIEW','INFORMATION_REVIEW'].includes(r.public_request?.kind);
  $('#workspace-title').textContent=r.busy?'正在分析':r.public_request?(backgroundReview?'读取尚未完成':'需要你确认或补充'):DirectIDView.isVerified(r.result)?'本次分析结果':'分析尚未完成';
  $('#run-label').textContent=(r.synthetic_data?'合成数据研究':r.synthetic?'合成条件审核':'研究审核')+' · '+(r.model_connection?.label||r.provider)+(r.model_connection?.model?' · '+r.model_connection.model:'')+' · '+r.id.slice(0,8);
@@ -362,12 +503,15 @@ function renderRun(r){
  $('#retry-reading').textContent=r.reading_diagnostic?.binding_sha256?'按原材料重试':'重新核对（再请求模型）';
  $('#query-select').innerHTML=r.stage==='SELECT_QUERY'?r.queries.map(q=>`<button class="secondary query-button" data-query="${esc(q.query_id)}">${esc(claim(q.business_goal||q.goal))} →</button>`).join(''):'';
  $('#query-select').onclick=async e=>{
-  if(!e.target.dataset.query||querySubmitting||current?.busy)return;
+  if(!ownsRunAction(r)||!e.target.dataset.query||querySubmitting||current.busy)return;
   if(!window.IDSettings.requireModel())return;
-  querySubmitting=true;$('#query-select').querySelectorAll('button').forEach(b=>b.disabled=true);
-  try{await api('/api/action',{id:runId,action:'select',payload:{query_id:e.target.dataset.query,request_identity:window.AutoCFMReview.identity(r.public_request)}});await poll();}
-  catch(error){$('#run-error').hidden=false;$('#run-error').textContent=error.message;}
-  finally{querySubmitting=false;}
+  querySubmitting=r;$('#query-select').querySelectorAll('button').forEach(b=>b.disabled=true);
+  try{await api('/api/action',{id:r.id,action:'select',payload:{query_id:e.target.dataset.query,request_identity:window.AutoCFMReview.identity(r.public_request)}});if(ownsRunAction(r))await poll();}
+  catch(error){if(!ownsRunAction(r))return;$('#run-error').hidden=false;$('#run-error').textContent=error.message;}
+  finally{
+   if(querySubmitting===r)querySubmitting=false;
+   if(current===r)$('#query-select').querySelectorAll('button').forEach(b=>b.disabled=!!r.busy);
+  }
  };
  const warnings=r.attachment_report?.receipt?.issues||r.attachment_report?.warnings||[],data=r.attachment_report?.factual_data;$('#material-summary').innerHTML=(data?`<p class="muted">本次数据：${esc(data.nodes)} 个节点 · ${esc(data.observed)} 个结果记录 · ${esc(data.features)} 项特征${r.synthetic_data?' · 合成示例，不是真实业务采集':''}</p>`:'')+(warnings.length?`<p class="message error">附件读取提示：${esc(warnings.join('；'))}。请检查是否需要补充文字材料。</p>`:'');
  renderPublicReview(r);
@@ -394,9 +538,10 @@ function renderRun(r){
  $('#events').innerHTML=activityEvents(r.events).map(e=>`<li>${new Date(e.time*1000).toLocaleTimeString()} · ${esc(activityMessage(e))}</li>`).join('');
  $('#downloads').innerHTML=`<details class="optional"><summary>下载输入与结果</summary><div class="download-links">${r.downloads.map(n=>`<a href="${esc(window.AutoCFMAPI.url('/api/download'))}?id=${encodeURIComponent(r.id)}&name=${encodeURIComponent(n)}">${esc(n)}.json ↓</a>`).join('')}</div></details>`;
  window.IdentificationStatus?.render(r,async(action,binding)=>{
-  if(action.model_request&&!window.IDSettings.requireModel())return;
-  await api('/api/action',{id:r.id,action:action.id,payload:{...(action.payload||{}),feedback_binding:binding}});
-  await poll();
+  if(!ownsRunAction(r)||(action.model_request&&!window.IDSettings.requireModel()))return;
+  try{await api('/api/action',{id:r.id,action:action.id,payload:{...(action.payload||{}),feedback_binding:binding}});}
+  catch(error){if(ownsRunAction(r))throw error;return;}
+  if(ownsRunAction(r))await poll();
  },{moveForms:"identification"});
  window.AutoCFMProject?.rendered(r);
  navigateEstimationStage(r);navigatePolicyStage(r);
@@ -750,7 +895,8 @@ function renderCurrentPolicyResult(run){
  const changed=policyBudgetChanged(run);
  $('#policy-budget-hint').textContent=changed?'预算已修改，请重新运行以更新分配建议。':
   run.report?.allocation?'设置「'+run.report.allocation.action+'」的名额上限，填 0 表示不分配。':'设置最多干预的个体数，填 0 表示不干预。';
- const markup=changed?'':window.PolicyView.result(run.policy);
+ const fromExample=!!run.attachment_report?.example_source_selection?.example_id;
+ const markup=changed?'':window.PolicyView.result(run.policy,{fromExample});
  if(markup!==policyResultMarkup){
   policyResultMarkup=markup;
   $('#policy-result').innerHTML=markup;
@@ -797,13 +943,14 @@ $('#policy-budget').oninput=()=>{
  if(policySource(current)?.policy)renderPolicyReadiness(current);
 };
 $('#retry-reading').onclick=async()=>{
- if(!window.IDSettings.requireModel())return;
+ const run=current;
+ if(!ownsRunAction(run)||!window.IDSettings.requireModel())return;
  const unknown=current?.error?.code==='EXTERNAL_OUTCOME_UNKNOWN';
  if(unknown&&!window.confirm('上次模型请求是否已完成未知，重试可能重复发送材料并再次计费。确认重试吗？'))return;
  const countBinding=current?.reading_diagnostic?.binding_sha256;
- try{$('#retry-reading').disabled=true;await api('/api/action',{id:runId,action:'retry_reading',payload:{...(unknown?{acknowledge_possible_duplicate:true}:{}),...(countBinding?{material_count_binding:countBinding}:{})}});await poll();}
- catch(e){$('#run-error').textContent=e.message;}
- finally{$('#retry-reading').disabled=!!current?.busy;}
+ try{$('#retry-reading').disabled=true;await api('/api/action',{id:run.id,action:'retry_reading',payload:{...(unknown?{acknowledge_possible_duplicate:true}:{}),...(countBinding?{material_count_binding:countBinding}:{})}});if(ownsRunAction(run))await poll();}
+ catch(e){if(ownsRunAction(run))$('#run-error').textContent=e.message;}
+ finally{if(current===run)$('#retry-reading').disabled=!!current?.busy;}
 };
 function clarificationText(item,result){
  const raw=typeof item==='string'?item:item.display_question||item.question||item.text||'请说明下面这段原文的意思；不清楚时可以直接注明。';
@@ -852,16 +999,31 @@ function errorExplanation(error){
  return '本次运行未完成，输入和读取记录已保存。请展开技术诊断查看错误。';
 }
 $('#send-clarification').onclick=async()=>{
+ const run=current;
+ if(!ownsRunAction(run))return;
  const text=$('#clarification-answer').value.trim();
  if(text.length<3){$('#clarification-message').textContent='请先填写补充说明。';return;}
  if(!window.IDSettings.requireModel())return;
  try{
   $('#send-clarification').disabled=true;
-  await api('/api/action',{id:runId,action:'clarify',payload:{text}});
-  $('#clarification-answer').value='';$('#clarification-message').textContent='';await poll();
- }catch(e){$('#clarification-message').textContent=e.message;}
- finally{$('#send-clarification').disabled=!!current?.busy;}
+  await api('/api/action',{id:run.id,action:'clarify',payload:{text}});
+  if(current!==run||!ownsRunAction(run))return;
+  if($('#clarification-answer').value.trim()===text)$('#clarification-answer').value='';
+  $('#clarification-message').textContent='';
+  await poll();
+ }catch(e){if(current===run&&ownsRunAction(run))$('#clarification-message').textContent=e.message;}
+ finally{if(current===run)$('#send-clarification').disabled=!!current?.busy;}
 };
+function finishReviewSubmission(owner){
+ if(reviewSubmitting!==owner)return;
+ reviewSubmitting=false;
+ if(runId!==owner.id||current?.id!==owner.id)return;
+ for(const selector of ['#submit-review','#request-recheck','#continue-provider','#attach-run-data']){
+  const button=$(selector);
+  if(button)button.disabled=!!current.busy;
+ }
+ $('#prepare-policy').disabled=!policyReady(current)||policySubmitting;
+}
 function renderPublicReview(r){
  const request=r.public_request;
  const fallback=['FIELD_REVIEW','METHOD_READING_REVIEW','PLAN_REVIEW','MATERIAL_REVIEW','NOTE_REVIEW','INFORMATION_REVIEW','READING_CHANGE_REVIEW','CONFLICT_REVIEW','INTAKE_STOP_REVIEW'];
@@ -869,26 +1031,30 @@ function renderPublicReview(r){
  $('#request-recheck').disabled=r.busy||reviewSubmitting;
  $('#request-recheck').textContent=readingAuditRetry(r)?'重试后台复核':'让模型核对这些说明';
  window.AutoCFMReviewView.mount(document,{...r,condition_terms:conditionTerms},async payload=>{
-  if(reviewSubmitting||current?.busy)return;
+  if(!ownsRunAction(r)||reviewSubmitting||current.busy){
+   // The review form disables its button before calling us. A failed stop must allow retry.
+   if(current?.id===r.id&&analysisTask?.stopping)$('#submit-review').disabled=!!(current.busy||reviewSubmitting);
+   return;
+  }
   if(!current?.public_request||window.AutoCFMReview.key(current.public_request)!==window.AutoCFMReview.key(request))throw Error('本次请求已变化，请按最新条目重新核对。');
-  reviewSubmitting=true;
+  const submission=current;
+  reviewSubmitting=submission;
   try{
    if(request.kind==='DATA_ALIGNMENT')return await submitEstimation(r,{action:'review',payload});
    if(!['POLICY_PURPOSE','ESTIMATION_ADMISSION'].includes(request.kind) && !window.IDSettings.requireModel())return;
    await api('/api/action',{id:r.id,action:'review',payload});
-   if(request.kind==='SCIENCE_REVIEW' && current?.id===r.id &&
+   if(!ownsRunAction(r)||reviewSubmitting!==submission)return;
+   if(request.kind==='SCIENCE_REVIEW' &&
       (payload.answers.every(a=>a.disposition==='ACCEPTED') || payload.answers.some(a=>a.disposition==='REJECTED'))){
     await window.IDWorkspace?.beforeReplace($('#idp-results'));
-    if(current?.id!==r.id)return;
+    if(!ownsRunAction(r)||reviewSubmitting!==submission)return;
     window.IDWorkspace?.setReportMode(true);
    }
    await poll();
   }
-  finally{
-   reviewSubmitting=false;$('#submit-review').disabled=!!current?.busy;
-   $('#prepare-policy').disabled=!policyReady(current)||policySubmitting;
-  }
+  finally{finishReviewSubmission(submission);}
  },error=>{
+  if(!ownsRunAction(r)||!current.public_request||window.AutoCFMReview.key(current.public_request)!==window.AutoCFMReview.key(request))return;
   $('#review-message').textContent=error.message;
   $('#submit-review').disabled=!!current?.busy||reviewSubmitting;
   if(request?.kind==='SCIENCE_REVIEW'){
@@ -908,15 +1074,25 @@ function renderPublicReview(r){
  const button=$(provider?'#continue-provider':'#attach-run-data');
  button.disabled=r.busy||reviewSubmitting;
  button.onclick=async()=>{
-  if(reviewSubmitting||current?.busy)return;
-  reviewSubmitting=true;button.disabled=true;$('#review-message').textContent='';
+  if(!ownsRunAction(r)||reviewSubmitting||current.busy)return;
+  const submission=current;
+  reviewSubmitting=submission;
+  button.disabled=true;$('#review-message').textContent='';
   try{
    if(!current?.public_request||window.AutoCFMReview.key(current.public_request)!==supplementKey)throw Error('当前请求已变化，请重新检查任务状态。');
    if(provider)await api('/api/action',{id:r.id,action:'estimate'});
-   else{const input=await buildUploadInput(),selection=inputSelection();if(!input.files.some(file=>['data','table_data'].includes(file.role))&&!selection.use_example_data)throw Error('请先选择数值表格或 NPZ 数据，或勾选配套示例数据。');await checkUploadInput(input);await api('/api/action',{id:r.id,action:'attach_data',payload:{...input,...selection}});}
-   await poll();
-  }catch(error){$('#review-message').textContent=error.message;}
-  finally{reviewSubmitting=false;button.disabled=!!current?.busy;}
+   else{
+    const input=await buildUploadInput(),selection=inputSelection();
+    if(!ownsRunAction(r)||reviewSubmitting!==submission)return;
+    if(!input.files.some(file=>['data','table_data'].includes(file.role))&&!selection.use_example_data)throw Error('请先选择数值表格或 NPZ 数据，或勾选配套示例数据。');
+    await checkUploadInput(input);
+    if(!ownsRunAction(r)||reviewSubmitting!==submission)return;
+    await api('/api/action',{id:r.id,action:'attach_data',payload:{...input,...selection}});
+   }
+   if(ownsRunAction(r)&&reviewSubmitting===submission)await poll();
+  }catch(error){
+   if(ownsRunAction(r)&&reviewSubmitting===submission)$('#review-message').textContent=error.message;
+  }finally{finishReviewSubmission(submission);}
  };
 }
 function readingAuditRetry(r){
@@ -930,11 +1106,17 @@ function readingAuditRetry(r){
  return findings.length>0&&findings.every(f=>states.some(k=>f[k]==='PENDING')&&!states.some(k=>f[k]==='REJECTED'));
 }
 $('#request-recheck').onclick=async()=>{
- if(reviewSubmitting||current?.busy)return;
- if(!window.IDSettings.requireModel())return;
- try{reviewSubmitting=true;$('#request-recheck').disabled=true;const retry=readingAuditRetry(current);await api('/api/action',{id:runId,action:retry?'retry_review':'recheck',payload:retry?{request_identity:window.AutoCFMReview.identity(current.public_request)}:{}});await poll();}
- catch(error){$('#review-message').textContent=error.message;}
- finally{reviewSubmitting=false;$('#request-recheck').disabled=!!current?.busy;}
+ const run=current;
+ if(!ownsRunAction(run)||reviewSubmitting||run.busy||!window.IDSettings.requireModel())return;
+ reviewSubmitting=run;
+ $('#request-recheck').disabled=true;
+ try{
+  const retry=readingAuditRetry(run);
+  await api('/api/action',{id:run.id,action:retry?'retry_review':'recheck',payload:retry?{request_identity:window.AutoCFMReview.identity(run.public_request)}:{}});
+  if(ownsRunAction(run)&&reviewSubmitting===run)await poll();
+ }catch(error){
+  if(ownsRunAction(run)&&reviewSubmitting===run)$('#review-message').textContent=error.message;
+ }finally{finishReviewSubmission(run);}
 };
 function conditionEntry(text){
  const exact=Object.values(conditionTerms).find(item=>item.text&&item.text===text);
@@ -1158,7 +1340,8 @@ function resultHTML(result,estimate,options={}){
  const state=result.state||result.kind,good=['POINT','PARTIAL'].includes(state),claimData=result.mathematical_claim;
  const stop=good?null:stopExplanation(result),title=stop?.title||names[state]||state;
  let html=`<article class="result-card ${good?'':'blocked'}" data-verdict="${result.independent_replay===true?esc(state):''}"><div class="result-header"><h3>${esc(title)}</h3><span class="tag">${esc(result.independent_replay?'证书独立重放通过':good?'请核对验证记录':'未生成认证结论')}</span></div>`;
- if(result.independent_replay===true&&state==='POINT')html+='<p class="identification-conclusion">在下列假设下，本题目标可以由可用的总体信息唯一确定。下面的公式供后续估计使用。</p>';
+ if(options.inComparison&&good&&!options.showOutcome)html=`<article class="result-card" data-state="${esc(state)}">`;
+ else if(result.independent_replay===true&&state==='POINT')html+='<p class="identification-conclusion">在下列假设下，本题目标可以由可用的总体信息唯一确定。下面的公式供后续估计使用。</p>';
  if(claimData){const t=claimData.target||{};html+=`<h4>识别公式</h4>${formulaHTML(result)}${formulaHelpHTML(t,claimData)}<details class="result-background"><summary>本题的比较、结果和研究范围</summary><div class="result-facts"><div><b>关注的结果与背景</b><p>${esc(t.outcome||t.kind||'见数学目标')}</p><p class="muted">${esc(t.context||'')}</p>${t.treatment?`<p class="muted">处理含义：${esc(t.treatment)}</p>`:''}</div><div><b>评价对象与比较</b>${populationHTML(t)}<p>${esc(comparisonText(t))}</p></div></div></details>`;if(state==='POINT'&&!claimData.bound_formula)html+='<p class="muted">估计阶段再用数据计算效果大小。</p>';}
  if(['EXACT_IDENTIFIED_INTERVAL','PARAMETRIC_IDENTIFIED_INTERVAL'].includes(claimData?.representation))html+=`<p>${claimData.sharp===true?'在所列假设下，这是最紧的上下界（sharp bounds）。':'是否为最紧的上下界，请查看验证记录。'}${claimData.informative===false?'现有信息没有进一步缩小预先给定的范围。':''}</p>`;
  if(stop)html+=`<p><b>当前情况：</b>${esc(stop.message)}</p><p class="stop-next"><b>接下来：</b>${esc(stop.next)}</p>`;
@@ -1170,10 +1353,11 @@ function resultHTML(result,estimate,options={}){
  if(choices.length)html+='<p class="muted">'+choices.map(c=>esc(choiceLabels[c.condition]?('本次'+(c.status==='NOT_ADOPTED'?'不采用':'尚未决定是否采用')+choiceLabels[c.condition]+'；所用方法不需要这项假设。'):c.condition)).join('；')+'</p>';
  const questions=stop?.kind==='reading'||options.questionsInForm?[]:result.clarification_questions||[];if(questions.length)html+='<div class="stop-questions"><b>读取记录中还需核对</b><ul>'+[...new Set(questions.map(q=>clarificationText(q,result)))].map(q=>`<li>${esc(q)}</li>`).join('')+'</ul></div>';
  html+=restrictionDetailsHTML(result);
- html+=resultConditionsHTML(result);
+ const conditions=resultConditionsHTML(result);
+ html+=options.inComparison&&conditions?`<details class="saved-conditions"><summary>本次采用的条件</summary>${conditions}</details>`:conditions;
  if(!good)html+='<p class="muted">'+(state==='NEEDS_INPUT'?'不清楚或尚未决定的内容，请注明。':'本次停止不代表已证明不可识别。')+'</p>';
  html+=`<details><summary>${good?'查看公式与验证记录':'查看停止原因与原始记录'}</summary><pre>${esc(JSON.stringify(result,null,2))}</pre></details></article>`;
- if(result.original_model_answer)html=DirectIDView.comparisonHTML(result.original_model_answer,html,result);
+ if(!options.inComparison&&result.original_model_answer)html=DirectIDView.comparisonHTML(result.original_model_answer,html,result);
  return html+estimationHTML(estimate);
 }
 function clarificationPracticeHTML(x){const p=x.clarification_practice;return p?`<details class="optional"><summary>${esc(p.title)}</summary><p>${esc(p.answer)}</p><p class="muted">${esc(p.note)}</p></details>`:'';}
@@ -1297,4 +1481,4 @@ document.addEventListener('workbench-pagechange',event=>{
 document.addEventListener('DOMContentLoaded',init,{once:true});
 
 
-let directedBusy=false;document.addEventListener('directed-busy',e=>{directedBusy=!!e.detail;$('#start').disabled=directedBusy;});
+let directedBusy=false;document.addEventListener('directed-busy',e=>{directedBusy=!!e.detail;syncAnalysisStart();});

@@ -124,7 +124,7 @@
     }
     $('seq-dgp-horizon').min = Math.max(1, session?.completed_rounds ?? 0);
     settingsSummary();
-    if (newSession && previewOpened) preview({immediate: true});
+    if ((newSession || retuned) && previewOpened) preview({immediate: true});
     const config=session?.environment?.parameters;
     const key=session?`${session.demo_id}:${session.total_completed_steps}`:null;
     if (!retuned && key !== budgetStep) $('seq-round-budget').value = session?.next_budget ?? '';

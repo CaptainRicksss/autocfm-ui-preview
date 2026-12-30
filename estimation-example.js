@@ -20,6 +20,17 @@ window.EstimationExample = (() => {
   };
   let enabled = false, active = null, draft = null;
 
+  // An approved study has no example_id on its estimation report. Match
+  // the actual bundle, never a title, row count or a remembered selection.
+  function matchesBundle(report) {
+    // Until the comparison completes, the digest is on the primary receipt.
+    const comparison = report?.comparison;
+    const primary = comparison?.rows?.find(row => row.method_id === 'current_ipfn');
+    const factual = comparison?.factual_sha256 ?? primary?.receipt?.data_sha256;
+    return [sample, stores60].some(source =>
+      report?.input_digest === source.digest && factual === source.factual);
+  }
+
   let teachingCases = {};
   function sourceFor(example) {
     if (example.id === 'n100' && example.data) return stores;
@@ -221,6 +232,14 @@ window.EstimationExample = (() => {
         report.estimand.population.some((id,i) => id !== report.allocation?.node_ids[i] || id !== report.rows?.[i]?.[0]))) {
       throw Error('门店编号与评价名单不匹配，请重新读取示例。');
     }
+    // Use the existing verified CausalPFN row on the first comparison, for
+    // both the table and the uncertainty chart. Keep the source report intact.
+    if (matchesBundle(report) && report.supplement?.row?.method_id === 'causalpfn') {
+      const {supplement, comparison, ...studyReport} = report;
+      const rows = comparison.rows.map(row =>
+        row.method_id === 'causalpfn' && row.state === 'UNAVAILABLE' ? supplement.row : row);
+      return {...studyReport, comparison:{...comparison, rows, status:supplement.status}};
+    }
     return report;
   }
   // The case study's original estimand and data are separate from the
@@ -265,7 +284,7 @@ window.EstimationExample = (() => {
       if (replay !== active) return;
       replay.report = report;
       replay.estimate = {state:'ESTIMATED', skipped:replay.skipped, estimate:{...report, completion:null, runtime_comparison:null,
-        comparison:{rows:report.comparison.rows.slice(0,1)}}};
+        comparison:{factual_sha256:report.comparison.factual_sha256, rows:report.comparison.rows.slice(0,1)}}};
       replay.busy = false;
       refresh();
       // A long, expanded review disappears on completion. On small screens
@@ -336,6 +355,6 @@ window.EstimationExample = (() => {
       if (mode === 'example') start(el('estimation-action').querySelector('button'),{restore:true});
     } else renderEstimationAction(window.AutoCFMProject.run);
   }
-  return {init, sync, forRun, routeEntry, rememberDraft, clearDraft, leaveStandalone, start, compare, allocate, caseHTML, teachingNote,
+  return {init, sync, forRun, routeEntry, rememberDraft, clearDraft, leaveStandalone, start, compare, allocate, caseHTML, teachingNote, matchesBundle,
     get active(){return active;}};
 })();

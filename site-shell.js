@@ -75,9 +75,8 @@
         if (item.dataset.progress === page) item.setAttribute('aria-current','step'); else item.removeAttribute('aria-current');
       });
       const previous = document.getElementById('previous-module'), next = document.getElementById('next-module');
-      previous.hidden = index === 0; next.hidden = index === order.length-1;
+      previous.hidden = index === 0; next.hidden = !estimating;
       if (index > 0) {previous.dataset.workbenchRoute = order[index-1]; previous.textContent = '← 返回' + pages[order[index-1]];}
-      if (index < order.length-1) {next.dataset.workbenchRoute = order[index+1]; next.textContent = '下一步：进入' + pages[order[index+1]] + ' →';}
     }
     updateLinks();
     if (navigate) {
@@ -110,6 +109,7 @@
     show(page, {navigate:true,anchor});
     return true;
   }
+  moduleNav.querySelector('#next-module').addEventListener('click', () => navigate('policy'));
   document.addEventListener('click', event => {
     const link = event.target.closest('a[data-site-view]');
     if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;

@@ -19,16 +19,10 @@ window.IDPanel = (() => {
   };
   const icon = paths => `<svg class="id-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${paths}</svg>`;
   const remix = name => `<i class="id-remix ri-${name}" aria-hidden="true"></i>`;
-  function hasHistory(item) {
-    return !!(item?.saved || item?.saved_runs?.length);
-  }
   function caseActions(index,item) {
-    const view = hasHistory(item)
-      ? remix('history') + '查看历史结果'
-      : icon('<path d="M14 3H5v18h14V8l-5-5Zm0 0v5h5M9 12h6M9 16h6"/>') + '看输入材料';
     return `<div class="idp-actions" role="group" aria-label="${esc(item.title)}">
       <button type="button" class="idp-load" data-case="${index}">${remix('edit')}载入并修改</button>
-      <button type="button" class="idp-history" data-case="${index}">${view}</button>
+      <button type="button" class="idp-history" data-case="${index}">${remix('history')}查看历史结果</button>
     </div>`;
   }
   // Hover only previews the question. A click pins the same panel for actions.
@@ -256,6 +250,13 @@ window.IDPanel = (() => {
     const start = byId('start');
     const visible = active && !savedOpen;
     analysisProgress(active,visible);
+    // Follow the panel into view when the editor scrolls to the running task.
+    const stop=byId('stop-analysis');
+    const control=byId('start-control');
+    let host=control.parentNode;
+    if(visible)host=byId('idp-pending');
+    else if(output==='live'&&!savedOpen&&!currentRun?._route)host=byId('workspace').querySelector('.section-head');
+    if(stop.parentNode!==host)host.insertBefore(stop,host===control.parentNode?control:null);
     results.classList.toggle('is-loading',visible);
     if (start.getAttribute('aria-busy') === String(active)) return;
     start.setAttribute('aria-busy',String(active));
@@ -294,9 +295,7 @@ window.IDPanel = (() => {
     byId('id-toast').hidden = true;
     savedOpen = true;
     window.IDWorkspace.setReportMode(true);
-    const history = hasHistory(catalog.find(x=>x.id===byId('saved-result').dataset.exampleId));
-    byId('id-saved-heading').textContent = history ? '历史结果' : '输入材料';
-    byId('close-saved').textContent = output ? '返回本次分析' : history ? '收起结果' : '收起材料';
+    byId('close-saved').textContent = output ? '返回本次分析' : '收起结果';
     display();
     byId('close-saved').focus({preventScroll:true});
     reveal();

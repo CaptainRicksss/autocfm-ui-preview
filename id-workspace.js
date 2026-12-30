@@ -319,7 +319,8 @@
     if(notice.hasAttribute('data-validation'))notice.hidden=true;
   }
   function validate(){
-    const missing=el('question').value.trim().length<3, consent=!el('allow-send').checked;
+    const missing=el('question').value.trim().length<3;
+    const consent=!missing && !el('allow-send').checked;
     el('question').setAttribute('aria-invalid',String(missing));
     el('allow-send').setAttribute('aria-invalid',String(consent));
     if(missing || consent){
@@ -408,10 +409,16 @@
     new MutationObserver(syncRecovery).observe(error,{attributeFilter:['hidden'],childList:true,subtree:true,characterData:true});
     syncRecovery();
     app.addEventListener('click',event=>{
+      if(event.target===el('start-control')){
+        if(event.target.hasAttribute('data-empty')&&!el('question').value.trim())validate();
+        return;
+      }
       if(!hasExampleRail() || event.target.closest('button,a,input,textarea,select,label,summary,[role="button"],[contenteditable]'))return;
       clearPromptValidation();
     });
-    el('question').addEventListener('input',()=>el('question').removeAttribute('aria-invalid'));
+    el('question').addEventListener('input',()=>{
+      if(!el('question').value.trim()||el('question').getAttribute('aria-invalid')==='true')clearPromptValidation();
+    });
     el('allow-send').addEventListener('change',()=>el('allow-send').removeAttribute('aria-invalid'));
     compact.addEventListener('change',()=>{state.left=false;layout();});
     floatingRail.addEventListener('change',()=>{state.left=false;state.right=!floatingRail.matches;layout();});
@@ -431,7 +438,12 @@
     });
     document.addEventListener('keydown',event=>{
       if(app.hidden)return;
-      if(window.WorkbenchRouter.page==='identification'&&(event.ctrlKey||event.metaKey)&&event.key==='Enter'&&event.target===el('question')){event.preventDefault();el('start').click();}
+      if(window.WorkbenchRouter.page==='identification'&&(event.ctrlKey||event.metaKey)&&event.key==='Enter'&&event.target===el('question')){
+        event.preventDefault();
+        const control=el('start-control');
+        if(control.hasAttribute('data-empty'))control.click();
+        else el('start').click();
+      }
       if(event.key!=='Escape'||event.defaultPrevented||!el('cmdk-modal').hidden)return;
       if(isInline() && !document.querySelector('dialog:modal')){
         event.preventDefault();

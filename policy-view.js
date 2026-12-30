@@ -112,7 +112,7 @@
         ${people(selected,node)}
       </details>`;
   }
-  function explorer(policy, population, view = {}, evaluation, simulation) {
+  function explorer(policy, population, evaluation, {view = {}, simulation, fromExample}) {
     const demo = population?.demo;
     // Compare all rosters on the same prediction surface, never a method's
     // internal estimator value or simulated outcomes.
@@ -132,14 +132,16 @@
     }
     const method = rows.some(row => row.method === view.method) ? view.method : primary;
     const data = {rows, population};
+    // N100 has no demo metadata. Keep example scores in the details only.
+    const showHeaderScores=scored && !policy.example_id && !fromExample;
     const heading=demo?`<div class="pv-demo-head"><h4>方案对照 <span>· ${esc(demo.metric)}</span></h4>
         <a href="${esc(policy.download)}" download="${esc(policy.example_id)}-policy-${policy.request.budget}.csv">下载分配名单</a></div>
       <p class="pv-demo-note">${esc(demo.note)}</p>`:
-      '<h4>查看推荐名单'+(scored?' · 本次 iPFN 全网预测均值'+
+      '<h4>查看推荐名单'+(showHeaderScores?' · 本次 iPFN 全网预测均值'+
         (finite(policy.comparison.initial_value)?'（零干预 '+num(policy.comparison.initial_value)+'）':''):'')+'</h4>';
     const tabs=Object.keys(methods).filter(id=>rows.some(row=>row.method===id)).map(id=>{
       const row=rows.find(row=>row.method===id);
-      const suffix=scored?' · '+(row.status==='complete'?num(row.predicted_value):'暂不可用'):'';
+      const suffix=showHeaderScores?' · '+(row.status==='complete'?num(row.predicted_value):'暂不可用'):'';
       return `<button type="button" data-pv-method="${id}" aria-pressed="${id===method}">${esc(names[id])}${suffix}</button>`;
     });
     const links=view.links ?? (!!demo && population.node_ids.length <= 12);
@@ -150,7 +152,8 @@
       <script type="application/json" data-pv-method-data>${record(data)}</script>
     </section>`;
   }
-  function result(policy, {simulation=false, view}={}) {
+  function result(policy, options={}) {
+    const {simulation=false}=options;
     if(!policy||policy.state==='POLICY_REVIEW_REQUIRED')return '';
     if(policy.state!=='POLICY_DECIDED')return '<article class="pv-root"><h3>分配建议尚未完成</h3></article>';
     const decision = policy.decision;
@@ -159,7 +162,7 @@
     return `<article class="pv-root pv-result">
       <div class="pv-title-row"><h3>本次分配建议</h3>${simulation?'<span class="pv-update"></span>':population?.demo?'<span class="pv-demo-tag">合成演示</span>':''}</div>
       <dl class="pv-kpis"><div><dt>${population?.demo?'当前方案入选数':esc(names[policy.request?.method] || 'PFN')+' 推荐个体'} / 预算上限</dt><dd><span data-pv-count>${decision.selected_node_ids.length}</span> <small>/ ${esc(policy.request?.budget??'—')}</small></dd></div></dl>
-      ${explorer(policy, population, view, evaluation, simulation)}
+      ${explorer(policy, population, evaluation, options)}
       ${simulation?comparison(policy.comparison, !!population):''}</article>`;
   }
   // Keep the current exploration independent of the newly computed allocation.
@@ -283,6 +286,22 @@
     selectStore(explorer, node.dataset.pvNode);
     explorer.querySelector('[data-pv-node][aria-pressed="true"]').focus({preventScroll:true});
   }
+  // Transparent hit areas overlap in dense graphs. Resolve pointer clicks by
+  // centre distance in SVG coordinates, keeping keyboard activation on its target.
+  function clickedNode(event, target) {
+    const svg = target.ownerSVGElement;
+    if (!event.detail || !svg) return target;
+    const point = new DOMPoint(event.clientX, event.clientY).matrixTransform(svg.getScreenCTM().inverse());
+    let nearest = target, best = Infinity;
+    for (const hit of svg.querySelectorAll('.pv-node-hit')) {
+      const distance = (hit.cx.baseVal.value - point.x) ** 2 + (hit.cy.baseVal.value - point.y) ** 2;
+      if (distance < best) {
+        nearest = hit.parentNode;
+        best = distance;
+      }
+    }
+    return nearest;
+  }
   document.addEventListener('click', event => {
     const summary = event.target.closest('.pv-allocation-record > summary');
     if (summary && !summary.parentElement.open) {
@@ -310,7 +329,7 @@
     const method = event.target.closest('[data-pv-method]');
     if (method) selectStore(method.closest('[data-pv-explorer]'), undefined, method.dataset.pvMethod);
     const node = event.target.closest('[data-pv-node]');
-    if (node) selectNetworkNode(node);
+    if (node) selectNetworkNode(clickedNode(event, node));
   });
   document.addEventListener('change', event => {
     if (event.target.matches('[data-pv-store-select], [data-pv-all-links]')) {

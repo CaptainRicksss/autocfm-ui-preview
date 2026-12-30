@@ -369,15 +369,6 @@
     & .online-bottom-drawers { grid-template-columns: minmax(0,1fr); }
     & #seq-dgp-form .os-scale-note { max-width: 285px; }
   }
-  /* Fit the timeline key beside the rounds when all seven cells have room. */
-  @container online (width >= 940px) {
-    & .online-control-deck:has(.online-timeline-row:not([hidden])) {
-      grid-template-columns: minmax(0,1fr) 144px;
-      align-items: center;
-      & .lab-heading, & #seq-message { grid-column: 1 / -1; }
-      & .seq-event-key span { display: block; padding-left: 11px; }
-    }
-  }
   /* Keep the desktop controls and plot origins independent of the round
      number, allocation count, score sign and last-round button visibility. */
   @container online (width > 710px) {
@@ -422,18 +413,13 @@
     & #seq-controls #seq-advance { min-width: 100px; }
     & #seq-timeline button {
       grid-template-columns: repeat(2,minmax(0,1fr));
-      grid-template-rows: 18px 13px;
+      grid-template-rows: auto;
       align-content: center;
-      padding: 8px 4px 4px;
+      padding: 6px 4px;
       gap: 3px 10px;
     }
     & #seq-timeline .seq-round-label { justify-self: end; }
     & #seq-timeline .seq-round-count { justify-self: start; }
-    & #seq-timeline button:has(.seq-event-field:empty) {
-      padding-block: 6px;
-      & :is(.seq-round-label,.seq-round-count) { grid-row: 1 / -1; }
-    }
-    & #seq-timeline .seq-event-field:has(:nth-child(65)) .seq-event-dot { width: 2px; height: 2px; }
     & #sw-stage .sw-feedback-number strong { min-width: 4em; text-align: right; }
     & #sw-stage #sw-node-info { display: flex; align-items: center; min-height: 3lh !important; }
   }

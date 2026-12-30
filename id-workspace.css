@@ -221,12 +221,26 @@ body[data-site-page="workbench"] #site-workbench {
 #id-app .id-send-actions {margin-left:auto;display:flex;align-items:center;gap:10px}
 #id-app .main-inner #clear-input {height:36px;padding:0 14px;gap:5px;border:var(--id-hairline);color:var(--text-secondary)}
 #id-app .main-inner #clear-input:hover {background:var(--bg-subtle);border-color:var(--border-hover);color:var(--text-primary)}
-#id-app .main-inner #start,.id-dialog .id-btn.id-primary {
+#id-app .main-inner :is(#start,#skip-to-estimation),#id-app #skip-after-error,.id-dialog .id-btn.id-primary {
   font:var(--type-action); background:var(--brand-600); padding:0 22px;
   color:var(--bg-surface); border:none; border-radius:var(--radius-md); height:40px; box-shadow:var(--shadow-xs); white-space:nowrap;
 }
 #id-app .main-inner #start {height:36px;min-width:80px;padding-inline:24px}
-#id-app .main-inner #start:hover,.id-dialog .id-btn.id-primary:hover {background:var(--brand-700)}
+#id-app .main-inner :is(#start,#skip-to-estimation):hover,#id-app #skip-after-error:hover,.id-dialog .id-btn.id-primary:hover {background:var(--brand-700)}
+#id-app #stop-analysis {font:var(--type-action);height:36px;cursor:pointer;padding:0 14px;border:1px solid currentColor;border-radius:var(--radius-md);color:var(--danger-600);background:var(--bg-surface);white-space:nowrap}
+#id-app #stop-analysis:hover:not(:disabled) {background:var(--bg-subtle)}
+#id-app #stop-analysis:disabled {opacity:.6;cursor:not-allowed}
+#id-app #stop-analysis[hidden] {display:none}
+#id-app .main-inner #start:disabled:not([aria-busy="true"]) {cursor:not-allowed;background:var(--brand-600)}
+#id-app #start-control {display:inline-flex}
+#id-app #start-control[data-empty] {cursor:not-allowed}
+#id-app #start-control[data-empty] #start:disabled {
+  /* The wrapper handles a reminder while the native button stays disabled. */
+  pointer-events:none;
+  /* Override the global primary button colors in epoch-theme.css. */
+  background:var(--border-default)!important;color:var(--text-secondary)!important;
+  box-shadow:none!important;opacity:1;
+}
 #id-app .main-inner #start[aria-busy="true"] {cursor:progress;background:var(--brand-600);opacity:.8}
 
 /* A title and its status share the first row. The summary always has its own line. */
@@ -300,8 +314,7 @@ body[data-site-page="workbench"] #site-workbench {
   #id-app .config-cards-grid {grid-template-columns:1fr}
 }
 #id-app .id-submit-actions {display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-#id-app .main-inner #skip-to-estimation {margin-left:auto;font-size:var(--type-body-sm-size);padding:7px 0;color:var(--brand-600);background:none}
-#id-app .main-inner #skip-to-estimation:hover {color:var(--brand-700);text-decoration:underline}
+#id-app .main-inner #skip-to-estimation,#id-app #skip-after-error {margin-left:auto;height:36px;padding-inline:18px}
 #id-app .id-disclaimer { margin:16px 0 0;text-align:center; color:var(--text-muted); font:var(--type-notes); text-wrap:balance }
 #id-app #input-message:empty,#id-app #upload-receipt:empty {display:none}
 #id-app #input-message,#id-app #selected-example .selected {

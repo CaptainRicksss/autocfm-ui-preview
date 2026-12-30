@@ -19,6 +19,8 @@ window.IdentificationStatus = (() => {
   return true;
  }
  function render(run, perform, options={}) {
+  if(sending && sending.id!==run.id)sending=null;
+  if(sending)sending.busy=!!run.busy;
   const f=run.feedback;if(!f || f.version!=='identification-feedback/1')return false;
   let card=document.getElementById('id-run-status');
   if(!card){
@@ -73,10 +75,17 @@ window.IdentificationStatus = (() => {
      return;
     }
     if(action.requires_ack&&!window.confirm(en?'The earlier request may have reached the model service. Retrying may incur another charge. Continue?':'上次请求可能已到达模型服务，重新请求可能再次计费。是否继续？'))return;
-    sending=true;box.querySelectorAll('button').forEach(x=>x.disabled=true);
+    const request={id:run.id,busy:!!run.busy};
+    sending=request;
+    box.querySelectorAll('button').forEach(x=>x.disabled=true);
     try{await perform(action, f.binding);}
-    catch(error){message.textContent=/STALE|已变化/.test(error.message)?(en?'The task changed. Refresh before continuing.':'任务状态已变化，请刷新后再操作。'):(en?'This action did not complete. Your materials and results are retained.':'本次操作未完成，原材料与已有结果保留。请刷新后查看当前状态。');}
-    finally{sending=false;box.querySelectorAll('button').forEach(x=>x.disabled=!!run.busy);}
+    catch(error){if(sending!==request)return;message.textContent=/STALE|已变化/.test(error.message)?(en?'The task changed. Refresh before continuing.':'任务状态已变化，请刷新后再操作。'):(en?'This action did not complete. Your materials and results are retained.':'本次操作未完成，原材料与已有结果保留。请刷新后查看当前状态。');}
+    finally{
+     if(sending===request){
+      sending=null;
+      box.querySelectorAll('button').forEach(x=>x.disabled=request.busy);
+     }
+    }
    };
    box.append(b);
   }

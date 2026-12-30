@@ -4,7 +4,7 @@
 (() => {
   'use strict';
   const storageKey = 'autocfm.review.v2:' + new URL('.', document.baseURI).pathname;
-  const status = {READING:'RUNNING', CLARIFICATION:'NEEDS_INPUT', REVIEW_REQUIRED:'NEEDS_CONFIRMATION', RESULT:'COMPLETED'};
+  const status = {READING:'RUNNING', CLARIFICATION:'NEEDS_INPUT', REVIEW_REQUIRED:'NEEDS_CONFIRMATION', RESULT:'COMPLETED', CANCELLED:'CANCELLED'};
   const token = () => Array.from(crypto.getRandomValues(new Uint8Array(16)), n => n.toString(16).padStart(2,'0')).join('');
   const now = () => Date.now() / 1000;
   const text = value => typeof value === 'string' ? value.trim() : '';
@@ -183,6 +183,15 @@
     }
     const data = await catalogue();
     if (path === '/api/start') return start(body,data);
+    if (path === '/api/stop') {
+      const run=find(body.id);
+      if (run.stage==='RESULT') return {id:run.id,stopped:false};
+      if (run.stage!=='CANCELLED') {
+        move(run,'CANCELLED','演示已中止。');
+        remember(run);
+      }
+      return {id:run.id,stopped:true};
+    }
     if (path === '/api/action') return action(body,data);
     if (path === '/api/run') return get(find(url.searchParams.get('id')),data);
     throw Error('未知审阅操作。');

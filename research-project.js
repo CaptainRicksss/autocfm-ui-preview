@@ -103,10 +103,10 @@
   }
   function applyInputs(data, catalog) {
     if (!data) return;
+    showAnalysisStop(null);
     window.IDWorkspace?.resetStudyCard();
     // A pending quick example must not overwrite files from this history entry.
     invalidateExampleLoad();
-    byId('start').disabled=startSubmitting||!!current?.busy||directedBusy;
     byId('allow-send').checked=false;
     byId('allow-send').removeAttribute('aria-invalid');
     byId('question').removeAttribute('aria-invalid');
@@ -123,6 +123,7 @@
       }
     }
     inputTouched=true;
+    syncAnalysisStart();
     byId('selected-example').hidden=!selected;
     byId('selected-example').innerHTML=selected?exampleNotice(selected):'';
     byId('example-practice').hidden=!selected?.clarification_practice;
@@ -150,8 +151,14 @@
     latestRun=null;projectMessage('');update();
   }
   // A new draft leaves the previous run accessible from the project history.
-  function newDraft({keepExample=false}={}) {
+  function newDraft({keepExample=false,cancelled=false}={}) {
+    showAnalysisStop(null);
+    if(cancelled){
+      const item=record.history.find(row=>row.hash===record.hash);
+      if(item)item.title='已中止的分析';
+    }
     window.IDWorkspace?.resetStudyCard();
+    reviewSubmitting=querySubmitting=false;
     window.DirectEstimation?.clear();
     if (!keepExample) window.EstimationExample?.clearDraft();
     captureClarification();
@@ -168,6 +175,7 @@
   function update(run) {
     if(run)latestRun=run;
     const r=latestRun, stale=isStale();
+    syncAnalysisStop(r);
     if(r?._route){byId('estimation-action').replaceChildren();clearBaselineControls();byId('policy-controls').hidden=true;byId('estimation-empty').hidden=!!(r.estimates||r.result?.estimate_exact!=null||r.result?.sample_bounds);}
     byId('project-stale').hidden=!stale;
     const alternative = r?._route;
@@ -256,6 +264,7 @@
   setRunHistory();
   window.AutoCFMProject={resumeRun,changed,started,newDraft,rendered,isStale,inputs,previewInput,fingerprint,
     get run(){return latestRun;},
+    isCurrent(hash){return record.hash===hash;},
     beginAlternative(hash){clearTimeout(timer);current=null;runId=null;byId('workspace').hidden=true;window.AutoCFMPaired?.hide();started(hash,inputs());},
     unavailable(){clearResults();latestRun=null;update();window.IDPanel?.failed('此分析已不可用，请检查输入内容并重新分析。');},
     alternative(run,route){update({...run,_route:route});}};

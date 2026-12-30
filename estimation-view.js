@@ -38,11 +38,19 @@
   const pending = e => ['BASELINES_RUNNING','RUNTIME_RUNNING'].includes(e.completion);
   const formula = pair => Array.isArray(pair?.first) && Array.isArray(pair.second)
     ? pair.first.join('') + ' − ' + pair.second.join('') : '';
-  // Keep the three table/figure slots stable. A reviewed question can select
-  // another ordered pair for one slot, with its paper result retained below.
+  // The bundled checkpoint uses the same three contrasts for the primary
+  // tables, comparisons and plot, with or without prior identification.
+  // Keep the verified question separate, including its own node and interval.
+  function checkpointTarget(e) {
+    const t = e.estimand;
+    if (!t?.identified_effect || !window.EstimationExample?.matchesBundle?.(e)) return null;
+    const pair = formula(t);
+    const selected = e.effect_results.find(r => r.effect_id === t.identified_effect && pair && formula(r) === pair);
+    return {pair, selected};
+  }
   function effectsFor(e) {
     const target = e.estimand, key = target?.identified_effect;
-    if (!key) return paperEffects;
+    if (!key || checkpointTarget(e)) return paperEffects;
     const [t,s] = target.first, [u,v] = target.second;
     const id = s === v ? 'direct' : t === u ? 'spillover' : 'total';
     const r = e.effect_results.find(item => item.effect_id === key);
@@ -51,14 +59,25 @@
       t === s && u === v ? '局部总效应' : '联合对比';
     const subtitle = '本人参与状态从 '+u+' 到 '+t+'，邻居参与过半状态从 '+v+' 到 '+s;
     return paperEffects.map(spec => {
-      if (spec.id !== id) return {...spec, reviewed:true};
+      // Only the identified contrast is subject to the reviewed target's
+      // support rules. Standard references retain the 8770 paper convention.
+      if (spec.id !== id) return spec;
       const saved = e.effect_results.find(item => item.effect_id === id);
       return {...spec, reviewed:true, target:true, label, subtitle, formula:formula(target),
         key:r && formula(r) === formula(target) ? key : 'unavailable',
-        reference:key === 'selected' ? {...spec, reviewed:true, formula:formula(saved)} : null};
+        reference:key === 'selected' ? {...spec, formula:formula(saved)} : null};
     });
   }
-  function targetNote(effects) {
+  function targetNote(e, effects = effectsFor(e)) {
+    const checkpoint = checkpointTarget(e);
+    if (checkpoint) {
+      const {pair, selected} = checkpoint;
+      const point = selected?.estimate;
+      if (!finite(point)) return '原题的平均效应未估计。下表按标准三项效应展示。';
+      const interval = e.branch !== 'regional_ensemble' && intervalText(selected.credible_interval);
+      return '原题（'+esc(pair)+'）的平均效应为 '+estimateNumber(point)+
+        (interval ? '，95% 后验可信区间 '+interval : '')+'。下表按标准三项效应展示。';
+    }
     const target = effects.find(s=>s.target);
     return target ? '本次识别目标为'+esc(target.label)+'（'+esc(target.formula)+'）。其余结果仅供参考。' : '';
   }
@@ -389,8 +408,11 @@
     const effects = effectsFor(e);
     const ids = e.estimand.population;
     const showLikes = !primary;
+    const target = primary && checkpointTarget(e);
+    const node = target?.selected && nodeValues(rows[0], {id:target.selected.effect_id}, ids)?.get(selectedNode);
+    const answer = finite(node) ? ' · 原题（'+esc(target.pair)+'） '+estimateNumber(node) : '';
     return (
-      '<table class="estimate-table"><caption><span>本次运行 · 节点 ' + esc(selectedNode) + ' 的 ITE</span></caption>' +
+      '<table class="estimate-table"><caption><span>本次运行 · 节点 ' + esc(selectedNode) + ' 的 ITE'+answer+'</span></caption>' +
       '<thead><tr><th scope="col">方法</th>' +
       effectHeadings(effects) +
       '<th scope="col">时间</th>' + (showLikes ? likeHeading : '') + '</tr></thead><tbody>' + rows.map(row =>
@@ -525,7 +547,7 @@
       (e.model_input ? '模型按本例的模拟输入比较自身参与和邻居参与过半的影响。原题结果保留在下方。' :
         'ITE 看单个对象，ATE 按本次指定的权重对所有评价对象求平均。') +
       (estimate.skipped ? '本次跳过了因果识别，模型估计未经识别校验。' : '识别结论仅适用于本次已审核的问题。') +
-      targetNote(effectsFor(e)) + '</p>' +
+      targetNote(e) + '</p>' +
       modelInputHTML(e) +
       individualComparisonHTML(e, true) +
       '<section id="ipfn-ate" class="effect-baseline-panel"><h4>B. 平均效应（ATE）</h4>' +
@@ -546,6 +568,7 @@
     if (stopped) return '<p role="status">对照计算已停止。'+esc(estimate.reason_code || '')+'</p>';
     const ids=e.estimand?.population || [];
     const effects = effectsFor(e);
+    const hasTargetColumn = effects.some(spec=>spec.target);
     const missing=[], unsupported=[];
     const sparse = rows.filter(row=>effects.some(s=>
       effectResult(row,s)?.uncertainty?.reason==='SPARSE_OBSERVATION_DESIGN_UNSUPPORTED'));
@@ -568,8 +591,8 @@
     html += '<p class="muted baseline-like-note" aria-live="polite" aria-atomic="true">' + likeNoteHTML() + '</p>';
     html += individualComparisonHTML(e, false);
     html += '<section id="ate-baselines" class="effect-baseline-panel"><h4>B. 平均效应（ATE）</h4>' +
-      '<p class="muted">各方法使用同一份评价名单。'+targetNote(effects)+
-      (e.estimand?.identified_effect ? 'CausalPFN 仅估计 S=0 时的直接效应（10 − 00 或反向），不适用的目标保留低暴露参考。' :
+      '<p class="muted">各方法使用同一份评价名单。'+(hasTargetColumn ? targetNote(e,effects) : '')+
+      (hasTargetColumn ? 'CausalPFN 仅估计 S=0 时的直接效应（10 − 00 或反向）。作为参考的局部总效应在无干扰假设下沿用 10 − 00 的估计值。' :
         'CausalPFN 仅估计 S=0 时的直接效应，不单独估计溢出效应，其局部总效应按无干扰假设沿用直接效应。')+'</p>' +
       (unsupported.length ? '<p class="muted ate-unsupported">'+esc(unsupported.join('、'))+
         ' 标为「—」的效应缺少相应的自身处理与邻居暴露组合，当前数据无法估计。</p>' : '') +

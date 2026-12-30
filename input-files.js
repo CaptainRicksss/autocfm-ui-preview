@@ -155,9 +155,9 @@ function sourcePreview(s){
 function inputSelection(){return {example_id:selected?.id||null,response_language:inputLanguage(),...studyInputValue(),use_example_network:!!(selected?.network_files&&$('#use-example-network')?.checked),use_example_data:!!$('#use-example-data')?.checked};}
 function networkSize(network,key){const value=network?.[key];return Array.isArray(value)?value.length:(Number.isSafeInteger(value)&&value>=0?value:'未提供');}
 let filePreviewGeneration=0,filePreviewTimer;
-async function checkUploadInput(input,generation=null,draft=null){
+async function checkUploadInput(input,generation=null,draft=null,options){
  const study=draft||{question:$('#question').value.trim()||'本地文件读取预览，尚未提出识别请求。',...inputSelection()};
- const value=await api('/api/input-preview',{...input,...study});
+ const value=await api('/api/input-preview',{...input,...study},options);
  const r=value.receipt, data=value.factual_data, map=value.table_import;
  if(generation!==null&&generation!==filePreviewGeneration)return value;
  const sources=value.sources;

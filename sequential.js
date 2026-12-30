@@ -83,7 +83,6 @@
     const timeline = $('seq-timeline');
     timeline.replaceChildren();
     timeline.closest('.online-timeline-row').hidden = !state.session;
-    $('seq-event-key').hidden = !state.session;
     if (!state.session) return;
     const last = state.session?.completed_rounds ?? 0;
     for (let round = 0; round <= totalSteps; round++) {
@@ -103,10 +102,7 @@
       }
       button.setAttribute('aria-label', button.title || `${label}，${status}`);
       button.setAttribute('aria-current', round === state.round ? 'step' : 'false');
-      const events = element('span', undefined, 'seq-event-field');
-      events.setAttribute('aria-hidden', 'true');
-      events.append(...(allocation || []).map(() => element('i', undefined, 'seq-event-dot')));
-      button.append(events, element('span', label.replaceAll(' ', ''), 'seq-round-label'),
+      button.append(element('span', label.replaceAll(' ', ''), 'seq-round-label'),
         element('span', allocation ? `${allocation.length} ${unit}` : round ? status : '初始', 'seq-round-count'));
       button.onkeydown = event => {
         const target = {ArrowLeft: round - 1, ArrowRight: round + 1, Home: 0, End: last}[event.key];
@@ -188,41 +184,43 @@
     const [, stroke, dash] = styles[method];
     return {stroke, 'stroke-width': 2, 'stroke-dasharray': dash};
   }
-  // Both plots use the same round axis, even when browsing earlier decisions.
+  // Both panels keep the full episode axis, including during replay. Only
+  // the observations through the selected round are supplied to the plot.
   function drawPlot(id, title, curves, round, waiting) {
     const target = $(id);
     const width = target.clientWidth, height = target.clientHeight;
     if (!width || !height) return;
     const compact = width < 210;
-    const left = compact ? 36 : 48;
-    const x = step => left + step * (width - left - 10) / totalSteps;
+    const left = compact ? 36 : 48, right = width - 10;
+    const x = step => left + step * (right-left) / totalSteps;
     const values = curves.flatMap(curve => curve.points.map(point => point.value));
     const min = Math.min(0, ...values), max = Math.max(0, ...values);
-    const padding = (max - min || 1) * 0.1;
+    // Reserve 10% above the observed range. Round labels only, never points.
+    const padding = (max - min || 1) * .1;
     const floor = min < 0 ? min - padding : 0;
-    const ceiling = max > 0 ? max + padding : (min < 0 ? 0 : 1);
+    const ceiling = max > 0 ? max + padding : min < 0 ? 0 : 1;
     const y = value => height - 26 - (value - floor) / (ceiling - floor) * (height - 41);
     const svg = svgNode('svg', {viewBox: `0 0 ${width} ${height}`, role: 'img',
       'aria-label': curves.length ? `截至第 ${round} 轮的${title}，单位为模拟得分` : waiting});
-    function label(text, px, py, anchor) {
-      const node = svgNode('text', {x:px, y:py, 'text-anchor':anchor});
+    function label(text, px, py, anchor, attrs) {
+      const node = svgNode('text', {x:px, y:py, 'text-anchor':anchor, ...attrs});
       node.textContent = text;
       svg.append(node);
     }
     for (const value of [floor, (floor + ceiling) / 2, ceiling]) {
-      svg.append(svgNode('line', {x1:x(0), x2:x(totalSteps), y1:y(value), y2:y(value), class:'seq-chart-axis'}));
+      svg.append(svgNode('line', {x1:left, x2:right, y1:y(value), y2:y(value), class:'seq-chart-axis'}));
       if (curves.length) {
-        const tick = value ? String(Number(value.toPrecision(2))) : '0';
-        label(tick.length > (compact ? 5 : 7) ? value.toExponential(0) : tick, left - 5, y(value) + 4, 'end');
+        const tick = String(Number(value.toPrecision(2)));
+        label(tick.length > (compact ? 5 : 7) ? value.toExponential(0) : tick,
+          left - 5, y(value) + 4, 'end', {class:'seq-y-tick'});
       }
     }
-    for (let index = 0; index <= totalSteps; index++) label(index, x(index), height - 6, 'middle');
-    for (const {method, points} of curves) {
-      const style = lineStyle(method);
-      svg.append(svgNode('polyline', {...style, fill:'none',
+    for (let step = 0; step <= totalSteps; step++) label(step, x(step), height - 6, 'middle', {class:'seq-x-tick'});
+    for (const {method,points} of curves) {
+      const style = lineStyle(method), last = points.at(-1);
+      svg.append(svgNode('polyline', {...style, fill:'none', 'data-method':method,
         points:points.map(point => `${x(point.step)},${y(point.value)}`).join(' ')}));
-      const last = points.at(-1);
-      svg.append(svgNode('circle', {cx:x(last.step), cy:y(last.value), r:3, fill:style.stroke}));
+      svg.append(svgNode('circle', {cx:x(last.step), cy:y(last.value), r:3, fill:style.stroke, 'data-method':method}));
     }
     target.replaceChildren(svg);
     if (!curves.length) target.append(element('span', waiting, 'lab-plot-empty'));

@@ -63,14 +63,19 @@
     } catch (e) { error(e); }
   }
   async function poll(id) {
+    const hash='#directed-run='+id;
+    if (window.AutoCFMProject?.isCurrent(hash)===false) return;
     clearTimeout(timer);
     try {
-      current = await api.request('/api/directed/run?id=' + encodeURIComponent(id));
+      const run = await api.request('/api/directed/run?id=' + encodeURIComponent(id));
+      if (window.AutoCFMProject?.isCurrent(hash)===false) return;
+      if(run.state==='CANCELLED')return analysisStopped();
+      current=run;
       document.dispatchEvent(new CustomEvent('directed-busy',{detail:current.busy}));
       syncChooser();
       render(current);
       if (current.busy) timer = setTimeout(() => poll(id), 1500);
-    } catch (e) { error(e); }
+    } catch (e) { if(window.AutoCFMProject?.isCurrent(hash)!==false)error(e); }
   }
   function targetText(t) {
     const event = t.kind === 'OWN_INVITATION' ? '本人是否受邀' : '是否至少有一位被本人提名的同伴受邀';
@@ -131,8 +136,8 @@
       if(!text)return error(new Error('请填写补充说明。'));
       if(!window.IDSettings.requireModel())return;
       follow.disabled=true;
-      try{await api.request('/api/directed/clarify',{id:v.id,input_binding:v.input_binding,text});await poll(v.id);}
-      catch(e){error(e);follow.disabled=false;}
+      try{await api.request('/api/directed/clarify',{id:v.id,input_binding:v.input_binding,text});if(current===v)await poll(v.id);}
+      catch(e){if(current===v){error(e);follow.disabled=false;}}
     };
     if (v.state === 'POINT' && v.replay && v.estimates) mountComparison(box, v);
     const estimation=document.getElementById('alternative-estimation');
@@ -150,8 +155,8 @@
       button.disabled = true;
       try {
         await api.request('/api/directed/review', {id:v.id,binding_digest:v.binding_digest,choices});
-        await poll(v.id);
-      } catch (e) { error(e); button.disabled = false; }
+        if(current===v)await poll(v.id);
+      } catch (e) { if(current===v){error(e);button.disabled=false;} }
     };
   }
 
@@ -260,15 +265,17 @@
     await initialize();
   });
   window.AutoCFMDirected={hide:()=>{
-    clearTimeout(timer);clearTimeout(comparisonTimer);
+    clearTimeout(timer);clearTimeout(comparisonTimer);current=null;
     document.getElementById('alternative-estimation')?.replaceChildren();
     const host=document.getElementById('directed-ordinary-result');if(host)host.hidden=true;
   },show:async id=>{
-    await initialize();sessionStorage.setItem(key,id);
+    await initialize();
+    if(window.AutoCFMProject?.isCurrent('#directed-run='+id)===false)return;
+    sessionStorage.setItem(key,id);
     let host=document.getElementById('directed-ordinary-result');
     if(!host){host=document.createElement('section');host.id='directed-ordinary-result';document.getElementById('workspace').before(host);}
     host.append(root);root.dataset.origin='ordinary';root.querySelector(':scope>summary').textContent='本次有向关系研究';
-    root.open=true;host.hidden=false;await poll(id);root.scrollIntoView({block:'start',behavior:'smooth'});
+    root.open=true;host.hidden=false;await poll(id);if(current?.id===id&&!host.hidden)root.scrollIntoView({block:'start',behavior:'smooth'});
   }};
   if (location.hash === '#directed-study') root.open = true;
 })();
